@@ -1,0 +1,132 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Package ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-15
+            macos_flag: --arm64
+          - platform: macos-x86_64
+            runner: macos-15-intel
+            macos_flag: --intel
+          - platform: linux-amd64
+            runner: ubuntu-22.04
+            deb_arch: amd64
+            rpm_arch: x86_64
+          - platform: linux-arm64
+            runner: ubuntu-22.04-arm
+            deb_arch: arm64
+            rpm_arch: aarch64
+          - platform: windows-x86_64
+            runner: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check release version
+        id: version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' Cargo.toml | head -n 1)
+          test -n "$version"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME must match workspace version v$version" >&2
+            exit 1
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Install Rust
+        shell: bash
+        run: |
+          rustup toolchain install 1.95 --profile minimal
+          rustup override set 1.95
+
+      - name: Build macOS disk image
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          MACOS_FLAG: ${{ matrix.macos_flag }}
+        run: bash packaging/build-dmg.sh "$MACOS_FLAG"
+
+      - name: Build Debian and RPM packages
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          DEB_ARCH: ${{ matrix.deb_arch }}
+          RPM_ARCH: ${{ matrix.rpm_arch }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libfontconfig1-dev libgl1-mesa-dev libxkbcommon-dev libclang-dev cmake pkg-config rpm
+          cargo build --locked --release -p scrupulous-studio -p scrupulous-studio-cli
+          bash packaging/build-deb.sh --no-build --arch "$DEB_ARCH"
+          bash packaging/build-rpm.sh --no-build --arch "$RPM_ARCH"
+
+      - name: Build Windows installer and portable archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          $env:LIBCLANG_PATH = Join-Path $env:ProgramFiles 'LLVM\bin'
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          cargo build --locked --release -p scrupulous-studio -p scrupulous-studio-cli
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./packaging/build-windows.ps1 -NoBuild
+          Get-Item "dist/Scrupulous-$env:VERSION-Setup.exe"
+          Get-Item "dist/Scrupulous-$env:VERSION-windows-x86_64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          if-no-files-found: error
+          path: |
+            dist/*.dmg
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz
+            dist/*.exe
+            dist/*.zip
+
+  publish:
+    name: Publish GitHub release
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: Publish packages and checksums
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd packages
+          sha256sum -- * > SHA256SUMS.tmp
+          mv SHA256SUMS.tmp SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Scrupulous $GITHUB_REF_NAME" -- *

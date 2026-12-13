@@ -3,9 +3,11 @@
 ; Requires Inno Setup 6 (https://jrsoftware.org/isdl.php)
 
 #define MyAppName "Scrupulous"
+#ifndef MyAppVersion
 #define MyAppVersion "0.4.0"
+#endif
 #define MyAppPublisher "Scrupulous-Studio"
-#define MyAppURL "https://github.com/anthonyhuben/Scrupulous-Studio"
+#define MyAppURL "https://github.com/anthonyhuben/ScrupulousStudio"
 #define MyAppExeName "scrupulous-studio.exe"
 #define MyCliExeName "scrupulous-studio-cli.exe"
 

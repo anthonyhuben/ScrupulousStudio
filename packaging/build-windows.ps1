@@ -93,7 +93,8 @@ foreach ($p in $IsccPaths) {
 if ($Iscc) {
     Write-Host "==> Compiling Inno Setup installer..." -ForegroundColor Cyan
     $IssScript = Join-Path $PSScriptRoot "windows-installer.iss"
-    & $Iscc $IssScript
+    & $Iscc "/DMyAppVersion=$Version" $IssScript
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Write-Host "==> Installer created in $Dist" -ForegroundColor Green
 } else {
     Write-Host "Notice: Inno Setup 6 (ISCC.exe) not found." -ForegroundColor Yellow

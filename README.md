@@ -397,6 +397,8 @@ apps/
 
 ## Get started
 
+[Download Scrupulous for macOS, Windows, or Linux](https://github.com/anthonyhuben/ScrupulousStudio/releases/latest).
+
 Requires Rust 1.95 or newer. Studio builds independently; its source workspace contains every production crate needed by the product. No Node.js, Electron, Python, or system font installations required for the build.
 
 The desktop build also needs CMake, a C++ compiler, and libclang for the embedded llama.cpp runtime.
