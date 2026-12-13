@@ -95,6 +95,10 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
+          $env:CARGO_HOME = Join-Path ([System.IO.Path]::GetPathRoot($env:GITHUB_WORKSPACE)) 'c'
+          $env:CARGO_NET_GIT_FETCH_WITH_CLI = 'true'
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:LIBCLANG_PATH = Join-Path $env:ProgramFiles 'LLVM\bin'
           if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
             choco install innosetup --yes --no-progress
