@@ -526,7 +526,15 @@ pub(crate) fn toolbar_btn(
 fn paint_toolbar_button(ui: &egui::Ui, response: &Response, palette: theme::Palette, active: bool) {
     let rect = response.rect;
     let is_dark = palette.chrome.r() < 128;
-    let bg = if active {
+    let bg = if palette.follows_page {
+        if active || response.is_pointer_button_down_on() {
+            palette.ui_fill(0.18)
+        } else if response.hovered() {
+            palette.lane
+        } else {
+            Color32::TRANSPARENT
+        }
+    } else if active {
         if is_dark {
             Color32::from_white_alpha(28)
         } else {
@@ -571,7 +579,7 @@ pub(crate) fn workspace_toolbar_btn(
     active: bool,
 ) -> Response {
     let response = toolbar_btn(ui, rect, label, palette, active);
-    if active {
+    if active && !palette.follows_page {
         ui.painter().rect_filled(
             rect,
             6.0,
@@ -743,20 +751,24 @@ pub(crate) fn native_slider(
 }
 impl ScriptApp {
     pub(crate) fn palette(&self) -> theme::Palette {
-        let page = self.document_palette();
-        let mut palette = if matches!(
+        let shows_document_paper = matches!(
             self.view,
             View::Writing | View::Pages | View::TitlePage | View::SubtitleEditor
-        ) {
-            page
-        } else {
-            theme::Palette::new(self.theme_mode)
-        };
+        );
+        let mut palette =
+            if shows_document_paper || self.ui_color.source == crate::UiColorSource::Page {
+                self.document_palette()
+            } else {
+                theme::Palette::new(self.theme_mode)
+            };
 
         if self.view == View::TitlePage && !self.theme_mode.is_dark() {
             palette.chrome = Color32::from_rgb(250, 251, 252);
         }
-        palette = palette.with_ui_color(self.ui_color, page);
+        palette = palette.with_ui_color(self.ui_color);
+        if palette.follows_page && !shows_document_paper {
+            palette.canvas = palette.lane;
+        }
         if self.view == View::SubtitleEditor {
             let paper_accent = crate::theme::accent_color(palette.has_dark_paper());
             palette.selection = theme::selection_fill(palette.paper, paper_accent);
@@ -768,14 +780,7 @@ impl ScriptApp {
     }
     pub(crate) fn toolbar_icon_tint(&self, palette: theme::Palette, available: bool) -> Color32 {
         match self.toolbar_icon_color {
-            crate::ToolbarIconColor::App => {
-                if available {
-                    palette.ink
-                } else {
-                    palette.muted
-                }
-            }
-            crate::ToolbarIconColor::Page => {
+            crate::ToolbarIconColor::Page if !palette.follows_page => {
                 let page = self.document_palette();
                 let tint = theme::contrasting_color(page.paper_ink, palette.chrome, 3.0);
                 if available {
@@ -791,6 +796,13 @@ impl ScriptApp {
                     tint
                 } else {
                     Color32::from_rgba_unmultiplied(tint.r(), tint.g(), tint.b(), 165)
+                }
+            }
+            crate::ToolbarIconColor::App | crate::ToolbarIconColor::Page => {
+                if available {
+                    palette.ink
+                } else {
+                    palette.muted
                 }
             }
         }
@@ -2785,54 +2797,27 @@ impl ScriptApp {
     pub(crate) fn document_tabs(&mut self, ui: &mut egui::Ui) {
         const HEIGHT: f32 = 40.0;
 
-        // Neutral grays and tokens matching FigCraft
         let dark = self.theme_mode.is_dark();
-        let tab_bar = if dark {
-            Color32::from_rgb(0x1E, 0x1E, 0x1E)
-        } else {
-            Color32::from_rgb(0xE8, 0xE8, 0xE8)
+        let palette = self.palette();
+        let tab_color = |page_color, dark_gray, light_gray| {
+            if palette.follows_page {
+                page_color
+            } else {
+                Color32::from_gray(if dark { dark_gray } else { light_gray })
+            }
         };
-        let tab_active = if dark {
-            Color32::from_rgb(0x2C, 0x2C, 0x2C)
-        } else {
-            Color32::from_rgb(0xFF, 0xFF, 0xFF)
-        };
-        let hover = if dark {
-            Color32::from_rgb(0x38, 0x38, 0x38)
-        } else {
-            Color32::from_rgb(0xF5, 0xF5, 0xF5)
-        };
-        let pressed = if dark {
-            Color32::from_rgb(0x44, 0x44, 0x44)
-        } else {
-            Color32::from_rgb(0xE6, 0xE6, 0xE6)
-        };
-        let border = if dark {
-            Color32::from_rgb(0x44, 0x44, 0x44)
-        } else {
-            Color32::from_rgb(0xD9, 0xD9, 0xD9)
-        };
-        let text = if dark {
-            Color32::from_rgb(0xFF, 0xFF, 0xFF)
-        } else {
-            Color32::from_rgb(0x1E, 0x1E, 0x1E)
-        };
-        let text_secondary = if dark {
-            Color32::from_rgb(0xB3, 0xB3, 0xB3)
-        } else {
-            Color32::from_rgb(0x6E, 0x6E, 0x6E)
-        };
-        let icon = if dark {
-            Color32::from_rgb(0xF5, 0xF5, 0xF5)
-        } else {
-            Color32::from_rgb(0x1E, 0x1E, 0x1E)
-        };
-        let icon_secondary = if dark {
-            Color32::from_rgb(0xB3, 0xB3, 0xB3)
-        } else {
-            Color32::from_rgb(0x75, 0x75, 0x75)
-        };
-        let accent = if dark {
+        let tab_bar = tab_color(palette.lane, 0x1E, 0xE8);
+        let tab_active = tab_color(palette.chrome, 0x2C, 0xFF);
+        let hover = tab_color(palette.ui_fill(0.04), 0x38, 0xF5);
+        let pressed = tab_color(palette.ui_fill(0.18), 0x44, 0xE6);
+        let border = tab_color(palette.line, 0x44, 0xD9);
+        let text = tab_color(palette.ink, 0xFF, 0x1E);
+        let text_secondary = tab_color(palette.muted, 0xB3, 0x6E);
+        let icon = tab_color(palette.ink, 0xF5, 0x1E);
+        let icon_secondary = tab_color(palette.muted, 0xB3, 0x75);
+        let accent = if palette.follows_page {
+            palette.accent
+        } else if dark {
             Color32::from_rgb(60, 180, 175)
         } else {
             TEAL
@@ -2893,7 +2878,7 @@ impl ScriptApp {
         let home_rect = Rect::from_min_size(bar.min, Vec2::new(home_w, HEIGHT));
         let home_active = self.view != View::TranscriptionLibrary
             && (matches!(self.view, View::Home | View::Projects) || !self.has_document());
-        let home_icon_tint = self.toolbar_icon_tint(self.palette(), true);
+        let home_icon_tint = self.toolbar_icon_tint(palette, true);
         let home_resp = ui
             .interact(home_rect, egui::Id::unique("home-tab"), Sense::click())
             .on_hover_text("Home");

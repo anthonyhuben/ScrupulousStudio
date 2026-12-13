@@ -7013,8 +7013,8 @@ fn visual_theme_picker_filters_for_appearance_and_changes_the_page_without_editi
 fn themes_window_applies_and_remembers_ui_colors() {
     let ctx = egui::Context::default();
     let mut app = ScriptApp::new(Session::sample().unwrap());
-    ScriptApp::configure_theme(&ctx, ThemeMode::Light);
-    app.set_theme_mode(&ctx, ThemeMode::Light);
+    ScriptApp::configure_theme(&ctx, ThemeMode::DarkWithLightPage);
+    app.set_theme_mode(&ctx, ThemeMode::DarkWithLightPage);
     let before = app.session.document.clone();
     let default = app.palette();
 
@@ -7048,12 +7048,24 @@ fn themes_window_applies_and_remembers_ui_colors() {
     tap(&mut app, &ctx, "UI color Page theme", 0.8);
     frame(&mut app, &ctx, vec![], 0.9);
     assert_eq!(app.appearance().ui_color.source, UiColorSource::Page);
+    assert_eq!(app.theme_mode, ThemeMode::DarkWithLightPage);
+    assert_eq!(ctx.theme(), egui::Theme::Light);
     let previous = app.palette();
     tap(&mut app, &ctx, "Theme Ivory", 1.0);
     frame(&mut app, &ctx, vec![], 1.1);
     assert_eq!(app.document_theme, DocumentTheme::Ivory);
-    assert_ne!(app.palette().chrome, previous.chrome);
-    assert_eq!(app.palette().accent, app.palette().paper_ink);
+    let ivory = app.palette();
+    assert_ne!(ivory.chrome, previous.chrome);
+    assert_eq!(ivory.chrome, ivory.paper);
+    assert_eq!(ivory.ink, ivory.paper_ink);
+    assert_eq!(ivory.accent, ivory.paper_ink);
+    assert_eq!(app.toolbar_icon_tint(ivory, true), ivory.ink);
+    assert_eq!(app.toolbar_icon_tint(ivory, false), ivory.muted);
+    let visuals = &ctx.style_of(ctx.theme()).visuals;
+    assert_eq!(visuals.text_color(), ivory.paper_ink);
+    assert_eq!(visuals.weak_text_color(), ivory.muted);
+    assert_eq!(visuals.text_edit_bg_color(), ivory.lane);
+    assert_eq!(visuals.widgets.active.fg_stroke.color, ivory.paper_ink);
     let lavender = CustomTheme::from_document(ThemeMode::Light, DocumentTheme::Lavender);
     app.set_custom_theme(&ctx, lavender);
     assert_eq!(app.palette().paper_ink, app.palette().accent);
@@ -7070,9 +7082,56 @@ fn themes_window_applies_and_remembers_ui_colors() {
     assert_eq!(app.appearance().ui_color.source, UiColorSource::Default);
     assert_eq!(app.palette().chrome, default.chrome);
     assert_eq!(app.palette().accent, default.accent);
+    assert_eq!(ctx.theme(), egui::Theme::Dark);
     assert_eq!(app.toolbar_icon_color, ToolbarIconColor::App);
     assert_eq!(app.session.document, before);
     assert!(!app.unsaved());
+}
+
+#[test]
+fn page_ui_keeps_ink_readable_on_dark_and_low_contrast_custom_themes() {
+    let ctx = egui::Context::default();
+    let mut app = ScriptApp::new(Session::sample().unwrap());
+    app.set_appearance(
+        &ctx,
+        Appearance {
+            mode: ThemeMode::Dark,
+            document: DocumentTheme::Terminal,
+            ui_color: UiColor {
+                source: UiColorSource::Page,
+                ..Default::default()
+            },
+            ..Default::default()
+        },
+    );
+    let terminal = app.palette();
+    assert_eq!(ctx.theme(), egui::Theme::Dark);
+    assert_eq!(terminal.chrome, terminal.paper);
+    assert_eq!(app.toolbar_icon_tint(terminal, true), terminal.paper_ink);
+
+    let custom = CustomTheme {
+        paper: [20, 73, 182],
+        ink: [33, 82, 179],
+        selection: [40, 85, 180],
+    };
+    app.set_theme_mode(&ctx, ThemeMode::Light);
+    app.set_custom_theme(&ctx, custom);
+    assert_eq!(ctx.theme(), egui::Theme::Dark);
+    let palette = app.palette();
+    assert_eq!(palette.chrome, palette.paper);
+    assert_eq!(palette.paper_ink.to_array()[..3], custom.ink);
+    assert_eq!(palette.paper_selection().to_array()[..3], custom.selection);
+    let visuals = &ctx.style_of(ctx.theme()).visuals;
+    for fill in [
+        visuals.window_fill,
+        visuals.text_edit_bg_color(),
+        visuals.widgets.hovered.bg_fill,
+        visuals.selection.bg_fill,
+    ] {
+        for ink in [visuals.text_color(), visuals.weak_text_color()] {
+            assert!(theme::contrast_ratio(ink, fill) >= CustomTheme::MIN_CONTRAST);
+        }
+    }
 }
 
 #[test]

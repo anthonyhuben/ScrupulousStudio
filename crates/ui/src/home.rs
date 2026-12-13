@@ -358,7 +358,11 @@ fn mode_card(
     } else {
         0.0
     };
-    let fill = surface.lerp_to_gamma(palette.ink, tint);
+    let fill = if palette.follows_page {
+        palette.ui_fill(tint)
+    } else {
+        surface.lerp_to_gamma(palette.ink, tint)
+    };
     let border = if focused {
         Stroke::new(2.0, palette.outline)
     } else if hovered {

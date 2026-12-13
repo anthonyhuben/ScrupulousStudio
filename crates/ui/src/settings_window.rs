@@ -79,8 +79,13 @@ pub(crate) fn style(ui: &mut egui::Ui, palette: Palette, accent: Color32) {
     style.spacing.icon_width = 16.0;
     style.spacing.icon_width_inner = 10.0;
     style.visuals.override_text_color = Some(palette.ink);
-    style.visuals.selection.bg_fill = accent;
-    style.visuals.selection.stroke = Stroke::new(1.5, palette.chrome);
+    let (selection_fill, selection_ink) = if palette.follows_page {
+        (palette.ui_fill(0.18), palette.ink)
+    } else {
+        (accent, palette.chrome)
+    };
+    style.visuals.selection.bg_fill = selection_fill;
+    style.visuals.selection.stroke = Stroke::new(1.5, selection_ink);
     for widget in [
         &mut style.visuals.widgets.inactive,
         &mut style.visuals.widgets.hovered,
@@ -88,7 +93,7 @@ pub(crate) fn style(ui: &mut egui::Ui, palette: Palette, accent: Color32) {
     ] {
         widget.corner_radius = egui::CornerRadius::ZERO;
     }
-    style.visuals.widgets.active.bg_fill = accent;
+    style.visuals.widgets.active.bg_fill = selection_fill;
 }
 
 pub(crate) fn header(

@@ -36,9 +36,18 @@ fn default_page_selection(mode: ThemeMode) -> Color32 {
 
 /// Shared accents for text selection, carets, focused inputs, menus and controls.
 pub(crate) fn apply_control_accent(visuals: &mut egui::Visuals, palette: Palette) {
-    visuals.selection.bg_fill = selection_fill(palette.chrome, palette.accent);
+    visuals.selection.bg_fill = if palette.follows_page {
+        palette.ui_fill(0.18)
+    } else {
+        selection_fill(palette.chrome, palette.accent)
+    };
     visuals.selection.stroke = egui::Stroke::new(1.0, palette.ink);
-    visuals.text_cursor.stroke = egui::Stroke::new(1.5, palette.paper_ink);
+    let cursor_ink = if palette.follows_page {
+        palette.ink
+    } else {
+        palette.paper_ink
+    };
+    visuals.text_cursor.stroke = egui::Stroke::new(1.5, cursor_ink);
     visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.0, palette.accent);
     visuals.widgets.active.bg_stroke = egui::Stroke::new(1.0, palette.accent);
 }
@@ -425,6 +434,18 @@ pub(crate) fn contrasting_color(color: Color32, background: Color32, min_ratio: 
     } else {
         Color32::WHITE
     };
+    blend_for_contrast(color, target, background, min_ratio)
+}
+
+fn blend_for_contrast(
+    color: Color32,
+    target: Color32,
+    background: Color32,
+    min_ratio: f32,
+) -> Color32 {
+    if contrast_ratio(color, background) >= min_ratio {
+        return color;
+    }
     let (mut low, mut high) = (0.0, 1.0);
     for _ in 0..10 {
         let amount = (low + high) * 0.5;
@@ -572,6 +593,7 @@ impl ThemeMode {
 
 #[derive(Clone, Copy)]
 pub(crate) struct Palette {
+    pub follows_page: bool,
     pub chrome: Color32,
     pub canvas: Color32,
     pub paper: Color32,
@@ -614,21 +636,49 @@ impl Palette {
         palette
     }
 
-    pub fn with_ui_color(mut self, settings: UiColor, page: Self) -> Self {
-        let (surface, accent) = match settings.source {
-            UiColorSource::Default => return self,
-            UiColorSource::Page => (page.paper, page.paper_ink),
+    pub fn with_ui_color(mut self, settings: UiColor) -> Self {
+        match settings.source {
+            UiColorSource::Default => {}
+            UiColorSource::Page => {
+                self.follows_page = true;
+                self.chrome = self.paper;
+                self.ink =
+                    contrasting_color(self.paper_ink, self.chrome, CustomTheme::MIN_CONTRAST);
+                self.lane = self.ui_fill(0.08);
+                self.line = self.chrome.lerp_to_gamma(self.ink, 0.24);
+                self.muted = blend_for_contrast(
+                    self.chrome.lerp_to_gamma(self.ink, 0.65),
+                    self.ink,
+                    self.ui_fill(0.18),
+                    CustomTheme::MIN_CONTRAST,
+                );
+                self.accent = self.ink;
+                self.outline = self.accent;
+            }
             UiColorSource::Custom => {
                 let color = rgb(settings.custom);
-                (color, color)
+                self.chrome = self.chrome.lerp_to_gamma(color, 0.16);
+                self.lane = self.lane.lerp_to_gamma(color, 0.16);
+                self.line = self.line.lerp_to_gamma(color, 0.16);
+                self.accent = contrasting_color(color, self.chrome, 4.5);
+                self.outline = self.accent;
             }
-        };
-        self.chrome = self.chrome.lerp_to_gamma(surface, 0.16);
-        self.lane = self.lane.lerp_to_gamma(surface, 0.16);
-        self.line = self.line.lerp_to_gamma(surface, 0.16);
-        self.accent = contrasting_color(accent, self.chrome, 4.5);
-        self.outline = self.accent;
+        }
         self
+    }
+
+    /// Shade a matching UI surface without lowering the ink contrast below the text minimum.
+    pub fn ui_fill(self, amount: f32) -> Color32 {
+        blend_for_contrast(
+            self.chrome.lerp_to_gamma(self.ink, amount),
+            self.chrome,
+            self.ink,
+            CustomTheme::MIN_CONTRAST,
+        )
+    }
+
+    pub fn has_dark_chrome(self) -> bool {
+        contrast_ratio(Color32::WHITE, self.chrome) > contrast_ratio(Color32::BLACK, self.chrome)
     }
 
     pub fn has_dark_paper(self) -> bool {
@@ -644,6 +694,7 @@ impl Palette {
         let accent = accent_color(mode.is_dark());
         match mode {
             ThemeMode::Light => Self {
+                follows_page: false,
                 chrome: Color32::from_rgb(246, 246, 247),
                 canvas: Color32::from_rgb(238, 238, 241),
                 paper: Color32::WHITE,
@@ -658,6 +709,7 @@ impl Palette {
                 selection,
             },
             ThemeMode::Dark => Self {
+                follows_page: false,
                 chrome: Color32::from_rgb(44, 44, 46),
                 canvas: Color32::from_rgb(28, 28, 30),
                 paper: DARK_PAPER,
@@ -672,6 +724,7 @@ impl Palette {
                 selection,
             },
             ThemeMode::DarkWithLightPage => Self {
+                follows_page: false,
                 chrome: Color32::from_rgb(44, 44, 46),
                 canvas: Color32::from_rgb(28, 28, 30),
                 paper: Color32::WHITE,

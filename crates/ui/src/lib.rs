@@ -1858,18 +1858,18 @@ impl ScriptApp {
         Self::apply_appearance(ctx, mode, theme::Palette::new(mode));
     }
     fn apply_current_appearance(&mut self, ctx: &egui::Context) {
-        let page = self.document_palette();
-        Self::apply_appearance(
-            ctx,
-            self.theme_mode,
-            page.with_ui_color(self.ui_color, page),
-        );
+        let palette = self.document_palette().with_ui_color(self.ui_color);
+        Self::apply_appearance(ctx, self.theme_mode, palette);
         self.applied_theme = Some(self.theme_mode);
         self.applied_dark = Some(self.dark);
         self.applied_document_theme = Some(self.effective_document_theme());
     }
     fn apply_appearance(ctx: &egui::Context, mode: ThemeMode, p: theme::Palette) {
-        let dark = mode.is_dark();
+        let dark = if p.follows_page {
+            p.has_dark_chrome()
+        } else {
+            mode.is_dark()
+        };
         let theme = if dark {
             egui::Theme::Dark
         } else {
@@ -1884,11 +1884,11 @@ impl ScriptApp {
         v.numeric_color_space = ctx.style_of(theme).visuals.numeric_color_space;
         v.panel_fill = p.chrome;
         v.window_fill = p.chrome;
-        v.extreme_bg_color = theme::Palette::new(mode).canvas;
-        v.override_text_color = Some(p.ink);
-        // craft-launcher's square buttons: hairline outlines, no rounding, and an
-        // ink-wash fill under the pointer or while pressed.
-        v.override_text_color = None;
+        v.extreme_bg_color = if p.follows_page {
+            p.lane
+        } else {
+            theme::Palette::new(mode).canvas
+        };
         // Sunken inputs and soft, wide shadows under menus and dialogs, as in the launcher.
         let shadow = egui::epaint::Shadow {
             offset: [0, 8],
@@ -1901,7 +1901,13 @@ impl ScriptApp {
         v.window_stroke = egui::Stroke::new(1.0, strong_line(p.ink));
         v.window_corner_radius = egui::CornerRadius::ZERO;
         // Sunken inputs and zebra rows, square popups and tooltips, as in the launcher.
-        let sunken = if dark {
+        let sunken = if p.follows_page {
+            v.weak_text_color = Some(p.muted);
+            v.hyperlink_color = p.accent;
+            v.widgets.noninteractive.bg_fill = p.lane;
+            v.widgets.noninteractive.weak_bg_fill = p.lane;
+            p.lane
+        } else if dark {
             Color32::from_rgb(30, 30, 31)
         } else {
             Color32::from_rgb(240, 239, 237)
@@ -1913,19 +1919,25 @@ impl ScriptApp {
         v.striped = false;
         v.menu_corner_radius = egui::CornerRadius::ZERO;
         let strong = Color32::from_rgba_unmultiplied(p.ink.r(), p.ink.g(), p.ink.b(), 110);
-        let base_fill = if dark {
+        let base_fill = if p.follows_page {
+            p.lane
+        } else if dark {
             Color32::from_rgb(58, 59, 61)
         } else {
             Color32::from_rgb(248, 247, 246)
         };
         // Not inverted: egui draws checkbox, radio and menu labels with the same colors,
         // and ink-on-ink text vanishes. A visible ink wash instead.
-        let hover_fill = base_fill.blend(Color32::from_rgba_unmultiplied(
-            p.ink.r(),
-            p.ink.g(),
-            p.ink.b(),
-            36,
-        ));
+        let hover_fill = if p.follows_page {
+            p.ui_fill(0.14)
+        } else {
+            base_fill.blend(Color32::from_rgba_unmultiplied(
+                p.ink.r(),
+                p.ink.g(),
+                p.ink.b(),
+                36,
+            ))
+        };
         v.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0, p.ink);
         v.widgets.noninteractive.corner_radius = egui::CornerRadius::ZERO;
         for (w, fill, stroke, fg) in [
@@ -2047,7 +2059,9 @@ impl ScriptApp {
         }
         let show_tabs = !focus_mode;
         if show_tabs {
-            let tab_bar_bg = if self.theme_mode.is_dark() {
+            let tab_bar_bg = if p.follows_page {
+                p.lane
+            } else if self.theme_mode.is_dark() {
                 Color32::from_rgb(0x1E, 0x1E, 0x1E)
             } else {
                 Color32::from_rgb(0xE8, 0xE8, 0xE8)

@@ -237,7 +237,7 @@ impl ScriptApp {
                     ui.label(
                         RichText::new("Prints and exports keep standard paper and ink.")
                             .small()
-                            .color(Color32::GRAY),
+                            .color(ui_palette.muted),
                     );
                     let r = ui.button("Done");
                     self.control_rects.insert("Close Themes".into(), r.rect);
@@ -265,7 +265,7 @@ impl ScriptApp {
                 (
                     UiColorSource::Page,
                     "Page theme",
-                    "Match the current page paper and ink",
+                    "Use paper colors for app surfaces and ink colors for text and icons",
                 ),
                 (
                     UiColorSource::Custom,
