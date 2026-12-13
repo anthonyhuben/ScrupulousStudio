@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="__LANG__" data-theme="__THEME__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>__TITLE__</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section id="stage" class="stage" aria-label="Screenplay playback">
+      <div id="screen" class="screen" role="status" aria-live="polite" aria-atomic="true">
+        <p class="welcome">Press Play to begin</p>
+      </div>
+      <button id="advanceSurface" class="advance-surface" type="button" aria-label="Advance to next cue" disabled></button>
+    </section>
+    <section class="controls" aria-label="Playback controls">
+      <div class="transport">
+        <button id="previous" type="button" title="Previous cue (Left arrow)">Previous</button>
+        <button id="playPause" class="primary" type="button" title="Play or pause (Space)">Play</button>
+        <button id="next" type="button" title="Next cue (Right arrow)">Next</button>
+        <button id="clickAdvance" type="button" aria-pressed="false">Click to advance</button>
+        <button id="fullscreen" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+      </div>
+      <div class="progress-row">
+        <label class="visually-hidden" for="progress">Playback progress</label>
+        <input id="progress" type="range" min="0" max="0" value="0" step="1">
+        <span id="position">0:00 / 0:00</span>
+      </div>
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="settings-row">
+          <label for="speed">Reading speed</label>
+          <select id="speed">
+            <option value="100">Slow · 100 wpm</option>
+            <option value="150">Medium · 150 wpm</option>
+            <option value="220">Fast · 220 wpm</option>
+            <option value="custom">Custom</option>
+          </select>
+          <label for="customWpm">Custom wpm</label>
+          <input id="customWpm" type="number" min="1" max="1000" value="150" inputmode="numeric">
+          <label for="fontSize">Text size</label>
+          <input id="fontSize" type="range" min="1.5" max="3.5" step="0.125" value="2">
+          <span id="fontSizeValue">2 rem</span>
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="auto">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <label class="visually-hidden" for="sceneJump">Jump to scene</label>
+          <select id="sceneJump">
+            <option value="">Scenes</option>
+          </select>
+        </div>
+      </details>
+      <p class="keyboard-help">Space: play or pause · Left/Right arrows: previous or next cue · Tab: move through controls</p>
+      <noscript>This offline player needs JavaScript enabled in your browser.</noscript>
+    </section>
+  </main>
+</body>
+</html>

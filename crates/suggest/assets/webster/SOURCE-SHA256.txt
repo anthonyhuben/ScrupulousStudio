@@ -1,0 +1,3 @@
+stardict-dictd-web1913-2.4.2.tgz
+SHA-256: 44bc44574277fe28fb7ee0b3fb4eee8fece77c1d27e8f1535bedaffb40776b43
+Source: https://github.com/ahacop/websters-dict-1913-stardict

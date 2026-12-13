@@ -1,0 +1,66 @@
+[package]
+name = "scrupulous-studio-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WebAssembly browser build for Scrupulous"
+
+[dependencies]
+scrupulous-studio-ui.workspace = true
+scrupulous-studio-engine.workspace = true
+scrupulous-studio-doc.workspace = true
+scrupulous-switcher.workspace = true
+scrupulous-soundscapes.workspace = true
+scrupulous-suggest.workspace = true
+egui.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rfd = { version = "0.18", default-features = false, features = ["file-handle-inner"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-time = "1.1"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Blob",
+    "BlobPropertyBag",
+    "AudioContext",
+    "AudioContextState",
+    "AudioDestinationNode",
+    "AudioBuffer",
+    "AudioBufferSourceNode",
+    "BaseAudioContext",
+    "AudioNode",
+    "AudioParam",
+    "GainNode",
+    "Document",
+    "Element",
+    "HtmlAudioElement",
+    "HtmlMediaElement",
+    "File",
+    "FileList",
+    "HtmlAnchorElement",
+    "HtmlCanvasElement",
+    "HtmlInputElement",
+    "MediaElementAudioSourceNode",
+    "Response",
+    "Storage",
+    "Url",
+    "Window",
+    "Event",
+    "ErrorEvent",
+    "MessageEvent",
+    "Worker",
+    "WorkerOptions",
+    "WorkerType",
+] }
+log = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "x11", "wayland"] }
+
+[lints]
+workspace = true

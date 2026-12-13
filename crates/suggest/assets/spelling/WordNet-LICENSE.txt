@@ -1,0 +1,13 @@
+WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.
+Open English Wordnet Copyright 2019-2026 by the Open English Wordnet team.
+Open English NameNet Copyright 2025-2026 by the Global WordNet Association.
+
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC-BY 4.0).
+To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON UNIVERSITY AND
+CONTRIBUTORS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED.
+BY WAY OF EXAMPLE, BUT NOT LIMITATION, LICENSORS MAKE NO REPRESENTATIONS OR
+WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT
+THE USE OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE
+ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.

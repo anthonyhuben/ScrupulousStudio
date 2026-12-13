@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-scrupulous">
+    <comment>Scrupulous screenplay</comment>
+    <glob pattern="*.scrupulous"/>
+  </mime-type>
+  <mime-type type="application/x-scrupulous-deck">
+    <comment>Scrupulous pitch deck</comment>
+    <glob pattern="*.scrupulous-deck"/>
+  </mime-type>
+  <mime-type type="application/x-scrupulous-board">
+    <comment>Scrupulous storyboard</comment>
+    <glob pattern="*.scrupulous-board"/>
+  </mime-type>
+  <mime-type type="application/x-scrupulous-subs">
+    <comment>Scrupulous subtitle track</comment>
+    <glob pattern="*.scrupulous-subs"/>
+  </mime-type>
+  <mime-type type="application/x-scrupulous-project">
+    <comment>Scrupulous project workspace</comment>
+    <glob pattern="*.scrupulous-project"/>
+  </mime-type>
+  <mime-type type="application/x-scruple">
+    <comment>Scruple Modern Screenplay (.scrupule)</comment>
+    <glob pattern="*.scrupule"/>
+  </mime-type>
+</mime-info>

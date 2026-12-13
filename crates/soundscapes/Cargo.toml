@@ -1,0 +1,29 @@
+[package]
+name = "scrupulous-soundscapes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Offline ambient soundscapes and typewriter audio for Scrupulous"
+
+[features]
+default = ["playback"]
+mp3 = ["dep:scrupulous-soundscapes-mp3"]
+playback = ["mp3", "dep:rodio", "dep:scrupulous-playback-wav"]
+
+[dependencies]
+scrupulous-soundscapes-mp3 = { workspace = true, optional = true }
+scrupulous-playback-wav = { workspace = true, optional = true }
+rodio = { version = "0.23", default-features = false, features = ["playback"], optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[[example]]
+name = "soundscape_memory"
+required-features = ["mp3"]
+
+[[example]]
+name = "typewriter_audio"
+required-features = ["playback"]
+
+[lints]
+workspace = true

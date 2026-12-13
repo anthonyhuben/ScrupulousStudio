@@ -1,0 +1,55 @@
+Licenses for bundled spelling word lists
+=========================================
+
+Moby Word II
+------------
+The normalized, first-character shards in these directories are derived from
+Moby Word Lists by Grady Ward (Project Gutenberg Etext 3201):
+
+  MobyWordsSingle/
+  MobyWordsCompound/
+  MobyWordsPlaces/
+  MobyWordsNames/
+  MobyWordsAcronyms/
+
+The Moby Word II documentation states that the data was granted to the public
+domain by the author in January 2001. Project Gutenberg identifies Etext 3201
+as public domain in the United States. Users elsewhere should check their
+local law before redistribution.
+
+Source: https://www.gutenberg.org/ebooks/3201
+
+ScrupulousWordsStandard/ and ScrupulousWordsUncensored/
+-------------------------------------------------------
+The first-character shards in these directories combine WordCraft contributor
+vocabulary with spellings selected from the English Speller Database
+(ESDB/SCOWL), Open English WordNet Plus, cuss, and profane-words. Contributor
+additions are licensed under MIT OR Apache-2.0; the upstream portions retain
+their respective notices:
+
+  ESDB/SCOWL: Copyright 2000-2026 Kevin Atkinson; permission notice retained
+  verbatim in ESDB-LICENSE.txt.
+
+  cuss: Copyright (c) 2016 Titus Wormer; MIT license retained verbatim in
+  Cuss-LICENSE.txt.
+
+  profane-words: WTFPL 2.0 notice retained verbatim in ProfaneWords-LICENSE.txt.
+
+  Open English WordNet Plus / Open English NameNet: Creative Commons
+  Attribution 4.0 International; the bundled source attribution and notice are
+  retained verbatim in WordNet-LICENSE.txt. Selected single-word headwords are
+  extracted and NFC-normalized; definitions and examples are not copied.
+
+Source versions and selection details are in ScrupulousWords-SOURCES.md.
+See also ATTRIBUTION.md and the repository's LICENSE-MIT and LICENSE-APACHE.
+
+WiktionaryWords/
+----------------
+The lowercase headwords in WiktionaryWords are extracted from the bundled
+compact English Wiktionary dataset in assets/wiktionary/english/. Spellings
+already found in any other spelling-list folder are excluded. The source data
+is declared under CC BY-SA 3.0 and the GNU Free Documentation License; current
+English Wiktionary entry text is offered under CC BY-SA 4.0 and GFDL 1.1 or
+later. Attribution, source details, and license texts are in
+assets/wiktionary/README.md and assets/wiktionary/licenses/.
+

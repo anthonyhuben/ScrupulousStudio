@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detailed guide to writing, planning, revising, and exporting with Scrupulous.">
+  <meta name="color-scheme" content="light">
+  <title>Scrupulous User Manual · Version 0.4.0</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202a2b;
+      --muted: #647273;
+      --paper: #fbfaf7;
+      --surface: #fff;
+      --line: #dce3df;
+      --accent: #176f70;
+      --accent-dark: #105a5c;
+      --accent-soft: #e6f2ee;
+      --warm: #f6efe3;
+      --code: #f0f2ef;
+      --shadow: 0 12px 34px rgba(32, 42, 43, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: #eff2ef;
+      color: var(--ink);
+      font: 16px/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #093f40; }
+    .shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 28px;
+      width: min(1480px, calc(100% - 36px));
+      margin: 20px auto 48px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      padding: 20px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 0 7px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .brand strong { font-size: 15px; letter-spacing: .02em; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-title { margin: 18px 7px 7px; color: #788686; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .sidebar nav { display: grid; gap: 2px; }
+    .sidebar nav a { padding: 6px 8px; border-radius: 8px; color: #425252; font-size: 13px; text-decoration: none; }
+    .sidebar nav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+    .sidebar .nav-sub { margin-left: 12px; font-size: 12px; color: #718080; }
+    .main { min-width: 0; }
+    .hero, .chapter {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .hero { overflow: hidden; }
+    .hero-copy { padding: clamp(26px, 5vw, 56px) clamp(26px, 5vw, 66px) 28px; }
+    .eyebrow { color: var(--accent); font: 700 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3, h4 { color: #182829; line-height: 1.18; }
+    h1 { max-width: 800px; margin: 12px 0 12px; font: 700 clamp(36px, 5.3vw, 68px)/1.03 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    h2 { margin: 0 0 16px; font: 700 clamp(27px, 3.3vw, 39px)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    h3 { margin: 30px 0 10px; font-size: 21px; letter-spacing: -.012em; }
+    h4 { margin: 20px 0 8px; font-size: 16px; }
+    p { margin: 0 0 14px; }
+    .lede { max-width: 820px; margin: 0; color: #4e6160; font-size: clamp(17px, 2vw, 20px); line-height: 1.55; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .pill { display: inline-flex; align-items: center; padding: 5px 10px; border: 1px solid #c9ddd5; border-radius: 999px; background: #f2f8f5; color: #345b57; font-size: 12px; font-weight: 650; }
+    .hero-image { margin: 0; padding: 0 22px 20px; }
+    .hero-image img { display: block; width: 100%; border: 1px solid #cbd4d0; border-radius: 13px; background: #eee; }
+    .hero-image figcaption, figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .hero-image figcaption { padding: 0 5px; }
+    .chapter { margin-top: 18px; padding: clamp(24px, 4vw, 46px) clamp(22px, 4.5vw, 58px); }
+    .chapter-head { display: flex; gap: 14px; align-items: baseline; margin-bottom: 20px; }
+    .chapter-number { flex: 0 0 auto; color: var(--accent); font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+    .chapter-head h2 { margin: 0; }
+    .intro { max-width: 850px; color: #4f6060; font-size: 17px; }
+    .figure { margin: 24px 0 27px; }
+    .figure img { display: block; width: 100%; height: auto; border: 1px solid #cbd4d0; border-radius: 12px; background: #f3f4f2; box-shadow: 0 5px 16px rgba(27,45,43,.08); }
+    .figure .narrow { width: min(100%, 860px); margin-inline: auto; }
+    .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0; }
+    .figure-grid .figure { margin: 0; }
+    .callout {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 11px 11px 0;
+      background: var(--accent-soft);
+      color: #284443;
+    }
+    .callout.warm { border-left-color: #c58a3f; background: var(--warm); color: #59472f; }
+    .callout strong { color: inherit; }
+    .steps { counter-reset: step; margin: 14px 0 20px; padding: 0; list-style: none; }
+    .steps li { position: relative; min-height: 40px; margin: 0 0 12px; padding: 2px 0 2px 48px; }
+    .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font: 700 11px ui-monospace, monospace; }
+    ul, ol { padding-left: 23px; }
+    li { margin: 5px 0; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+    .info-card { padding: 16px 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    .info-card h3, .info-card h4 { margin: 0 0 7px; }
+    .info-card p { margin: 0; color: #566665; font-size: 14px; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 23px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e8ece9; text-align: left; vertical-align: top; }
+    th { background: #f2f6f3; color: #435454; font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    code, kbd { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    code { padding: 2px 5px; border-radius: 5px; background: var(--code); color: #254747; overflow-wrap: anywhere; }
+    kbd { display: inline-block; min-width: 22px; padding: 2px 6px; border: 1px solid #cbd4d0; border-bottom-width: 2px; border-radius: 5px; background: #fff; color: #243332; text-align: center; white-space: nowrap; }
+    .shortcut { white-space: nowrap; }
+    .small { color: var(--muted); font-size: 13px; }
+    .tag { display: inline-block; margin: 0 4px 4px 0; padding: 3px 8px; border: 1px solid #d7e0dc; border-radius: 999px; background: white; color: #576665; font: 11px ui-monospace, monospace; }
+    .columns { columns: 2; column-gap: 30px; }
+    .columns > div { break-inside: avoid; margin-bottom: 15px; }
+    .doc-footer { padding: 26px 6px 8px; color: var(--muted); text-align: center; font-size: 12px; }
+    .print-button { position: fixed; right: 24px; bottom: 22px; z-index: 5; padding: 10px 15px; border: 0; border-radius: 999px; background: var(--accent); box-shadow: 0 6px 18px rgba(20,74,74,.24); color: white; cursor: pointer; font: 650 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .print-button:hover { background: var(--accent-dark); }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; width: min(100% - 20px, 780px); gap: 12px; margin-top: 10px; }
+      .sidebar { position: static; max-height: none; padding: 12px 14px; }
+      .sidebar nav { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .nav-title { margin-top: 12px; }
+      .sidebar .nav-sub { margin-left: 0; }
+      .hero, .chapter { border-radius: 16px; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .figure-grid, .card-grid { grid-template-columns: 1fr; }
+      .columns { columns: 1; }
+      .chapter { padding: 23px 18px; }
+      .hero-image { padding: 0 10px 12px; }
+      .sidebar nav { grid-template-columns: 1fr 1fr; }
+      .chapter-head { align-items: flex-start; }
+    }
+    @media print {
+      @page { margin: 16mm; }
+      body { background: #fff; font-size: 10.5pt; }
+      .shell { display: block; width: 100%; margin: 0; }
+      .sidebar, .print-button { display: none !important; }
+      .hero, .chapter { margin: 0 0 12mm; border: 0; border-radius: 0; box-shadow: none; }
+      .chapter { padding: 0; break-before: page; }
+      .hero-copy { padding: 0 0 8mm; }
+      .hero-image { padding: 0; }
+      .figure img { box-shadow: none; break-inside: avoid; }
+      .figure, .info-card, .callout, .table-wrap { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-button" type="button" onclick="window.print()" aria-label="Print or save this manual as PDF">Print / Save PDF</button>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Manual contents">
+      <div class="brand">
+        <img src="../assets/app-icon/hicolor/scalable/apps/ai.storyteller.scrupulous-studio.svg" alt="">
+        <div><strong>Scrupulous</strong><small>User manual · 0.4.0</small></div>
+      </div>
+      <div class="nav-title">Contents</div>
+      <nav>
+        <a href="#start">1 · Start here</a>
+        <a href="#workspace">2 · Workspace</a>
+        <a href="#writing">3 · Write a screenplay</a>
+        <a class="nav-sub" href="#elements">Elements &amp; flow</a>
+        <a class="nav-sub" href="#formatting">Formatting &amp; proofing</a>
+        <a href="#views">4 · Views &amp; navigation</a>
+        <a href="#structure">5 · Story structure</a>
+        <a href="#title-look">6 · Title page &amp; appearance</a>
+        <a href="#workbench">7 · Writer’s workbench</a>
+        <a href="#production">8 · Production &amp; revisions</a>
+        <a href="#other-modes">9 · Other document modes</a>
+        <a href="#files">10 · Save, import &amp; export</a>
+        <a href="#shortcuts">11 · Keyboard reference</a>
+        <a href="#help">12 · Common questions</a>
+      </nav>
+      <div class="nav-title">Reference</div>
+      <nav>
+        <a href="formats.md">File format guide</a>
+        <a href="storyboard.md">Storyboard drawing guide</a>
+        <a href="pdf-import.md">PDF import guide</a>
+        <a href="grammar-rules.md">Proofreading rules</a>
+        <a href="../README.md">Project overview</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Screenwriting · Story planning · Production</div>
+          <h1>Scrupulous<br>User Manual</h1>
+          <p class="lede">A practical guide to drafting screenplays and novels, shaping a story visually, managing production revisions, and delivering clean files from Scrupulous.</p>
+          <div class="meta-row">
+            <span class="pill">Version 0.4.0</span>
+            <span class="pill">Updated 8 November 2026</span>
+            <span class="pill">macOS · Windows · Linux · Web build</span>
+          </div>
+        </div>
+        <figure class="hero-image">
+          <img src="user-manual-assets/writing.png" alt="Scrupulous writing workspace showing a formatted screenplay, outline lanes, ruler, editor toolbar, navigator inspector, and status bar">
+          <figcaption>The figures in this manual are rendered from Scrupulous’s own interface. The screenplay shown is the included example, “Turning Over a New Leaf.”</figcaption>
+        </figure>
+      </header>
+
+      <section class="chapter" id="start">
+        <div class="chapter-head"><span class="chapter-number">01</span><h2>Start here</h2></div>
+        <p class="intro">Scrupulous opens at a mode chooser when no document is active. Start a new document from a mode card, open an existing file, import a screenplay, or resume a project from the welcome screen.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Start card</th><th>Best for</th><th>First useful step</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Screenplay</strong></td><td>Film and television scripts</td><td>Type a scene heading, then press Enter to begin action.</td></tr>
+            <tr><td><strong>Novel</strong></td><td>Long-form fiction and book manuscripts</td><td>Start with a chapter title; use Chapter Outline to organize the book.</td></tr>
+            <tr><td><strong>Multi-Cam Sitcom</strong></td><td>Studio sitcom scripts with act breaks and broadcast dialogue spacing</td><td>Write with the preset element formatting, or apply the template to an existing script.</td></tr>
+            <tr><td><strong>Storyboard</strong></td><td>Shot panels, visual blocking, and drawing</td><td>Create a scene heading, then add and sketch shot panels.</td></tr>
+            <tr><td><strong>Pitch Deck</strong></td><td>Visual story pitches and slide presentations</td><td>Edit the starter slide, then add slides and design objects.</td></tr>
+            <tr><td><strong>Subtitle Editor</strong></td><td>Timed dialogue cues</td><td>Create a track or import a subtitle file, then adjust cue text and timing.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Open or import a document</h3>
+        <p>Use <strong>Open Script…</strong> to open a native Scrupulous file or a supported screenplay document. Choose <strong>Import Screenplay…</strong> to convert an interchange file into an editable Scrupulous document. The small icon buttons under the welcome cards are labeled on hover: Open Script, Import Screenplay, and Browse Projects.</p>
+        <p>To look around before starting your own work, choose <strong>File → Sample Screenplay</strong>. The sample is a complete, editable example; it does not change your other documents.</p>
+        <h3>Your first save</h3>
+        <ol class="steps">
+          <li>Create the document type you need.</li>
+          <li>Choose <strong>File → Save Script As…</strong> (or <kbd>⌘</kbd><kbd>⇧</kbd><kbd>S</kbd> on Mac; <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd> on Windows/Linux) and save a native <code>.scrupulous</code> working copy.</li>
+          <li>Give the document a title on its title page or in the project library, then save as you work with <kbd>⌘</kbd><kbd>S</kbd> / <kbd>Ctrl</kbd><kbd>S</kbd>.</li>
+        </ol>
+        <div class="callout"><strong>Keyboard notation.</strong> This manual writes the Mac Command key as <kbd>⌘</kbd>. On Windows and Linux, use <kbd>Ctrl</kbd> for Command. The application menus show the shortcut for your platform.</div>
+      </section>
+
+      <section class="chapter" id="workspace">
+        <div class="chapter-head"><span class="chapter-number">02</span><h2>Know the workspace</h2></div>
+        <p class="intro">The writing workspace keeps navigation, formatting, planning lanes, and the manuscript close together. The toolbar and inspector change with the active document mode and view.</p>
+        <figure class="figure">
+          <img src="user-manual-assets/page-view.png" alt="Page View with the screenplay on centered paper, a margin ruler, outline lanes above, inspector on the right, and status bar below">
+          <figcaption>Page View shows physical screenplay pages. The top menu row and icon toolbar remain available while you write.</figcaption>
+        </figure>
+        <div class="card-grid">
+          <div class="info-card"><h4>Menu row</h4><p>File, Edit, View, Format, Insert, Document, Tools, Production, and Help. Commands become available according to the selected document and view.</p></div>
+          <div class="info-card"><h4>Document toolbar</h4><p>Open and save, print/PDF, switch writing and planning views, choose the active element, apply text styles, undo/redo, find, proofread, and show or hide the inspector. In the title bar, click the open book for Dictionary and Thesaurus or the contact card for Names Database.</p></div>
+          <div class="info-card"><h4>Tabs</h4><p>Keep more than one document open. Select its tab to switch; use the home icon to return to the welcome screen and the plus button to start another screenplay.</p></div>
+          <div class="info-card"><h4>Outline lanes and ruler</h4><p>Sections occupy the upper lane and linked beats the lower lane. The ruler and scene strip provide a visual route through the script; select an item to navigate.</p></div>
+          <div class="info-card"><h4>Manuscript canvas</h4><p>Click directly in a paragraph to edit it. The selected paragraph’s current element is shown in the toolbar. The margin ruler reflects that element’s indents.</p></div>
+          <div class="info-card"><h4>Inspector</h4><p>Contextual tabs show the document navigator, scene/card fields, beat properties, mapping statistics, and other controls for the current workspace. The eye/inspector button or View menu can hide the panel.</p></div>
+          <div class="info-card"><h4>Status bar</h4><p>Shows page and scene location, typing hints, sprint/audio controls, theme and zoom controls, and view-specific actions. Hover unfamiliar icons to read their tooltips.</p></div>
+          <div class="info-card"><h4>Theme switch</h4><p>The sun/moon control cycles application appearance. Paper-and-ink themes are managed separately so the editing surface can suit your eyes.</p></div>
+        </div>
+        <h3>Adjust how much you see</h3>
+        <ul>
+          <li>Use <strong>View → Inspector</strong> to show or hide the right panel.</li>
+          <li>Use <strong>View → Outliner Timeline</strong> to hide the outline lanes and timeline.</li>
+          <li>Turn on <strong>View → Ruler</strong> to see the paper-width ruler and selected element’s left/right indents. On Mac, <kbd>⌘</kbd><kbd>R</kbd> toggles the ruler.</li>
+          <li>Use the status bar zoom control or the zoom menu to set a percentage. The responsive Fit Width option recalculates when side panels open or close.</li>
+          <li>Choose <strong>View → Split View → Split Vertically</strong> or <strong>Split Horizontally</strong> to edit in one pane while a live, read-only paginated preview follows in the other.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="writing">
+        <div class="chapter-head"><span class="chapter-number">03</span><h2>Write and format a screenplay</h2></div>
+        <p class="intro">Scrupulous treats each paragraph as a screenplay element. Element transitions handle the common screenplay rhythm, while the page engine lays out the script continuously as you edit.</p>
+        <h3 id="elements">Elements and typing flow</h3>
+        <p>A new screenplay starts with <code>FADE IN:</code> as a <strong>Shot</strong>, followed by a blank <strong>Action</strong> line ready for typing. For the default flow, Scene Heading advances to Action; Character advances to Dialogue; Parenthetical advances to Dialogue.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Element</th><th>Use it for</th><th>Typical next step</th></tr></thead>
+          <tbody>
+            <tr><td>Scene Heading</td><td>Location and time, commonly INT./EXT. + place + time of day</td><td>Enter begins Action.</td></tr>
+            <tr><td>Action</td><td>Visible behavior, physical detail, and concise scene description</td><td>Choose another element or use the configured flow.</td></tr>
+            <tr><td>Character</td><td>Character cue above dialogue</td><td>Enter advances to Dialogue.</td></tr>
+            <tr><td>Parenthetical</td><td>A short delivery or action note within a speech</td><td>Enter advances to Dialogue.</td></tr>
+            <tr><td>Dialogue</td><td>Spoken words beneath a character cue</td><td>Use the element chooser to change the next paragraph.</td></tr>
+            <tr><td>Transition</td><td>Transitions such as CUT TO:</td><td>Format and alignment follow its element settings.</td></tr>
+            <tr><td>Shot</td><td>Camera or shot headings</td><td>Use when a shot callout belongs in the script.</td></tr>
+            <tr><td>Cast List / New Act</td><td>Specialized screenplay and multi-cam elements</td><td>Behavior can be changed in Elements Settings.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Use <kbd>Tab</kbd> to cycle through element types. Click the element name in the toolbar to open the quick element chooser; hold <kbd>⌘</kbd>/<kbd>Ctrl</kbd> while writing to bring up the visual element palette. You can also use <strong>Format → Change Element to</strong> or the element number shortcut.</p>
+        <div class="callout"><strong>Useful paragraph keys.</strong> <kbd>Enter</kbd> follows the current element’s “next element” setting. <kbd>Shift</kbd><kbd>Enter</kbd> inserts a line break inside the same paragraph. <kbd>Backspace</kbd> at the start of a paragraph joins it to the previous element. Use <strong>Insert → Page Break</strong> (Mac <kbd>⌘</kbd><kbd>Enter</kbd>; Windows/Linux <kbd>Ctrl</kbd><kbd>Enter</kbd>) when a deliberate page break is required.</div>
+        <h3>Choose the right element</h3>
+        <p>When a paragraph appears in the wrong place on the page, change its element rather than adding spaces to push it around. The element controls its margins, type style, alignment, next-element behavior, and pagination. Scene headings, character cues, transitions, and shot headings can be automatically capitalized by screenplay preferences.</p>
+        <h3 id="formatting">Text formatting and dialogue tools</h3>
+        <ul>
+          <li>Select text and use the toolbar’s <strong>B</strong>, <em>I</em>, underline, and strikethrough controls. Mac shortcuts are <kbd>⌘</kbd><kbd>B</kbd>, <kbd>⌘</kbd><kbd>I</kbd>, and <kbd>⌘</kbd><kbd>U</kbd>; Windows/Linux use Ctrl in place of Command.</li>
+          <li>Use <strong>Format → Dual Dialogue</strong> or <kbd>⌘</kbd><kbd>D</kbd> on Mac to format a compatible pair of dialogue blocks side by side.</li>
+          <li>Use the alignment and paragraph controls through the element settings. The fixed ruler shows the margins for the currently selected element.</li>
+          <li>Paste normally to retain supported rich formatting and screenplay structure. Scrupulous cleans excess spacing and fits pasted text to the insertion point. One paste is one undo step.</li>
+          <li>Use <strong>Edit → Copy as Fountain Text</strong> when you need a portable screenplay-text selection with structural markers, or <strong>Copy as Plain Text</strong> for a clean text-only copy. <strong>Paste Fountain Text</strong> parses Fountain structure back into native elements.</li>
+        </ul>
+        <h3>Inspect invisible characters</h3>
+        <p><strong>View → Show Invisibles</strong> reveals space dots, tab arrows, manual line-break arrows, and paragraph marks. Toggle it with <kbd>⌘</kbd><kbd>J</kbd> on Mac / <kbd>Ctrl</kbd><kbd>J</kbd> on Windows/Linux. These are display-only markers: they do not change saved text, pagination, copy/paste, printing, or exports.</p>
+        <h3>Configure screenplay elements</h3>
+        <p>Open <strong>Format → Elements Settings…</strong> (Mac <kbd>⌘</kbd><kbd>⌥</kbd><kbd>E</kbd>; Windows/Linux <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>E</kbd>) to edit the element list. The Basic tab controls page behavior, next-element flow, and number keys; Font and Paragraph tabs control type and layout. Choose <strong>Apply a Template</strong> to apply the Multi-Cam Sitcom setup to an existing screenplay. Applying a template is undoable.</p>
+        <figure class="figure">
+          <img src="user-manual-assets/elements-settings.png" alt="Elements Settings window with Basic, Font, and Paragraph tabs; element list and next-element settings">
+          <figcaption>Elements Settings centralizes screenplay paragraph behavior, type styling, and page layout.</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" id="views">
+        <div class="chapter-head"><span class="chapter-number">04</span><h2>Views and navigation</h2></div>
+        <p class="intro">Views change how you see and organize the same document. Choose them from <strong>View</strong>, the Views toolbar button, or the relevant workspace icon.</p>
+        <div class="card-grid">
+          <div class="info-card"><h4>Writing View</h4><p>A continuous manuscript surface with subtle page-break cues. Use it when you want uninterrupted drafting.</p></div>
+          <div class="info-card"><h4>Page View</h4><p>Distinct sheets with page gaps and edges. Use it to judge pagination, page turns, and production layout.</p></div>
+          <div class="info-card"><h4>Split View</h4><p>Two synchronized panes. One remains editable and the other shows the current paginated preview.</p></div>
+          <div class="info-card"><h4>Writing Stats</h4><p>Word/page/scene counts, character dialogue metrics, scene report, breakdown, and notes.</p></div>
+        </div>
+        <p>Both Writing View and Page View support direct editing, text selection, inline formatting, proofing, undo, and the same document content. The toolbar buttons switch quickly between page, cards, beat board, scene mapping, and title page workspaces.</p>
+        <h3>Navigate by scene</h3>
+        <p>The right inspector’s Navigator tab lists scene headings. Select a heading to jump to it. Use the filter field at the bottom of the panel to narrow a long list. The outline timeline above the canvas gives a second route through the document: sections and beats are arranged against the script’s page sequence.</p>
+        <figure class="figure">
+          <img src="user-manual-assets/index-cards.png" alt="Index Cards view showing scene excerpts on two manuscript pages with the selected scene synopsis, color controls, omit option, and card ordering tools in the inspector">
+          <figcaption>Index Cards can show script excerpts or editable summaries. The inspector edits the selected scene’s summary, color, omission state, and order.</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" id="structure">
+        <div class="chapter-head"><span class="chapter-number">05</span><h2>Outline and shape the story</h2></div>
+        <h3>Outline lanes</h3>
+        <p>The upper lane represents Sections (acts or larger divisions); the lower lane represents Beats linked to script scenes. Use <strong>Insert → New Act</strong> for a section and add a beat from the Beat Board. Click a lane item to navigate, and drag a lane marker to adjust its position. Keep the timeline visible while drafting or hide it from View when you need more page space.</p>
+        <h3>Index Cards</h3>
+        <p>Open <strong>View → Index Cards</strong> or use the Cards toolbar button. <strong>Index Cards</strong> shows script excerpts, while <strong>Index Cards – Summary</strong> shows editable scene summaries. Select a card to edit its synopsis, choose a color, omit/restore the scene, move it earlier or later, or insert a card. Drag cards to rearrange whole scenes. Double-click a card to return to its script location; right-click a card for color and scene-insertion actions.</p>
+        <p>Choose the number of columns from <strong>View → Cards Across</strong> (1 through 9). Fewer columns make cards easier to read; more columns show more of the overall sequence at once. A scene card is generated from a scene heading, so add a heading to the script when a scene is missing from the board.</p>
+        <h3>Beat Board</h3>
+        <figure class="figure">
+          <img src="user-manual-assets/beat-board.png" alt="Beat Board with six colored beat cards on a grid, outline timeline, and the selected beat’s title, body, color, linked scene, and page">
+          <figcaption>Beat Board: free-positioned story beats on a line grid, with linked scene details in the inspector.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>Open <strong>View → Beat Board</strong>.</li>
+          <li>Double-click an empty spot or choose <strong>Insert → New Beat</strong> to make a card.</li>
+          <li>Enter a short title and body note in the inspector. Choose a color and, when useful, link the beat to a screenplay scene.</li>
+          <li>Drag a card to arrange the board. Use Grid Snapping when you want clean alignment; zoom and pan to work at different scales.</li>
+          <li>Undo and redo beat edits with the same document history as other changes.</li>
+        </ol>
+        <h3>Scene Mapping</h3>
+        <p>Scene Mapping is a scene-by-scene development board with three prompts: <strong>Intention</strong> (what someone wants), <strong>Obstacle</strong> (what blocks the goal), and <strong>Reaction</strong> (what the character does next). Select a field on a scene card and write a concise answer. The completion counter updates when all three fields are filled. Drag cards to explore a different story order; use <strong>Arrange in Script Order</strong> to restore screenplay sequence without deleting notes.</p>
+        <figure class="figure">
+          <img src="user-manual-assets/scene-mapping.png" alt="Scene Mapping board with intention, obstacle, and reaction fields completed for two scenes and mapping statistics in the inspector">
+          <figcaption>Scene Mapping keeps the dramatic logic attached to stable scene headings.</figcaption>
+        </figure>
+        <h3>Writing Stats and Reports</h3>
+        <figure class="figure">
+          <img src="user-manual-assets/writing-stats.png" alt="Writing Stats workspace showing manuscript counts, character speech metrics, scene report, production breakdown, and open notes">
+          <figcaption>Writing Stats combines headline counts and scene/character analysis in one view.</figcaption>
+        </figure>
+        <p>Use the Character report to compare speeches, laid-out dialogue lines, words per speech, dialogue share, and scene count. Expand a character to see where they speak. The Scene report lists word counts and characters per scene. Production Breakdown lists tags. Open notes show unresolved editorial notes. Report content depends on what is present in the active document.</p>
+      </section>
+
+      <section class="chapter" id="title-look">
+        <div class="chapter-head"><span class="chapter-number">06</span><h2>Title page, themes, and typography</h2></div>
+        <h3>Edit the title page</h3>
+        <p>Open <strong>View → Title Page</strong> or click the title-page toolbar icon. Click a field on the paper to edit it: Title, Credit, Author, Source, Draft Date, and Contact Information. The toolbar formats the active field with bold, italic, underline, uppercase, strikethrough, and left/center/right/justified alignment. Use the image button to place a PNG above the title block (up to 1 MiB and 4096 pixels per side). Choose whether the title page is included with screenplay exports using <strong>Document → Include Title Page in Exports</strong>.</p>
+        <figure class="figure"><img class="narrow" src="user-manual-assets/title-page.png" alt="On-paper screenplay title page editor with title, written by, author, source, formatting toolbar, and print controls"><figcaption>Fields are edited on the paper itself, so the editor shows the title-page arrangement you are changing.</figcaption></figure>
+        <h3>Change application appearance and page theme</h3>
+        <p>The application appearance controls panels and chrome. The manuscript paper theme controls paper, ink, and selection color separately. Open <strong>View → Theme &amp; Appearance → Document Themes…</strong>. Choose from 41 built-in themes grouped as Neutral, Warm, Cool, Nature, and Bloom, or select Custom to set your own paper, ink, and selection colors. The custom editor displays contrast and can adjust ink/selection colors for readability.</p>
+        <figure class="figure"><img src="user-manual-assets/themes.png" alt="Theme picker in Dark with Light Page appearance showing a light manuscript sheet, a custom color editor, contrast values, and theme cards"><figcaption>The Dark with Light Page appearance keeps the menus dark while the manuscript paper remains light. Editing themes do not recolor printed output.</figcaption></figure>
+        <div class="callout"><strong>Print behavior.</strong> Document themes are for on-screen reading. Screenplay print/PDF output uses standard white paper and black ink; revision colors and PDF page-color options are separate production settings.</div>
+        <h3>Writer’s Preferences</h3>
+        <p>Open Writer’s Preferences from <strong>Document → Writer’s Preferences…</strong> or the pencil/preferences toolbar button. Tabs organize settings by <strong>Typing</strong>, <strong>Cursor</strong>, <strong>Punctuation</strong>, <strong>Replacements</strong>, <strong>Proofreading</strong>, <strong>Screenplay</strong>, <strong>Scene Headings</strong>, <strong>Export</strong>, and <strong>Workspace</strong>.</p>
+        <ul>
+          <li><strong>Typing:</strong> autocorrect, capitalization, typo correction, word-completion suggestions, smart selection, and sentence spacing.</li>
+          <li><strong>Punctuation:</strong> smart quotes, dash/ellipsis conversion, and automatic matching punctuation.</li>
+          <li><strong>Replacements:</strong> custom shorthand that expands as you type.</li>
+          <li><strong>Proofreading:</strong> spelling/grammar checks, the proofreading timer, punctuation and word-choice checks, and the scan before printing.</li>
+          <li><strong>Screenplay:</strong> editor font and automatic screenplay element behavior.</li>
+          <li><strong>Scene Headings:</strong> heading capitalization, emphasis, and spacing defaults.</li>
+          <li><strong>Export:</strong> whether format-specific export options are shown before choosing the save destination.</li>
+          <li><strong>Workspace</strong> controls the experimental AI workstation and content-based detection for files with missing or unfamiliar extensions. When enabled, Scrupulous can scan BMP, GIF, JPEG, PNG, TIFF, and WebP images, preserve all pages in multipage TIFF scans, and recognize image pages inside ZIP archives even when page filenames have no extension.</li>
+        </ul>
+        <figure class="figure"><img class="narrow" src="user-manual-assets/writer-preferences.png" alt="Writer’s Preferences window open to Typing, showing autocorrect toggles, word completion options, sentence spacing, and section tabs"><figcaption>Preferences are grouped by the kind of writing behavior they control. Each section has its own Restore Defaults action.</figcaption></figure>
+        <h3>Screenwriting fonts</h3>
+        <p>Screenplays use Scrupulous Screenplay by default and can use Scrupulous Screenplay Sans as the editor display font. Screenplay PDF exports use Scrupulous Screenplay for industry-standard page layout. Novel documents offer Scrupulous Novel and Scrupulous Novel Sans for display. Adjust <strong>Regular weight</strong> (400–550) and <strong>Bold weight</strong> (600–700) in the <strong>Screenplay</strong> or <strong>Novel</strong> section of Writer’s Preferences. The controls advance in steps of 25 and also apply to italic text. Defaults are 400 for regular and 700 for bold.</p>
+      </section>
+
+      <section class="chapter" id="workbench">
+        <div class="chapter-head"><span class="chapter-number">07</span><h2>Writer’s workbench</h2></div>
+        <h3>Proofreading and spelling</h3>
+        <p>Scrupulous checks spelling and screenplay-aware grammar in the active text. Open <strong>Edit → Spelling and Grammar</strong> or press <kbd>F7</kbd> to move to the next issue. Proofreading Preferences control which checks run, whether uppercase words and numbers are ignored, and when checks are performed. Scene headings, character cues, transitions, and shot headings receive format checks; action and dialogue use their own language rules.</p>
+        <p>Proofing is an editorial aid, not an automatic rewrite. Review each suggestion in context. Add a word to your personal dictionary or ignored-word list from the relevant proofing control, and use Writer’s Preferences to adjust the proofing timer and rule groups.</p>
+        <h3>Find, replace, and character names</h3>
+        <p><strong>Edit → Find…</strong> (Mac <kbd>⌘</kbd><kbd>F</kbd>; Windows/Linux <kbd>Ctrl</kbd><kbd>F</kbd>) opens the search field. Use Find and Replace for controlled changes across the document. Use <strong>Tools → Rename Character…</strong> for screenplay character renames so cues and prose mentions can be reviewed separately.</p>
+        <figure class="figure"><img src="user-manual-assets/rename-character.png" alt="Rename Character review window showing selected character, new spelling, dialogue cues and prose mention changes, and final Rename action"><figcaption>Rename Character previews exact cue changes and candidate prose mentions before making a single undoable change.</figcaption></figure>
+        <p>Choose the character, enter the new spelling, and select <strong>Review Changes</strong>. Inspect the list; check only the prose mentions that refer to this character. Dialogue cues are renamed consistently and character extensions such as V.O. are preserved. Confirm with Rename when the preview is correct; one Undo restores the complete operation.</p>
+        <h3>Names Database and SmartType</h3>
+        <p><strong>Tools → Names Database…</strong> opens the built-in names index. Search by prefix, narrow by category, or filter by Women/Men/Any. Select a name and choose <strong>Copy Name</strong> or <strong>Insert Name</strong>; insertion can create an uppercase character cue or narrative text. SmartType settings maintain character, place, and acronym completion lists as you write.</p>
+        <figure class="figure"><img class="narrow" src="user-manual-assets/names-database.png" alt="Names Database with prefix search, gender filters, category list, name results, and Copy Name and Insert Name buttons"><figcaption>The included Names Database contains 204,574 names in 182 categories.</figcaption></figure>
+        <h3>Map Appearances by Scene</h3>
+        <p>Open <strong>Tools → Map Appearances by Scene…</strong> to compare Characters, Locations, Hashtags, or a custom entity type across the scene timeline. Define a pattern such as <code>@(\w+)</code> to track names for props or costumes. Sort or filter the entities, click a scene bar to jump to the script, and export a CSV or JSON report. Page-length bars are measured using Scrupulous’s screenplay layout.</p>
+        <figure class="figure"><img src="user-manual-assets/appearance-map.png" alt="Map Appearances by Scene showing character rows against a scene timeline, entity type and sorting controls, filters, and CSV/JSON export"><figcaption>Character appearances shown as scene-spanning bars. Custom entity patterns can track items such as props or costumes.</figcaption></figure>
+        <h3>Gender Analysis and table reads</h3>
+        <ul>
+          <li><strong>Tools → Gender Analysis…</strong> summarizes character counts, dialogue share, lines, and words. It includes role-word detection, manual overrides, Bechdel-Wallace scene counts, and a paginated PDF report.</li>
+          <li><strong>Tools → Table Read…</strong> reads a screenplay using local system voices. Assign character and narrator voices, set reading speed, and decide whether to include headings, action, parentheticals, transitions, or cues. On-device voice playback does not need a network connection.</li>
+        </ul>
+        <h3>Focus and writing rhythm</h3>
+        <ul>
+          <li>Toggle <strong>Typewriter Mode</strong> from the status bar or View menu in Writing and Page views. It hides writing panels, centers the active line, and dims surrounding paragraphs. Typewriter Settings control these effects and optional typing audio. Press Escape to leave the mode.</li>
+          <li><strong>Writing Sprint Timer</strong> in the status bar lets you set a target length and watch progress while drafting.</li>
+          <li>Soundscapes and cursor styles can be tuned from View and their settings windows. These are presentation controls; they do not alter screenplay content.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="production">
+        <div class="chapter-head"><span class="chapter-number">08</span><h2>Production and revisions</h2></div>
+        <h3>Set up revision colors</h3>
+        <figure class="figure"><img src="user-manual-assets/revision-settings.png" alt="Revisions window with revision mode, display selection, colored revision sets, full draft marks, mark location, and revised-pages-only output controls"><figcaption>Revisions settings include the color sequence, visible revision range, and PDF output behavior.</figcaption></figure>
+        <ol class="steps">
+          <li>Choose <strong>Production → Revisions…</strong>. If the script has no revision sets, Scrupulous initializes the standard colored draft sequence: White, Blue, Pink, Yellow, Green, Goldenrod, Buff, Salmon, and Cherry.</li>
+          <li>Edit a set’s name, date, color, text style, mark symbol, and Full Draft status. Arrange sets in the order they were issued.</li>
+          <li>Turn on <strong>Revision Mode</strong> to record new edits in the active set.</li>
+          <li>Select text and choose <strong>Mark Revised</strong> (<kbd>⌘</kbd><kbd>]</kbd>) or <strong>Clear Revised</strong> (<kbd>⌘</kbd><kbd>[</kbd>). Use <strong>Go to Next Revision</strong> (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd>) to review changes.</li>
+          <li>Choose the displayed view: Active Set, All Revisions, Collated Script, Revisions Since Latest Full Draft, or Clean View. PDF settings separately control colored paper, revision marks, and revised-pages-only output.</li>
+        </ol>
+        <p>Revisions are tracked at the word-range level. Deletions can retain a revision mark in the margin. Keep a clean working copy alongside a production draft if your production workflow requires both views.</p>
+        <h3>Scene numbers and omitted scenes</h3>
+        <p>Open <strong>Production → Scene Numbers…</strong> to choose suffix numbering (for example 12A) or prefix numbering (A12), left or right margin placement, start number, and whether existing numbers are kept. Lock scene numbers once a numbered draft has been distributed; unlock before renumbering. Select a scene and use <strong>Edit Scene Number…</strong> to adjust an individual number. <strong>Omit / Restore Scene</strong> prints an omitted placeholder while retaining the scene’s original content in the document.</p>
+        <h3>Lock pages and create A-pages</h3>
+        <p>Use <strong>Production → Lock Pages</strong> after production page starts are established. Insertions can then create lettered overflow pages (such as 23A) without shifting the following locked starts. Use the Locking Tools submenu to relock from the current paragraph, adjust a locked start, edit its printed label, lock a new boundary, or unlock one page. Unlock inserted pages or all pages when the script returns to active development.</p>
+        <h3>Scene properties, breakdowns, and schedule</h3>
+        <p>Use scene properties to track story day, time of day, running seconds, studio, budget, and act. Tag paragraphs with production categories such as Props, Wardrobe, Cast, and Vehicles. Then create a shooting schedule and export the breakdown or schedule as CSV.</p>
+        <figure class="figure"><img src="user-manual-assets/schedule.png" alt="Shooting Schedule view with controls to generate from script, add a day break, add a break, sort by set, export CSV, and edit scene order and minutes"><figcaption>Schedule rows can be generated from the screenplay, rearranged, timed, grouped by day, and exported to CSV.</figcaption></figure>
+        <p>Open <strong>Production → Shooting Schedule</strong> to generate scene rows from the current script. Set day, day/night, studio/location, minutes, cast, and order. Add day breaks or meal breaks, sort by set, and export CSV. Writing Stats includes a breakdown report and an Export Breakdown CSV action.</p>
+      </section>
+
+      <section class="chapter" id="other-modes">
+        <div class="chapter-head"><span class="chapter-number">09</span><h2>Other document modes</h2></div>
+        <h3>Novel</h3>
+        <p>Choose <strong>File → New Novel</strong> or the Novel welcome card. The book editor supports chapter and part headings, prose, poetry, scene breaks, dedications, epigraphs, and other manuscript elements. Use <strong>View → Chapter Outline</strong> to organize chapter summaries. <strong>Format → Book Page Styles…</strong> controls the manuscript’s named styles. Choose <strong>Writer’s Preferences → Novel → Novel Display Font</strong> to switch between Scrupulous Novel and Scrupulous Novel Sans. Novel PDF exports use Scrupulous Novel. Export to PDF, EPUB, DOCX, ODT, RTF, HTML, Markdown, plain text, LaTeX, or AsciiDoc according to the receiving workflow.</p>
+        <h3>Multi-Cam Sitcom</h3>
+        <p>Create with <strong>File → New Multi-Cam Sitcom</strong> or the welcome card. The template uses the classic television layout: 12-point Scrupulous Screenplay, uppercase action, underlined scene headings, narrower cue and speech indents, double-spaced dialogue, and act headings that start on new pages. For an existing screenplay, choose <strong>Format → Elements Settings… → Apply a Template → Multi-Cam Sitcom</strong>. Applying the template is undoable; review the resulting pagination before export.</p>
+        <h3>Storyboard</h3>
+        <p>Create a Storyboard from the welcome screen or File menu. Scene headings group shot panels; each panel includes drawing, Action Description, and Dialogue. The vector toolbar provides Pencil, Pen, Select/Move, Edit Points, Rectangle, Ellipse, Line, Arrow, and Eraser tools. Pencil and pen paths remain editable Bézier artwork. Layers control order, visibility, and locking. Save standalone artwork to <code>.scrupulous-board</code> or save a project workspace to <code>.scrupulous-project</code>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Storyboard key</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>V</kbd></td><td>Select and move objects; Shift-click adds or removes objects from selection; Alt-drag duplicates.</td></tr>
+            <tr><td><kbd>B</kbd> / <kbd>P</kbd></td><td>Pencil stroke / Pen path.</td></tr>
+            <tr><td><kbd>A</kbd></td><td>Edit path points and Bézier handles.</td></tr>
+            <tr><td><kbd>R</kbd> / <kbd>O</kbd></td><td>Rectangle / Ellipse. Shift constrains proportions; Alt draws from center.</td></tr>
+            <tr><td><kbd>L</kbd> / <kbd>E</kbd></td><td>Line / Eraser.</td></tr>
+            <tr><td><kbd>Space</kbd> + drag</td><td>Pan the drawing; Command/Ctrl + wheel zooms.</td></tr>
+          </tbody>
+        </table></div>
+        <p>With Pen, click to place corner points and drag to form smooth points. Click the first point to close the shape or press Enter to finish an open path; Escape cancels a pending path. With Select/Move, drag an object or drag an empty area to marquee-select; Shift-click toggles items in the selection. Edit Points exposes anchors and curve handles; double-click a curve to add an anchor without changing its shape. Selected artwork has eight resize handles and a rotation handle: Shift keeps proportions while resizing and snaps rotation to 15-degree steps; Alt resizes around the center. Use the Layers list to select an object or change its visibility, lock, and stacking order.</p>
+        <p>Command/Ctrl+A selects all visible, unlocked objects; Command/Ctrl+D duplicates the selection. Arrow keys nudge by one drawing unit, or ten with Shift; Delete removes selected objects. Space-drag or middle-drag pans. Command/Ctrl+wheel zooms; Reset View fits the artwork again. <strong>Copy SVG</strong> copies editable paths, fills, strokes, opacity, and stacking order. Drawing gestures, transforms, point edits, and layer changes support undo and redo. The full drawing guide is in <a href="storyboard.md">Storyboard drawing</a>.</p>
+        <h3>Pitch Deck</h3>
+        <figure class="figure"><img src="user-manual-assets/pitch-deck.png" alt="Pitch Deck editor with a slide list, centered slide canvas, slide navigation, slide design layout presets, and photo/background controls"><figcaption>The Pitch Deck workspace combines a slide list, canvas, and Slide Design inspector.</figcaption></figure>
+        <p>Create with <strong>File → New Pitch Deck</strong>. Click a slide title, body, or photo area to edit it. Choose a preset or blank layout from New Slide Layouts. Use <strong>Insert Object</strong> to add text boxes, rectangles, and ellipses; drag objects to move, use a corner handle to resize, and double-click text to edit. Slide Design controls colors, text size, alignment, layer order, and background. Slide Sorter reorders slides; Notes stores talking points. During a presentation, press <kbd>P</kbd> for Presenter View with notes, a next-slide preview, and elapsed time. Save standalone decks to <code>.scrupulous-deck</code>.</p>
+        <h3>Subtitle Editor</h3>
+        <figure class="figure"><img src="user-manual-assets/subtitle-editor.png" alt="Subtitle Studio showing three numbered timed dialogue cues, in/out times, cue controls, and quality-check status"><figcaption>Subtitle Studio edits each text cue and its in/out time as a structured row.</figcaption></figure>
+        <p>Create a Subtitle Track or import timed text. Each dialogue cue has a start and end time. Select a row to edit its text or timing. Toolbar actions add, duplicate, split, merge, or delete cues; nudge the selected cue by 100 ms; shift all timed cues by 500 ms; normalize cue order; and fix overlaps. Save the editable track to <code>.scrupulous-subs</code>; use <strong>Export</strong> to create SubRip (<code>.srt</code>), WebVTT (<code>.vtt</code>), Advanced SubStation Alpha (<code>.ass</code>), or SubStation Alpha (<code>.ssa</code>) files. ASS and SSA use a default subtitle style. The status area reports timing and quality checks.</p>
+      </section>
+
+      <section class="chapter" id="files">
+        <div class="chapter-head"><span class="chapter-number">10</span><h2>Save, import, export, and recover</h2></div>
+        <h3>Native documents and projects</h3>
+        <p>Use the <code>.scrupulous</code> family for one editable document: <code>.scrupulous</code> for screenplay-like documents, <code>.scrupulous-deck</code> for pitch decks, <code>.scrupulous-board</code> for storyboards, and <code>.scrupulous-subs</code> for subtitle tracks. These files retain each mode’s Scrupulous-specific data. A <code>.scrupulous-project</code> saves the full workstation library across modes, including projects, categories, archived state, and attached documents.</p>
+        <p>Use <strong>View → Projects</strong> or <strong>Browse Projects</strong> to create and manage a library. Create a project, choose a category, add a new document or import a script into the selected project, and use the document list to open or duplicate scripts. Save Projects writes the complete library. Saving an individual script does not save unrelated changes to the project library.</p>
+        <figure class="figure"><img src="user-manual-assets/projects.png" alt="Projects workspace with project list and categories, create and archive controls, New Document and Import Script, and a screenplay row with type, pages, author, and duplicate action"><figcaption>Projects groups multiple documents with categories, archive state, and document-level actions.</figcaption></figure>
+        <h3>Save and recovery</h3>
+        <ul>
+          <li><strong>Save</strong> writes the current document to its attached path. <strong>Save Script As…</strong> creates a copy at a new location or in another supported format.</li>
+          <li>Scrupulous keeps recovery snapshots of pending workspace edits about every 15 seconds. If recovery data is available, choose <strong>Recover Workspace</strong> on the welcome screen or <strong>File → Recover</strong>.</li>
+          <li>For a saved screenplay, <strong>File → Backup Vault…</strong> lists up to 30 pre-save copies and up to 30 five-minute autosaves. Select a restore point to preview it. Restoring preserves the current saved file in the vault first.</li>
+          <li>Use named versions as milestones: save a named version before a substantial rewrite or handoff, then restore a milestone from the document’s version controls if needed.</li>
+        </ul>
+        <h3>Supported formats</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Format</th><th>Open/import</th><th>Save/export</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><code>.scrupulous</code></td><td>Yes</td><td>Yes</td><td>Full-fidelity editable Scrupulous document.</td></tr>
+            <tr><td><code>.scrupulous-deck</code></td><td>Yes</td><td>Yes</td><td>Editable Pitch Deck with slides, objects, notes, and presentation state.</td></tr>
+            <tr><td><code>.scrupulous-board</code></td><td>Yes</td><td>Yes</td><td>Editable Storyboard with panels, artwork, and layer state.</td></tr>
+            <tr><td><code>.scrupulous-subs</code></td><td>Yes</td><td>Yes</td><td>Editable subtitle track with cue text and timing.</td></tr>
+            <tr><td><code>.scrupulous-project</code></td><td>Yes</td><td>Yes</td><td>Complete multi-document project library.</td></tr>
+            <tr><td>Final Draft <code>.fdx</code></td><td>Yes</td><td>Yes</td><td>Direct screenplay editing and exchange. Open an FDX and Save writes back to that path; use Save As for a native copy. Other FDX applications may remove Scrupulous-only metadata, so keep a native file for planning and production data.</td></tr>
+            <tr><td>Fountain</td><td>Yes</td><td>Yes</td><td>Portable plain-text screenplay structure, including common outline and dialogue conventions.</td></tr>
+            <tr><td>DITA topic or map (<code>.dita</code>, <code>.ditamap</code>)</td><td>Yes</td><td>DITA topic</td><td>Exchange structured topics, screenplay paragraph classes, or map outlines.</td></tr>
+            <tr><td>PDF</td><td>Yes</td><td>Yes</td><td>Import a readable or scanned screenplay; publish paginated pages.</td></tr>
+            <tr><td>Highland (<code>.highland</code>)</td><td>Yes</td><td>Yes</td><td>Editable TextBundle screenplays with title metadata, scene numbers, dialogue, outline, notes, and character gender assignments. Original package assets can travel with the document.</td></tr>
+            <tr><td>Fade In, Trelby, Adobe Story, Celtx, WriterDuet (<code>.wdz</code>)</td><td>Supported import for listed formats</td><td>Supported exports vary by format; WriterDuet export is available</td><td>Interchange with other screenwriting tools. WriterDuet files map core screenplay elements and title pages; dual dialogue, scene numbers, comments, revisions, and images are not retained.</td></tr>
+            <tr><td>DOCX, ODT, RTF, EPUB, HTML, Markdown, text</td><td>Yes</td><td>Yes</td><td>Document and ebook delivery. Novel mode enables book-compatible export formats.</td></tr>
+            <tr><td>LaTeX, AsciiDoc</td><td>No</td><td>Yes</td><td>Publishable screenplay or book-style manuscript output.</td></tr>
+            <tr><td>Subtitle text (SRT, VTT, ASS/SSA, and other supported types)</td><td>Yes</td><td>SRT, VTT, ASS, SSA</td><td>Timed subtitle tracks and cue editing.</td></tr>
+            <tr><td>Production CSV</td><td>—</td><td>Yes</td><td>Scene schedules, tag breakdowns, and appearance reports.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Importing PDFs</h3>
+        <p>Choose <strong>File → Import → PDF</strong> or open a PDF directly. Scrupulous extracts selectable text and can locally OCR scanned pages. During import, a preview can show the current source page beside recognized text, page progress, and processing stage. Zoom or fit the source, let the preview follow the current page, and cancel a long import if necessary. Review the assembled screenplay for misread characters, scene headings, and dialogue boundaries before continuing. Selectable-text PDFs generally import faster and more cleanly than faint or skewed scans.</p>
+        <h3>Exporting a PDF</h3>
+        <ol class="steps">
+          <li>Choose <strong>File → Export → Export PDF…</strong> or use the Print/PDF toolbar button. On Mac, <kbd>⌘</kbd><kbd>P</kbd> opens PDF export.</li>
+          <li>Choose page size (Letter, A4, Legal, A5, or B5), title page, scene numbers, explicit page breaks, smart apostrophes, and other available options.</li>
+          <li>For production drafts, set revision display, marks, page color, watermark, and revised-pages-only output where available.</li>
+          <li>Choose <strong>Export PDF…</strong>, select the destination, and review the resulting pages.</li>
+        </ol>
+        <figure class="figure"><img class="narrow" src="user-manual-assets/pdf-export-options.png" alt="PDF Export Options dialog with document and watermark tabs, page size, title page, scene numbers, page breaks, typography, Cancel and Export PDF buttons"><figcaption>PDF Export Options appears before the save location. The visible settings vary with the document and output format.</figcaption></figure>
+        <p>PDF output embeds Scrupulous Screenplay for screenplay pages and Scrupulous Novel for novels. You can also export selected manuscript formats with an optional format-specific options window by enabling that preference under Writer’s Preferences → Export.</p>
+        <p><strong>Export PDF (Anti-AI Encryption)…</strong> uses lossless page images and adds a fine pattern to interfere with text recognition on screen. Compatible PDF viewers omit the pattern when printing; the Preview tab shows the clean print layout. Copying or extracting PDF text returns hidden notices about screenwriting, authorship, and permission on every page. The first page also contains notices about AI and writing services. The file opens without a password, and tools that ignore or remove the screen layer can still read the pages. Use regular PDF export for searchable or screen-reader-friendly text.</p>
+        <h3>Browser build</h3>
+        <p>In the browser build, file opening uses the browser’s file picker, exports download through the browser, and local recovery is stored in browser storage. Use the explicit Save/Export commands to keep a file copy outside the browser profile.</p>
+      </section>
+
+      <section class="chapter" id="shortcuts">
+        <div class="chapter-head"><span class="chapter-number">11</span><h2>Keyboard reference</h2></div>
+        <p class="intro">Shortcuts below use Mac notation. On Windows and Linux, substitute <kbd>Ctrl</kbd> for <kbd>⌘</kbd>, and <kbd>Alt</kbd> for <kbd>⌥</kbd>, unless a menu displays another key.</p>
+        <h3>Files and editing</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>N</kbd></td><td>New Screenplay</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>N</kbd></td><td>New Novel</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>O</kbd></td><td>Open Script…</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>S</kbd></td><td>Save</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>S</kbd></td><td>Save Script As…</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>P</kbd></td><td>Create PDF…</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>W</kbd> / <kbd>⌘</kbd><kbd>Q</kbd></td><td>Close the active document / quit Scrupulous</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>Z</kbd> / <kbd>⌘</kbd><kbd>⇧</kbd><kbd>Z</kbd></td><td>Undo / redo</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>X</kbd>, <kbd>⌘</kbd><kbd>C</kbd>, <kbd>⌘</kbd><kbd>V</kbd></td><td>Cut, copy, paste</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>A</kbd></td><td>Select all</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>F</kbd> / <kbd>⌘</kbd><kbd>G</kbd></td><td>Find / go to the next find result</td></tr>
+            <tr><td class="shortcut"><kbd>F7</kbd></td><td>Move to the next spelling or grammar issue</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Writing and views</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="shortcut"><kbd>Tab</kbd> / <kbd>Enter</kbd></td><td>Cycle element types / advance to the element’s configured next type</td></tr>
+            <tr><td class="shortcut"><kbd>Shift</kbd><kbd>Enter</kbd></td><td>Insert an explicit line break in the current paragraph</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>1</kbd> … <kbd>⌘</kbd><kbd>0</kbd></td><td>Choose the element assigned to that number in Elements Settings; defaults are Scene Heading, Action, Character, Parenthetical, Dialogue, Transition, Shot, Cast List, New Act, and General</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>Enter</kbd></td><td>Insert a page break after the current paragraph</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>B</kbd> / <kbd>⌘</kbd><kbd>I</kbd> / <kbd>⌘</kbd><kbd>U</kbd></td><td>Bold / italic / underline</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>D</kbd></td><td>Toggle Dual Dialogue when a compatible dialogue block is selected</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>1</kbd></td><td>Writing View</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>2</kbd></td><td>Index Cards or Novel Chapter Outline</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>3</kbd></td><td>Beat Board</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>4</kbd></td><td>Writing Stats and Reports</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>R</kbd> / <kbd>⌘</kbd><kbd>J</kbd></td><td>Toggle ruler / Show Invisibles</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>T</kbd> / <kbd>⌘</kbd><kbd>⇧</kbd><kbd>F</kbd></td><td>Toggle Typewriter Mode in Writing or Page View</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>E</kbd></td><td>Open Elements Settings</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Production and lookup</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>]</kbd> / <kbd>⌘</kbd><kbd>[</kbd></td><td>Mark Revised / Clear Revised</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>R</kbd></td><td>Go to Next Revision</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>J</kbd></td><td>Edit Scene Number for the current scene</td></tr>
+            <tr><td class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd></td><td>Open Dictionary and Thesaurus</td></tr>
+            <tr><td class="shortcut"><kbd>Escape</kbd></td><td>Exit Typewriter Mode or cancel an active tool operation where applicable</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Number-key element bindings, next-element behavior, and formatting can be customized per document in Elements Settings. The menu bar is the authoritative reference for shortcuts on your system.</p>
+      </section>
+
+      <section class="chapter" id="help">
+        <div class="chapter-head"><span class="chapter-number">12</span><h2>Common questions</h2></div>
+        <div class="info-card">
+          <h4>Why is this paragraph in the wrong place?</h4>
+          <p>Select it and choose its correct element from the toolbar or Format menu. The element controls margins and paragraph behavior; spaces and manual alignment will not produce stable screenplay formatting.</p>
+        </div>
+        <div class="info-card" style="margin-top:10px">
+          <h4>Why is a scene missing from Index Cards or Scene Mapping?</h4>
+          <p>Those workspaces group content by scene headings. Add or correct the Scene Heading element in the screenplay, then return to the board. Omitted scenes remain represented but are visually marked as omitted.</p>
+        </div>
+        <div class="info-card" style="margin-top:10px">
+          <h4>Why did the page count change after opening a file?</h4>
+          <p>Scrupulous lays out the editable text using its own screenplay geometry and bundled fonts. Inspect Page View and the PDF preview. Imported custom margins or vendor-specific typography may not match another application’s pagination exactly.</p>
+        </div>
+        <div class="info-card" style="margin-top:10px">
+          <h4>Why did export skip the settings window?</h4>
+          <p>Some options are format-specific. Enable <strong>Writer’s Preferences → Export → Open format-specific export settings</strong> to review those options before selecting the destination. PDF has its own export options window.</p>
+        </div>
+        <div class="info-card" style="margin-top:10px">
+          <h4>Which file should I keep as the editable master?</h4>
+          <p>Keep a <code>.scrupulous</code> file for all Scrupulous-only planning and production data. Use FDX and Fountain for interchange, PDF for fixed-layout delivery, and export formats for the recipient’s needs. When using an FDX directly, Save writes to its attached path.</p>
+        </div>
+        <div class="info-card" style="margin-top:10px">
+          <h4>How do I recover the latest work?</h4>
+          <p>Check for <strong>Recover Workspace</strong> on the welcome screen or under File → Recover. For a saved screenplay, open Backup Vault, preview a restore point, and restore it if it contains the wanted version.</p>
+        </div>
+        <h3>More detailed references</h3>
+        <p>For format-specific preservation notes, see <a href="formats.md">File formats and interchange</a>. For scan and OCR behavior, see <a href="pdf-import.md">PDF import</a>. For detailed language checks, see <a href="grammar-rules.md">Grammar rules</a>. For artwork tools and vector editing, see <a href="storyboard.md">Storyboard drawing</a>. The repository <a href="../README.md">overview</a> describes the full feature set and platform notes.</p>
+      </section>
+
+      <footer class="doc-footer">
+        Scrupulous User Manual · Version 0.4.0 · 8 November 2026<br>
+        Screenshots show the current Scrupulous interface with example documents; controls and available exports can vary by document mode.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#18181b" />
+    <title>Scrupulous · Screenplay Editor</title>
+
+    <link data-trunk rel="rust" href="Cargo.toml" data-bin="scrupulous-studio-web" data-wasm-opt="2" data-wasm-opt-params="--enable-bulk-memory --enable-bulk-memory-opt --enable-nontrapping-float-to-int" />
+    <link data-trunk rel="copy-file" href="pdf-import-worker.js" />
+    <link data-trunk rel="copy-file" href="../scrupulous-studio-web-pdf-worker/dist/scrupulous-studio-web-pdf-worker.js" />
+    <link data-trunk rel="copy-file" href="../scrupulous-studio-web-pdf-worker/dist/scrupulous-studio-web-pdf-worker_bg.wasm" />
+    <link data-trunk rel="copy-file" href="../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.scrupulous-studio.png" />
+    <link data-trunk rel="copy-file" href="robots.txt" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/soundscapes/rain.mp3" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/soundscapes/cafe.mp3" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/soundscapes/fire.mp3" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/soundscapes/thunder.mp3" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/soundscapes/wind.mp3" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/musical-keys/steinway.wav" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/musical-keys/steel-guitar.wav" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/musical-keys/harpsichord.wav" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/musical-keys/xylophone.wav" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/keyany.wav" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/keyenter.wav" />
+    <link data-trunk rel="copy-file" href="../../crates/soundscapes/assets/sounds/FocusWriter-COPYING.txt" />
+    <link rel="icon" type="image/png" href="ai.storyteller.scrupulous-studio.png" />
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #18181b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #f4f4f5;
+      }
+
+      #scrupulous_studio_canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+
+    </style>
+  </head>
+  <body>
+    <canvas id="scrupulous_studio_canvas"></canvas>
+  </body>
+</html>

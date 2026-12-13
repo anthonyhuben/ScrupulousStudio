@@ -1,0 +1,347 @@
+//! Run native inference in a separate process so the editor can cancel it.
+use super::{
+    LiveWriting, WritingTask,
+    chat::ChatRequest,
+    model::{self, GeneratedPasses, GeneratedText, GenerationUpdate, WritingModel},
+};
+use scrupulous_studio_engine::SceneDraftFormat;
+use std::{
+    io::{self, BufRead, BufReader, Read, Write},
+    path::Path,
+    process::{Child, Command, Stdio},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        mpsc::{self, RecvTimeoutError},
+    },
+    thread,
+    time::{Duration, Instant},
+};
+
+const FLAG: &str = "--scene-writing-worker";
+pub(super) const MAX_PROMPT_BYTES: usize = 96 * 1024;
+const MAX_CHAT_BYTES: usize = 512 * 1024;
+
+pub(super) enum Request {
+    Compose {
+        prompt: String,
+        task: WritingTask,
+        format: SceneDraftFormat,
+    },
+    Chat(ChatRequest),
+}
+
+#[derive(serde::Deserialize, serde::Serialize)]
+enum Reply {
+    Progress(String),
+    FirstPass(GeneratedText),
+    Finished(Result<GeneratedText, String>),
+}
+
+fn write_reply(output: &mut impl Write, reply: &Reply) -> Result<(), String> {
+    serde_json::to_writer(&mut *output, reply).map_err(|error| error.to_string())?;
+    output.write_all(b"\n").map_err(|error| error.to_string())?;
+    output.flush().map_err(|error| error.to_string())
+}
+
+pub fn run_if_requested() -> bool {
+    let mut args = std::env::args_os().skip(1);
+    if !args.next().is_some_and(|arg| arg == FLAG) {
+        return false;
+    }
+    let mut output = io::stdout().lock();
+    let result = (|| {
+        let model = args
+            .next()
+            .and_then(|key| {
+                WritingModel::ALL
+                    .into_iter()
+                    .find(|model| key == model.key())
+            })
+            .ok_or("Choose a supported writing model.")?;
+        let dir = args
+            .next()
+            .ok_or("The model cache directory is required.")?;
+        let mode = args.next();
+        let mode = mode.as_deref().and_then(std::ffi::OsStr::to_str);
+        let worker_args: Vec<_> = args.collect();
+        if worker_args.iter().any(|arg| arg == "--fountain") {
+            return Err("AI Workstation only supports Scruple.".into());
+        }
+        let format = SceneDraftFormat::Scruple;
+        let second_pass =
+            worker_args.iter().any(|arg| arg == "--second-pass") && mode != Some("--ideas");
+        let file = model.file();
+        if !file.is_cached(Path::new(&dir)) {
+            return Err("Download the selected writing model in the workstation first.".into());
+        }
+        let mut prompt = String::new();
+        let limit = if mode == Some("--chat") {
+            MAX_CHAT_BYTES
+        } else {
+            MAX_PROMPT_BYTES
+        };
+        io::stdin()
+            .take((limit + 1) as u64)
+            .read_to_string(&mut prompt)
+            .map_err(|error| error.to_string())?;
+        if prompt.len() > limit {
+            return Err("The writing prompt is too large.".into());
+        }
+        let request = if mode == Some("--chat") {
+            let mut request: ChatRequest = serde_json::from_str(&prompt)
+                .map_err(|_| "Could not read the local chat request.")?;
+            request.format = SceneDraftFormat::Scruple;
+            Request::Chat(request)
+        } else {
+            let task = match mode {
+                Some("--ideas") => WritingTask::Brainstorm,
+                Some("--revise") => WritingTask::Revise,
+                _ => WritingTask::Draft,
+            };
+            Request::Compose {
+                prompt,
+                task,
+                format,
+            }
+        };
+        model::generate(
+            model,
+            &file.path(Path::new(&dir)),
+            &request,
+            second_pass,
+            |update| {
+                let reply = match update {
+                    GenerationUpdate::Text(text) => Reply::Progress(text.to_owned()),
+                    GenerationUpdate::FirstPass(first) => Reply::FirstPass(first.clone()),
+                };
+                write_reply(&mut output, &reply)
+            },
+        )
+    })();
+    let _ = write_reply(&mut output, &Reply::Finished(result));
+    true
+}
+
+pub(super) fn generate(
+    cache_dir: &Path,
+    model: WritingModel,
+    request: Request,
+    second_pass: bool,
+    cancelled: &AtomicBool,
+    publish: impl FnMut(LiveWriting),
+) -> Result<GeneratedPasses, String> {
+    match &request {
+        Request::Compose { format, .. } if *format != SceneDraftFormat::Scruple => {
+            return Err("AI Workstation only supports Scruple.".into());
+        }
+        Request::Chat(request) if request.format != SceneDraftFormat::Scruple => {
+            return Err("AI Workstation only supports Scruple.".into());
+        }
+        _ => {}
+    }
+    let executable = std::env::current_exe()
+        .map_err(|error| format!("Could not locate the local writing worker. {error}"))?;
+    let mut command = Command::new(executable);
+    command
+        .arg(FLAG)
+        .arg(model.key())
+        .arg(cache_dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped());
+    let prompt = match request {
+        Request::Compose { prompt, task, .. } => {
+            match task {
+                WritingTask::Draft => {
+                    command.arg("--draft");
+                }
+                WritingTask::Revise => {
+                    command.arg("--revise");
+                }
+                WritingTask::Brainstorm => {
+                    command.arg("--ideas");
+                }
+            }
+            command.arg("--scruple");
+            prompt
+        }
+        Request::Chat(request) => {
+            command.arg("--chat");
+            let prompt = serde_json::to_string(&request)
+                .map_err(|_| "Could not prepare the local chat request.")?;
+            if prompt.len() > MAX_CHAT_BYTES {
+                return Err("The conversation is too large. Try clearing the chat or shortening your message.".into());
+            }
+            prompt
+        }
+    };
+    if second_pass {
+        command.arg("--second-pass");
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    let mut worker = Worker(
+        command
+            .spawn()
+            .map_err(|error| format!("Could not start the local writing worker. {error}"))?,
+    );
+    let mut input = worker
+        .0
+        .stdin
+        .take()
+        .ok_or("The worker has no request stream.")?;
+    let output = worker
+        .0
+        .stdout
+        .take()
+        .ok_or("The worker has no response stream.")?;
+    let (sender, result) = mpsc::sync_channel(1);
+    thread::Builder::new()
+        .name("scrupulous-scene-writing-io".into())
+        .spawn(move || {
+            let sent = input.write_all(prompt.as_bytes());
+            drop(input);
+            if let Err(error) = sent {
+                let _ = sender.send(Reply::Finished(Err(format!(
+                    "Could not send the local writing request. {error}"
+                ))));
+                return;
+            }
+            for line in BufReader::new(output).lines() {
+                let reply = line.ok().and_then(|line| serde_json::from_str(&line).ok());
+                let Some(reply) = reply else { break };
+                let finished = matches!(reply, Reply::Finished(_));
+                if sender.send(reply).is_err() || finished {
+                    break;
+                }
+            }
+        })
+        .map_err(|error| format!("Could not connect to the local writing worker. {error}"))?;
+
+    collect_passes(&result, cancelled, Duration::from_secs(600), publish)
+}
+
+fn collect_passes(
+    replies: &mpsc::Receiver<Reply>,
+    cancelled: &AtomicBool,
+    timeout: Duration,
+    mut publish: impl FnMut(LiveWriting),
+) -> Result<GeneratedPasses, String> {
+    let mut start = Instant::now();
+    let mut first = None;
+    let finished = loop {
+        if cancelled.load(Ordering::Relaxed) {
+            break Err("Generation cancelled.".into());
+        }
+        if start.elapsed() >= timeout {
+            break Err(
+                "The writing model timed out. Try a smaller model or shorten the context.".into(),
+            );
+        }
+        match replies.recv_timeout(Duration::from_millis(50)) {
+            Ok(Reply::Progress(text)) => publish(LiveWriting {
+                text,
+                second: first.is_some(),
+            }),
+            Ok(Reply::FirstPass(result)) => {
+                first = Some(result);
+                start = Instant::now();
+                publish(LiveWriting {
+                    text: String::new(),
+                    second: true,
+                });
+            }
+            Ok(Reply::Finished(result)) => break result,
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => {
+                break Err("The model worker stopped before returning a response.".into());
+            }
+        }
+    };
+    match first {
+        Some(first) => Ok(GeneratedPasses {
+            first,
+            second: Some(finished),
+        }),
+        None => finished.map(|first| GeneratedPasses {
+            first,
+            second: None,
+        }),
+    }
+}
+
+struct Worker(Child);
+
+impl Drop for Worker {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn live_updates_arrive_before_each_finished_pass() {
+        let (sender, replies) = mpsc::channel();
+        let cancelled = AtomicBool::new(false);
+        let first = GeneratedText {
+            text: "Mara takes the keys.".into(),
+            reached_limit: false,
+        };
+        let second = GeneratedText {
+            text: "Mara palms the keys before the guard turns.".into(),
+            reached_limit: false,
+        };
+        sender.send(Reply::Progress("Mara takes".into())).unwrap();
+        let mut seen = Vec::new();
+        let passes = collect_passes(&replies, &cancelled, Duration::from_secs(1), |update| {
+            if !update.second {
+                sender.send(Reply::FirstPass(first.clone())).unwrap();
+                sender.send(Reply::Progress("Mara palms".into())).unwrap();
+            }
+            if update.second && !update.text.is_empty() {
+                sender.send(Reply::Finished(Ok(second.clone()))).unwrap();
+            }
+            seen.push((update.second, update.text));
+        })
+        .unwrap();
+
+        assert_eq!(
+            seen,
+            [
+                (false, "Mara takes".into()),
+                (true, String::new()),
+                (true, "Mara palms".into())
+            ]
+        );
+        assert_eq!(passes.first.text, first.text);
+        assert_eq!(passes.second.unwrap().unwrap().text, second.text);
+    }
+
+    #[test]
+    fn cancelling_during_refinement_keeps_the_completed_first_pass() {
+        let (sender, replies) = mpsc::channel();
+        let cancelled = AtomicBool::new(false);
+        sender
+            .send(Reply::FirstPass(GeneratedText {
+                text: "First draft".into(),
+                reached_limit: false,
+            }))
+            .unwrap();
+        let passes = collect_passes(&replies, &cancelled, Duration::from_secs(1), |update| {
+            assert!(update.second);
+            cancelled.store(true, Ordering::Relaxed);
+        })
+        .unwrap();
+        let (review, error) = passes.for_review(true).unwrap();
+        assert_eq!(review.first.text, "First draft");
+        assert!(review.second.is_none());
+        assert!(error.is_none());
+    }
+}

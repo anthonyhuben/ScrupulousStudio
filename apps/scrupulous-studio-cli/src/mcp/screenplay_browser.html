@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Scrupulous Screenplay Browser</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --surface: #faf8f3;
+    --paper: #fffdf8;
+    --ink: #242a28;
+    --muted: #53615d;
+    --line: #d8dfd7;
+    --accent: #235d4a;
+    --selected: #e4efe7;
+    --note: #f2ebd8;
+  }
+  :root[data-theme="light"] { color-scheme: light }
+  :root[data-theme="dark"] { color-scheme: dark }
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --surface: light-dark(#faf8f3, #1b2220);
+      --paper: light-dark(#fffdf8, #222b28);
+      --ink: light-dark(#242a28, #e6ede8);
+      --muted: light-dark(#53615d, #b6c6bd);
+      --line: light-dark(#d8dfd7, #40514a);
+      --accent: light-dark(#235d4a, #a7dabd);
+      --selected: light-dark(#e4efe7, #334c41);
+      --note: light-dark(#f2ebd8, #413c2d);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body { margin: 0; background: var(--surface); color: var(--ink); font: 14px/1.45 system-ui, sans-serif }
+  main { padding: 18px; max-width: 1100px; margin: auto }
+  header, .reader-heading, .filter, .pager { display: flex; align-items: center; gap: 10px }
+  header, .reader-heading { justify-content: space-between; flex-wrap: wrap }
+  h1, h2, p { margin: 0 }
+  h1 { font: 600 25px/1.15 ui-serif, Georgia, serif }
+  h2 { font: 700 16px/1.32 ui-monospace, monospace; overflow-wrap: anywhere }
+  label { font-size: 12px; color: var(--muted); font-weight: 650 }
+  .draft { display: grid; gap: 4px; max-width: min(100%, 285px); width: 245px }
+  .filter { margin: 15px 0 14px }
+  .filter input { min-width: 0; flex: 1 }
+  #scenes, #scene { margin: 0; padding: 0; list-style: none }
+  #scenes { overflow-y: auto; max-height: 385px }
+  .workspace { display: grid; grid-template-columns: minmax(180px, .73fr) minmax(0, 1.27fr); gap: 12px }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; min-width: 0 }
+  .status { color: var(--muted); font-size: 12px; min-height: 1.45em; overflow-wrap: anywhere }
+  .navigator .status { padding: 10px 12px }
+  .pager { justify-content: space-between; padding: 9px 11px; border-top: 1px solid var(--line) }
+  .reader { padding: 14px; min-height: 185px }
+  .reader .status { margin: 6px 0 }
+  .reader .pager { padding: 9px 0 0; margin-top: 10px }
+  #scene { max-height: 480px; overflow: auto; overflow-wrap: anywhere; font: 13px/1.55 ui-monospace, monospace }
+  .paragraph { margin: 10px 0; white-space: pre-wrap }
+  .Character, .Dialogue, .Parenthetical { margin-inline: 15% 8% }
+  .Character { font-weight: 700; margin-left: 29%; margin-bottom: 0 }
+  .Dialogue, .Parenthetical { margin-top: 3px }
+  .SceneHeading { font-weight: 700 }
+  .Transition { text-align: right }
+  .Centered { text-align: center }
+  details { background: var(--note); border-radius: 6px; padding: 7px 10px; margin: 7px 0; font: 12px/1.5 system-ui, sans-serif }
+  details p { margin-top: 5px; white-space: pre-wrap }
+  summary { cursor: pointer; font-weight: 650 }
+  button, select, input {
+    font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px;
+    background: var(--paper); min-height: 34px;
+  }
+  button { color: var(--accent); cursor: pointer; font-weight: 650 }
+  button:disabled, select:disabled, input:disabled { opacity: .58; cursor: default }
+  button:not(:disabled):hover { background: var(--selected) }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+  .scene-link { width: 100%; border: 0; border-top: 1px solid var(--line); border-radius: 0; display: grid;
+    grid-template-columns: minmax(2em, auto) minmax(0, 1fr); text-align: left; align-items: baseline; gap: 8px; padding: 10px 11px }
+  .scene-link[aria-current="true"] { background: var(--selected) }
+  .num { color: var(--muted); font-size: 12px; overflow-wrap: anywhere }
+  .heading { color: var(--ink); font-weight: 700; overflow-wrap: anywhere }
+  .excerpt { grid-column: 2; color: var(--muted); font-size: 12px; font-weight: 400; overflow-wrap: anywhere }
+  @media (max-width: 555px) {
+    main { padding: 13px }
+    .workspace { grid-template-columns: minmax(0, 1fr) }
+    #scenes { max-height: 225px }
+    #scene { max-height: 350px }
+  }
+</style>
+<main>
+  <header>
+    <h1>Screenplay browser</h1>
+    <div class="draft">
+      <label for="draft">Draft</label>
+      <select id="draft" disabled></select>
+    </div>
+  </header>
+  <div class="filter" role="search">
+    <input id="query" type="search" aria-label="Search scenes" placeholder="Search scene text" maxlength="256" disabled>
+    <button id="find" type="button" disabled>Search</button>
+    <button id="clear" type="button" hidden>Clear</button>
+  </div>
+  <div class="workspace">
+    <section class="panel navigator" aria-label="Scene list">
+      <p class="status" id="list-status" role="status">Connecting to Scrupulous…</p>
+      <ul id="scenes"></ul>
+      <nav class="pager" aria-label="Scene list pages" id="list-pager" hidden>
+        <button type="button" id="list-back">Previous</button>
+        <button type="button" id="list-next">Next</button>
+      </nav>
+    </section>
+    <section class="panel reader" aria-label="Scene reader">
+      <div class="reader-heading">
+        <h2 id="scene-heading">Select a scene</h2>
+        <button type="button" id="use-scene" hidden>Use in chat</button>
+      </div>
+      <p class="status" id="scene-status" role="status"></p>
+      <ol id="scene"></ol>
+      <nav class="pager" aria-label="Scene text pages" id="scene-pager" hidden>
+        <button type="button" id="scene-back">Previous</button>
+        <button type="button" id="scene-next">Next</button>
+      </nav>
+    </section>
+  </div>
+</main>
+<script type="module">
+  const byId = (id) => document.getElementById(id);
+  const draft = byId("draft");
+  const queryInput = byId("query");
+  const list = byId("scenes");
+  const listStatus = byId("list-status");
+  const sceneText = byId("scene");
+  const sceneHeading = byId("scene-heading");
+  const sceneStatus = byId("scene-status");
+  const useScene = byId("use-scene");
+  const pending = new Map();
+  const listLimit = 25;
+  const sceneLimit = 40;
+  let nextId = 0;
+  let hostOrigin = "*";
+  let hostCapabilities = {};
+  let started = false;
+  let query = "";
+  let selection = null;
+  let listVersion = 0;
+  let sceneVersion = 0;
+  let observer;
+
+  function send(message) {
+    window.parent.postMessage({ jsonrpc: "2.0", ...message }, hostOrigin);
+  }
+
+  function request(method, params) {
+    return new Promise((resolve, reject) => {
+      const id = ++nextId;
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error("Scrupulous did not respond. Try again."));
+      }, 20000);
+      pending.set(id, { resolve, reject, timer });
+      send({ id, method, params });
+    });
+  }
+
+  function applyTheme(context) {
+    if (context?.theme === "dark" || context?.theme === "light") {
+      document.documentElement.dataset.theme = context.theme;
+    }
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || (hostOrigin !== "*" && event.origin !== hostOrigin)) return;
+    const message = event.data;
+    if (message?.jsonrpc !== "2.0") return;
+    if (message.method === "ui/notifications/tool-result") {
+      const data = message.params?.structuredContent;
+      if (data && Object.hasOwn(data, "initial_screenplay_id")) initializeDrafts(data);
+    } else if (message.method === "ui/notifications/host-context-changed") {
+      applyTheme(message.params);
+    } else if (message.method === "ui/resource-teardown") {
+      observer?.disconnect();
+      if (message.id !== undefined) send({ id: message.id, result: {} });
+    } else if (typeof message.id === "number" && !message.method) {
+      const waiting = pending.get(message.id);
+      if (!waiting) return;
+      clearTimeout(waiting.timer);
+      pending.delete(message.id);
+      if (message.id === 1 && event.origin && event.origin !== "null") hostOrigin = event.origin;
+      if (message.error) waiting.reject(new Error(message.error.message));
+      else waiting.resolve(message.result);
+    }
+  });
+
+  async function tool(name, args) {
+    const result = await request("tools/call", { name, arguments: args });
+    if (result?.isError) throw new Error(result.content?.[0]?.text || "Scrupulous could not complete that request.");
+    if (!result?.structuredContent) throw new Error("The connector did not return screenplay data.");
+    return result.structuredContent;
+  }
+
+  function initializeDrafts(data) {
+    if (started) return;
+    started = true;
+    const available = (data.screenplays || []).filter((item) => item.available);
+    draft.replaceChildren(...available.map((item) => new Option(item.title, item.screenplay_id)));
+    if (available.length === 0) {
+      listStatus.textContent = "No configured drafts are currently available.";
+      return;
+    }
+    if (available.some((item) => item.screenplay_id === data.initial_screenplay_id)) {
+      draft.value = data.initial_screenplay_id;
+    }
+    draft.disabled = false;
+    queryInput.disabled = false;
+    byId("find").disabled = false;
+    loadList();
+    if (data.initial_scene_id) loadScene(data.initial_scene_id);
+  }
+
+  function pageControls(prefix, offset, next, limit, load) {
+    const previous = byId(prefix + "-back");
+    const following = byId(prefix + "-next");
+    byId(prefix + "-pager").hidden = offset === 0 && next == null;
+    previous.disabled = offset === 0;
+    following.disabled = next == null;
+    previous.onclick = () => load(Math.max(0, offset - limit));
+    following.onclick = () => load(next);
+  }
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function markSelection() {
+    for (const button of list.querySelectorAll("button")) {
+      if (button.dataset.id === String(selection?.id)) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+  }
+
+  async function loadList(offset = 0) {
+    const version = ++listVersion;
+    listStatus.textContent = "Loading scenes…";
+    list.replaceChildren();
+    byId("list-pager").hidden = true;
+    try {
+      const args = { screenplay_id: draft.value, page: { offset, limit: listLimit } };
+      const data = query
+        ? await tool("screenplay_search", { ...args, query })
+        : await tool("screenplay_outline", args);
+      if (version !== listVersion) return;
+      const rows = query ? data.results : data.scenes.map(({ scene }) => ({
+        scene_id: scene.id, heading: scene.heading, number: scene.number, snippet: scene.synopsis,
+      }));
+      const total = query ? data.total_matches : data.total_items;
+      const label = query ? (total === 1 ? "match" : "matches") : (total === 1 ? "scene" : "scenes");
+      listStatus.textContent = rows.length
+        ? `${total} ${label}`
+        : (query ? "No matching scenes." : "No scenes on this page.");
+      for (const row of rows) {
+        const item = document.createElement("li");
+        const button = element("button", "", "scene-link");
+        button.type = "button";
+        button.dataset.id = String(row.scene_id);
+        button.append(element("span", row.number, "num"), element("span", row.heading, "heading"));
+        if (row.snippet) button.append(element("span", row.snippet, "excerpt"));
+        button.addEventListener("click", () => loadScene(row.scene_id));
+        item.append(button);
+        list.append(item);
+      }
+      markSelection();
+      pageControls("list", offset, data.next_offset, listLimit, loadList);
+    } catch (error) {
+      if (version === listVersion) listStatus.textContent = error.message;
+    }
+  }
+
+  function renderParagraphs(data, offset) {
+    const notes = new Map();
+    for (const note of data.notes || []) {
+      if (!notes.has(note.paragraph)) notes.set(note.paragraph, []);
+      notes.get(note.paragraph).push(note);
+    }
+    const rows = [];
+    for (const [index, paragraph] of data.paragraphs.entries()) {
+      const row = document.createElement("li");
+      if (offset !== 0 || index !== 0) {
+        const text = element("p", paragraph.text, "paragraph");
+        text.classList.add(paragraph.kind);
+        row.append(text);
+      }
+      for (const note of notes.get(paragraph.id) || []) {
+        const detail = document.createElement("details");
+        detail.append(element("summary", note.resolved ? "Resolved note" : "Note"), element("p", note.text));
+        row.append(detail);
+      }
+      if (row.childNodes.length) rows.push(row);
+    }
+    sceneText.replaceChildren(...rows);
+    sceneText.scrollTop = 0;
+  }
+
+  async function loadScene(id, offset = 0) {
+    const version = ++sceneVersion;
+    const screenplay = draft.value;
+    selection = { id, screenplay };
+    markSelection();
+    sceneHeading.textContent = "Loading scene…";
+    sceneStatus.textContent = "";
+    sceneText.replaceChildren();
+    useScene.hidden = true;
+    byId("scene-pager").hidden = true;
+    try {
+      const data = await tool("screenplay_scene", {
+        screenplay_id: screenplay, scene_id: id, include_notes: true, page: { offset, limit: sceneLimit },
+      });
+      if (version !== sceneVersion) return;
+      sceneHeading.textContent = data.scene.heading;
+      sceneStatus.textContent = data.scene.omitted ? "Omitted scene" : "";
+      renderParagraphs(data, offset);
+      pageControls("scene", offset, data.next_offset, sceneLimit, (next) => loadScene(id, next));
+      useScene.hidden = !hostCapabilities.updateModelContext;
+    } catch (error) {
+      if (version !== sceneVersion) return;
+      sceneHeading.textContent = "Scene unavailable";
+      sceneStatus.textContent = error.message;
+    }
+  }
+
+  draft.addEventListener("change", () => {
+    ++sceneVersion;
+    selection = null;
+    sceneHeading.textContent = "Select a scene";
+    sceneStatus.textContent = "";
+    sceneText.replaceChildren();
+    useScene.hidden = true;
+    byId("scene-pager").hidden = true;
+    clearSearch();
+  });
+
+  function clearSearch() {
+    query = "";
+    queryInput.value = "";
+    byId("clear").hidden = true;
+    loadList();
+  }
+
+  function searchScenes() {
+    query = queryInput.value.trim();
+    byId("clear").hidden = !query;
+    loadList();
+  }
+
+  byId("find").addEventListener("click", searchScenes);
+  queryInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing) searchScenes();
+  });
+  byId("clear").addEventListener("click", clearSearch);
+
+  useScene.addEventListener("click", async () => {
+    const active = selection;
+    const version = sceneVersion;
+    if (!active) return;
+    useScene.disabled = true;
+    try {
+      await request("ui/update-model-context", {
+        content: [{ type: "text", text: `Selected Scrupulous scene ${active.id} in draft ${active.screenplay}. Use screenplay_scene with these IDs when discussing the selection.` }],
+        structuredContent: { screenplay_id: active.screenplay, scene_id: active.id },
+      });
+      if (version === sceneVersion) sceneStatus.textContent = "Scene selected for the next chat turn.";
+    } catch (error) {
+      if (version === sceneVersion) sceneStatus.textContent = error.message;
+    } finally {
+      useScene.disabled = false;
+    }
+  });
+
+  async function connect() {
+    try {
+      const reply = await request("ui/initialize", {
+        protocolVersion: "2026-01-26", appInfo: { name: "scrupulous-screenplay-browser", version: "1.0.0" }, appCapabilities: {},
+      });
+      hostCapabilities = reply?.hostCapabilities || {};
+      applyTheme(reply?.hostContext);
+      send({ method: "ui/notifications/initialized", params: {} });
+      let lastHeight = 0;
+      observer = new ResizeObserver(() => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        if (height !== lastHeight) {
+          lastHeight = height;
+          send({ method: "ui/notifications/size-changed", params: { height } });
+        }
+      });
+      observer.observe(document.body);
+    } catch (error) {
+      listStatus.textContent = error.message;
+    }
+  }
+
+  if (window.parent !== window) connect();
+  else listStatus.textContent = "Open this browser with the Scrupulous connector.";
+</script>
+</html>

@@ -1,0 +1,20 @@
+[package]
+name = "scrupulous-studio-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+scrupulous-studio-engine.workspace = true
+scrupulous-switcher.workspace = true
+scrupulous-studio-layout.workspace = true
+scrupulous-studio-doc.workspace = true
+scrupulous-studio-ui.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+rmcp = { version = "3.13", default-features = false, features = ["server", "transport-io", "transport-streamable-http-server"] }
+sha2 = "0.11"
+tempfile = "3"
+tokio = { version = "1", features = ["net", "rt-multi-thread"] }
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "scrupulous-studio-h264enc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["threads"]
+threads = ["dep:rayon"]
+
+[dependencies]
+scrupulous-studio-bitstream.workspace = true
+thiserror.workspace = true
+rayon = { workspace = true, optional = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,91 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/automate",
+    "crates/analysis",
+    "crates/doc",
+    "crates/engine",
+    "crates/fonts",
+    "crates/layout",
+    "crates/macos-open-documents",
+    "crates/playback/*",
+    "crates/soundscapes",
+    "crates/suggest",
+    "crates/switcher",
+    "crates/ui",
+    "apps/*",
+]
+default-members = ["apps/scrupulous-studio", "apps/scrupulous-studio-cli"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+scrupulous-automate = { path = "crates/automate" }
+scrupulous-studio-analysis = { path = "crates/analysis" }
+scrupulous-studio-doc = { path = "crates/doc" }
+scrupulous-studio-fonts = { path = "crates/fonts" }
+scrupulous-studio-layout = { path = "crates/layout" }
+scrupulous-switcher = { path = "crates/switcher" }
+scrupulous-studio-engine = { path = "crates/engine" }
+scrupulous-studio-ui = { path = "crates/ui" }
+scrupulous-suggest = { path = "crates/suggest" }
+scrupulous-soundscapes = { path = "crates/soundscapes", default-features = false }
+scrupulous-soundscapes-mp3 = { path = "crates/playback/mp3" }
+scrupulous-playback-wav = { path = "crates/playback/wav" }
+scrupulous-studio-bitstream = { path = "crates/playback/bitstream" }
+scrupulous-studio-h264dec = { path = "crates/playback/h264dec" }
+scrupulous-studio-h264enc = { path = "crates/playback/h264enc" }
+scrupulous-studio-mkv = { path = "crates/playback/mkv" }
+scrupulous-studio-mp4 = { path = "crates/playback/mp4" }
+rayon = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+unicode-width = "0.2"
+unicode-segmentation = "1"
+egui = {
+    version = "0.37",
+    default-features = false,
+    features = ["default_fonts", "monochrome_emoji_fonts"],
+}
+eframe = { version = "0.37", default-features = false, features = ["clipboard", "glow", "x11", "wayland"] }
+image = {
+    version = "0.25",
+    default-features = false,
+    features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"],
+}
+rfd = "0.18"
+ttf-parser = "0.25"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.scrupulous-studio]
+# The dev profile already omits debug info. Skip rewriting the linked app to strip it.
+strip = "none"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
+

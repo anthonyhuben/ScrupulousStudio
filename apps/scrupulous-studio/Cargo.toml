@@ -1,0 +1,43 @@
+[package]
+name = "scrupulous-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "Scrupulous"
+
+[[bin]]
+# macOS uses the executable name in the Dock and application menu for direct launches.
+name = "Scrupulous"
+path = "src/main.rs"
+
+[dependencies]
+scrupulous-automate.workspace = true
+scrupulous-studio-ui.workspace = true
+scrupulous-studio-engine.workspace = true
+scrupulous-studio-doc.workspace = true
+scrupulous-switcher.workspace = true
+scrupulous-suggest.workspace = true
+scrupulous-soundscapes = { workspace = true, features = ["playback"] }
+scrupulous-studio-h264enc.workspace = true
+scrupulous-studio-mp4.workspace = true
+eframe.workspace = true
+egui.workspace = true
+image.workspace = true
+rfd.workspace = true
+serde_json.workspace = true
+tempfile = "3"
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+dispatch2 = "0.3"
+muda = { version = "0.21.2", default-features = false }
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSPasteboard", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSData", "NSUserDefaults"] }
+scrupulous-macos-open-documents = { path = "../../crates/macos-open-documents" }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+arboard = { version = "3.7", default-features = false }
+

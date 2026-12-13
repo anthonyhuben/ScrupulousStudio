@@ -1,0 +1,15 @@
+[build]
+target = "index.html"
+
+[watch]
+watch = [
+    "src",
+    "../../crates",
+    "../scrupulous-studio-web-pdf-worker/dist",
+]
+ignore = ["../../target"]
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8080
+open = false

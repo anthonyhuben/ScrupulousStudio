@@ -1,0 +1,3 @@
+[env]
+"CMAKE_aarch64-apple-darwin" = { value = "/opt/homebrew/bin/cmake", force = false }
+"CMAKE_aarch64_apple_darwin" = { value = "/opt/homebrew/bin/cmake", force = false }

@@ -1,0 +1,49 @@
+[package]
+name = "scrupulous-switcher"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Screenplay and document import, export, and format conversion"
+
+[dependencies]
+scrupulous-studio-analysis.workspace = true
+scrupulous-studio-doc.workspace = true
+scrupulous-studio-layout.workspace = true
+scrupulous-suggest.workspace = true
+scrupulous-studio-fonts.workspace = true
+unicode-segmentation.workspace = true
+unicode-width.workspace = true
+unicode-linebreak = "0.1"
+rustybuzz = "0.20"
+serde.workspace = true
+serde_json.workspace = true
+base64 = "0.23"
+thiserror.workspace = true
+encoding_rs = "0.8.44"
+regex = "1"
+quick-xml = "0.42"
+krilla = "0.8"
+pdf-writer = "0.15"
+lopdf = { version = "0.48", default-features = false, features = ["wasm_js"] }
+rand = "0.10"
+flate2 = "1.1"
+uuid = { version = "1", features = ["v4", "js"] }
+ttf-parser.workspace = true
+write-fonts = { version = "0.48", features = ["read"] }
+fax = "0.3"
+usvg = { version = "0.50", default-features = false, features = ["system-fonts", "text"] }
+weezl = "0.2.1"
+image.workspace = true
+tiff = "0.11"
+webp-rust = "0.5"
+ocrs = "0.14"
+rten = { version = "0.28", default-features = false, features = ["onnx_format"] }
+rten-imageproc = "0.28"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
+

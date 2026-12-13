@@ -1,0 +1,13 @@
+[package]
+name = "scrupulous-playback-wav"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WAV decoding for Scrupulous"
+
+[dependencies]
+rodio = { version = "0.23", default-features = false, features = ["hound"] }
+
+[lints]
+workspace = true

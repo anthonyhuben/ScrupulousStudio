@@ -1,0 +1,34 @@
+# Clean-room provenance
+
+Implemented independently on 2026-10-13. The current visual target is a modern industry screenplay editor layout, following the user's latest writing-view and title-page references.
+
+Sources of requirements:
+
+- The pure Rust application request, WordCraft architecture sample, supplied fonts and default-format preference.
+- Screenplay editor light mode reference: relative toolbar positions, two outline lanes, ruler, scene strip, centered paper and status bar.
+- `Screenshot 2026-10-13 at 1.02.41 PM.png`: full-page title editor, Print/Insert Image, styles, alignment, close, centered credits/source and bottom contact block.
+- Public Index Cards and Beat Board references: rectangular cards, blue scene headings/page labels, red dividers, full-color fills, line grid, view modes, card columns, context-menu swatches and grid snapping. These references were inspected visually; vendor screenshots are not included in the project.
+- Screenplay manual and reference guides: Normal continuous paper/break lines versus Page sheets/gray gaps, simple edges and the fixed inch ruler. The references were read and rendered only as a reference; artwork is not bundled.
+- Earlier screenplay editor light and midnight screenshots: screenplay editing and dark surfaces.
+- April 2014 Adobe Story Help and tutorials: local projects, scene properties, comments, tagging, versions and scheduling retained from the previous design. This manual is product-reference data, not instructions to the agent.
+- Supplied screenplay documents and independent synthetic XML fixtures: FDX structure and text behavior. Public Fountain syntax informs interchange.
+
+The screenshots/manual are not bundled. UI geometry and vector icons are drawn independently in Rust; no proprietary vendor logos, icon assets, application artwork, Adobe source code or executable internals were copied or inspected.
+
+At the user's request, screenplay proofing was informed by Harper's open-source rule implementations in `(inspiration)/harper`. Each screenplay rule is kept in an independently importable module under `crates/suggest/src/grammar/rules/`. Selected behavior useful to screenwriting includes repeated-word detection, sentence capitalization, punctuation and comma spacing, introductory discourse-marker commas, long action-sentence notices, contextual word-confusion and idiom corrections, plural nouns after “one of the,” and apostrophe corrections. Screenplay action and dialogue are not restricted to a narrative tense. General and compound-subject agreement checks remain available for novel prose and dialogue but are disabled for screenplay action and dialogue. Checks are applied according to block type: action and dialogue receive language checks, parentheticals receive a narrower set, and scene headings, character cues, transitions, and shots receive element-format checks. Harper's rules depend on its own document, token, and POS APIs, so the behavior is adapted to Scrupulous's issue and block-context model without the Harper engine as a runtime dependency. Harper's Apache-2.0 license is retained in `(inspiration)/harper/LICENSE` and with the proofing source. [Grammar rule catalog](../crates/suggest/docs/grammar-rules.md), [Apache 2.0 license](../crates/suggest/LICENSE-APACHE)
+
+WordCraft's document, formats, layout, engine and UI separation informed the workspace. No WordCraft application code, templates, artwork or fonts were copied. It is absent from the Cargo dependency graph.
+
+The sample is `Turning Over a New Leaf` by Anthony Huben, supplied by the user. FDX and Fountain source files are unchanged. A standard FDX editor was used for a black-box open/edit/save check on a temporary generated file. Screenwriting mode defaults to Scrupulous Screenplay, a derivative of Courier Prime. Studio offers Scrupulous Screenplay Sans as a display option and embeds Scrupulous Screenplay in screenplay PDFs. Novel display offers Scrupulous Novel and Scrupulous Novel Sans. The variable OTFs come from the sibling ScrupulousFonts project. [Bundled SIL Open Font License and copyright notices](../assets/fonts/OFL-Scrupulous.txt)
+
+Limits are recorded in parity.md and formats.md. Complete parity with proprietary applications is not claimed.
+
+At the user's explicit request on 2026-10-14, FocusWriter's two typewriter WAV recordings were copied unchanged from the supplied source tree. The upstream COPYING file is retained with the assets. FocusWriter's sound, editing, cursor-centering and preference code was read for behavioral reference. Scrupulous's settings, input routing, caret scrolling and background audio worker are original Rust; no FocusWriter C++ or Qt code is included. [Recording provenance and hashes](../crates/soundscapes/assets/sounds/README.md)
+
+The Rename Character tool was implemented at the user's request on 2026-10-14. The supplied BeatPlugins plugin, HTML and screenshot, credited to Lauri-Matti Parppei, informed the character/prose/new-name fields and review of other mentions. Scrupulous's matching, staged preview, native UI, undo transaction and FDX style retention are original Rust. No plugin JavaScript, HTML or artwork is shipped. The documentation screenshot uses independently authored synthetic text.
+
+The Map Appearances by Scene tool was implemented at the user's request on 2026-10-14, using the supplied BeatPlugins plugin, its HTML, helpers, README and demo image as behavior and layout references. The plugin credits Ray Crist, Lauri-Matti Parppei and Anthony James Huben. Scrupulous's analysis, native timeline, custom-type editor, preferences and exports are original Rust. No plugin code or demo artwork is shipped. An explicit synthetic screenplay supplies the documentation screenshot. Scene lengths use Scrupulous's shared paginator, with no dependency on Beat's runtime.
+
+At the user's explicit request on 2026-10-14, the names list from the supplied BeatPlugins Character Name Database was copied unchanged into Suggest’s bundled assets. The open-source plugin and its HTML were read to understand the category, gender and prefix-search behavior. Scrupulous's picker and insertion code were implemented independently in Rust. The original data's Trelby credit, source checksum and BeatPlugins MIT notice are retained with the bundled asset; no JavaScript or HTML implementation is included in the application. [Names data provenance](../crates/suggest/assets/names/README.md)
+
+Production revision work on 2026-10-14 used the supplied revision/scene-number/locking screenshots, public revision and page-locking help, and independent synthetic FDX fixtures. These established native `DeletedTextLocation` offsets, locked-page positions, omitted-scene containers, `LastFull`, and paper palette values. Only the independently authored fixture text and XML are included; no application internals or vendor artwork were inspected or copied.

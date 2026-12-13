@@ -1,0 +1,18 @@
+[package]
+name = "scrupulous-studio-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+scrupulous-studio-analysis.workspace = true
+scrupulous-studio-doc.workspace = true
+scrupulous-studio-layout.workspace = true
+scrupulous-switcher.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+unicode-segmentation.workspace = true
+regex = "1.13"
+[lints]
+workspace = true
+
