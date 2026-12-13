@@ -91,7 +91,6 @@ if ! command -v rpmbuild >/dev/null 2>&1; then
     echo "rpmbuild is required to build an RPM (install the rpm build tools package)." >&2
     exit 1
 fi
-RPM_DOCDIR="$(rpmbuild --eval '%{_docdir}')"
 
 echo "==> Packaging $APP_DISPLAY_NAME v$VERSION for Linux ($ARCH)"
 
@@ -126,10 +125,9 @@ mkdir -p "$RPMBUILD_DIR/BUILD" "$RPMBUILD_DIR/BUILDROOT" \
 
 # Assemble the package's filesystem tree. The same layout works across RPM-based distributions.
 PAYLOAD="$RPMBUILD_DIR/payload/root"
-DOC_DIR="$PAYLOAD$RPM_DOCDIR/$APP_NAME"
 mkdir -p "$PAYLOAD/usr/bin" "$PAYLOAD/usr/share/applications" \
     "$PAYLOAD/usr/share/mime/packages" \
-    "$DOC_DIR" "$PAYLOAD/usr/share/icons"
+    "$PAYLOAD/usr/share/icons"
 install -m 755 "$BIN_DIR/Scrupulous" "$PAYLOAD/usr/bin/scrupulous-studio"
 install -m 755 "$BIN_DIR/scrupulous-studio-cli" "$PAYLOAD/usr/bin/scrupulous-studio-cli"
 
@@ -153,17 +151,9 @@ install -m 644 "$ROOT/packaging/scrupulous-mime.xml" "$PAYLOAD/usr/share/mime/pa
 if [[ -d "$ROOT/assets/app-icon/hicolor" ]]; then
     cp -R "$ROOT/assets/app-icon/hicolor" "$PAYLOAD/usr/share/icons/"
 fi
-if [[ -f "$ROOT/README.md" ]]; then
-    cp "$ROOT/README.md" "$DOC_DIR/"
-fi
-for license in LICENSE-MIT LICENSE-APACHE; do
-    if [[ -f "$ROOT/$license" ]]; then
-        cp "$ROOT/$license" "$DOC_DIR/"
-    fi
-done
-
+cp "$ROOT/README.md" "$ROOT/LICENSE-MIT" "$ROOT/LICENSE-APACHE" "$RPMBUILD_DIR/payload/"
 tar -czf "$RPMBUILD_DIR/SOURCES/$APP_NAME-$VERSION.tar.gz" \
-    -C "$RPMBUILD_DIR/payload" root
+    -C "$RPMBUILD_DIR/payload" root README.md LICENSE-MIT LICENSE-APACHE
 
 cat <<EOF > "$RPMBUILD_DIR/SPECS/$APP_NAME.spec"
 Name:           $APP_NAME
@@ -202,9 +192,8 @@ cp -a root/. %{buildroot}/
 %{_datadir}/mime/packages/scrupulous.xml
 %{_datadir}/icons/hicolor/*/apps/$APP_ID.png
 %{_datadir}/icons/hicolor/scalable/apps/$APP_ID.svg
-%doc %{_docdir}/$APP_NAME/README.md
-%license %{_docdir}/$APP_NAME/LICENSE-MIT
-%license %{_docdir}/$APP_NAME/LICENSE-APACHE
+%doc README.md
+%license LICENSE-MIT LICENSE-APACHE
 
 %changelog
 * $(LC_ALL=C date -u '+%a %b %d %Y') Scrupulous-Studio <1820674+anthonyhuben@users.noreply.github.com> - $VERSION-1
