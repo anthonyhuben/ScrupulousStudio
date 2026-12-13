@@ -2,7 +2,7 @@
 # packaging/build-dmg.sh
 # Builds architecture-specific release app bundles and distributable .dmg installers for macOS.
 #
-# Requirements: macOS with Xcode command line tools (diskutil, codesign).
+# Requirements: macOS with Xcode command line tools (hdiutil, codesign).
 # Usage:
 #   packaging/build-dmg.sh [--arm64 | --intel | --universal | --target <triple>] [--no-build]
 
@@ -313,11 +313,7 @@ EOF
     DMG_PATH="$DIST/$DMG_NAME"
     rm -f "$DMG_PATH"
 
-    diskutil image create from \
-        --volumeName "$APP_NAME" \
-        --format UDZO \
-        "$STAGING" \
-        "$DMG_PATH"
+    hdiutil create -volname "$APP_NAME" -format UDZO -srcfolder "$STAGING" "$DMG_PATH"
 
     rm -rf "$STAGING"
 
