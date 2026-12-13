@@ -57,6 +57,30 @@ pub enum ThemeMode {
     DarkWithLightPage,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub enum UiColorSource {
+    #[default]
+    Default,
+    Page,
+    Custom,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UiColor {
+    pub source: UiColorSource,
+    pub custom: [u8; 3],
+}
+
+impl Default for UiColor {
+    fn default() -> Self {
+        Self {
+            source: UiColorSource::Default,
+            custom: [72, 125, 235],
+        }
+    }
+}
+
 /// Color source for the icons in the main toolbar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum ToolbarIconColor {
@@ -390,6 +414,29 @@ pub fn contrast_ratio(a: Color32, b: Color32) -> f32 {
     (a.max(b) + 0.05) / (a.min(b) + 0.05)
 }
 
+pub(crate) fn contrasting_color(color: Color32, background: Color32, min_ratio: f32) -> Color32 {
+    if contrast_ratio(color, background) >= min_ratio {
+        return color;
+    }
+    let target = if contrast_ratio(Color32::BLACK, background)
+        >= contrast_ratio(Color32::WHITE, background)
+    {
+        Color32::BLACK
+    } else {
+        Color32::WHITE
+    };
+    let (mut low, mut high) = (0.0, 1.0);
+    for _ in 0..10 {
+        let amount = (low + high) * 0.5;
+        if contrast_ratio(color.lerp_to_gamma(target, amount), background) >= min_ratio {
+            high = amount;
+        } else {
+            low = amount;
+        }
+    }
+    color.lerp_to_gamma(target, high)
+}
+
 /// User-chosen paper, ink and selection colors for [`DocumentTheme::Custom`]. The canvas
 /// behind the page is derived from the paper so it always stays distinct.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -488,6 +535,7 @@ pub struct Appearance {
     pub mode: ThemeMode,
     pub document: DocumentTheme,
     pub custom: CustomTheme,
+    pub ui_color: UiColor,
 }
 
 impl ThemeMode {
@@ -564,6 +612,23 @@ impl Palette {
             palette.selection = document.selection_color(mode);
         }
         palette
+    }
+
+    pub fn with_ui_color(mut self, settings: UiColor, page: Self) -> Self {
+        let (surface, accent) = match settings.source {
+            UiColorSource::Default => return self,
+            UiColorSource::Page => (page.paper, page.paper_ink),
+            UiColorSource::Custom => {
+                let color = rgb(settings.custom);
+                (color, color)
+            }
+        };
+        self.chrome = self.chrome.lerp_to_gamma(surface, 0.16);
+        self.lane = self.lane.lerp_to_gamma(surface, 0.16);
+        self.line = self.line.lerp_to_gamma(surface, 0.16);
+        self.accent = contrasting_color(accent, self.chrome, 4.5);
+        self.outline = self.accent;
+        self
     }
 
     pub fn has_dark_paper(self) -> bool {

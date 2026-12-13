@@ -7010,6 +7010,72 @@ fn visual_theme_picker_filters_for_appearance_and_changes_the_page_without_editi
 }
 
 #[test]
+fn themes_window_applies_and_remembers_ui_colors() {
+    let ctx = egui::Context::default();
+    let mut app = ScriptApp::new(Session::sample().unwrap());
+    ScriptApp::configure_theme(&ctx, ThemeMode::Light);
+    app.set_theme_mode(&ctx, ThemeMode::Light);
+    let before = app.session.document.clone();
+    let default = app.palette();
+
+    frame(&mut app, &ctx, vec![], 0.0);
+    tap(&mut app, &ctx, "Themes", 0.1);
+    frame(&mut app, &ctx, vec![], 0.2);
+    tap(&mut app, &ctx, "UI color Custom", 0.3);
+    frame(&mut app, &ctx, vec![], 0.4);
+    assert_eq!(app.appearance().ui_color.source, UiColorSource::Custom);
+    assert_ne!(app.palette().chrome, default.chrome);
+    assert_ne!(app.palette().accent, default.accent);
+    assert_eq!(app.palette().paper, default.paper);
+    assert_eq!(app.palette().paper_selection(), default.paper_selection());
+    let style = ctx.style_of(ctx.theme());
+    assert_eq!(style.visuals.window_fill, app.palette().chrome);
+    assert_eq!(
+        style.visuals.widgets.hovered.bg_stroke.color,
+        app.palette().accent
+    );
+    tap(&mut app, &ctx, "UI custom color", 0.5);
+    assert!(egui::Popup::is_any_open(&ctx));
+    frame(&mut app, &ctx, vec![key(Key::Escape)], 0.6);
+    frame(&mut app, &ctx, vec![], 0.7);
+    assert!(!egui::Popup::is_any_open(&ctx));
+    assert!(app.themes_open);
+
+    let mut appearance = app.appearance();
+    appearance.ui_color.custom = [255, 255, 255];
+    app.set_appearance(&ctx, appearance);
+    assert!(theme::contrast_ratio(app.palette().accent, app.palette().chrome) >= 4.5);
+    tap(&mut app, &ctx, "UI color Page theme", 0.8);
+    frame(&mut app, &ctx, vec![], 0.9);
+    assert_eq!(app.appearance().ui_color.source, UiColorSource::Page);
+    let previous = app.palette();
+    tap(&mut app, &ctx, "Theme Ivory", 1.0);
+    frame(&mut app, &ctx, vec![], 1.1);
+    assert_eq!(app.document_theme, DocumentTheme::Ivory);
+    assert_ne!(app.palette().chrome, previous.chrome);
+    assert_eq!(app.palette().accent, app.palette().paper_ink);
+    let lavender = CustomTheme::from_document(ThemeMode::Light, DocumentTheme::Lavender);
+    app.set_custom_theme(&ctx, lavender);
+    assert_eq!(app.palette().paper_ink, app.palette().accent);
+    assert_eq!(app.palette().paper_ink.to_array()[..3], lavender.ink);
+    assert_eq!(
+        ctx.style_of(ctx.theme()).visuals.window_fill,
+        app.palette().chrome
+    );
+
+    tap(&mut app, &ctx, "UI color Custom", 1.2);
+    assert_eq!(app.appearance().ui_color.custom, [255, 255, 255]);
+    assert_eq!(app.appearance().ui_color.source, UiColorSource::Custom);
+    tap(&mut app, &ctx, "UI color Default", 1.3);
+    assert_eq!(app.appearance().ui_color.source, UiColorSource::Default);
+    assert_eq!(app.palette().chrome, default.chrome);
+    assert_eq!(app.palette().accent, default.accent);
+    assert_eq!(app.toolbar_icon_color, ToolbarIconColor::App);
+    assert_eq!(app.session.document, before);
+    assert!(!app.unsaved());
+}
+
+#[test]
 fn theme_picker_is_available_without_a_document_and_on_the_title_page() {
     let ctx = egui::Context::default();
     ScriptApp::configure_theme(&ctx, ThemeMode::default());
@@ -7251,6 +7317,10 @@ fn custom_theme_colors_are_derived_readable_and_persist_in_appearance() {
         mode: ThemeMode::Dark,
         document: DocumentTheme::Custom,
         custom: fixed,
+        ui_color: UiColor {
+            source: UiColorSource::Page,
+            custom: [19, 145, 207],
+        },
     };
     let json = serde_json::to_string(&appearance).unwrap();
     assert_eq!(
@@ -7259,6 +7329,7 @@ fn custom_theme_colors_are_derived_readable_and_persist_in_appearance() {
     );
     let old: Appearance = serde_json::from_str(r#"{"mode":"Light","document":"Sepia"}"#).unwrap();
     assert_eq!(old.custom, CustomTheme::default());
+    assert_eq!(old.ui_color, UiColor::default());
     let ctx = egui::Context::default();
     let mut app = ScriptApp::new(Session::blank());
     app.set_appearance(&ctx, appearance.clone());
@@ -12146,6 +12217,7 @@ fn storyboard_appearance_ignores_page_presets_and_custom_colors_in_all_basic_mod
                         ink: [0, 180, 50],
                         selection: [220, 20, 20],
                     },
+                    ..Appearance::default()
                 },
             );
             frame(&mut app, &ctx, vec![], time);
@@ -12191,7 +12263,7 @@ fn storyboard_status_icon_cycles_basic_appearance_without_overwriting_writing_pr
         Appearance {
             mode: ThemeMode::Light,
             document: DocumentTheme::Ivory,
-            custom: Default::default(),
+            ..Appearance::default()
         },
     );
     frame(&mut app, &ctx, vec![], 0.0);

@@ -7,7 +7,7 @@ use scrupulous_studio_engine::{
 };
 use scrupulous_studio_ui::snapshot::{RasterPdfExport, RasterPdfProgress};
 use scrupulous_studio_ui::{
-    CloseDialogChoice, FileAction, MusicalInstrument, MusicalNote, PdfImportPreview,
+    Appearance, CloseDialogChoice, FileAction, MusicalInstrument, MusicalNote, PdfImportPreview,
     PdfImportReview, PdfImportReviewAction, PdfImportSnapshot, PdfPreviewImage, ScriptApp,
     SoundscapeSettings, ThemeMode, ToolbarIconColor, View,
 };
@@ -32,6 +32,7 @@ const CANVAS_ID: &str = "scrupulous_studio_canvas";
 // Keep the original storage keys so upgrades can restore browser settings and recovery files.
 const STORAGE_DOC: &str = "scriptcraft_recovery_doc";
 const STORAGE_THEME: &str = "scriptcraft_theme_mode";
+const STORAGE_APPEARANCE: &str = "scriptcraft_appearance";
 const STORAGE_TOOLBAR_ICON_COLOR: &str = "scriptcraft_toolbar_icon_color";
 const STORAGE_TRANSCRIPTION_BOOKMARKS: &str = "scriptcraft_transcription_bookmarks";
 
@@ -577,21 +578,24 @@ pub struct WebApp {
     pdf_review: Option<WebPdfImportReview>,
     raster_pdf_export: Option<ActiveRasterPdfExport>,
     last_autosave: web_time::Instant,
+    saved_appearance: Appearance,
     saved_toolbar_icon_color: ToolbarIconColor,
 }
 
 impl WebApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        let saved_mode = local_storage_get(STORAGE_THEME)
-            .and_then(|s| match s.as_str() {
-                "Dark" => Some(ThemeMode::Dark),
-                "DarkWithLightPage" => Some(ThemeMode::DarkWithLightPage),
-                "Light" => Some(ThemeMode::Light),
-                _ => None,
-            })
-            .unwrap_or(ThemeMode::DarkWithLightPage);
+        let saved_appearance = local_storage_get(STORAGE_APPEARANCE)
+            .and_then(|json| serde_json::from_str::<Appearance>(&json).ok())
+            .unwrap_or_else(|| Appearance {
+                mode: match local_storage_get(STORAGE_THEME).as_deref() {
+                    Some("Dark") => ThemeMode::Dark,
+                    Some("Light") => ThemeMode::Light,
+                    _ => ThemeMode::default(),
+                },
+                ..Appearance::default()
+            });
 
-        ScriptApp::configure_theme(&cc.egui_ctx, saved_mode);
+        ScriptApp::configure_theme(&cc.egui_ctx, saved_appearance.mode);
 
         let recovered_session = local_storage_get(STORAGE_DOC)
             .and_then(|json| serde_json::from_str::<Document>(&json).ok())
@@ -603,7 +607,7 @@ impl WebApp {
         if let Some(json) = local_storage_get(STORAGE_TRANSCRIPTION_BOOKMARKS) {
             app.restore_transcription_bookmarks(&json);
         }
-        app.set_theme_mode(&cc.egui_ctx, saved_mode);
+        app.set_appearance(&cc.egui_ctx, saved_appearance.clone());
         let saved_toolbar_icon_color = local_storage_get(STORAGE_TOOLBAR_ICON_COLOR)
             .and_then(|json| serde_json::from_str::<ToolbarIconColor>(&json).ok())
             .unwrap_or_default();
@@ -622,6 +626,7 @@ impl WebApp {
             pdf_review: None,
             raster_pdf_export: None,
             last_autosave: web_time::Instant::now(),
+            saved_appearance,
             saved_toolbar_icon_color,
         }
     }
@@ -1852,12 +1857,13 @@ impl eframe::App for WebApp {
             }
         }
 
-        let mode_str = match self.app.theme_mode {
-            ThemeMode::Dark => "Dark",
-            ThemeMode::DarkWithLightPage => "DarkWithLightPage",
-            ThemeMode::Light => "Light",
-        };
-        local_storage_set(STORAGE_THEME, mode_str);
+        let appearance = self.app.appearance();
+        if appearance != self.saved_appearance
+            && let Ok(json) = serde_json::to_string(&appearance)
+        {
+            local_storage_set(STORAGE_APPEARANCE, &json);
+            self.saved_appearance = appearance;
+        }
         if self.app.toolbar_icon_color != self.saved_toolbar_icon_color
             && let Ok(color) = serde_json::to_string(&self.app.toolbar_icon_color)
         {

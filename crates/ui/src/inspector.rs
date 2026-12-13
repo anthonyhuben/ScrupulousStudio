@@ -632,7 +632,7 @@ pub struct InspectorCache {
 
 impl ScriptApp {
     pub(crate) fn inspector_accent(&self) -> Color32 {
-        theme::accent_color(self.dark)
+        self.palette().accent
     }
 
     pub(crate) fn inspector_data(&mut self) -> InspectorCache {

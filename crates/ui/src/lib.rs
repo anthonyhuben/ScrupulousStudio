@@ -51,7 +51,10 @@ pub mod snapshot;
 mod tests;
 mod theme;
 pub use close_dialog::{CloseDialogChoice, CloseDialogState};
-pub use theme::{Appearance, CustomTheme, DocumentTheme, ThemeGroup, ThemeMode, ToolbarIconColor};
+pub use theme::{
+    Appearance, CustomTheme, DocumentTheme, ThemeGroup, ThemeMode, ToolbarIconColor, UiColor,
+    UiColorSource,
+};
 mod title_page;
 mod typewriter;
 pub use typewriter::{TypewriterMarker, TypewriterPosition, TypewriterSettings};
@@ -583,6 +586,7 @@ pub struct ScriptApp {
     pub theme_mode: ThemeMode,
     pub document_theme: DocumentTheme,
     pub custom_theme: CustomTheme,
+    ui_color: UiColor,
     pub toolbar_icon_color: ToolbarIconColor,
     pub themes_open: bool,
     pub show_outliner_toolbar: bool,
@@ -870,6 +874,7 @@ impl ScriptApp {
             theme_mode: ThemeMode::default(),
             document_theme: DocumentTheme::default(),
             custom_theme: CustomTheme::default(),
+            ui_color: UiColor::default(),
             toolbar_icon_color: ToolbarIconColor::default(),
             themes_open: false,
             show_outliner_toolbar: true,
@@ -1804,11 +1809,7 @@ impl ScriptApp {
             self.document_theme = DocumentTheme::Default;
         }
         self.dark = mode.is_dark();
-        self.applied_theme = Some(mode);
-        self.applied_dark = Some(self.dark);
-        let document = self.effective_document_theme();
-        self.applied_document_theme = Some(document);
-        Self::apply_appearance(ctx, mode, document, &self.custom_theme);
+        self.apply_current_appearance(ctx);
         ctx.request_repaint();
     }
     pub fn set_document_theme(&mut self, ctx: &egui::Context, document: DocumentTheme) {
@@ -1827,6 +1828,7 @@ impl ScriptApp {
             mode: self.theme_mode,
             document: self.document_theme,
             custom: self.custom_theme,
+            ui_color: self.ui_color,
         }
     }
     fn uses_storyboard_appearance(&self) -> bool {
@@ -1839,21 +1841,34 @@ impl ScriptApp {
             self.document_theme
         }
     }
+    fn document_palette(&self) -> theme::Palette {
+        theme::Palette::for_appearance(
+            self.theme_mode,
+            self.effective_document_theme(),
+            &self.custom_theme,
+        )
+    }
     pub fn set_appearance(&mut self, ctx: &egui::Context, appearance: Appearance) {
         self.custom_theme = appearance.custom;
         self.document_theme = appearance.document;
+        self.ui_color = appearance.ui_color;
         self.set_theme_mode(ctx, appearance.mode);
     }
     pub(crate) fn apply_theme(ctx: &egui::Context, mode: ThemeMode) {
-        Self::apply_appearance(ctx, mode, DocumentTheme::default(), &CustomTheme::default());
+        Self::apply_appearance(ctx, mode, theme::Palette::new(mode));
     }
-    fn apply_appearance(
-        ctx: &egui::Context,
-        mode: ThemeMode,
-        document: DocumentTheme,
-        custom: &CustomTheme,
-    ) {
-        let p = theme::Palette::for_appearance(mode, document, custom);
+    fn apply_current_appearance(&mut self, ctx: &egui::Context) {
+        let page = self.document_palette();
+        Self::apply_appearance(
+            ctx,
+            self.theme_mode,
+            page.with_ui_color(self.ui_color, page),
+        );
+        self.applied_theme = Some(self.theme_mode);
+        self.applied_dark = Some(self.dark);
+        self.applied_document_theme = Some(self.effective_document_theme());
+    }
+    fn apply_appearance(ctx: &egui::Context, mode: ThemeMode, p: theme::Palette) {
         let dark = mode.is_dark();
         let theme = if dark {
             egui::Theme::Dark
@@ -1866,6 +1881,7 @@ impl ScriptApp {
         } else {
             egui::Visuals::light()
         };
+        v.numeric_color_space = ctx.style_of(theme).visuals.numeric_color_space;
         v.panel_fill = p.chrome;
         v.window_fill = p.chrome;
         v.extreme_bg_color = theme::Palette::new(mode).canvas;
@@ -1983,15 +1999,7 @@ impl ScriptApp {
             {
                 self.document_theme = DocumentTheme::Default;
             }
-            Self::apply_appearance(
-                &ctx,
-                self.theme_mode,
-                self.effective_document_theme(),
-                &self.custom_theme,
-            );
-            self.applied_dark = Some(self.dark);
-            self.applied_theme = Some(self.theme_mode);
-            self.applied_document_theme = Some(self.effective_document_theme());
+            self.apply_current_appearance(&ctx);
         }
         self.control_rects.clear();
         self.editor_states.begin_frame(&ctx, self.active_document);
@@ -2469,7 +2477,9 @@ impl ScriptApp {
             return;
         }
         if self.themes_open {
-            if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
+            if !egui::Popup::is_any_open(ctx)
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape))
+            {
                 self.themes_open = false;
             }
             return;

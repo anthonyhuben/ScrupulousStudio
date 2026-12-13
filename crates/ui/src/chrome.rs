@@ -589,40 +589,6 @@ pub(crate) fn workspace_toolbar_btn(
     response
 }
 
-fn accessible_icon_tint(color: Color32, background: Color32) -> Color32 {
-    const MIN_CONTRAST: f32 = 3.0;
-    if theme::contrast_ratio(color, background) >= MIN_CONTRAST {
-        return color;
-    }
-    let target = if theme::contrast_ratio(Color32::BLACK, background)
-        >= theme::contrast_ratio(Color32::WHITE, background)
-    {
-        Color32::BLACK
-    } else {
-        Color32::WHITE
-    };
-    let blend = |amount: f32| {
-        let blend_channel = |from: u8, to: u8| {
-            (f32::from(from) + (f32::from(to) - f32::from(from)) * amount).round() as u8
-        };
-        Color32::from_rgb(
-            blend_channel(color.r(), target.r()),
-            blend_channel(color.g(), target.g()),
-            blend_channel(color.b(), target.b()),
-        )
-    };
-    let (mut low, mut high) = (0.0, 1.0);
-    for _ in 0..10 {
-        let amount = (low + high) * 0.5;
-        if theme::contrast_ratio(blend(amount), background) >= MIN_CONTRAST {
-            high = amount;
-        } else {
-            low = amount;
-        }
-    }
-    blend(high)
-}
-
 fn element_icon(name: &str) -> Icon {
     match name {
         "Scene Heading" => Icon::ElementSceneHeading,
@@ -777,24 +743,20 @@ pub(crate) fn native_slider(
 }
 impl ScriptApp {
     pub(crate) fn palette(&self) -> theme::Palette {
+        let page = self.document_palette();
         let mut palette = if matches!(
             self.view,
             View::Writing | View::Pages | View::TitlePage | View::SubtitleEditor
         ) {
-            theme::Palette::for_appearance(
-                self.theme_mode,
-                self.effective_document_theme(),
-                &self.custom_theme,
-            )
+            page
         } else {
             theme::Palette::new(self.theme_mode)
         };
 
-        if self.view == View::TitlePage {
-            if !self.theme_mode.is_dark() {
-                palette.chrome = Color32::from_rgb(250, 251, 252);
-            }
+        if self.view == View::TitlePage && !self.theme_mode.is_dark() {
+            palette.chrome = Color32::from_rgb(250, 251, 252);
         }
+        palette = palette.with_ui_color(self.ui_color, page);
         if self.view == View::SubtitleEditor {
             let paper_accent = crate::theme::accent_color(palette.has_dark_paper());
             palette.selection = theme::selection_fill(palette.paper, paper_accent);
@@ -814,12 +776,8 @@ impl ScriptApp {
                 }
             }
             crate::ToolbarIconColor::Page => {
-                let page = theme::Palette::for_appearance(
-                    self.theme_mode,
-                    self.effective_document_theme(),
-                    &self.custom_theme,
-                );
-                let tint = accessible_icon_tint(page.paper_ink, palette.chrome);
+                let page = self.document_palette();
+                let tint = theme::contrasting_color(page.paper_ink, palette.chrome, 3.0);
                 if available {
                     tint
                 } else {
@@ -827,7 +785,8 @@ impl ScriptApp {
                 }
             }
             crate::ToolbarIconColor::Custom([r, g, b]) => {
-                let tint = accessible_icon_tint(Color32::from_rgb(r, g, b), palette.chrome);
+                let tint =
+                    theme::contrasting_color(Color32::from_rgb(r, g, b), palette.chrome, 3.0);
                 if available {
                     tint
                 } else {

@@ -1,5 +1,5 @@
 use crate::{
-    CustomTheme, DocumentTheme, ScriptApp, ThemeGroup, ThemeMode, ToolbarIconColor,
+    CustomTheme, DocumentTheme, ScriptApp, ThemeGroup, ThemeMode, ToolbarIconColor, UiColorSource,
     document_display_font, theme::Palette,
 };
 use egui::{Align2, Color32, FontId, Pos2, Rect, RichText, Sense, Stroke, Vec2};
@@ -7,8 +7,7 @@ use egui::{Align2, Color32, FontId, Pos2, Rect, RichText, Sense, Stroke, Vec2};
 impl ScriptApp {
     pub(crate) fn theme_picker_button(&mut self, ui: &mut egui::Ui, rect: Rect) {
         let palette = self.palette();
-        let document_palette =
-            Palette::for_appearance(self.theme_mode, self.document_theme, &self.custom_theme);
+        let document_palette = self.document_palette();
         let response = ui.interact(
             rect,
             egui::Id::unique("theme-picker-button"),
@@ -39,7 +38,7 @@ impl ScriptApp {
         if response.clicked() {
             self.themes_open = !self.themes_open;
         }
-        response.on_hover_text("Choose document paper and ink");
+        response.on_hover_text("Choose app and page colors");
     }
 
     pub(crate) fn themes_window(&mut self, ctx: &egui::Context) {
@@ -70,7 +69,7 @@ impl ScriptApp {
                     .any(|theme| theme.group() == *group && theme.matches_appearance(mode))
             })
             .count();
-        let height = rows as f32 * 110.0 + sections as f32 * 24.0 + 330.0;
+        let height = rows as f32 * 110.0 + sections as f32 * 24.0 + 360.0;
         let jump_id = egui::Id::unique("document-theme-jump");
         let ui_palette = self.palette();
         let window = egui::Window::new("Themes")
@@ -88,8 +87,6 @@ impl ScriptApp {
                     ui.label(RichText::new("Themes").size(18.0).strong());
                 });
                 ui.add_space(4.0);
-                ui.label("Choose app appearance, page colors, and toolbar icon color.");
-                ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.label("App appearance");
                     for mode in ThemeMode::ALL {
@@ -101,6 +98,7 @@ impl ScriptApp {
                         }
                     }
                 });
+                self.ui_color_picker(ctx, ui);
                 let mut icon_color = self.toolbar_icon_color;
                 ui.horizontal_wrapped(|ui| {
                     ui.label("Toolbar icons");
@@ -214,7 +212,7 @@ impl ScriptApp {
                             ui.add_space(2.0);
                             if group == ThemeGroup::Custom {
                                 ui.horizontal_top(|ui| {
-                                    self.theme_tile(ctx, ui, DocumentTheme::Custom);
+                                    self.theme_tile(ctx, ui, DocumentTheme::Custom, ui_palette);
                                     ui.add_space(6.0);
                                     self.custom_theme_editor(ctx, ui);
                                 });
@@ -224,7 +222,7 @@ impl ScriptApp {
                                 .spacing(Vec2::new(10.0, 10.0))
                                 .show(ui, |ui| {
                                     for (index, document) in themes.into_iter().enumerate() {
-                                        self.theme_tile(ctx, ui, document);
+                                        self.theme_tile(ctx, ui, document, ui_palette);
                                         if index % 4 == 3 {
                                             ui.end_row();
                                         }
@@ -252,6 +250,50 @@ impl ScriptApp {
                 .insert("Theme window".into(), window.response.rect);
         }
         self.themes_open = open && !done;
+    }
+
+    fn ui_color_picker(&mut self, ctx: &egui::Context, ui: &mut egui::Ui) {
+        let mut settings = self.ui_color;
+        ui.horizontal_wrapped(|ui| {
+            ui.label("UI color");
+            for (source, label, tooltip) in [
+                (
+                    UiColorSource::Default,
+                    "Default",
+                    "Use the standard app colors",
+                ),
+                (
+                    UiColorSource::Page,
+                    "Page theme",
+                    "Match the current page paper and ink",
+                ),
+                (
+                    UiColorSource::Custom,
+                    "Custom",
+                    "Pick a color for app surfaces and accents",
+                ),
+            ] {
+                let response = ui
+                    .selectable_label(settings.source == source, label)
+                    .on_hover_text(tooltip);
+                self.control_rects
+                    .insert(format!("UI color {label}"), response.rect);
+                if response.clicked() {
+                    settings.source = source;
+                }
+            }
+            if settings.source == UiColorSource::Custom {
+                ui.label("Color");
+                let response = ui.color_edit_button_srgb(&mut settings.custom);
+                self.control_rects
+                    .insert("UI custom color".into(), response.rect);
+            }
+        });
+        if settings != self.ui_color {
+            self.ui_color = settings;
+            self.apply_current_appearance(ctx);
+            ctx.request_repaint();
+        }
     }
 
     /// Color pickers for the Custom theme. Any edit selects Custom so the page updates live.
@@ -287,7 +329,7 @@ impl ScriptApp {
             ui.label(RichText::new(text).small().color(if ok {
                 Color32::from_rgb(74, 171, 39)
             } else {
-                crate::theme::accent_color(ui.visuals().dark_mode)
+                self.palette().accent
             }));
             ui.horizontal_wrapped(|ui| {
                 let r = egui::ComboBox::from_id_salt("custom-theme-start")
@@ -324,7 +366,13 @@ impl ScriptApp {
     }
 
     /// One selectable paper-and-ink preview in the theme picker.
-    fn theme_tile(&mut self, ctx: &egui::Context, ui: &mut egui::Ui, document: DocumentTheme) {
+    fn theme_tile(
+        &mut self,
+        ctx: &egui::Context,
+        ui: &mut egui::Ui,
+        document: DocumentTheme,
+        ui_palette: Palette,
+    ) {
         let palette = Palette::for_appearance(self.theme_mode, document, &self.custom_theme);
         let selected = self.document_theme == document;
         let (rect, response) = ui.allocate_exact_size(Vec2::new(136.0, 100.0), Sense::click());
@@ -334,7 +382,7 @@ impl ScriptApp {
         self.control_rects
             .insert(format!("Theme {}", document.label()), rect);
         let painter = ui.painter().with_clip_rect(rect.intersect(ui.clip_rect()));
-        painter.rect_filled(rect, 0, palette.chrome);
+        painter.rect_filled(rect, 0, ui_palette.chrome);
         let preview =
             Rect::from_min_max(rect.min + Vec2::splat(3.0), rect.max - Vec2::new(3.0, 28.0));
         painter.rect_filled(preview, 2, palette.canvas);
@@ -373,7 +421,7 @@ impl ScriptApp {
             Align2::CENTER_CENTER,
             document.label(),
             FontId::proportional(11.0),
-            palette.ink,
+            ui_palette.ink,
         );
         painter.rect_stroke(
             rect.shrink(1.0),
@@ -381,11 +429,11 @@ impl ScriptApp {
             Stroke::new(
                 if selected { 2.0 } else { 0.7 },
                 if selected {
-                    palette.outline
+                    ui_palette.outline
                 } else if response.hovered() {
-                    palette.muted
+                    ui_palette.muted
                 } else {
-                    palette.line
+                    ui_palette.line
                 },
             ),
             egui::StrokeKind::Inside,
@@ -394,7 +442,7 @@ impl ScriptApp {
             painter.circle_filled(
                 preview.right_top() + Vec2::new(-8.0, 8.0),
                 4.0,
-                palette.outline,
+                ui_palette.outline,
             );
         }
         if response.clicked() {
