@@ -1019,7 +1019,7 @@ impl VideoReview {
                                         if let Some(Some(texture)) =
                                             review.textures.get(cue_index)
                                         {
-                                            let texture_size = texture.size_vec2();
+                                            let texture_size = texture.resolution_vec2();
                                             let scale = (320.0 / texture_size.x)
                                                 .min(180.0 / texture_size.y)
                                                 .min(1.0);

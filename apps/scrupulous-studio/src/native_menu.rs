@@ -8,7 +8,10 @@ use scrupulous_studio_ui::{
     SplitView, ThemeMode,
 };
 use scrupulous_switcher::pdf::RasterPdfMode;
-use std::sync::mpsc::{self, Receiver};
+use std::sync::{
+    Arc,
+    mpsc::{self, Receiver},
+};
 
 enum Item {
     Plain(MenuItem),
@@ -74,11 +77,11 @@ impl NativeMenus {
         menus.root.init_for_nsapp();
         menus.installed = true;
         let ctx = ctx.clone();
-        MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+        MenuEvent::set_event_handler(Some(Arc::new(move |event: MenuEvent| {
             if sender.send(event.id).is_ok() {
                 ctx.request_repaint();
             }
-        }));
+        })));
         Ok(menus)
     }
     fn submenu(&self, title: &str) -> muda::Result<Submenu> {
@@ -840,7 +843,7 @@ impl NativeMenus {
 impl Drop for NativeMenus {
     fn drop(&mut self) {
         if self.installed {
-            MenuEvent::set_event_handler(None::<fn(MenuEvent)>);
+            MenuEvent::set_event_handler(None);
             self.root.remove_for_nsapp();
         }
     }

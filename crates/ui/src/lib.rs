@@ -1960,9 +1960,10 @@ impl ScriptApp {
         };
         v.text_edit_bg_color = Some(sunken);
         v.faint_bg_color = sunken;
-        v.code_bg_color = sunken;
+        v.code.bg_color = sunken;
         v.slider_trailing_fill = true;
-        v.striped = false;
+        v.grid.striped = false;
+        v.table.striped = false;
         v.menu_corner_radius = egui::CornerRadius::ZERO;
         let strong = Color32::from_rgba_unmultiplied(p.ink.r(), p.ink.g(), p.ink.b(), 110);
         let base_fill = if p.follows_page {

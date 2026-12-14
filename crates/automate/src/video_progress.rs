@@ -94,7 +94,7 @@ impl ShotProgress<'_> {
                             Sense::hover(),
                         );
                         if let Some(image) = self.preview {
-                            let size = image.size_vec2();
+                            let size = image.resolution_vec2();
                             let scale = (rect.width() / size.x).min(rect.height() / size.y);
                             ui.painter().rect_filled(rect, 3.0, Color32::BLACK);
                             ui.painter().image(

@@ -93,12 +93,14 @@ impl CanvasField {
                 if end < run.start {
                     job.sections.push(egui::text::LayoutSection {
                         leading_space: 0.0,
+                        wrap_indent: 0.0,
                         byte_range: byte_range(bytes[end], bytes[run.start]),
                         format: self.text_format(TextStyle::default()),
                     });
                 }
                 job.sections.push(egui::text::LayoutSection {
                     leading_space: 0.0,
+                    wrap_indent: 0.0,
                     byte_range: byte_range(bytes[run.start], bytes[run.end]),
                     format: self.text_format(run.style),
                 });
@@ -107,6 +109,7 @@ impl CanvasField {
             if bytes[end] < text.len() {
                 job.sections.push(egui::text::LayoutSection {
                     leading_space: 0.0,
+                    wrap_indent: 0.0,
                     byte_range: byte_range(bytes[end], text.len()),
                     format: self.text_format(TextStyle::default()),
                 });

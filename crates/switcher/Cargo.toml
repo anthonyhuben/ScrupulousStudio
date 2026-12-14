@@ -30,10 +30,10 @@ rand = "0.10"
 flate2 = "1.1"
 uuid = { version = "1", features = ["v4", "js"] }
 ttf-parser.workspace = true
-write-fonts = { version = "0.48", features = ["read"] }
+write-fonts = { version = "0.56", features = ["read"] }
 fax = "0.3"
-usvg = { version = "0.50", default-features = false, features = ["system-fonts", "text"] }
-resvg = { version = "0.50", default-features = false }
+usvg = { version = "0.51", default-features = false, features = ["system-fonts", "text"] }
+resvg = { version = "0.51", default-features = false }
 weezl = "0.2.1"
 image.workspace = true
 tiff = "0.11"

@@ -1964,7 +1964,7 @@ fn layout_gallery(
 }
 
 fn image_rect(texture: &TextureHandle, frame: Rect, image: &PitchDeckImage) -> Rect {
-    let size = texture.size_vec2();
+    let size = texture.resolution_vec2();
     let frame_aspect = frame.width() / frame.height();
     let image_aspect = size.x / size.y;
     let (width, height) = if image_aspect > frame_aspect {

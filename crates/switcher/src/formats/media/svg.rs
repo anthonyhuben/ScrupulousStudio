@@ -132,72 +132,84 @@ fn preflight(bytes: &[u8]) -> Result<usize> {
     Ok(image_elements)
 }
 
-fn svg_options() -> &'static usvg::Options<'static> {
-    static OPTIONS: OnceLock<usvg::Options<'static>> = OnceLock::new();
-    OPTIONS.get_or_init(|| {
-        let mut fontdb = usvg::fontdb::Database::new();
-        for (collection, aliases, register_bold) in [
-            (
-                scrupulous_studio_fonts::REGULAR.bytes,
-                &[
-                    "Scrupulous Screenplay",
-                    "Scrupulous Mono",
-                    "Scrupulous-Mono",
-                    "Courier Prime",
-                ][..],
-                false,
-            ),
-            (
-                scrupulous_studio_fonts::SANS_REGULAR.bytes,
-                &[
-                    "Scrupulous Screenplay Sans",
-                    "Scrupulous Sans",
-                    "Scrupulous-Sans",
-                    "Courier Prime Sans",
-                ][..],
-                false,
-            ),
-            (
-                scrupulous_studio_fonts::NOVEL_VARIABLE_UPRIGHT.bytes,
-                &["Scrupulous Novel", "Scrupulous Book"][..],
-                true,
-            ),
-            (
-                scrupulous_studio_fonts::NOVEL_SANS_VARIABLE_UPRIGHT.bytes,
-                &["Scrupulous Novel Sans"][..],
-                true,
-            ),
-        ] {
-            for id in fontdb.load_font_source(usvg::fontdb::Source::Binary(Arc::new(collection))) {
-                if let Some(mut face) = fontdb.face(id).cloned() {
-                    // Preserve text in existing SVGs that use a legacy font family name.
-                    face.families.extend(
-                        aliases.iter().map(|&name| {
+fn svg_options() -> &'static usvg::Options {
+    static OPTIONS: OnceLock<usvg::Options> = OnceLock::new();
+    OPTIONS.get_or_init(|| usvg::Options {
+        font_family: "Scrupulous Screenplay".into(),
+        ..Default::default()
+    })
+}
+
+fn svg_font_resolver() -> &'static usvg::FontdbResolver {
+    static RESOLVER: OnceLock<usvg::FontdbResolver> = OnceLock::new();
+    RESOLVER.get_or_init(|| {
+        usvg::FontdbResolver::new(|| {
+            let mut fontdb = usvg::fontdb::Database::new();
+            for (collection, aliases, register_bold) in [
+                (
+                    scrupulous_studio_fonts::REGULAR.bytes,
+                    &[
+                        "Scrupulous Screenplay",
+                        "Scrupulous Mono",
+                        "Scrupulous-Mono",
+                        "Courier Prime",
+                    ][..],
+                    false,
+                ),
+                (
+                    scrupulous_studio_fonts::SANS_REGULAR.bytes,
+                    &[
+                        "Scrupulous Screenplay Sans",
+                        "Scrupulous Sans",
+                        "Scrupulous-Sans",
+                        "Courier Prime Sans",
+                    ][..],
+                    false,
+                ),
+                (
+                    scrupulous_studio_fonts::NOVEL_VARIABLE_UPRIGHT.bytes,
+                    &["Scrupulous Novel", "Scrupulous Book"][..],
+                    true,
+                ),
+                (
+                    scrupulous_studio_fonts::NOVEL_SANS_VARIABLE_UPRIGHT.bytes,
+                    &["Scrupulous Novel Sans"][..],
+                    true,
+                ),
+            ] {
+                for id in
+                    fontdb.load_font_source(usvg::fontdb::Source::Binary(Arc::new(collection)))
+                {
+                    if let Some(mut face) = fontdb.face(id).cloned() {
+                        // Preserve text in existing SVGs that use a legacy font family name.
+                        face.families.extend(aliases.iter().map(|&name| {
                             (name.into(), usvg::fontdb::Language::English_UnitedStates)
-                        }),
-                    );
-                    fontdb.remove_face(id);
-                    fontdb.push_face_info(face.clone());
-                    if register_bold {
-                        // Prefer the bundled variable face for bold SVG manuscript text.
-                        face.weight = usvg::fontdb::Weight::BOLD;
-                        fontdb.push_face_info(face);
+                        }));
+                        fontdb.remove_face(id);
+                        fontdb.push_face_info(face.clone());
+                        if register_bold {
+                            // Prefer the bundled variable face for bold SVG manuscript text.
+                            face.weight = usvg::fontdb::Weight::BOLD;
+                            fontdb.push_face_info(face);
+                        }
                     }
                 }
             }
-        }
-        #[cfg(not(target_arch = "wasm32"))]
-        fontdb.load_system_fonts();
-        let mut options = usvg::Options {
-            fontdb: Arc::new(fontdb),
-            font_family: "Scrupulous Screenplay".into(),
-            ..Default::default()
-        };
-        options.image_href_resolver = usvg::ImageHrefResolver {
-            resolve_data: Box::new(|_, _, _| None),
-            resolve_string: Box::new(|_, _| None),
-        };
-        options
+            #[cfg(not(target_arch = "wasm32"))]
+            fontdb.load_system_fonts();
+            fontdb
+        })
+    })
+}
+
+fn svg_resolvers() -> &'static usvg::Resolvers<'static> {
+    static RESOLVERS: OnceLock<usvg::Resolvers<'static>> = OnceLock::new();
+    RESOLVERS.get_or_init(|| usvg::Resolvers {
+        image_href: usvg::ImageHrefResolver {
+            resolve_data: Box::new(|_, _, _, _| None),
+            resolve_string: Box::new(|_, _, _| None),
+        },
+        font: svg_font_resolver(),
     })
 }
 
@@ -212,7 +224,7 @@ pub fn render_svg_to_png(bytes: &[u8], max_dimension: u32) -> Result<Vec<u8>> {
         return Err(invalid("render size must be positive"));
     }
     preflight(bytes)?;
-    let tree = usvg::Tree::from_data(bytes, svg_options())
+    let tree = usvg::Tree::from_data(bytes, svg_options(), svg_resolvers())
         .map_err(|error| invalid(format!("could not parse document ({error})")))?;
     let size = tree.size();
     let (width, height) = (size.width(), size.height());
@@ -469,7 +481,7 @@ fn import_group(
 /// their first stop as a solid color, and individual subpaths become independent objects.
 pub fn read_storyboard_drawing(bytes: &[u8]) -> Result<StoryboardSvgImport> {
     let image_elements = preflight(bytes)?;
-    let tree = usvg::Tree::from_data(bytes, svg_options())
+    let tree = usvg::Tree::from_data(bytes, svg_options(), svg_resolvers())
         .map_err(|error| invalid(format!("could not parse document ({error})")))?;
     let size = tree.size();
     let (width, height) = (size.width(), size.height());

@@ -430,7 +430,7 @@ impl ScriptApp {
                                     {
                                         let available =
                                             Vec2::new(response.rect.width() - 12.0, 86.0);
-                                        let image_size = texture.size_vec2();
+                                        let image_size = texture.resolution_vec2();
                                         let scale = (available.x / image_size.x)
                                             .min(available.y / image_size.y);
                                         let image_size = image_size * scale;
@@ -648,7 +648,7 @@ impl ScriptApp {
                     egui::StrokeKind::Inside,
                 );
                 if let Some((_, texture)) = &self.title_image_cache {
-                    let image_size = texture.size_vec2();
+                    let image_size = texture.resolution_vec2();
                     let image_scale = (216.0 / image_size.x).min(120.0 / image_size.y) * scale;
                     let rect = Rect::from_center_size(
                         Pos2::new(page_left + w * scale * 0.5, paper.top() + h * scale * 0.2),

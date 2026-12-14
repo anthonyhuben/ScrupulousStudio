@@ -93,11 +93,14 @@ fn apply_texture_deltas(
             let egui::ImageData::Color(image) = &delta.image;
             if let Some([x, y]) = delta.pos {
                 if let Some(tex) = textures.get_mut(id) {
-                    for yy in 0..image.size[1] {
-                        for xx in 0..image.size[0] {
+                    let image_size = image.resolution();
+                    let texture_size = tex.resolution();
+                    for yy in 0..image_size[1] {
+                        for xx in 0..image_size[0] {
                             if let (Some(dst), Some(src)) = (
-                                tex.pixels.get_mut((y + yy) * tex.size[0] + x + xx),
-                                image.pixels.get(yy * image.size[0] + xx),
+                                tex.pixels_mut()
+                                    .get_mut((y + yy) * texture_size[0] + x + xx),
+                                image.pixels().get(yy * image_size[0] + xx),
                             ) {
                                 *dst = *src;
                             }
@@ -863,8 +866,7 @@ fn edge(a: egui::Pos2, b: egui::Pos2) -> impl Fn(egui::Pos2) -> f64 {
     move |point| x * f64::from(point.x) + y * f64::from(point.y) + offset
 }
 fn sample(image: &ColorImage, uv: egui::Vec2) -> [f32; 4] {
-    let w = image.size[0];
-    let h = image.size[1];
+    let [w, h] = image.resolution();
     if w == 0 || h == 0 {
         return [255.0, 255.0, 255.0, 255.0];
     }
@@ -884,7 +886,7 @@ fn sample(image: &ColorImage, uv: egui::Vec2) -> [f32; 4] {
         (x1, y1, fx * fy),
     ] {
         let pixel = image
-            .pixels
+            .pixels()
             .get(y * w + x)
             .copied()
             .unwrap_or(Color32::WHITE)

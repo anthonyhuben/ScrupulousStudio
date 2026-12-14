@@ -1240,7 +1240,7 @@ fn paint_pdf_title_page(
     if document.title_page.image.is_some()
         && let Some(texture) = image
     {
-        let [image_width, image_height] = texture.size();
+        let [image_width, image_height] = texture.resolution();
         let image_width = image_width as f32;
         let image_height = image_height as f32;
         let image_scale = (216.0 / image_width).min(120.0 / image_height);
