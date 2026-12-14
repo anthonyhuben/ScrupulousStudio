@@ -1,33 +1,28 @@
 use crate::{ScriptApp, dictionary};
 use egui::{Color32, Frame, Label, Layout, RichText, Stroke};
+use scrupulous_studio_doc::QuickQueryAnswer;
 use scrupulous_suggest::{LookupResult, WordNet};
 
 const MAX_QUICK_QUERY_CARDS: usize = 64;
 const MAX_QUICK_QUERY_CHOICES: usize = 24;
 
-pub(crate) struct QuickQueryCard {
-    id: u64,
-    pub(crate) document: scrupulous_studio_doc::Id,
-    pub(crate) paragraph: scrupulous_studio_doc::Id,
-    command: String,
-    answer: String,
-    source: String,
+pub(crate) enum QuickQueryMutation {
+    Clear,
+    Add(QuickQueryAnswer),
 }
 
 impl ScriptApp {
-    pub(crate) fn run_quick_query_command(
-        &mut self,
+    pub(crate) fn prepare_quick_query_command(
+        &self,
         paragraph: scrupulous_studio_doc::Id,
         input: &str,
-    ) -> bool {
+    ) -> Option<QuickQueryMutation> {
         let Some((command, query)) = parse_command(input) else {
-            return false;
+            return None;
         };
         let command_name = command.to_ascii_lowercase();
         if command_name == "clear" {
-            self.quick_query_cards.clear();
-            self.status = "Quick Query answers cleared".into();
-            return true;
+            return Some(QuickQueryMutation::Clear);
         }
 
         let (answer, source) = match command_name.as_str() {
@@ -40,23 +35,30 @@ impl ScriptApp {
             "antonyms" => related_words(query, true),
             "name" => name_profile(query),
             "words" => moby_words(query),
-            _ => return false,
+            _ => return None,
         };
-        self.status = "Quick Query ready".into();
-        let id = self.next_quick_query_id;
-        self.next_quick_query_id = self.next_quick_query_id.wrapping_add(1);
-        self.quick_query_cards.push(QuickQueryCard {
-            id,
-            document: self.active_document,
+        Some(QuickQueryMutation::Add(QuickQueryAnswer {
             paragraph,
             command: input.trim().chars().take(72).collect(),
             answer,
             source,
-        });
-        if self.quick_query_cards.len() > MAX_QUICK_QUERY_CARDS {
-            self.quick_query_cards.remove(0);
+        }))
+    }
+
+    pub(crate) fn apply_quick_query_mutation(&mut self, mutation: QuickQueryMutation) {
+        match mutation {
+            QuickQueryMutation::Clear => {
+                self.session.document.quick_query_answers.clear();
+                self.status = "Quick Query answers cleared".into();
+            }
+            QuickQueryMutation::Add(answer) => {
+                self.session.document.quick_query_answers.push(answer);
+                if self.session.document.quick_query_answers.len() > MAX_QUICK_QUERY_CARDS {
+                    self.session.document.quick_query_answers.remove(0);
+                }
+                self.status = "Quick Query ready".into();
+            }
         }
-        true
     }
 
     pub(crate) fn render_quick_query_cards(
@@ -64,12 +66,13 @@ impl ScriptApp {
         ui: &mut egui::Ui,
         paragraph: scrupulous_studio_doc::Id,
     ) {
-        let mut close = Vec::new();
-        let active_document = self.active_document;
-        for card in self
-            .quick_query_cards
+        for (index, card) in self
+            .session
+            .document
+            .quick_query_answers
             .iter()
-            .filter(|card| card.document == active_document && card.paragraph == paragraph)
+            .enumerate()
+            .filter(|(_, card)| card.paragraph == paragraph)
         {
             let gold = if ui.visuals().dark_mode {
                 Color32::from_rgb(244, 199, 100)
@@ -96,15 +99,6 @@ impl ScriptApp {
                                 .color(gold),
                         );
                         ui.with_layout(Layout::right_to_left(egui::Align::Center), |ui| {
-                            let close_button =
-                                ui.small_button("×").on_hover_text("Close this answer");
-                            self.control_rects.insert(
-                                format!("Quick Query Close {}", card.id),
-                                close_button.rect,
-                            );
-                            if close_button.clicked() {
-                                close.push(card.id);
-                            }
                             if ui.small_button("Copy").clicked() {
                                 ui.ctx().copy_text(card.answer.clone());
                             }
@@ -116,13 +110,9 @@ impl ScriptApp {
                     });
                 });
             self.control_rects.insert(
-                format!("Quick Query Card {}", card.id),
+                format!("Quick Query Card {paragraph} {index}"),
                 response.response.rect,
             );
-        }
-        if !close.is_empty() {
-            self.quick_query_cards
-                .retain(|card| !close.contains(&card.id));
         }
     }
 }

@@ -1988,12 +1988,14 @@ impl ScriptApp {
                                 | Element::Transition
                                 | Element::Shot
                         )
-                        && self.run_quick_query_command(p.id, &text)
+                        && let Some(mutation) =
+                            self.prepare_quick_query_command(p.id, &text)
                     {
                         self.command(Command::SetText {
                             id: p.id,
                             text: String::new(),
                         });
+                        self.apply_quick_query_mutation(mutation);
                         if let Some(mut state) =
                             egui::text_edit::TextEditState::load(ui.ctx(), id)
                         {
@@ -2691,11 +2693,17 @@ impl ScriptApp {
     }
 
     pub(crate) fn writing(&mut self, ui: &mut egui::Ui) {
-        let active_document = self.active_document;
-        self.quick_query_cards.retain(|card| {
-            card.document != active_document
-                || self.session.document.paragraph(card.paragraph).is_some()
-        });
+        let paragraph_ids: std::collections::HashSet<_> = self
+            .session
+            .document
+            .paragraphs
+            .iter()
+            .map(|paragraph| paragraph.id)
+            .collect();
+        self.session
+            .document
+            .quick_query_answers
+            .retain(|answer| paragraph_ids.contains(&answer.paragraph));
         if self
             .element_picker_active
             .is_some_and(|(document, paragraph)| {
