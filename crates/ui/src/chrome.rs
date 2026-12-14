@@ -4221,6 +4221,20 @@ impl ScriptApp {
                 ui.close();
             }
         }
+        if self.subtitle_transcription_available && self.view == View::SubtitleEditor {
+            let action = MenuAction::Toggle(MenuToggle::SubtitleTranscription);
+            let state = self.menu_action_state(action, ui.ctx());
+            if ui
+                .add_enabled(
+                    state.enabled,
+                    egui::Button::selectable(state.checked, "Local Subtitle Transcription"),
+                )
+                .clicked()
+            {
+                self.run_menu_action(action, ui.ctx());
+                ui.close();
+            }
+        }
         let focus_action = MenuAction::Toggle(MenuToggle::FocusMode);
         let focus_state = self.menu_action_state(focus_action, ui.ctx());
         let focus_button = egui::Button::new("Focus Mode")

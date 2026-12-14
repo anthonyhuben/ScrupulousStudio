@@ -8,7 +8,111 @@ const CUE_GAP_MS: u64 = 200;
 const NUDGE_MS: u64 = 100;
 const SHIFT_MS: u64 = 500;
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SubtitleTranscriptionCue {
+    pub start_ms: u64,
+    pub end_ms: u64,
+    pub text: String,
+}
+
 impl ScriptApp {
+    pub(crate) fn subtitle_transcription_supported(&self) -> bool {
+        self.subtitle_transcription_available && self.view == View::SubtitleEditor
+    }
+
+    pub fn append_transcription_cues(
+        &mut self,
+        cues: &[SubtitleTranscriptionCue],
+    ) -> Result<(), String> {
+        if self.view != View::SubtitleEditor {
+            return Err("Open Subtitle Editor before adding a transcript.".into());
+        }
+        let cues: Vec<_> = cues
+            .iter()
+            .filter(|cue| !cue.text.trim().is_empty() && cue.end_ms > cue.start_ms)
+            .cloned()
+            .collect();
+        if cues.is_empty() {
+            return Err("The transcript has no timed subtitle cues to add.".into());
+        }
+
+        let dialogue: Vec<_> = self
+            .session
+            .document
+            .paragraphs
+            .iter()
+            .filter(|paragraph| paragraph.kind == Element::Dialogue)
+            .cloned()
+            .collect();
+        let empty_starter = (dialogue.len() == 1
+            && self.session.document.paragraphs.len() == 1
+            && dialogue[0].text.trim().is_empty())
+        .then(|| dialogue[0].clone());
+        let last_existing_end = dialogue
+            .iter()
+            .filter(|paragraph| {
+                empty_starter
+                    .as_ref()
+                    .is_none_or(|starter| starter.id != paragraph.id)
+            })
+            .filter_map(|paragraph| paragraph.subtitle_timing.map(|timing| timing.end_ms))
+            .max();
+        let base_offset = last_existing_end.map_or(0, |end| {
+            end.saturating_add(CUE_GAP_MS)
+                .saturating_sub(cues[0].start_ms)
+        });
+        let mut after = self
+            .session
+            .document
+            .paragraphs
+            .last()
+            .map(|paragraph| paragraph.id);
+        let mut first = 0;
+        let mut commands = Vec::new();
+
+        if let Some(starter) = empty_starter {
+            let cue = &cues[0];
+            let start_ms = cue.start_ms.saturating_add(base_offset);
+            let end_ms = cue
+                .end_ms
+                .saturating_add(base_offset)
+                .max(start_ms.saturating_add(1));
+            commands.push(Command::SetText {
+                id: starter.id,
+                text: cue.text.trim().to_owned(),
+            });
+            commands.push(Command::SetSubtitleTiming {
+                id: starter.id,
+                timing: Some(SubtitleTiming { start_ms, end_ms }),
+            });
+            after = Some(starter.id);
+            first = 1;
+        }
+
+        for cue in cues.iter().skip(first).rev() {
+            let start_ms = cue.start_ms.saturating_add(base_offset);
+            let end_ms = cue
+                .end_ms
+                .saturating_add(base_offset)
+                .max(start_ms.saturating_add(1));
+            commands.push(Command::InsertSubtitleCue {
+                after,
+                start_ms,
+                end_ms,
+                text: cue.text.trim().to_owned(),
+            });
+        }
+        self.session
+            .execute_batch(commands)
+            .map_err(|error| error.to_string())?;
+        self.all_selected = false;
+        self.active_selection = None;
+        self.multi_selection = None;
+        self.select(self.session.selected);
+        self.status = format!("Added {} transcript cues", cues.len());
+        Ok(())
+    }
+
     pub(crate) fn begin_subtitle_track_rename(&mut self, ctx: &egui::Context) {
         self.view = View::SubtitleEditor;
         let popup = egui::Id::unique(("rename-subtitle-track", self.active_document));

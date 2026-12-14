@@ -102,6 +102,10 @@ In the reader, enter a timestamp to jump within a timed track. Select any cue or
 
 In desktop Writing View or Page View, choose **View > AI-Assisted Workstation** to open the left panel. Select a local creative-writing model and attach Markdown files for genre and tone, scene, or character context. Draft a new scene or revise an existing scene, then edit the Fountain preview before applying it to the screenplay. [Workstation and model details](crates/automate/README.md#ai-assisted-workstation)
 
+### Local Subtitle Transcription
+
+In **Subtitle Editor**, choose **View > Local Subtitle Transcription**. Add a video or audio file, optionally download **Parakeet Ultra** or **Cohere Transcribe 2.0** weights, and transcribe locally. Timed results can be added to the subtitle track. Audio decoding uses bundled Rust media engines without FFmpeg. The transcription engine setup is in the [Automate guide](crates/automate/README.md#local-subtitle-transcription).
+
 ### Video Review
 
 Video Review is powered by [Automate](crates/automate/README.md) on desktop.

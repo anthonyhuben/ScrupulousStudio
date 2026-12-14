@@ -1,8 +1,8 @@
 # Scrupulous-Automate
 
-Automate is the Studio workspace crate for local AI workflows in the desktop app. It powers Video Review and the AI-Assisted Workstation. [Video Review in Studio](../../README.md#video-review)
+Automate is the Studio workspace crate for local AI workflows in the desktop app. It powers Video Review, the AI-Assisted Workstation, and local subtitle transcription. [Video Review in Studio](../../README.md#video-review)
 
-Scrupulous downloads and verifies model files on first use. Drafting runs offline once the files are cached, and video frames stay on the device. Existing Video Review projects and cached models work with the desktop app.
+Quick Query and Video Review verify model files before caching them. Subtitle transcription weights are downloaded only after you choose a model and quantization, then stay on this device for offline use. Writing and video inference run locally, and video frames stay on the device. Existing Video Review projects and cached models work with the desktop app.
 
 ## Quick Query
 
@@ -16,6 +16,14 @@ Disabling the model leaves the downloaded weights available for later use.
 ## AI-Assisted Workstation
 
 With a screenplay open in Writing View or Page View, choose **View > AI-Assisted Workstation**. Click **Local writing model** at the top to collapse or expand the model controls. You can switch between **Compose** and **Chat** with the section collapsed. The AI Workstation uses Scruple v1 JSON Lines for model drafts and screenplay context. Each paragraph is one JSON object after the header. Read the [Scruple format guide](../../docs/scruple.md) and [CLI authoring guide](../../docs/ai-authoring.md#write-or-revise-with-scruple) for the record schema and workflow.
+
+## Local Subtitle Transcription
+
+In **Subtitle Editor**, choose **View > Local Subtitle Transcription** to open the side panel. Add a video or audio file, choose **Parakeet Ultra** or **Cohere Transcribe 2.0**, and download Q4 or Q8 weights when you are ready. Model weights are optional, stored under the Scrupulous application data folder, and can be used without a network connection after download. Cohere offers verbatim and clean transcript styles. Timed results can be added to the open subtitle track.
+
+Media audio is decoded in-process with the bundled Rust audio demuxers and decoders; the transcription path does not call FFmpeg. Video files are read for their audio track. Unsupported container or audio codecs are reported in the panel.
+
+The local inference executable is `transcribe-cli` from [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp), following the inference workflow used by Transliterate. Build it with `scripts/build-transcription-engine.sh` on macOS or Linux, or `scripts/build-transcription-engine.ps1` on Windows. By default these place it at `target/debug/transcribe-cli` (or `transcribe-cli.exe`), next to the debug app. The app also checks `SCRUPULOUS_TRANSCRIPTION_ENGINE`, an adjacent `transcribe-cli`, `Contents/Resources/binaries/transcribe-cli` in a macOS app bundle, and `PATH`. Keep the upstream license and third-party notices beside the executable when packaging it.
 
 Scene drafts, revisions, and chat replies appear as the local model writes. Turn on **Second Pass** to have the model review its first result against the original request and produce a revised version. Use **First Pass** and **Second Pass** on the finished result to compare and use either version. If you cancel while the second pass is running, the workstation keeps the completed first pass.
 
