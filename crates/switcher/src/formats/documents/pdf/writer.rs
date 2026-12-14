@@ -1491,16 +1491,13 @@ fn write_mode(d: &Document, title_only: bool, options: &PdfExportOptions) -> Res
             } else {
                 image.png.clone()
             };
-            let image = Image::from_png(png.into(), true).map_err(Error::Invalid)?;
-            let (iw, ih) = image.size();
-            let scale = (216.0 / iw as f32).min(120.0 / ih as f32);
-            let size = Size::from_wh(iw as f32 * scale, ih as f32 * scale)
+            let raster = Image::from_png(png.into(), true).map_err(Error::Invalid)?;
+            let (iw, ih) = raster.size();
+            let (x, y, width, height) = image.layout((w, h), (iw as f32, ih as f32));
+            let size = Size::from_wh(width, height)
                 .ok_or_else(|| Error::Invalid("Invalid title image size".into()))?;
-            surface.push_transform(&Transform::from_translate(
-                (w - size.width()) * 0.5,
-                h * 0.2 - size.height() * 0.5,
-            ));
-            surface.draw_image(image, size);
+            surface.push_transform(&Transform::from_translate(x, y));
+            surface.draw_image(raster, size);
             surface.pop();
         }
         for field in TitleField::ALL {

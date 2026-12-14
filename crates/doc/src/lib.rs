@@ -32,7 +32,7 @@ pub use story::{
     SceneMapping, SceneProduction, SceneThreeAct, ScheduleEntry, ScriptVersion, StoryEmbryo, Tag,
 };
 pub use templates::DocumentTemplate;
-pub use title::{TitleAlignment, TitleField, TitleFormat, TitleImage};
+pub use title::{TitleAlignment, TitleField, TitleFormat, TitleImage, TitleImageAlignment};
 pub use writer_preferences::{
     AutocorrectReplacement, DefaultSaveFormat, DisplayFontWeights, NovelFont, ProofreadingTimer,
     ScreenplayFont, WriterPreferences,

@@ -85,27 +85,71 @@ impl TitleFormat {
         }
     }
 }
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TitleImageAlignment {
+    Left,
+    #[default]
+    Center,
+    Right,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TitleImage {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub png: Vec<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub svg: Option<String>,
+    pub alignment: TitleImageAlignment,
+    pub scale_percent: u16,
 }
+impl Default for TitleImage {
+    fn default() -> Self {
+        Self {
+            png: Vec::new(),
+            svg: None,
+            alignment: TitleImageAlignment::Center,
+            scale_percent: 100,
+        }
+    }
+}
+
 impl TitleImage {
     const MAX_PNG_BYTES: usize = 1024 * 1024;
     const MAX_SVG_BYTES: usize = 8 * 1024 * 1024;
 
     pub fn from_png(png: Vec<u8>) -> Self {
-        Self { png, svg: None }
+        Self {
+            png,
+            ..Self::default()
+        }
     }
 
     pub fn from_svg(svg: String) -> Self {
         Self {
-            png: Vec::new(),
             svg: Some(svg),
+            ..Self::default()
         }
+    }
+
+    /// Position and size in points, preserving the image's aspect ratio.
+    pub fn layout(&self, paper_size: (f32, f32), image_size: (f32, f32)) -> (f32, f32, f32, f32) {
+        let (paper_width, paper_height) = paper_size;
+        let (image_width, image_height) = image_size;
+        let scale = (216.0 / image_width.max(1.0)).min(120.0 / image_height.max(1.0))
+            * f32::from(self.scale_percent.clamp(25, 200))
+            / 100.0;
+        let width = image_width * scale;
+        let height = image_height * scale;
+        let x = match self.alignment {
+            TitleImageAlignment::Left => 72.0,
+            TitleImageAlignment::Center => (paper_width - width) * 0.5,
+            TitleImageAlignment::Right => paper_width - 72.0 - width,
+        };
+        let y = paper_height * 0.2 - height * 0.5;
+        (x, y, width, height)
     }
 
     pub fn storage_len(&self) -> usize {
@@ -113,6 +157,9 @@ impl TitleImage {
     }
 
     pub(crate) fn valid_header(&self) -> bool {
+        if !(25..=200).contains(&self.scale_percent) {
+            return false;
+        }
         if let Some(svg) = &self.svg {
             if !self.png.is_empty() || svg.len() > Self::MAX_SVG_BYTES || svg.contains('\0') {
                 return false;

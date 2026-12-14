@@ -664,10 +664,10 @@ fn draw_title_page(
             ),
             egui::TextureOptions::LINEAR,
         );
-        let (image_width, image_height) = (rgba.width() as f32, rgba.height() as f32);
-        let scale = (216.0 / image_width).min(120.0 / image_height);
-        let size = egui::vec2(image_width * scale, image_height * scale);
-        let rect = egui::Rect::from_center_size(egui::pos2(width * 0.5, height * 0.2), size);
+        let (x, y, image_width, image_height) =
+            image.layout((width, height), (rgba.width() as f32, rgba.height() as f32));
+        let rect =
+            egui::Rect::from_min_size(egui::pos2(x, y), egui::vec2(image_width, image_height));
         painter.image(
             texture.id(),
             rect,

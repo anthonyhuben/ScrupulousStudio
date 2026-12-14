@@ -5,7 +5,7 @@ use crate::{
     *,
 };
 use egui::{Align, Align2, Pos2, Rect, Sense, Stroke, StrokeKind};
-use scrupulous_studio_doc::{TitleAlignment, TitleField, TitleImage};
+use scrupulous_studio_doc::{TitleAlignment, TitleField, TitleImage, TitleImageAlignment};
 use std::hash::{Hash, Hasher};
 
 fn button(
@@ -137,22 +137,43 @@ impl ScriptApp {
             }
             if label == "Insert Image" {
                 response.context_menu(|ui| {
+                    let mut title = self.session.document.title_page.clone();
+                    let mut changed = false;
+                    if let Some(image) = title.image.as_mut() {
+                        ui.label("Image size");
+                        changed |= ui
+                            .add(egui::Slider::new(&mut image.scale_percent, 25..=200).suffix("%"))
+                            .changed();
+                        ui.label("Position");
+                        ui.horizontal(|ui| {
+                            for (label, alignment) in [
+                                ("Left", TitleImageAlignment::Left),
+                                ("Center", TitleImageAlignment::Center),
+                                ("Right", TitleImageAlignment::Right),
+                            ] {
+                                changed |= ui
+                                    .selectable_value(&mut image.alignment, alignment, label)
+                                    .changed();
+                            }
+                        });
+                        ui.separator();
+                    }
                     if ui
-                        .add_enabled(
-                            self.session.document.title_page.image.is_some(),
-                            egui::Button::new("Remove image"),
-                        )
+                        .add_enabled(title.image.is_some(), egui::Button::new("Remove image"))
                         .clicked()
                     {
-                        let mut title = self.session.document.title_page.clone();
                         title.image = None;
+                        changed = true;
+                        ui.close();
+                    }
+                    if changed {
                         self.command(Command::SetTitle {
                             title,
                             include: true,
                         });
-                        ui.close();
                     }
                 });
+                response.on_hover_text("Insert or edit title image · right-click for options");
             }
         }
         let mut title = self.session.document.title_page.clone();
@@ -343,12 +364,21 @@ impl ScriptApp {
     fn open_peeps_picker_window(&mut self, ctx: &egui::Context) {
         const CARD_WIDTH: f32 = 126.0;
         const CARD_HEIGHT: f32 = 138.0;
+        const WINDOW_CHROME_HEIGHT: f32 = 190.0;
+        let content_rect = ctx.content_rect();
+        let max_window_size = Vec2::new(
+            (content_rect.width() - 24.0).max(1.0),
+            (content_rect.height() - 24.0).max(1.0),
+        );
+        let gallery_max_height = (max_window_size.y - WINDOW_CHROME_HEIGHT).max(1.0);
         let mut open = self.open_peeps_picker;
         let mut insert_index = None;
         egui::Window::new("Open Peeps")
             .open(&mut open)
             .resizable(true)
             .collapsible(false)
+            .max_size(max_window_size)
+            .constrain_to(content_rect)
             .default_width(790.0)
             .default_height(640.0)
             .show(ctx, |ui| {
@@ -383,6 +413,7 @@ impl ScriptApp {
                 let rows = visible.len().div_ceil(columns);
                 egui::ScrollArea::vertical()
                     .id_salt("open-peeps-gallery")
+                    .max_height(gallery_max_height)
                     .auto_shrink([false, false])
                     .show_rows(ui, CARD_HEIGHT, rows, |ui, visible_rows| {
                         for row in visible_rows {
@@ -647,12 +678,15 @@ impl ScriptApp {
                     Stroke::new(1.0, p.line),
                     egui::StrokeKind::Inside,
                 );
-                if let Some((_, texture)) = &self.title_image_cache {
+                if let (Some(image), Some((_, texture))) =
+                    (title.image.as_ref(), &self.title_image_cache)
+                {
                     let image_size = texture.resolution_vec2();
-                    let image_scale = (216.0 / image_size.x).min(120.0 / image_size.y) * scale;
-                    let rect = Rect::from_center_size(
-                        Pos2::new(page_left + w * scale * 0.5, paper.top() + h * scale * 0.2),
-                        image_size * image_scale,
+                    let (x, y, image_width, image_height) =
+                        image.layout((w, h), (image_size.x, image_size.y));
+                    let rect = Rect::from_min_size(
+                        Pos2::new(page_left + x * scale, paper.top() + y * scale),
+                        Vec2::new(image_width * scale, image_height * scale),
                     );
                     ui.painter().image(
                         texture.id(),

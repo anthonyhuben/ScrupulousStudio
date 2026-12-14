@@ -160,13 +160,10 @@ fn render_title_page(document: &Document, fonts: &Fonts, paper: Paper) -> Result
             })?;
             (image.png.as_slice(), "image/png", decoded)
         };
-        let image_width = decoded.width() as f32;
-        let image_height = decoded.height() as f32;
-        let scale = (216.0 / image_width).min(120.0 / image_height);
-        let rendered_width = image_width * scale;
-        let rendered_height = image_height * scale;
-        let x = (width - rendered_width) * 0.5;
-        let y = height * 0.2 - rendered_height * 0.5;
+        let (x, y, rendered_width, rendered_height) = image.layout(
+            (width, height),
+            (decoded.width() as f32, decoded.height() as f32),
+        );
         let data = STANDARD.encode(image_bytes);
         append_fmt(
             &mut svg,

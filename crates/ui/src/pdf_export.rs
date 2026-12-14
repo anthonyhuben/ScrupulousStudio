@@ -1237,21 +1237,16 @@ fn paint_pdf_title_page(
     palette: Palette,
 ) {
     let document = &preview.document;
-    if document.title_page.image.is_some()
+    if let Some(source) = document.title_page.image.as_ref()
         && let Some(texture) = image
     {
         let [image_width, image_height] = texture.resolution();
-        let image_width = image_width as f32;
-        let image_height = image_height as f32;
-        let image_scale = (216.0 / image_width).min(120.0 / image_height);
-        let width = image_width * image_scale;
-        let height = image_height * image_scale;
-        let paper_height = document.paper.size().1;
+        let (x, y, width, height) = source.layout(
+            document.paper.size(),
+            (image_width as f32, image_height as f32),
+        );
         let image_rect = Rect::from_min_size(
-            Pos2::new(
-                rect.left() + (document.paper.size().0 - width) * 0.5 * scale,
-                rect.top() + (paper_height * 0.2 - height * 0.5) * scale,
-            ),
+            Pos2::new(rect.left() + x * scale, rect.top() + y * scale),
             Vec2::new(width * scale, height * scale),
         );
         painter.image(
