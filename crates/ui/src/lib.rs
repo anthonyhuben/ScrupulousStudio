@@ -52,8 +52,8 @@ mod tests;
 mod theme;
 pub use close_dialog::{CloseDialogChoice, CloseDialogState};
 pub use theme::{
-    Appearance, CustomTheme, DocumentTheme, ThemeGroup, ThemeMode, ToolbarIconColor, UiColor,
-    UiColorSource,
+    Appearance, CustomTheme, DocumentTheme, ThemeDetails, ThemeGroup, ThemeMode, ToolbarIconColor,
+    UiColor, UiColorSource,
 };
 mod title_page;
 mod typewriter;
@@ -586,6 +586,7 @@ pub struct ScriptApp {
     pub theme_mode: ThemeMode,
     pub document_theme: DocumentTheme,
     pub custom_theme: CustomTheme,
+    custom_theme_details: ThemeDetails,
     ui_color: UiColor,
     pub toolbar_icon_color: ToolbarIconColor,
     pub themes_open: bool,
@@ -874,6 +875,7 @@ impl ScriptApp {
             theme_mode: ThemeMode::default(),
             document_theme: DocumentTheme::default(),
             custom_theme: CustomTheme::default(),
+            custom_theme_details: ThemeDetails::default(),
             ui_color: UiColor::default(),
             toolbar_icon_color: ToolbarIconColor::default(),
             themes_open: false,
@@ -1814,7 +1816,18 @@ impl ScriptApp {
     }
     pub fn set_document_theme(&mut self, ctx: &egui::Context, document: DocumentTheme) {
         self.document_theme = document;
-        self.set_theme_mode(ctx, self.theme_mode);
+        let mut mode = self.theme_mode;
+        if document.group() == ThemeGroup::Studio {
+            self.ui_color.source = UiColorSource::Page;
+            if !document.matches_appearance(mode) {
+                mode = if mode.has_dark_page() {
+                    ThemeMode::Light
+                } else {
+                    ThemeMode::Dark
+                };
+            }
+        }
+        self.set_theme_mode(ctx, mode);
     }
     /// Edits the custom paper, ink and selection colors and switches to the Custom theme so
     /// the change is visible immediately.
@@ -1829,6 +1842,7 @@ impl ScriptApp {
             document: self.document_theme,
             custom: self.custom_theme,
             ui_color: self.ui_color,
+            custom_details: self.custom_theme_details,
         }
     }
     fn uses_storyboard_appearance(&self) -> bool {
@@ -1842,14 +1856,20 @@ impl ScriptApp {
         }
     }
     fn document_palette(&self) -> theme::Palette {
-        theme::Palette::for_appearance(
-            self.theme_mode,
-            self.effective_document_theme(),
-            &self.custom_theme,
-        )
+        self.theme_palette(self.effective_document_theme())
+    }
+    fn theme_palette(&self, document: DocumentTheme) -> theme::Palette {
+        let mut palette =
+            theme::Palette::for_appearance(self.theme_mode, document, &self.custom_theme);
+        if document == DocumentTheme::Custom {
+            palette.details = self.custom_theme_details;
+            palette.paper_muted = palette.paper_detail(palette.details.muted, palette.paper_muted);
+        }
+        palette
     }
     pub fn set_appearance(&mut self, ctx: &egui::Context, appearance: Appearance) {
         self.custom_theme = appearance.custom;
+        self.custom_theme_details = appearance.custom_details;
         self.document_theme = appearance.document;
         self.ui_color = appearance.ui_color;
         self.set_theme_mode(ctx, appearance.mode);

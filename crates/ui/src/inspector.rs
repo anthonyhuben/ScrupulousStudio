@@ -402,7 +402,7 @@ fn segmented_selector<T: Copy + PartialEq>(
             );
         }
         let text_color = if is_selected {
-            palette.paper
+            palette.on_accent(accent)
         } else if resp.hovered() {
             palette.ink
         } else {
@@ -466,7 +466,7 @@ fn primary_action_button(
             RichText::new(label)
                 .size(11.5)
                 .strong()
-                .color(palette.paper),
+                .color(palette.on_accent(accent)),
         )
         .fill(accent)
         .corner_radius(0),
@@ -745,8 +745,9 @@ impl ScriptApp {
             self.transcription_inspector(ui);
             return;
         }
-        let palette = self.palette();
-        let accent = self.inspector_accent();
+        let palette = self.palette().sidebar();
+        palette.apply_sidebar(ui.visuals_mut());
+        let accent = palette.accent;
         let novel_document =
             mode == InspectorMode::Document && self.session.document.kind.is_novel();
         let academic_document =
@@ -1550,9 +1551,13 @@ impl ScriptApp {
         );
         ui.add_space(6.0);
         let mut synopsis = scene.synopsis.clone();
+        let note_ink = palette.details.notes.map_or(palette.ink, |[r, g, b]| {
+            crate::theme::contrasting_color(Color32::from_rgb(r, g, b), palette.lane, 4.5)
+        });
         let response = ui.add(
             egui::TextEdit::multiline(&mut synopsis)
                 .id(egui::Id::unique(("novel-chapter-note", scene.id)))
+                .text_color(note_ink)
                 .hint_text("What changes in this chapter?")
                 .font(FontId::proportional(12.0))
                 .desired_width(ui.available_width())

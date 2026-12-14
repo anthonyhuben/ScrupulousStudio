@@ -389,7 +389,7 @@ impl ScriptApp {
             .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysVisible)
             .auto_shrink([false, false])
             .show(ui, |ui| {
-                ui.visuals_mut().text_cursor.stroke = Stroke::new(1.5, p.paper_ink);
+                ui.visuals_mut().text_cursor.stroke = Stroke::new(1.5, p.caret_ink());
                 ui.visuals_mut().selection.bg_fill = p.paper_selection();
                 ui.visuals_mut().selection.stroke = Stroke::new(1.0, p.paper_ink);
                 let width = (w * scale).max(ui.available_width());

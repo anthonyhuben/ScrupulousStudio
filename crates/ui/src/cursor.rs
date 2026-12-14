@@ -90,7 +90,7 @@ impl CursorColor {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Ink => "Theme Ink",
+            Self::Ink => "Theme Caret",
             Self::TerminalGreen => "Terminal Green",
             Self::RetroAmber => "Retro Amber",
             Self::ElectricBlue => "Electric Blue",
@@ -297,7 +297,7 @@ fn render_cursor_preview(
     let char_h = galley.size().y;
     let cursor_x = text_origin.x + (cursor_char_index as f32) * char_w;
     let cursor_y = text_origin.y;
-    let cursor_color = settings.color.resolve(palette.paper_ink, dark);
+    let cursor_color = settings.color.resolve(palette.caret_ink(), dark);
 
     if show_cursor {
         draw_cursor_shape(
@@ -426,7 +426,7 @@ impl ScriptApp {
 
         let painter = ui.painter();
         let p = self.palette();
-        let color = self.cursor_settings.color.resolve(p.paper_ink, self.dark);
+        let color = self.cursor_settings.color.resolve(p.caret_ink(), self.dark);
 
         draw_cursor_shape(
             painter,

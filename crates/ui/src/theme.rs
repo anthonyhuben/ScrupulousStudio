@@ -147,6 +147,14 @@ pub enum DocumentTheme {
     Moss,
     Wine,
     Synth,
+    Pressroom,
+    Porcelain,
+    Linden,
+    Saffron,
+    Deepwater,
+    VioletHour,
+    Kiln,
+    Silvergrain,
     Custom,
 }
 
@@ -154,6 +162,7 @@ pub enum DocumentTheme {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ThemeGroup {
     Match,
+    Studio,
     Custom,
     Neutral,
     Warm,
@@ -163,8 +172,9 @@ pub enum ThemeGroup {
 }
 
 impl ThemeGroup {
-    pub const ALL: [ThemeGroup; 7] = [
+    pub const ALL: [ThemeGroup; 8] = [
         ThemeGroup::Match,
+        ThemeGroup::Studio,
         ThemeGroup::Custom,
         ThemeGroup::Neutral,
         ThemeGroup::Warm,
@@ -176,6 +186,7 @@ impl ThemeGroup {
     pub fn label(self) -> &'static str {
         match self {
             ThemeGroup::Match => "Match app",
+            ThemeGroup::Studio => "Studio palettes",
             ThemeGroup::Custom => "Custom",
             ThemeGroup::Neutral => "Neutral",
             ThemeGroup::Warm => "Warm",
@@ -205,6 +216,7 @@ struct ThemeSpec {
     group: ThemeGroup,
     dark_page: bool,
     colors: Option<ThemeColors>,
+    details: ThemeDetails,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -231,13 +243,14 @@ const fn spec(
             canvas,
             selection,
         }),
+        details: ThemeDetails::AUTO,
     }
 }
 
 use DocumentTheme as T;
 use ThemeGroup as G;
 
-const SPEC_COUNT: usize = 43;
+const SPEC_COUNT: usize = 51;
 
 // Light-paper themes work with the Light and Dark with Light Page appearances; dark-paper
 // themes work with the Dark appearance. Every ink/paper and ink/selection pair is checked
@@ -251,6 +264,7 @@ const SPECS: [ThemeSpec; SPEC_COUNT] = [
         group: G::Match,
         dark_page: false,
         colors: None,
+        details: ThemeDetails::AUTO,
     },
     ThemeSpec {
         theme: T::Custom,
@@ -259,7 +273,48 @@ const SPECS: [ThemeSpec; SPEC_COUNT] = [
         group: G::Custom,
         dark_page: false,
         colors: None,
+        details: ThemeDetails::AUTO,
     },
+    studio(T::Pressroom, "Pressroom", "Warm stock with a charcoal sidebar", false,
+        ThemeColors { paper: [250, 244, 234], ink: [42, 38, 48], canvas: [182, 168, 157], selection: [222, 202, 223] },
+        ThemeDetails { chrome: Some([242, 232, 219]), sidebar: Some([48, 46, 60]), sidebar_text: Some([235, 228, 241]),
+            accent: Some([131, 60, 98]), secondary: Some([131, 211, 197]), scene: Some([82, 58, 128]),
+            notes: Some([26, 110, 103]), caret: Some([179, 55, 76]), ..ThemeDetails::AUTO }),
+    studio(T::Porcelain, "Porcelain", "Cool porcelain with cobalt and mulberry", false,
+        ThemeColors { paper: [247, 250, 254], ink: [38, 49, 68], canvas: [187, 205, 225], selection: [197, 221, 248] },
+        ThemeDetails { chrome: Some([230, 238, 249]), sidebar: Some([215, 228, 243]), sidebar_text: Some([40, 57, 80]),
+            accent: Some([35, 84, 161]), secondary: Some([141, 53, 104]), scene: Some([31, 83, 158]),
+            notes: Some([132, 54, 108]), caret: Some([169, 66, 56]), ..ThemeDetails::AUTO }),
+    studio(T::Linden, "Linden", "Pale botanical greens with plum and spruce", false,
+        ThemeColors { paper: [240, 246, 231], ink: [39, 55, 46], canvas: [173, 194, 174], selection: [196, 224, 188] },
+        ThemeDetails { chrome: Some([222, 235, 217]), sidebar: Some([206, 224, 207]), sidebar_text: Some([32, 64, 53]),
+            accent: Some([20, 100, 76]), secondary: Some([106, 47, 93]), scene: Some([26, 93, 70]),
+            notes: Some([121, 55, 87]), caret: Some([35, 113, 85]), ..ThemeDetails::AUTO }),
+    studio(T::Saffron, "Saffron", "Soft ochre paper with brick and ocean blue", false,
+        ThemeColors { paper: [248, 237, 211], ink: [57, 42, 31], canvas: [181, 155, 119], selection: [235, 206, 157] },
+        ThemeDetails { chrome: Some([238, 220, 188]), sidebar: Some([227, 206, 174]), sidebar_text: Some([72, 50, 35]),
+            accent: Some([131, 66, 38]), secondary: Some([36, 76, 111]), scene: Some([33, 76, 116]),
+            notes: Some([124, 59, 46]), caret: Some([155, 63, 44]), ..ThemeDetails::AUTO }),
+    studio(T::Deepwater, "Deepwater", "Blue spruce with sea glass and copper", true,
+        ThemeColors { paper: [24, 56, 67], ink: [214, 239, 236], canvas: [10, 23, 31], selection: [38, 81, 92] },
+        ThemeDetails { chrome: Some([17, 42, 54]), sidebar: Some([13, 34, 43]), sidebar_text: Some([171, 212, 217]),
+            accent: Some([138, 225, 210]), secondary: Some([242, 181, 127]), scene: Some([131, 216, 238]),
+            notes: Some([249, 177, 143]), caret: Some([239, 199, 119]), ..ThemeDetails::AUTO }),
+    studio(T::VioletHour, "Violet Hour", "Blue-black paper with lilac and rose", true,
+        ThemeColors { paper: [41, 35, 64], ink: [235, 228, 248], canvas: [19, 15, 32], selection: [72, 57, 107] },
+        ThemeDetails { chrome: Some([31, 25, 51]), sidebar: Some([25, 20, 42]), sidebar_text: Some([198, 184, 224]),
+            accent: Some([185, 169, 252]), secondary: Some([248, 171, 200]), scene: Some([210, 184, 251]),
+            notes: Some([247, 167, 203]), caret: Some([164, 232, 193]), ..ThemeDetails::AUTO }),
+    studio(T::Kiln, "Kiln", "Smoky clay with apricot and turquoise", true,
+        ThemeColors { paper: [57, 37, 40], ink: [246, 227, 214], canvas: [26, 16, 21], selection: [90, 58, 62] },
+        ThemeDetails { chrome: Some([44, 27, 32]), sidebar: Some([33, 22, 28]), sidebar_text: Some([231, 196, 190]),
+            accent: Some([248, 177, 144]), secondary: Some([145, 223, 203]), scene: Some([251, 188, 157]),
+            notes: Some([154, 221, 210]), caret: Some([250, 201, 127]), ..ThemeDetails::AUTO }),
+    studio(T::Silvergrain, "Silvergrain", "Soft charcoal with brass and ice blue", true,
+        ThemeColors { paper: [42, 45, 50], ink: [229, 231, 223], canvas: [20, 22, 25], selection: [65, 72, 82] },
+        ThemeDetails { chrome: Some([34, 37, 42]), sidebar: Some([27, 30, 35]), sidebar_text: Some([191, 202, 215]),
+            accent: Some([221, 199, 138]), secondary: Some([156, 206, 237]), scene: Some([165, 213, 239]),
+            notes: Some([233, 202, 139]), caret: Some([241, 163, 151]), ..ThemeDetails::AUTO }),
     // Light paper · Neutral
     spec(T::BrightWhite, "Bright White", "Crisp white paper · blue-black ink", G::Neutral, false,
         [255, 255, 255], [23, 36, 52], [213, 223, 232], [202, 226, 250]),
@@ -354,6 +409,25 @@ const SPECS: [ThemeSpec; SPEC_COUNT] = [
         [38, 22, 58], [255, 184, 236], [14, 7, 24], [74, 38, 110]),
 ];
 
+const fn studio(
+    theme: DocumentTheme,
+    label: &'static str,
+    description: &'static str,
+    dark_page: bool,
+    colors: ThemeColors,
+    details: ThemeDetails,
+) -> ThemeSpec {
+    ThemeSpec {
+        theme,
+        label,
+        description,
+        group: G::Studio,
+        dark_page,
+        colors: Some(colors),
+        details,
+    }
+}
+
 impl DocumentTheme {
     pub const ALL: [Self; SPEC_COUNT] = {
         let mut all = [Self::Default; SPEC_COUNT];
@@ -382,6 +456,10 @@ impl DocumentTheme {
 
     pub fn group(self) -> ThemeGroup {
         self.spec().group
+    }
+
+    pub fn details(self) -> ThemeDetails {
+        self.spec().details
     }
 
     pub fn matches_appearance(self, mode: ThemeMode) -> bool {
@@ -550,6 +628,39 @@ impl CustomTheme {
     }
 }
 
+/// Optional colors layered over the paper palette. Missing roles inherit the theme defaults.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ThemeDetails {
+    pub chrome: Option<[u8; 3]>,
+    pub sidebar: Option<[u8; 3]>,
+    pub sidebar_text: Option<[u8; 3]>,
+    pub accent: Option<[u8; 3]>,
+    pub secondary: Option<[u8; 3]>,
+    pub scene: Option<[u8; 3]>,
+    pub notes: Option<[u8; 3]>,
+    pub muted: Option<[u8; 3]>,
+    pub caret: Option<[u8; 3]>,
+}
+
+impl ThemeDetails {
+    const AUTO: Self = Self {
+        chrome: None,
+        sidebar: None,
+        sidebar_text: None,
+        accent: None,
+        secondary: None,
+        scene: None,
+        notes: None,
+        muted: None,
+        caret: None,
+    };
+
+    pub(crate) fn is_automatic(&self) -> bool {
+        *self == Self::AUTO
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Appearance {
@@ -557,6 +668,8 @@ pub struct Appearance {
     pub document: DocumentTheme,
     pub custom: CustomTheme,
     pub ui_color: UiColor,
+    #[serde(skip_serializing_if = "ThemeDetails::is_automatic")]
+    pub custom_details: ThemeDetails,
 }
 
 impl ThemeMode {
@@ -594,6 +707,7 @@ impl ThemeMode {
 #[derive(Clone, Copy)]
 pub(crate) struct Palette {
     pub follows_page: bool,
+    pub details: ThemeDetails,
     pub chrome: Color32,
     pub canvas: Color32,
     pub paper: Color32,
@@ -632,6 +746,7 @@ impl Palette {
             palette.canvas = Color32::from_rgb(r, g, b);
             palette.paper_muted = palette.paper.lerp_to_gamma(palette.paper_ink, 0.65);
             palette.selection = document.selection_color(mode);
+            palette.details = document.details();
         }
         palette
     }
@@ -641,7 +756,7 @@ impl Palette {
             UiColorSource::Default => {}
             UiColorSource::Page => {
                 self.follows_page = true;
-                self.chrome = self.paper;
+                self.chrome = self.details.chrome.map_or(self.paper, rgb);
                 self.ink =
                     contrasting_color(self.paper_ink, self.chrome, CustomTheme::MIN_CONTRAST);
                 self.lane = self.ui_fill(0.08);
@@ -652,8 +767,19 @@ impl Palette {
                     self.ui_fill(0.18),
                     CustomTheme::MIN_CONTRAST,
                 );
-                self.accent = self.ink;
+                self.accent = contrasting_color(
+                    self.details.accent.map_or(self.ink, rgb),
+                    self.ui_fill(0.18),
+                    CustomTheme::MIN_CONTRAST,
+                );
                 self.outline = self.accent;
+                if let Some(muted) = self.details.muted {
+                    self.muted = contrasting_color(
+                        rgb(muted),
+                        self.ui_fill(0.18),
+                        CustomTheme::MIN_CONTRAST,
+                    );
+                }
             }
             UiColorSource::Custom => {
                 let color = rgb(settings.custom);
@@ -665,6 +791,110 @@ impl Palette {
             }
         }
         self
+    }
+
+    pub fn sidebar(mut self) -> Self {
+        if !self.follows_page || self.details.is_automatic() {
+            return self;
+        }
+        self.chrome = self.details.sidebar.map_or(self.lane, rgb);
+        self.ink = contrasting_color(
+            self.details.sidebar_text.map_or(self.ink, rgb),
+            self.chrome,
+            4.5,
+        );
+        self.lane = self.ui_fill(0.08);
+        self.line = self.chrome.lerp_to_gamma(self.ink, 0.24);
+        self.muted = blend_for_contrast(
+            self.details
+                .muted
+                .map_or_else(|| self.chrome.lerp_to_gamma(self.ink, 0.65), rgb),
+            self.ink,
+            self.ui_fill(0.18),
+            4.5,
+        );
+        self.accent = contrasting_color(
+            self.details.secondary.map_or(self.accent, rgb),
+            self.ui_fill(0.18),
+            4.5,
+        );
+        self.outline = self.accent;
+        self
+    }
+
+    pub fn paper_detail(self, color: Option<[u8; 3]>, fallback: Color32) -> Color32 {
+        color.map_or(fallback, |color| {
+            contrasting_color(rgb(color), self.paper, 4.5)
+        })
+    }
+
+    pub fn heading_ink(self) -> Color32 {
+        self.accented_text_ink(self.details.scene)
+    }
+
+    pub fn notes_ink(self) -> Color32 {
+        self.accented_text_ink(self.details.notes)
+    }
+
+    fn accented_text_ink(self, color: Option<[u8; 3]>) -> Color32 {
+        let Some(color) = color else {
+            return self.paper_ink;
+        };
+        let min = CustomTheme::MIN_CONTRAST;
+        let ink = contrasting_color(rgb(color), self.paper, min);
+        if contrast_ratio(ink, self.selection) >= min
+            || contrast_ratio(self.paper_ink, self.selection) < min
+        {
+            return ink;
+        }
+        let adjusted = blend_for_contrast(ink, self.paper_ink, self.selection, min);
+        if contrast_ratio(adjusted, self.paper) >= min {
+            adjusted
+        } else {
+            self.paper_ink
+        }
+    }
+
+    pub fn caret_ink(self) -> Color32 {
+        self.paper_detail(self.details.caret, self.paper_ink)
+    }
+
+    pub fn on_accent(self, accent: Color32) -> Color32 {
+        if self.follows_page {
+            contrasting_color(self.chrome, accent, 4.5)
+        } else {
+            self.paper
+        }
+    }
+
+    pub fn apply_sidebar(self, visuals: &mut egui::Visuals) {
+        if !self.follows_page || self.details.is_automatic() {
+            return;
+        }
+        visuals.dark_mode = self.has_dark_chrome();
+        visuals.panel_fill = self.chrome;
+        visuals.window_fill = self.chrome;
+        visuals.window_stroke.color = self.line;
+        visuals.weak_text_color = Some(self.muted);
+        visuals.hyperlink_color = self.accent;
+        visuals.extreme_bg_color = self.lane;
+        visuals.text_edit_bg_color = Some(self.lane);
+        visuals.faint_bg_color = self.lane;
+        visuals.widgets.noninteractive.fg_stroke.color = self.ink;
+        visuals.widgets.noninteractive.bg_fill = self.lane;
+        visuals.widgets.noninteractive.weak_bg_fill = self.lane;
+        let hover = self.ui_fill(0.14);
+        for (widget, fill) in [
+            (&mut visuals.widgets.inactive, self.lane),
+            (&mut visuals.widgets.hovered, hover),
+            (&mut visuals.widgets.active, hover),
+            (&mut visuals.widgets.open, hover),
+        ] {
+            widget.fg_stroke.color = self.ink;
+            widget.bg_fill = fill;
+            widget.weak_bg_fill = fill;
+        }
+        apply_workspace_accent(visuals, self);
     }
 
     /// Shade a matching UI surface without lowering the ink contrast below the text minimum.
@@ -695,6 +925,7 @@ impl Palette {
         match mode {
             ThemeMode::Light => Self {
                 follows_page: false,
+                details: ThemeDetails::AUTO,
                 chrome: Color32::from_rgb(246, 246, 247),
                 canvas: Color32::from_rgb(238, 238, 241),
                 paper: Color32::WHITE,
@@ -710,6 +941,7 @@ impl Palette {
             },
             ThemeMode::Dark => Self {
                 follows_page: false,
+                details: ThemeDetails::AUTO,
                 chrome: Color32::from_rgb(44, 44, 46),
                 canvas: Color32::from_rgb(28, 28, 30),
                 paper: DARK_PAPER,
@@ -725,6 +957,7 @@ impl Palette {
             },
             ThemeMode::DarkWithLightPage => Self {
                 follows_page: false,
+                details: ThemeDetails::AUTO,
                 chrome: Color32::from_rgb(44, 44, 46),
                 canvas: Color32::from_rgb(28, 28, 30),
                 paper: Color32::WHITE,

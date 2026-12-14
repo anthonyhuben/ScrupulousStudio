@@ -2194,7 +2194,8 @@ impl ScriptApp {
         inspector_resp.on_hover_text("Toggle Inspector Side Panel");
     }
     pub(crate) fn outliner_toolbar(&mut self, ui: &mut egui::Ui) {
-        let palette = self.palette();
+        let palette = self.palette().sidebar();
+        palette.apply_sidebar(ui.visuals_mut());
         let (toolbar, _) =
             ui.allocate_exact_size(Vec2::new(ui.available_width(), 102.0), Sense::hover());
         self.control_rects

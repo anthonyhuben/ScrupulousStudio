@@ -2243,7 +2243,7 @@ fn writer_preferences_window_keeps_navigation_and_actions_visible_when_resized()
         }
     }
 }
-/// Scrolls the open theme picker to a color family, as the "Jump to" chips do.
+/// Opens a color family or the customization pane through the theme navigation.
 fn jump_to_theme_group(app: &mut ScriptApp, ctx: &egui::Context, group: &str, time: f64) {
     tap(app, ctx, &format!("Theme group {group}"), time);
     for step in 1..=4 {
@@ -7135,6 +7135,53 @@ fn page_ui_keeps_ink_readable_on_dark_and_low_contrast_custom_themes() {
 }
 
 #[test]
+fn studio_theme_cards_apply_workspace_colors_and_render_scene_heading_ink() {
+    let ctx = egui::Context::default();
+    ScriptApp::configure_theme(&ctx, ThemeMode::default());
+    let name = "EXT. NORTH PIER - DAWN";
+    let document = scrupulous_studio_doc::Document {
+        paragraphs: vec![scrupulous_studio_doc::Paragraph::new(
+            1,
+            Element::SceneHeading,
+            name,
+        )],
+        include_title_page: false,
+        ..Default::default()
+    };
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    app.view = View::Writing;
+    app.themes_open = true;
+    frame(&mut app, &ctx, vec![], 0.0);
+    let output = typing_frame(&mut app, &ctx, 0.1, vec![]);
+    let sample = scrupulous_studio_engine::sample::document().unwrap();
+    let opening = &sample.paragraphs[1].text;
+    assert!(painted_galley(&output, opening).rows.len() > 1);
+    tap(&mut app, &ctx, "Theme Pressroom", 0.2);
+    assert_eq!(app.document_theme, DocumentTheme::Pressroom);
+    assert_eq!(app.appearance().ui_color.source, UiColorSource::Page);
+    let palette = app.palette();
+    assert_ne!(palette.chrome, palette.paper);
+    assert!(!palette.has_dark_chrome());
+    let sidebar = palette.sidebar();
+    assert!(sidebar.has_dark_chrome());
+    assert_ne!(sidebar.accent, palette.accent);
+    assert_ne!(palette.heading_ink(), palette.paper_ink);
+    assert_ne!(palette.caret_ink(), palette.paper_ink);
+    tap(&mut app, &ctx, "Close Themes", 0.3);
+    app.show_inspector = false;
+    let output = typing_frame(&mut app, &ctx, 0.4, vec![]);
+    assert_eq!(
+        painted_galley(&output, name).job.sections[0].format.color,
+        palette.heading_ink()
+    );
+
+    app.set_document_theme(&ctx, DocumentTheme::Deepwater);
+    assert_eq!(app.theme_mode, ThemeMode::Dark);
+    assert_eq!(ctx.theme(), egui::Theme::Dark);
+    assert!(!app.unsaved());
+}
+
+#[test]
 fn theme_picker_is_available_without_a_document_and_on_the_title_page() {
     let ctx = egui::Context::default();
     ScriptApp::configure_theme(&ctx, ThemeMode::default());
@@ -7345,6 +7392,29 @@ fn document_themes_keep_paper_canvas_and_muted_ink_distinct_and_legible() {
                 contrast(p.paper_selection(), p.paper) >= 1.05,
                 "{name}: selection is visible on paper"
             );
+            if document.group() == ThemeGroup::Studio {
+                let p = p.with_ui_color(UiColor {
+                    source: UiColorSource::Page,
+                    ..Default::default()
+                });
+                for (ink, fill) in [
+                    (p.heading_ink(), p.paper),
+                    (p.heading_ink(), p.paper_selection()),
+                    (p.notes_ink(), p.paper),
+                    (p.notes_ink(), p.paper_selection()),
+                    (p.caret_ink(), p.paper),
+                ] {
+                    assert!(contrast(ink, fill) >= 4.5, "{name}: editor roles");
+                }
+                for layer in [p, p.sidebar()] {
+                    for ink in [layer.ink, layer.muted, layer.accent] {
+                        assert!(
+                            contrast(ink, layer.ui_fill(0.18)) >= 4.5,
+                            "{name}: workspace roles"
+                        );
+                    }
+                }
+            }
         }
     }
 }
@@ -7380,6 +7450,11 @@ fn custom_theme_colors_are_derived_readable_and_persist_in_appearance() {
             source: UiColorSource::Page,
             custom: [19, 145, 207],
         },
+        custom_details: ThemeDetails {
+            accent: Some([56, 185, 193]),
+            caret: Some([224, 145, 101]),
+            ..ThemeDetails::default()
+        },
     };
     let json = serde_json::to_string(&appearance).unwrap();
     assert_eq!(
@@ -7389,6 +7464,7 @@ fn custom_theme_colors_are_derived_readable_and_persist_in_appearance() {
     let old: Appearance = serde_json::from_str(r#"{"mode":"Light","document":"Sepia"}"#).unwrap();
     assert_eq!(old.custom, CustomTheme::default());
     assert_eq!(old.ui_color, UiColor::default());
+    assert_eq!(old.custom_details, ThemeDetails::default());
     let ctx = egui::Context::default();
     let mut app = ScriptApp::new(Session::blank());
     app.set_appearance(&ctx, appearance.clone());
@@ -7449,6 +7525,18 @@ fn custom_theme_editor_applies_live_without_editing_the_script() {
     frame(&mut app, &ctx, vec![], 1.1);
     assert_eq!(app.document_theme, DocumentTheme::Custom);
     assert!(app.control_rects.contains_key("Theme Custom"));
+    tap(&mut app, &ctx, "Custom Scene headings hex", 1.2);
+    let id = ctx.memory(|memory| memory.focused()).unwrap();
+    let mut state = egui::TextEdit::load_state(&ctx, id).unwrap();
+    state
+        .cursor
+        .set_char_range(Some(egui::text::CCursorRange::two(
+            egui::text::CCursor::new(0),
+            egui::text::CCursor::new(7),
+        )));
+    state.store(&ctx, id);
+    frame(&mut app, &ctx, vec![Event::Text("#265788".into())], 1.3);
+    assert_eq!(app.appearance().custom_details.scene, Some([38, 87, 136]));
     assert_eq!(app.session.document, before);
     assert!(!app.unsaved());
 }

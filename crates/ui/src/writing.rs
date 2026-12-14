@@ -448,6 +448,11 @@ impl ScriptApp {
         queued: &mut Option<Command>,
     ) {
         ui.push_id(p.id, |ui| {
+            let foreground = if p.kind == Element::SceneHeading && palette.details.scene.is_some() {
+                palette.heading_ink()
+            } else {
+                foreground
+            };
             let foreground = if self.typewriter_active()
                 && self.typewriter.dim_others
                 && p.id != self.session.selected
@@ -1168,6 +1173,7 @@ impl ScriptApp {
                                 highlight,
                                 is_tag,
                                 is_placeholder,
+                                is_link: link.is_some() && palette.details.notes.is_some(),
                             }
                         };
 
@@ -1224,7 +1230,7 @@ impl ScriptApp {
                                         font_size,
                                         &current_base,
                                         line_height,
-                                        foreground,
+                                        if current_style.is_link { palette.notes_ink() } else { foreground },
                                         scale,
                                         &self.session.document,
                                     );
@@ -3789,6 +3795,7 @@ impl ScriptApp {
 
     pub(crate) fn pages(&mut self, ui: &mut egui::Ui) {
         let page_count = self.session.layout.pages.len();
+        let palette = self.palette();
         let mut paragraph_ends = std::collections::BTreeMap::new();
         let mut source_paragraphs = std::collections::BTreeMap::new();
         if self.show_invisibles {
@@ -3797,6 +3804,8 @@ impl ScriptApp {
                     paragraph_ends.insert(line.paragraph, (page, index));
                 }
             }
+        }
+        if self.show_invisibles || palette.details.scene.is_some() {
             source_paragraphs.extend(
                 self.session
                     .document
@@ -3808,8 +3817,8 @@ impl ScriptApp {
             );
         }
         let (page_width, page_height) = self.session.document.paper.size();
-        let palette = self.palette();
         let foreground = palette.paper_ink;
+        let heading_ink = palette.heading_ink();
         let background = palette.paper;
         ui.painter()
             .rect_filled(ui.available_rect_before_wrap(), 0, palette.canvas);
@@ -3924,6 +3933,18 @@ impl ScriptApp {
                             );
                         }
                         for (line_index, line) in page.lines.iter().enumerate() {
+                            let foreground = if !line.generated
+                                && palette.details.scene.is_some()
+                                && source_paragraphs
+                                    .get(&line.paragraph)
+                                    .is_some_and(|&index| {
+                                        self.session.document.paragraphs[index].kind
+                                            == Element::SceneHeading
+                                    }) {
+                                heading_ink
+                            } else {
+                                foreground
+                            };
                             let pos = r.min + Vec2::new(line.x * scale, line.y * scale);
                             let hit = Rect::from_min_size(
                                 pos,
@@ -5441,6 +5462,7 @@ struct SpanStyle {
     highlight: bool,
     is_tag: bool,
     is_placeholder: bool,
+    is_link: bool,
 }
 
 fn span_format(
