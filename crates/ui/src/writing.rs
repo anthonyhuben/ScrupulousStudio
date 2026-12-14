@@ -5346,6 +5346,18 @@ fn is_known_character_cue(document: &scrupulous_studio_doc::Document, text: &str
 
 pub(crate) fn auto_capitalize_text(input: &str) -> String {
     let mut result = String::with_capacity(input.len());
+    for line in input.split_inclusive('\n') {
+        if line.trim_start().starts_with('/') {
+            result.push_str(line);
+        } else {
+            result.push_str(&auto_capitalize_line(line));
+        }
+    }
+    result
+}
+
+fn auto_capitalize_line(input: &str) -> String {
+    let mut result = String::with_capacity(input.len());
     let chars: Vec<char> = input.chars().collect();
     let mut expect_capital = true;
     let mut i = 0;
