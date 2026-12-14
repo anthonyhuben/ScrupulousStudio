@@ -1272,11 +1272,11 @@ impl ScriptApp {
                                         }
                                     }
                                     if current_style.is_quick_query {
-                                        fmt.color = if ui.visuals().dark_mode {
-                                            Color32::from_rgb(244, 199, 100)
-                                        } else {
-                                            Color32::from_rgb(139, 91, 0)
-                                        };
+                                        fmt.color = crate::theme::contrasting_color(
+                                            Color32::from_rgb(244, 199, 100),
+                                            background,
+                                            crate::theme::CustomTheme::MIN_CONTRAST,
+                                        );
                                     }
                                     if current_selected {
                                         fmt.background = sel_bg;
