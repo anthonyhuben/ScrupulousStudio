@@ -3322,6 +3322,79 @@ fn three_theme_modes_cycle_and_render_all_views() {
 }
 
 #[test]
+fn theme_buttons_switch_from_the_visible_palette_to_default_colors() {
+    for button in ["Theme Toggle", "Dark Mode"] {
+        let ctx = egui::Context::default();
+        let mut app = ScriptApp::new(Session::sample().unwrap());
+        let document = app.session.document.clone();
+        let custom = CustomTheme::from_document(ThemeMode::Dark, DocumentTheme::Deepwater);
+        let custom_details = DocumentTheme::Deepwater.details();
+        let custom_ui_color = [122, 148, 189];
+        for (index, (mode, preset, next, previous_appearance)) in [
+            (
+                ThemeMode::DarkWithLightPage,
+                DocumentTheme::Pressroom,
+                ThemeMode::Dark,
+                egui::Theme::Light,
+            ),
+            (
+                ThemeMode::Light,
+                DocumentTheme::Custom,
+                ThemeMode::Light,
+                egui::Theme::Dark,
+            ),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            app.set_appearance(
+                &ctx,
+                Appearance {
+                    mode,
+                    document: preset,
+                    custom,
+                    custom_details,
+                    ui_color: UiColor {
+                        source: UiColorSource::Page,
+                        custom: custom_ui_color,
+                    },
+                },
+            );
+            let time = index as f64 * 0.3;
+            frame(&mut app, &ctx, vec![], time);
+            assert_eq!(ctx.theme(), previous_appearance);
+            tap(&mut app, &ctx, button, time + 0.1);
+            frame(&mut app, &ctx, vec![], time + 0.2);
+
+            let appearance = app.appearance();
+            assert_eq!(appearance.mode, next, "{button}");
+            assert_eq!(appearance.document, DocumentTheme::Default, "{button}");
+            assert_eq!(
+                appearance.ui_color.source,
+                UiColorSource::Default,
+                "{button}"
+            );
+            assert_eq!(appearance.custom, custom);
+            assert_eq!(appearance.custom_details, custom_details);
+            assert_eq!(appearance.ui_color.custom, custom_ui_color);
+            assert_eq!(
+                ctx.theme(),
+                if next.is_dark() {
+                    egui::Theme::Dark
+                } else {
+                    egui::Theme::Light
+                }
+            );
+            let defaults = theme::Palette::new(next);
+            assert_eq!(app.palette().chrome, defaults.chrome);
+            assert_eq!(app.palette().paper, defaults.paper);
+            assert_eq!(app.session.document, document);
+            assert!(!app.unsaved());
+        }
+    }
+}
+
+#[test]
 fn cursor_stroke_in_dark_mode_with_light_page_uses_dark_paper_ink() {
     let ctx = egui::Context::default();
     ScriptApp::configure_theme(&ctx, ThemeMode::DarkWithLightPage);
@@ -6972,11 +7045,14 @@ fn visual_theme_picker_filters_for_appearance_and_changes_the_page_without_editi
     assert_ne!(app.palette().paper, classic.paper);
     assert_ne!(app.palette().paper_ink, classic.paper_ink);
     assert!(!app.control_rects.contains_key("Theme Terminal"));
+    tap(&mut app, &ctx, "UI color Page theme", 0.45);
     tap(&mut app, &ctx, "Appearance Dark", 0.5);
     frame(&mut app, &ctx, vec![], 0.6);
     assert!(!app.control_rects.contains_key("Theme Ivory"));
     assert!(app.control_rects.contains_key("Theme Terminal"));
     assert_eq!(app.document_theme, DocumentTheme::Default);
+    assert_eq!(app.appearance().ui_color.source, UiColorSource::Default);
+    assert_eq!(ctx.theme(), egui::Theme::Dark);
     assert!(app.palette().has_dark_paper());
     jump_to_theme_group(&mut app, &ctx, "Nature", 0.65);
     tap(&mut app, &ctx, "Theme Terminal", 0.7);
@@ -6994,7 +7070,7 @@ fn visual_theme_picker_filters_for_appearance_and_changes_the_page_without_editi
     frame(&mut app, &ctx, vec![], 1.2);
     tap(&mut app, &ctx, "Appearance Dark with Light Page", 1.3);
     frame(&mut app, &ctx, vec![], 1.4);
-    assert_eq!(app.document_theme, DocumentTheme::Ivory);
+    assert_eq!(app.document_theme, DocumentTheme::Default);
     assert!(!app.palette().has_dark_paper());
     assert!(app.dark && ctx.theme() == egui::Theme::Dark);
     assert_eq!(
@@ -7523,7 +7599,8 @@ fn custom_theme_editor_applies_live_without_editing_the_script() {
     // Custom stays available when the appearance changes.
     tap(&mut app, &ctx, "Appearance Dark", 1.0);
     frame(&mut app, &ctx, vec![], 1.1);
-    assert_eq!(app.document_theme, DocumentTheme::Custom);
+    assert_eq!(app.document_theme, DocumentTheme::Default);
+    assert_eq!(app.custom_theme, CustomTheme::default());
     assert!(app.control_rects.contains_key("Theme Custom"));
     tap(&mut app, &ctx, "Custom Scene headings hex", 1.2);
     let id = ctx.memory(|memory| memory.focused()).unwrap();
@@ -7536,6 +7613,7 @@ fn custom_theme_editor_applies_live_without_editing_the_script() {
         )));
     state.store(&ctx, id);
     frame(&mut app, &ctx, vec![Event::Text("#265788".into())], 1.3);
+    assert_eq!(app.document_theme, DocumentTheme::Custom);
     assert_eq!(app.appearance().custom_details.scene, Some([38, 87, 136]));
     assert_eq!(app.session.document, before);
     assert!(!app.unsaved());
@@ -12410,6 +12488,10 @@ fn storyboard_status_icon_cycles_basic_appearance_without_overwriting_writing_pr
         Appearance {
             mode: ThemeMode::Light,
             document: DocumentTheme::Ivory,
+            ui_color: UiColor {
+                source: UiColorSource::Page,
+                ..UiColor::default()
+            },
             ..Appearance::default()
         },
     );
@@ -12432,8 +12514,11 @@ fn storyboard_status_icon_cycles_basic_appearance_without_overwriting_writing_pr
         tap(&mut app, &ctx, "Dark Mode", time);
         frame(&mut app, &ctx, vec![], time + 0.02);
         assert_eq!(app.theme_mode, mode);
-        assert_eq!(app.palette().paper, theme::Palette::new(mode).paper);
+        let defaults = theme::Palette::new(mode);
+        assert_eq!(app.palette().paper, defaults.paper);
+        assert_eq!(app.palette().chrome, defaults.chrome);
         assert_eq!(app.document_theme, DocumentTheme::Ivory);
+        assert_eq!(app.appearance().ui_color.source, UiColorSource::Page);
     }
     assert!(app.adopt_session(Session::blank()));
     frame(&mut app, &ctx, vec![], 1.0);
@@ -12445,6 +12530,15 @@ fn storyboard_status_icon_cycles_basic_appearance_without_overwriting_writing_pr
         app.palette().paper,
         theme::Palette::new(ThemeMode::Light).paper
     );
+    assert_eq!(app.palette().chrome, app.palette().paper);
+
+    // The widget style follows the active workspace even when both use default paper.
+    app.set_document_theme(&ctx, DocumentTheme::Default);
+    app.set_theme_mode(&ctx, ThemeMode::DarkWithLightPage);
+    assert_eq!(ctx.theme(), egui::Theme::Light);
+    assert!(app.adopt_session(Session::blank_storyboard()));
+    frame(&mut app, &ctx, vec![], 1.1);
+    assert_eq!(ctx.theme(), egui::Theme::Dark);
 }
 
 fn animated_storyboard_toolbar() -> (ScriptApp, egui::Context) {

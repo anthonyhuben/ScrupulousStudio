@@ -669,7 +669,7 @@ impl ScriptApp {
                 self.split_view = split;
                 self.show_script_view();
             }
-            MenuAction::Appearance(mode) => self.set_theme_mode(ctx, mode),
+            MenuAction::Appearance(mode) => self.switch_to_default_theme(ctx, mode),
             MenuAction::Themes => {
                 self.themes_open = true;
             }

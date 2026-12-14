@@ -274,7 +274,7 @@ impl ScriptApp {
                 self.control_rects
                     .insert(format!("Appearance {}", mode.label()), r.rect);
                 if r.clicked() {
-                    self.set_theme_mode(ctx, mode);
+                    self.switch_to_default_theme(ctx, mode);
                 }
             }
         });

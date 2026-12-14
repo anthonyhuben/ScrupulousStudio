@@ -649,6 +649,7 @@ pub struct ScriptApp {
     applied_dark: Option<bool>,
     applied_theme: Option<ThemeMode>,
     applied_document_theme: Option<DocumentTheme>,
+    applied_ui_color: Option<UiColor>,
     pub(crate) control_rects: ControlRects,
     pub show_inspector: bool,
     pub inspector_tab: usize,
@@ -934,6 +935,7 @@ impl ScriptApp {
             applied_dark: None,
             applied_theme: None,
             applied_document_theme: None,
+            applied_ui_color: None,
             control_rects: Default::default(),
             show_inspector: true,
             inspector_tab: 0,
@@ -1814,6 +1816,13 @@ impl ScriptApp {
         self.apply_current_appearance(ctx);
         ctx.request_repaint();
     }
+    fn switch_to_default_theme(&mut self, ctx: &egui::Context, mode: ThemeMode) {
+        if !self.uses_storyboard_appearance() {
+            self.document_theme = DocumentTheme::Default;
+            self.ui_color.source = UiColorSource::Default;
+        }
+        self.set_theme_mode(ctx, mode);
+    }
     pub fn set_document_theme(&mut self, ctx: &egui::Context, document: DocumentTheme) {
         self.document_theme = document;
         let mut mode = self.theme_mode;
@@ -1855,6 +1864,13 @@ impl ScriptApp {
             self.document_theme
         }
     }
+    fn effective_ui_color(&self) -> UiColor {
+        if self.uses_storyboard_appearance() {
+            UiColor::default()
+        } else {
+            self.ui_color
+        }
+    }
     fn document_palette(&self) -> theme::Palette {
         self.theme_palette(self.effective_document_theme())
     }
@@ -1878,18 +1894,16 @@ impl ScriptApp {
         Self::apply_appearance(ctx, mode, theme::Palette::new(mode));
     }
     fn apply_current_appearance(&mut self, ctx: &egui::Context) {
-        let palette = self.document_palette().with_ui_color(self.ui_color);
+        let ui_color = self.effective_ui_color();
+        let palette = self.document_palette().with_ui_color(ui_color);
         Self::apply_appearance(ctx, self.theme_mode, palette);
         self.applied_theme = Some(self.theme_mode);
         self.applied_dark = Some(self.dark);
         self.applied_document_theme = Some(self.effective_document_theme());
+        self.applied_ui_color = Some(ui_color);
     }
     fn apply_appearance(ctx: &egui::Context, mode: ThemeMode, p: theme::Palette) {
-        let dark = if p.follows_page {
-            p.has_dark_chrome()
-        } else {
-            mode.is_dark()
-        };
+        let dark = p.chrome_mode(mode).is_dark();
         let theme = if dark {
             egui::Theme::Dark
         } else {
@@ -2017,6 +2031,7 @@ impl ScriptApp {
         if self.applied_theme != Some(self.theme_mode)
             || self.applied_dark != Some(self.dark)
             || self.applied_document_theme != Some(self.effective_document_theme())
+            || self.applied_ui_color != Some(self.effective_ui_color())
         {
             if self.applied_dark != Some(self.dark) && self.applied_theme == Some(self.theme_mode) {
                 self.theme_mode = if self.dark {

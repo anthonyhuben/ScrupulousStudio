@@ -911,6 +911,18 @@ impl Palette {
         contrast_ratio(Color32::WHITE, self.chrome) > contrast_ratio(Color32::BLACK, self.chrome)
     }
 
+    pub fn chrome_mode(self, mode: ThemeMode) -> ThemeMode {
+        if self.follows_page {
+            match (self.has_dark_chrome(), mode.is_dark()) {
+                (true, false) => ThemeMode::Dark,
+                (false, true) => ThemeMode::Light,
+                _ => mode,
+            }
+        } else {
+            mode
+        }
+    }
+
     pub fn has_dark_paper(self) -> bool {
         self.paper.intensity() < 0.5
     }

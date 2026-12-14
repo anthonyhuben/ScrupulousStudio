@@ -751,21 +751,21 @@ pub(crate) fn native_slider(
 }
 impl ScriptApp {
     pub(crate) fn palette(&self) -> theme::Palette {
+        let ui_color = self.effective_ui_color();
         let shows_document_paper = matches!(
             self.view,
             View::Writing | View::Pages | View::TitlePage | View::SubtitleEditor
         );
-        let mut palette =
-            if shows_document_paper || self.ui_color.source == crate::UiColorSource::Page {
-                self.document_palette()
-            } else {
-                theme::Palette::new(self.theme_mode)
-            };
+        let mut palette = if shows_document_paper || ui_color.source == crate::UiColorSource::Page {
+            self.document_palette()
+        } else {
+            theme::Palette::new(self.theme_mode)
+        };
 
         if self.view == View::TitlePage && !self.theme_mode.is_dark() {
             palette.chrome = Color32::from_rgb(250, 251, 252);
         }
-        palette = palette.with_ui_color(self.ui_color);
+        palette = palette.with_ui_color(ui_color);
         if palette.follows_page && !shows_document_paper {
             palette.canvas = palette.lane;
         }
@@ -2165,7 +2165,7 @@ impl ScriptApp {
                     ui.radio(selected, mode.label())
                 });
                 if response.clicked() {
-                    self.set_theme_mode(ui.ctx(), mode);
+                    self.switch_to_default_theme(ui.ctx(), mode);
                     ui.close();
                 }
             }
@@ -2798,8 +2798,8 @@ impl ScriptApp {
     pub(crate) fn document_tabs(&mut self, ui: &mut egui::Ui) {
         const HEIGHT: f32 = 40.0;
 
-        let dark = self.theme_mode.is_dark();
         let palette = self.palette();
+        let dark = palette.chrome_mode(self.theme_mode).is_dark();
         let tab_color = |page_color, dark_gray, light_gray| {
             if palette.follows_page {
                 page_color
@@ -2852,7 +2852,11 @@ impl ScriptApp {
                 egui::Id::unique("theme-toggle-tab"),
                 Sense::click(),
             )
-            .on_hover_text("Toggle light/dark theme");
+            .on_hover_text(if dark {
+                "Switch to default Light"
+            } else {
+                "Switch to default Dark"
+            });
         if theme_resp.hovered() {
             ui.painter()
                 .rect_filled(theme_rect, CornerRadius::ZERO, hover);
@@ -2870,7 +2874,7 @@ impl ScriptApp {
             } else {
                 ThemeMode::Dark
             };
-            self.set_theme_mode(ui.ctx(), next);
+            self.switch_to_default_theme(ui.ctx(), next);
         }
         self.control_rects.insert("Theme Toggle".into(), theme_rect);
 
@@ -4022,7 +4026,7 @@ impl ScriptApp {
                     .selectable_label(self.theme_mode == mode, mode.label())
                     .clicked()
                 {
-                    self.set_theme_mode(ui.ctx(), mode);
+                    self.switch_to_default_theme(ui.ctx(), mode);
                     ui.close();
                 }
             }
@@ -4056,7 +4060,7 @@ impl ScriptApp {
                     .selectable_label(self.theme_mode == mode, mode.label())
                     .clicked()
                 {
-                    self.set_theme_mode(ui.ctx(), mode);
+                    self.switch_to_default_theme(ui.ctx(), mode);
                     ui.close();
                 }
             }
@@ -4318,16 +4322,14 @@ impl ScriptApp {
                 .selectable_label(self.theme_mode == ThemeMode::Light, "Light Mode")
                 .clicked()
             {
-                self.theme_mode = ThemeMode::Light;
-                self.dark = false;
+                self.switch_to_default_theme(ui.ctx(), ThemeMode::Light);
                 ui.close();
             }
             if ui
                 .selectable_label(self.theme_mode == ThemeMode::Dark, "Dark Mode")
                 .clicked()
             {
-                self.theme_mode = ThemeMode::Dark;
-                self.dark = true;
+                self.switch_to_default_theme(ui.ctx(), ThemeMode::Dark);
                 ui.close();
             }
             if ui
@@ -4337,8 +4339,7 @@ impl ScriptApp {
                 )
                 .clicked()
             {
-                self.theme_mode = ThemeMode::DarkWithLightPage;
-                self.dark = true;
+                self.switch_to_default_theme(ui.ctx(), ThemeMode::DarkWithLightPage);
                 ui.close();
             }
         });
@@ -4852,9 +4853,19 @@ impl ScriptApp {
     }
     pub(crate) fn appearance_status_button(&mut self, ui: &mut egui::Ui, rect: Rect) {
         let palette = self.palette();
-        let mode = self.theme_mode;
-        let next = mode.next();
-        let label = format!("Appearance: {}\nSwitch to {}", mode.label(), next.label());
+        let mode = palette.chrome_mode(self.theme_mode);
+        let next = if mode == self.theme_mode {
+            mode.next()
+        } else if mode.is_dark() {
+            ThemeMode::Light
+        } else {
+            ThemeMode::Dark
+        };
+        let label = format!(
+            "Appearance: {}\nSwitch to default {}",
+            mode.label(),
+            next.label()
+        );
         let response = ui
             .interact(
                 rect,
@@ -4895,7 +4906,7 @@ impl ScriptApp {
         );
         self.control_rects.insert("Dark Mode".into(), rect);
         if response.clicked() {
-            self.set_theme_mode(ui.ctx(), next);
+            self.switch_to_default_theme(ui.ctx(), next);
         }
         response.on_hover_text(label);
     }
