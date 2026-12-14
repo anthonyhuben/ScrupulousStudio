@@ -1,5 +1,5 @@
 use scrupulous_automate::{
-    AiWorkstation, VideoReview, run_scene_writing_worker, run_video_action_worker,
+    AiWorkstation, QuickQueryModel, VideoReview, run_scene_writing_worker, run_video_action_worker,
 };
 use scrupulous_soundscapes::{Audio, TypewriterAudioSettings};
 use scrupulous_studio_engine::{
@@ -251,6 +251,7 @@ impl Desktop {
         app.set_window_minimize_handler(minimize_macos_window);
         app.mp4_export_available = true;
         app.ai_workstation_available = true;
+        app.set_quick_query_provider(QuickQueryModel::new(app_data_dir()));
         app.set_backup_vault_root(backup_vault_dir.clone());
         app.writer_preferences = saved_writer_preferences.clone();
         app.check_spelling = saved_writer_preferences.spell_checking;

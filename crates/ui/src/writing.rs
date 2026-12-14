@@ -663,6 +663,14 @@ impl ScriptApp {
                         self.completion_scroll_target = None;
                         self.completion_dismissed = false;
                     }
+                    if focused
+                        && self.quick_query_facts.waiting(self.active_document, p.id)
+                        && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape))
+                    {
+                        self.quick_query_facts.cancel_answer();
+                        self.status = "Quick Query cancelled".into();
+                        ui.ctx().request_repaint();
+                    }
                     let completion_count = if focused
                         && !(quick_query_enabled && quick_query::editing_request(&text, cursor))
                         && !picker_open
@@ -1685,6 +1693,13 @@ impl ScriptApp {
                             Stroke::new(2.0, theme::accent_color(ui.visuals().dark_mode)),
                         );
                     }
+                    if self.quick_query_facts.waiting(self.active_document, p.id) {
+                        let rect = egui::Rect::from_center_size(
+                            output.response.rect.right_top() + egui::vec2(-8.0, 8.0),
+                            egui::Vec2::splat(12.0),
+                        );
+                        egui::Spinner::new().size(12.0).paint_at(ui, rect);
+                    }
                     let edit_range = output.cursor_range.or(range);
                     let edit_cursor = edit_range
                         .map_or_else(|| text.chars().count(), |range| range.primary.index.0);
@@ -2035,30 +2050,22 @@ impl ScriptApp {
                         && quick_query_enabled
                         && edit_range
                             .is_none_or(|range| range.primary.index == range.secondary.index)
-                        && let Some(mutation) =
-                            quick_query::QuickQueryMutation::prepare(&text, edit_cursor)
+                        && let Some(mutation) = quick_query::QuickQueryMutation::prepare(
+                            &text,
+                            edit_cursor,
+                            self.quick_query_facts.available(),
+                            self.quick_query_facts.ready(),
+                        )
                         && let Some(paragraph) = self.session.document.paragraph(p.id).cloned()
                     {
-                        if let Some((target, offset)) =
-                            self.apply_quick_query_mutation(&paragraph, mutation)
-                        {
-                            self.active_selection = None;
-                            self.completion_active = None;
-                            self.completion_rect = None;
-                            self.completion_source_rect = None;
-                            self.last_space_press = None;
-                            if target != p.id {
-                                self.select(target);
-                            } else {
-                                self.session.select(target);
+                        let focus = match mutation {
+                            quick_query::QuickQueryMutation::Fact { line, question } => {
+                                self.start_quick_query_fact(&paragraph, line, question, ui.ctx())
                             }
-                            self.pending_cursor = Some((target, offset));
-                            let editor_id = egui::Id::unique(("paragraph", target));
-                            ui.ctx().memory_mut(|memory| {
-                                memory.request_focus(editor_id);
-                                memory.move_focus(egui::FocusDirection::None);
-                            });
-                            ui.ctx().request_repaint();
+                            mutation => self.apply_quick_query_mutation(&paragraph, mutation),
+                        };
+                        if let Some((target, offset)) = focus {
+                            self.finish_quick_query_focus(ui.ctx(), p.id, target, offset);
                         }
                         return;
                     }

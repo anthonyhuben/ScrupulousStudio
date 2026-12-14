@@ -4,6 +4,15 @@ Automate is the Studio workspace crate for local AI workflows in the desktop app
 
 Scrupulous downloads and verifies model files on first use. Drafting runs offline once the files are cached, and video frames stay on the device. Existing Video Review projects and cached models work with the desktop app.
 
+## Quick Query
+
+The desktop editor can optionally answer short factual questions with
+[Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)
+(Q4_K_M, 491 MB, Apache-2.0). Enter `/fact settings` to enable the model and
+choose **Download model**. Scrupulous verifies the download before caching it.
+Each answer runs offline and uses only the question on the slash line.
+Disabling the model leaves the downloaded weights available for later use.
+
 ## AI-Assisted Workstation
 
 With a screenplay open in Writing View or Page View, choose **View > AI-Assisted Workstation**. Click **Local writing model** at the top to collapse or expand the model controls. You can switch between **Compose** and **Chat** with the section collapsed. The AI Workstation uses Scruple v1 JSON Lines for model drafts and screenplay context. Each paragraph is one JSON object after the header. Read the [Scruple format guide](../../docs/scruple.md) and [CLI authoring guide](../../docs/ai-authoring.md#write-or-revise-with-scruple) for the record schema and workflow.

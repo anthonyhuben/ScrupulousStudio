@@ -40,6 +40,7 @@ mod production;
 mod proof_cache;
 mod proofreading;
 mod quick_query;
+pub use quick_query::QuickQueryProvider;
 mod rename;
 mod revisions;
 mod scene_mapping;
@@ -621,6 +622,7 @@ pub struct ScriptApp {
     pub cursor_settings_open: bool,
     pub writer_preferences: scrupulous_studio_doc::WriterPreferences,
     pub(crate) writer_preferences_open: bool,
+    quick_query_facts: quick_query::QuickQueryFacts,
     pub(crate) uncensored_confirmation_open: bool,
     pub(crate) wiktionary_confirmation_open: bool,
     pub(crate) adaptive_import_confirmation_open: bool,
@@ -916,6 +918,7 @@ impl ScriptApp {
             cursor_settings_open: false,
             writer_preferences,
             writer_preferences_open: false,
+            quick_query_facts: Default::default(),
             uncensored_confirmation_open: false,
             wiktionary_confirmation_open: false,
             adaptive_import_confirmation_open: false,
@@ -2319,6 +2322,8 @@ impl ScriptApp {
         self.cursor_window(&ctx);
         self.more_continues_window(&ctx);
         self.writer_preferences_window(&ctx);
+        self.poll_quick_query_facts(&ctx);
+        self.quick_query_settings(&ctx);
         self.pdf_export_window(&ctx);
         self.export_options_window(&ctx);
         self.proofreading_window(&ctx);

@@ -337,6 +337,16 @@ impl ScriptApp {
                                         palette,
                                         accent,
                                     );
+                                    if *section == PreferencesSection::Workspace
+                                        && self.quick_query_facts.available()
+                                    {
+                                        let button = ui.button("Quick Query…");
+                                        controls.insert("Preferences Quick Query".into(), button.rect);
+                                        if button.clicked() {
+                                            self.quick_query_facts.settings_open = true;
+                                            close = true;
+                                        }
+                                    }
                                 });
                         });
                 });

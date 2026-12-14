@@ -28,6 +28,7 @@ pub(super) enum Request {
         format: SceneDraftFormat,
     },
     Chat(ChatRequest),
+    Fact(String),
 }
 
 #[derive(serde::Deserialize, serde::Serialize)]
@@ -55,6 +56,7 @@ pub fn run_if_requested() -> bool {
             .and_then(|key| {
                 WritingModel::ALL
                     .into_iter()
+                    .chain([WritingModel::QuickQuery])
                     .find(|model| key == model.key())
             })
             .ok_or("Choose a supported writing model.")?;
@@ -63,19 +65,26 @@ pub fn run_if_requested() -> bool {
             .ok_or("The model cache directory is required.")?;
         let mode = args.next();
         let mode = mode.as_deref().and_then(std::ffi::OsStr::to_str);
+        let fact = model == WritingModel::QuickQuery;
+        if fact != (mode == Some("--fact")) {
+            return Err("The selected model does not support this request.".into());
+        }
         let worker_args: Vec<_> = args.collect();
         if worker_args.iter().any(|arg| arg == "--fountain") {
             return Err("AI Workstation only supports Scruple.".into());
         }
         let format = SceneDraftFormat::Scruple;
-        let second_pass =
-            worker_args.iter().any(|arg| arg == "--second-pass") && mode != Some("--ideas");
+        let second_pass = !fact
+            && worker_args.iter().any(|arg| arg == "--second-pass")
+            && mode != Some("--ideas");
         let file = model.file();
         if !file.is_cached(Path::new(&dir)) {
             return Err("Download the selected writing model in the workstation first.".into());
         }
         let mut prompt = String::new();
-        let limit = if mode == Some("--chat") {
+        let limit = if fact {
+            1024
+        } else if mode == Some("--chat") {
             MAX_CHAT_BYTES
         } else {
             MAX_PROMPT_BYTES
@@ -87,7 +96,9 @@ pub fn run_if_requested() -> bool {
         if prompt.len() > limit {
             return Err("The writing prompt is too large.".into());
         }
-        let request = if mode == Some("--chat") {
+        let request = if fact {
+            Request::Fact(prompt)
+        } else if mode == Some("--chat") {
             let mut request: ChatRequest = serde_json::from_str(&prompt)
                 .map_err(|_| "Could not read the local chat request.")?;
             request.format = SceneDraftFormat::Scruple;
@@ -148,6 +159,7 @@ pub(super) fn generate(
         .arg(cache_dir)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped());
+    let fact = matches!(request, Request::Fact(_));
     let prompt = match request {
         Request::Compose { prompt, task, .. } => {
             match task {
@@ -163,6 +175,10 @@ pub(super) fn generate(
             }
             command.arg("--scruple");
             prompt
+        }
+        Request::Fact(question) => {
+            command.arg("--fact");
+            question
         }
         Request::Chat(request) => {
             command.arg("--chat");
@@ -220,7 +236,8 @@ pub(super) fn generate(
         })
         .map_err(|error| format!("Could not connect to the local writing worker. {error}"))?;
 
-    collect_passes(&result, cancelled, Duration::from_secs(600), publish)
+    let timeout = Duration::from_secs(if fact { 60 } else { 600 });
+    collect_passes(&result, cancelled, timeout, publish)
 }
 
 fn collect_passes(

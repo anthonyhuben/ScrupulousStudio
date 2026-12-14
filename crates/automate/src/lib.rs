@@ -8,6 +8,6 @@ mod video_action;
 mod video_progress;
 mod video_review;
 
-pub use ai_workstation::{AiWorkstation, run_if_requested as run_scene_writing_worker};
+pub use ai_workstation::{AiWorkstation, QuickQueryModel, run_if_requested as run_scene_writing_worker};
 pub use video_action::run_if_requested as run_video_action_worker;
 pub use video_review::VideoReview;

@@ -1,9 +1,11 @@
 //! A local screenplay drafting and chat panel for Scrupulous Studio desktop.
 mod chat;
 mod context;
+mod facts;
 mod model;
 mod worker;
 
+pub use facts::QuickQueryModel;
 pub use worker::run_if_requested;
 
 use crate::model_download;

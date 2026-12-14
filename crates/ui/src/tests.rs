@@ -13852,7 +13852,7 @@ fn quick_query_preserves_other_lines_and_routes_to_bundled_sources() {
         let text = format!("Café.\n{request}\nContinue.");
         let cursor = "Café.\n".chars().count() + request.chars().count();
         let Some(QuickQueryMutation::Answer { line, answer }) =
-            QuickQueryMutation::prepare(&text, cursor)
+            QuickQueryMutation::prepare(&text, cursor, false, false)
         else {
             panic!("request was not answered: {request}");
         };
@@ -13860,8 +13860,118 @@ fn quick_query_preserves_other_lines_and_routes_to_bundled_sources() {
         assert!(answer.ends_with(&format!(" — {source}%%")), "{answer}");
     }
     for text in ["/usr/bin", "// comment", "Literal /name Akala"] {
-        assert!(QuickQueryMutation::prepare(text, text.chars().count()).is_none());
+        assert!(QuickQueryMutation::prepare(text, text.chars().count(), false, false).is_none());
     }
-    assert!(QuickQueryMutation::prepare("/define serendipity", 4).is_none());
-    assert!(QuickQueryMutation::prepare("/what does mean", 15).is_some());
+    assert!(QuickQueryMutation::prepare("/define serendipity", 4, false, false).is_none());
+    assert!(QuickQueryMutation::prepare("/what does mean", 15, false, false).is_some());
+}
+
+#[test]
+fn quick_query_fact_routing_preserves_dictionary_answers_and_requires_opt_in() {
+    use crate::quick_query::QuickQueryMutation::{self, Answer, Fact, Settings};
+
+    let prepare = |text: &str, ready| {
+        QuickQueryMutation::prepare(text, text.chars().count(), true, ready)
+    };
+    let request = "/Who invented the telephone?";
+    assert!(matches!(prepare(request, false), Some(Answer { .. })));
+    assert!(matches!(prepare(request, true), Some(Fact { question, .. })
+        if question == "Who invented the telephone?"));
+    assert!(matches!(
+        prepare("/what is serendipity?", true),
+        Some(Answer { answer, .. }) if answer.ends_with("WordNet%%")
+    ));
+    assert!(matches!(
+        prepare("/rhyme qzxq", true),
+        Some(Answer { .. })
+    ));
+    assert!(matches!(
+        prepare("/what does qzxq mean?", true),
+        Some(Answer { .. })
+    ));
+    assert!(matches!(prepare("/fact settings", false), Some(Settings(_))));
+}
+
+#[test]
+fn quick_query_settings_download_is_explicit_and_fact_answers_stay_inline() {
+    use scrupulous_studio_doc::Paragraph;
+    use std::sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed},
+    };
+
+    #[derive(Default)]
+    struct Model {
+        enabled: AtomicBool,
+        installed: AtomicBool,
+        downloads: AtomicUsize,
+        questions: Mutex<Vec<String>>,
+    }
+
+    impl QuickQueryProvider for Arc<Model> {
+        fn enabled(&self) -> bool { self.enabled.load(Relaxed) }
+        fn set_enabled(&self, enabled: bool) -> Result<(), String> {
+            self.enabled.store(enabled, Relaxed);
+            Ok(())
+        }
+        fn installed(&self) -> bool { self.installed.load(Relaxed) }
+        fn download_size(&self) -> u64 { 10 }
+        fn download(&self, _: &AtomicBool, progress: &(dyn Fn(u64) + Sync)) -> Result<(), String> {
+            self.downloads.fetch_add(1, Relaxed);
+            progress(10);
+            self.installed.store(true, Relaxed);
+            Ok(())
+        }
+        fn answer(&self, question: String, _: &AtomicBool) -> Result<Option<String>, String> {
+            self.questions.lock().unwrap().push(question);
+            Ok(Some("Alexander Graham Bell.".into()))
+        }
+    }
+
+    let input = "Unrelated prose.\n/Who invented the telephone?";
+    let mut document = Document::default();
+    document.include_title_page = false;
+    document.paragraphs = vec![Paragraph::new(1, Element::Action, input)];
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    app.view = View::Writing;
+    let model = Arc::new(Model::default());
+    app.set_quick_query_provider(Arc::clone(&model));
+    let ctx = egui::Context::default();
+    ScriptApp::configure(&ctx, false);
+
+    app.quick_query_facts.settings_open = true;
+    frame(&mut app, &ctx, vec![], 0.0);
+    frame(&mut app, &ctx, vec![], 0.05);
+    assert_eq!(model.downloads.load(Relaxed), 0);
+    tap(&mut app, &ctx, "Quick Query Enable Model", 0.1);
+    assert!(model.enabled());
+    assert_eq!(model.downloads.load(Relaxed), 0);
+    tap(&mut app, &ctx, "Quick Query Download Model", 0.2);
+    let wait = |app: &mut ScriptApp, time: f64, done: &dyn Fn(&ScriptApp) -> bool| {
+        for index in 0..100 {
+            if done(app) {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(2));
+            frame(app, &ctx, vec![], time + f64::from(index) / 1000.0);
+        }
+        panic!("Quick Query operation did not finish");
+    };
+    wait(&mut app, 0.3, &|app| app.quick_query_facts.ready());
+    assert_eq!(model.downloads.load(Relaxed), 1);
+    tap(&mut app, &ctx, "Quick Query Done", 0.5);
+
+    app.select(1);
+    app.pending_cursor = Some((1, input.chars().count()));
+    frame(&mut app, &ctx, vec![], 0.6);
+    frame(&mut app, &ctx, vec![key(Key::Enter)], 0.7);
+    wait(&mut app, 0.8, &|app| {
+        app.session.document.paragraph(1).unwrap().text.contains("Local model · unverified")
+    });
+    assert_eq!(
+        app.session.document.paragraph(1).unwrap().text,
+        "Unrelated prose.\n%%Alexander Graham Bell. — Local model · unverified%%"
+    );
+    assert_eq!(&*model.questions.lock().unwrap(), &["Who invented the telephone?"]);
+    assert_ne!(app.session.selected, 1);
 }

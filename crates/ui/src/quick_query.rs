@@ -1,3 +1,7 @@
+mod facts;
+pub(crate) use facts::QuickQueryFacts;
+pub use facts::QuickQueryProvider;
+
 use crate::{ScriptApp, dictionary};
 use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
@@ -7,14 +11,28 @@ use std::{collections::HashSet, ops::Range};
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
 const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Use /wordnet, /wiktionary, or /webster with a word to choose a dictionary. /clear removes earlier answers.";
+const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
 
 pub(crate) enum QuickQueryMutation {
     Clear(Range<usize>),
-    Answer { line: Range<usize>, answer: String },
+    Settings(Range<usize>),
+    Fact {
+        line: Range<usize>,
+        question: String,
+    },
+    Answer {
+        line: Range<usize>,
+        answer: String,
+    },
 }
 
 impl QuickQueryMutation {
-    pub(crate) fn prepare(text: &str, cursor: usize) -> Option<Self> {
+    pub(crate) fn prepare(
+        text: &str,
+        cursor: usize,
+        model_available: bool,
+        model_ready: bool,
+    ) -> Option<Self> {
         let end = text
             .char_indices()
             .nth(cursor)
@@ -28,22 +46,90 @@ impl QuickQueryMutation {
         if request.eq_ignore_ascii_case("clear") {
             return Some(Self::Clear(line));
         }
-        let (answer, source) = answer(request);
-        // Keep externally supplied text from opening another markup span.
-        let answer = answer.replace("%%", "% %");
-        let answer = answer
-            .chars()
-            .flat_map(|c| {
-                let escape = matches!(c, '\\' | '*' | '_' | '~' | '+');
-                escape.then_some('\\').into_iter().chain(std::iter::once(c))
-            })
-            .collect::<String>();
-        let credit = source.map_or_else(String::new, |name| format!(" — {name}"));
+        if model_available && request.eq_ignore_ascii_case("fact settings") {
+            return Some(Self::Settings(line));
+        }
+        let (keyword, tail) = request
+            .split_once(char::is_whitespace)
+            .unwrap_or((request, ""));
+        let question = tail.trim();
+        let explicit = keyword.eq_ignore_ascii_case("fact");
+        let (mut answer, source) = if explicit {
+            (
+                "Enter /fact followed by a short factual question.".into(),
+                None,
+            )
+        } else {
+            answer(request)
+        };
+        let implicit = model_ready && source.is_none() && looks_like_fact(request);
+        if explicit && !question.is_empty() || implicit {
+            let question = if explicit { question } else { request };
+            if question.chars().count() <= MAX_TERM_CHARS {
+                return Some(Self::Fact {
+                    line,
+                    question: question.into(),
+                });
+            }
+            answer = "Enter a factual question of 120 characters or fewer.".into();
+        }
+        if model_available && answer == HELP {
+            answer.push_str(FACT_HELP);
+        }
         Some(Self::Answer {
             line,
-            answer: format!("%%{answer}{credit}%%"),
+            answer: marked_answer(&answer, source),
         })
     }
+}
+
+fn looks_like_fact(request: &str) -> bool {
+    let request = request.to_ascii_lowercase();
+    let Some((first, rest)) = request.split_once(char::is_whitespace) else {
+        return false;
+    };
+    if request.starts_with("what if ")
+        || request.starts_with("what rhymes ")
+        || request.starts_with("what is the meaning of ")
+        || (first == "what" && rest.trim_end_matches('?').ends_with(" mean"))
+        || request.starts_with("how do you pronounce ")
+        || request.starts_with("how to pronounce ")
+    {
+        return false;
+    }
+    matches!(first, "who" | "when" | "where" | "why" | "what" | "which")
+        || [
+            "how many ",
+            "how much ",
+            "how old ",
+            "how far ",
+            "how long ",
+            "how does ",
+            "how did ",
+            "how is ",
+            "how are ",
+        ]
+        .iter()
+        .any(|prefix| request.starts_with(prefix))
+        || request.ends_with('?') && matches!(first, "is" | "are" | "was" | "were" | "did")
+}
+
+fn marked_answer(answer: &str, source: Option<&str>) -> String {
+    // Protect the enclosing answer markup and keep it on a single logical line.
+    let answer = answer
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .replace("%%", "% %");
+    let answer = answer
+        .chars()
+        .flat_map(|c| {
+            let escape = matches!(c, '\\' | '*' | '_' | '~' | '+');
+            escape.then_some('\\').into_iter().chain(std::iter::once(c))
+        })
+        .collect::<String>();
+    let credit = source.map_or_else(String::new, |name| format!(" — {name}"));
+    format!("%%{answer}{credit}%%")
 }
 
 impl ScriptApp {
@@ -54,7 +140,20 @@ impl ScriptApp {
     ) -> Option<(Id, usize)> {
         let id = paragraph.id;
         let (commands, status, focus) = match mutation {
+            QuickQueryMutation::Fact { .. } => return None,
+            QuickQueryMutation::Settings(line) => {
+                self.quick_query_facts.settings_open = true;
+                let mut text = paragraph.text.clone();
+                let offset = text[..line.start].chars().count();
+                text.replace_range(line, "");
+                (
+                    vec![Command::SetText { id, text }],
+                    "Quick Query settings",
+                    Some((id, offset)),
+                )
+            }
             QuickQueryMutation::Clear(line) => {
+                self.quick_query_facts.cancel_answer();
                 let mut cursor = 0;
                 let mut commands = Vec::new();
                 for paragraph in &self.session.document.paragraphs {
@@ -114,6 +213,32 @@ impl ScriptApp {
         let (id, cursor) = focus.unwrap_or((self.session.selected, 0));
         self.status = status.into();
         Some((id, cursor))
+    }
+
+    pub(crate) fn finish_quick_query_focus(
+        &mut self,
+        ctx: &egui::Context,
+        paragraph: Id,
+        target: Id,
+        offset: usize,
+    ) {
+        self.active_selection = None;
+        self.completion_active = None;
+        self.completion_rect = None;
+        self.completion_source_rect = None;
+        self.last_space_press = None;
+        if target != paragraph {
+            self.select(target);
+        } else {
+            self.session.select(target);
+        }
+        self.pending_cursor = Some((target, offset));
+        let editor_id = egui::Id::unique(("paragraph", target));
+        ctx.memory_mut(|memory| {
+            memory.request_focus(editor_id);
+            memory.move_focus(egui::FocusDirection::None);
+        });
+        ctx.request_repaint();
     }
 }
 
