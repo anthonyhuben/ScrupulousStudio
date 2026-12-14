@@ -408,6 +408,7 @@ apps/
 Requires Rust 1.95 or newer. Studio builds independently; its source workspace contains every production crate needed by the product. No Node.js, Electron, Python, or system font installations required for the build.
 
 The desktop build also needs CMake, a C++ compiler, and libclang for the embedded llama.cpp runtime.
+Building the desktop app also compiles the local transcription engine from its upstream source on the first build, so that build needs network access. Model weights remain opt-in downloads from the Subtitle Editor panel.
 
 ```sh
 # Launch the desktop application (starts on the welcome screen)

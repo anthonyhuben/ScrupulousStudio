@@ -45,6 +45,15 @@ $Exe = Join-Path $BinDir "Scrupulous.exe"
 if (-not (Test-Path $Exe)) {
     Write-Error "Error: binary not found at $Exe"
 }
+$TranscriptionExe = Join-Path $BinDir "transcribe-cli.exe"
+if (-not (Test-Path $TranscriptionExe)) {
+    Write-Error "Error: transcription engine not found at $TranscriptionExe. Build the desktop app first."
+}
+$TranscriptionLicense = Join-Path $BinDir "transcribe.cpp-LICENSE"
+$TranscriptionThirdPartyLicense = Join-Path $BinDir "transcribe.cpp-THIRD-PARTY-LICENSES.md"
+if (!(Test-Path $TranscriptionLicense) -or !(Test-Path $TranscriptionThirdPartyLicense)) {
+    Write-Error "Error: transcription engine license notices are missing from $BinDir. Build the desktop app again."
+}
 
 # 1. Create Portable ZIP archive
 $ZipStaging = Join-Path $Dist "Scrupulous-v$Version-windows-x86_64"
@@ -54,6 +63,9 @@ if (Test-Path $ZipStaging) {
 New-Item -ItemType Directory -Path $ZipStaging | Out-Null
 
 Copy-Item $Exe -Destination (Join-Path $ZipStaging "scrupulous-studio.exe")
+Copy-Item $TranscriptionExe -Destination $ZipStaging
+Copy-Item $TranscriptionLicense -Destination $ZipStaging
+Copy-Item $TranscriptionThirdPartyLicense -Destination $ZipStaging
 $CliExe = Join-Path $BinDir "scrupulous-studio-cli.exe"
 if (Test-Path $CliExe) {
     Copy-Item $CliExe -Destination $ZipStaging

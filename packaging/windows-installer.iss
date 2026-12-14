@@ -46,6 +46,9 @@ Name: "associate_fdx"; Description: "Associate .fdx files with Scrupulous"; Grou
 [Files]
 Source: "..\target\release\Scrupulous.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
 Source: "..\target\release\{#MyCliExeName}"; DestDir: "{app}"; Flags: ignoreversion; Tasks: 
+Source: "..\target\release\transcribe-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\target\release\transcribe.cpp-LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\target\release\transcribe.cpp-THIRD-PARTY-LICENSES.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: isreadme
 Source: "..\LICENSE-MIT"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE-APACHE"; DestDir: "{app}"; Flags: ignoreversion

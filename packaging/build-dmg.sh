@@ -149,22 +149,29 @@ for PACKAGE_ARCH in "${PACKAGE_ARCHES[@]}"; do
         both)
             if [[ "$PACKAGE_ARCH" == "arm64" ]]; then
                 SRC_BIN="$(find_app_binary "$ROOT/target/aarch64-apple-darwin/release")"
+                ENGINE_BIN="$ROOT/target/aarch64-apple-darwin/release/transcribe-cli"
             else
                 SRC_BIN="$(find_app_binary "$ROOT/target/x86_64-apple-darwin/release")"
+                ENGINE_BIN="$ROOT/target/x86_64-apple-darwin/release/transcribe-cli"
             fi
             ;;
         arm64)
             SRC_BIN="$(find_app_binary "$ROOT/target/aarch64-apple-darwin/release")"
+            ENGINE_BIN="$ROOT/target/aarch64-apple-darwin/release/transcribe-cli"
             ;;
         intel)
             SRC_BIN="$(find_app_binary "$ROOT/target/x86_64-apple-darwin/release")"
+            ENGINE_BIN="$ROOT/target/x86_64-apple-darwin/release/transcribe-cli"
             ;;
         target)
             SRC_BIN="$(find_app_binary "$ROOT/target/$TARGET/release")"
+            ENGINE_BIN="$ROOT/target/$TARGET/release/transcribe-cli"
             ;;
         universal)
             ARM_BIN="$(find_app_binary "$ROOT/target/aarch64-apple-darwin/release")"
             INTEL_BIN="$(find_app_binary "$ROOT/target/x86_64-apple-darwin/release")"
+            ARM_ENGINE="$ROOT/target/aarch64-apple-darwin/release/transcribe-cli"
+            INTEL_ENGINE="$ROOT/target/x86_64-apple-darwin/release/transcribe-cli"
             ;;
     esac
 
@@ -175,9 +182,24 @@ for PACKAGE_ARCH in "${PACKAGE_ARCHES[@]}"; do
     if [[ "$BUILD_MODE" == "universal" ]]; then
         echo "==> Combining Apple Silicon and Intel binaries..."
         lipo -create "$ARM_BIN" "$INTEL_BIN" -output "$BUNDLE/Contents/MacOS/$APP_NAME"
+        mkdir -p "$BUNDLE/Contents/Resources/binaries"
+        lipo -create "$ARM_ENGINE" "$INTEL_ENGINE" -output "$BUNDLE/Contents/Resources/binaries/transcribe-cli"
+        cp "$ROOT/target/aarch64-apple-darwin/release/transcribe.cpp-LICENSE" \
+            "$ROOT/target/aarch64-apple-darwin/release/transcribe.cpp-THIRD-PARTY-LICENSES.md" \
+            "$BUNDLE/Contents/Resources/binaries/"
     else
         cp "$SRC_BIN" "$BUNDLE/Contents/MacOS/$APP_NAME"
+        if [[ ! -f "$ENGINE_BIN" ]]; then
+            echo "Missing $ENGINE_BIN; build the desktop app or omit --no-build." >&2
+            exit 1
+        fi
+        mkdir -p "$BUNDLE/Contents/Resources/binaries"
+        cp "$ENGINE_BIN" "$BUNDLE/Contents/Resources/binaries/transcribe-cli"
+        cp "$(dirname "$ENGINE_BIN")/transcribe.cpp-LICENSE" \
+            "$(dirname "$ENGINE_BIN")/transcribe.cpp-THIRD-PARTY-LICENSES.md" \
+            "$BUNDLE/Contents/Resources/binaries/"
     fi
+    chmod +x "$BUNDLE/Contents/Resources/binaries/transcribe-cli"
     chmod +x "$BUNDLE/Contents/MacOS/$APP_NAME"
 
     if [[ -f "$ROOT/assets/app-icon/scrupulous.icns" ]]; then
