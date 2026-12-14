@@ -24,6 +24,27 @@ const TIMELINE_SCENE_COLORS: [Color; 12] = [
     Color(143, 150, 26),
 ];
 
+fn timeline_theme_colors(
+    page: theme::Palette,
+    track: theme::Palette,
+) -> [(Color32, Color32, Color32); 4] {
+    let role = |value: Option<[u8; 3]>, fallback| {
+        value.map_or(fallback, |[r, g, b]| Color32::from_rgb(r, g, b))
+    };
+    [
+        role(page.details.scene, page.paper_ink),
+        role(page.details.secondary, page.paper_selection()),
+        role(page.details.notes, page.canvas),
+        role(page.details.accent, page.paper_muted),
+    ]
+    .map(|accent| {
+        let border = theme::contrasting_color(accent, track.lane, 3.0);
+        let fill = track.lane.lerp_to_gamma(border, 0.32);
+        let ink = theme::contrasting_color(track.ink, fill, 4.5);
+        (fill, border, ink)
+    })
+}
+
 fn uses_literal_fdx_text(document: &scrupulous_studio_doc::Document) -> bool {
     document
         .fdx_source
@@ -2195,6 +2216,8 @@ impl ScriptApp {
     }
     pub(crate) fn outliner_toolbar(&mut self, ui: &mut egui::Ui) {
         let palette = self.palette().sidebar();
+        let scene_colors = (self.effective_document_theme() != DocumentTheme::Default)
+            .then(|| timeline_theme_colors(self.document_palette(), palette));
         palette.apply_sidebar(ui.visuals_mut());
         let (toolbar, _) =
             ui.allocate_exact_size(Vec2::new(ui.available_width(), 102.0), Sense::hover());
@@ -2374,19 +2397,24 @@ impl ScriptApp {
                         if rect.width() < 2.0 || !ui.is_rect_visible(rect) {
                             continue;
                         }
-                        let scene_color = if scene.color != Color::default()
-                            && scene.color != Color(255, 255, 255)
+                        let assigned_color = (scene.color != Color::default()
+                            && scene.color != Color(255, 255, 255))
+                        .then_some(scene.color);
+                        let (fill, border, ink) = if assigned_color.is_none()
+                            && let Some(colors) = scene_colors
                         {
-                            color(scene.color)
+                            colors[index % colors.len()]
                         } else {
-                            color(TIMELINE_SCENE_COLORS[index % TIMELINE_SCENE_COLORS.len()])
+                            let border = color(assigned_color.unwrap_or(
+                                TIMELINE_SCENE_COLORS[index % TIMELINE_SCENE_COLORS.len()],
+                            ));
+                            (border.gamma_multiply(0.72), border, palette.ink)
                         };
-                        ui.painter()
-                            .rect_filled(rect, 3.0, scene_color.gamma_multiply(0.72));
+                        ui.painter().rect_filled(rect, 3.0, fill);
                         ui.painter().rect_stroke(
                             rect,
                             3.0,
-                            Stroke::new(0.7, scene_color),
+                            Stroke::new(0.7, border),
                             egui::StrokeKind::Inside,
                         );
                         let title = if scene.heading.trim().is_empty() {
@@ -2400,7 +2428,7 @@ impl ScriptApp {
                             Align2::LEFT_CENTER,
                             display,
                             FontId::proportional(8.5),
-                            palette.ink,
+                            ink,
                         );
                         let scene_response = ui.interact(
                             rect,

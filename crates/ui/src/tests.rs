@@ -10682,6 +10682,86 @@ fn parenthetical_element_wraps_parentheses_and_disables_autocapitalize() {
 }
 
 #[test]
+fn outliner_timeline_uses_theme_colors_for_unmarked_scenes() {
+    use scrupulous_studio_doc::{Document, Paragraph};
+
+    let assigned = Color(49, 159, 192);
+    let mut second_scene = Paragraph::new(3, Element::SceneHeading, "EXT. STATION - DAY");
+    second_scene.color = Color(255, 255, 255);
+    let mut marked = Paragraph::new(5, Element::SceneHeading, "INT. DEPOT - NIGHT");
+    marked.color = assigned;
+    let document = Document {
+        paragraphs: vec![
+            Paragraph::new(1, Element::SceneHeading, "EXT. ROAD - DAY"),
+            Paragraph::new(2, Element::PageBreak, ""),
+            second_scene,
+            Paragraph::new(4, Element::PageBreak, ""),
+            marked,
+        ],
+        next_id: 6,
+        include_title_page: false,
+        page_goal: 10,
+        ..Document::default()
+    };
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    let before = app.session.document.clone();
+    let ctx = egui::Context::default();
+    ScriptApp::configure_theme(&ctx, ThemeMode::Light);
+
+    let legacy = [
+        Color32::from_rgb(221, 156, 221).gamma_multiply(0.72),
+        Color32::from_rgb(231, 92, 119).gamma_multiply(0.72),
+    ];
+    let mut automatic = Vec::new();
+    for (index, (mode, document_theme)) in [
+        (ThemeMode::Light, DocumentTheme::Default),
+        (ThemeMode::Light, DocumentTheme::Ivory),
+        (ThemeMode::Light, DocumentTheme::Pressroom),
+        (ThemeMode::Dark, DocumentTheme::Deepwater),
+        (ThemeMode::Dark, DocumentTheme::Default),
+        (ThemeMode::DarkWithLightPage, DocumentTheme::Default),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        app.set_theme_mode(&ctx, mode);
+        app.set_document_theme(&ctx, document_theme);
+        let time = index as f64 * 0.2;
+        frame(&mut app, &ctx, vec![], time);
+        let output = typing_frame(&mut app, &ctx, time + 0.1, vec![]);
+        let toolbar = app.control_rects["Outliner Timeline"];
+        let scene_fills: Vec<_> = output
+            .shapes
+            .iter()
+            .filter_map(|shape| match &shape.shape {
+                egui::Shape::Rect(rect)
+                    if toolbar.contains_rect(rect.rect)
+                        && rect.rect.top() >= toolbar.top() + 25.0
+                        && (rect.rect.height() - 21.0).abs() < 0.1
+                        && rect.fill != Color32::TRANSPARENT =>
+                {
+                    Some(rect.fill)
+                }
+                _ => None,
+            })
+            .collect();
+        assert_eq!(scene_fills.len(), 3, "{document_theme:?}");
+        assert_eq!(scene_fills[2], color(assigned).gamma_multiply(0.72));
+        let fills = [scene_fills[0], scene_fills[1]];
+        if document_theme == DocumentTheme::Default {
+            assert_eq!(fills, legacy, "{mode:?}");
+        } else {
+            assert_ne!(fills, legacy, "{document_theme:?}");
+            assert_ne!(fills[0], fills[1], "{document_theme:?}");
+            assert!(!automatic.contains(&fills), "{document_theme:?}");
+            automatic.push(fills);
+        }
+    }
+    assert_eq!(app.session.document, before);
+    assert!(!app.unsaved());
+}
+
+#[test]
 fn inspector_side_panel_adapts_across_document_cards_board_and_scene_mapping_modes() {
     let mut app = ScriptApp::new(Session::sample().unwrap());
     let ctx = egui::Context::default();
