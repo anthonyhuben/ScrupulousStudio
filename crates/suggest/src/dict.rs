@@ -397,6 +397,35 @@ pub(crate) fn moby_word_shards_for_initial(initial: char) -> [Arc<WordShard>; 5]
     std::array::from_fn(|category| moby_shard(category, shard))
 }
 
+/// Return matching words from the bundled Moby lists without loading unrelated
+/// first-letter shards.
+pub fn moby_suggest(prefix: &str, max: usize) -> Vec<String> {
+    let prefix = prefix.trim().to_lowercase();
+    let Some(initial) = prefix.chars().next() else {
+        return Vec::new();
+    };
+    let max = max.min(128);
+    if max == 0 {
+        return Vec::new();
+    }
+
+    let mut seen = HashSet::new();
+    let mut words = Vec::new();
+    for shard in moby_word_shards_for_initial(initial) {
+        for index in shard.prefix_bounds(&prefix) {
+            let Some(word) = shard.get(index) else {
+                continue;
+            };
+            if seen.insert(word.to_owned()) {
+                words.push(word.to_owned());
+            }
+        }
+    }
+    words.sort_unstable();
+    words.truncate(max);
+    words
+}
+
 /// Sorted Wiktionary spellings for a first-character shard. Each shard is
 /// parsed only when the experimental Wiktionary completion list needs it.
 pub(crate) fn wiktionary_word_shard_for_initial(initial: char) -> Arc<WordShard> {

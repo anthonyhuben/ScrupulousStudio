@@ -1085,6 +1085,27 @@ fn numbered_webster_sense(text: &str) -> Option<(usize, &str)> {
     Some((number, definition))
 }
 
+pub(crate) fn webster_quick_definition(entry: &str) -> Option<&str> {
+    for paragraph in entry
+        .split('\n')
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+    {
+        if let Some(header) = parse_webster_header(paragraph)
+            && !header.body.is_empty()
+        {
+            return Some(header.body);
+        }
+        if let Some((_, definition)) = numbered_webster_sense(paragraph)
+            && !definition.is_empty()
+        {
+            return Some(definition);
+        }
+        return Some(paragraph);
+    }
+    None
+}
+
 fn render_webster_entry(ui: &mut egui::Ui, entry: &str, text_scale: f32) {
     let mut rendered_header = false;
     for paragraph in entry

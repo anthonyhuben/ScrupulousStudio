@@ -1978,6 +1978,42 @@ impl ScriptApp {
                         }
                         return;
                     }
+                    if enter
+                        && !p.omitted
+                        && !matches!(
+                            p.kind,
+                            Element::Character
+                                | Element::Parenthetical
+                                | Element::SceneHeading
+                                | Element::Transition
+                                | Element::Shot
+                        )
+                        && self.run_quick_query_command(p.id, &text)
+                    {
+                        self.command(Command::SetText {
+                            id: p.id,
+                            text: String::new(),
+                        });
+                        if let Some(mut state) =
+                            egui::text_edit::TextEditState::load(ui.ctx(), id)
+                        {
+                            state
+                                .cursor
+                                .set_char_range(Some(egui::text::CCursorRange::one(
+                                    egui::text::CCursor::new(0),
+                                )));
+                            state.store(ui.ctx(), id);
+                        }
+                        self.active_selection = None;
+                        self.completion_active = None;
+                        output.response.request_focus();
+                        ui.ctx().memory_mut(|memory| {
+                            memory.request_focus(id);
+                            memory.move_focus(egui::FocusDirection::None);
+                        });
+                        ui.ctx().request_repaint();
+                        return;
+                    }
                     let accepts_guessed_character = enter
                         && p.kind == Element::Character
                         && self.session.document.smart_types.show_window
@@ -2648,12 +2684,18 @@ impl ScriptApp {
                             );
                         }
                     }
+                    self.render_quick_query_cards(ui, p.id);
                 });
             });
         });
     }
 
     pub(crate) fn writing(&mut self, ui: &mut egui::Ui) {
+        let active_document = self.active_document;
+        self.quick_query_cards.retain(|card| {
+            card.document != active_document
+                || self.session.document.paragraph(card.paragraph).is_some()
+        });
         if self
             .element_picker_active
             .is_some_and(|(document, paragraph)| {

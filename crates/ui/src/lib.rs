@@ -38,6 +38,7 @@ mod planning;
 mod production;
 mod proof_cache;
 mod proofreading;
+mod quick_query;
 mod rename;
 mod revisions;
 mod scene_mapping;
@@ -563,6 +564,8 @@ pub struct ScriptApp {
     pub(crate) names_database: Option<names::NamesDatabase>,
     pub(crate) dictionary: Option<dictionary::DictionaryThesaurus>,
     pub(crate) dictionary_text_scale: f32,
+    pub(crate) quick_query_cards: Vec<quick_query::QuickQueryCard>,
+    pub(crate) next_quick_query_id: u64,
     pub(crate) appearance_map: Option<appearances::AppearanceMap>,
     pub(crate) rename_character: Option<rename::RenameCharacter>,
     pub(crate) gender_analysis: Option<gender::GenderWindow>,
@@ -852,6 +855,8 @@ impl ScriptApp {
             names_database: None,
             dictionary: None,
             dictionary_text_scale: 1.0,
+            quick_query_cards: Vec::new(),
+            next_quick_query_id: 0,
             appearance_map: None,
             rename_character: None,
             gender_analysis: None,
