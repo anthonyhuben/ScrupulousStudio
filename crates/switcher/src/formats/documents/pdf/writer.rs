@@ -1486,7 +1486,12 @@ fn write_mode(d: &Document, title_only: bool, options: &PdfExportOptions) -> Res
             }
         }
         if let Some(image) = &d.title_page.image {
-            let image = Image::from_png(image.png.clone().into(), true).map_err(Error::Invalid)?;
+            let png = if let Some(svg) = &image.svg {
+                crate::svg::render_svg_to_png(svg.as_bytes(), 2048)?
+            } else {
+                image.png.clone()
+            };
+            let image = Image::from_png(png.into(), true).map_err(Error::Invalid)?;
             let (iw, ih) = image.size();
             let scale = (216.0 / iw as f32).min(120.0 / ih as f32);
             let size = Size::from_wh(iw as f32 * scale, ih as f32 * scale)

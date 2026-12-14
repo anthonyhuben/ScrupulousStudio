@@ -201,6 +201,49 @@ fn svg_options() -> &'static usvg::Options<'static> {
     })
 }
 
+/// Rasterize an SVG to a transparent PNG while preserving its aspect ratio.
+///
+/// The SVG is bounded and checked as XML before parsing. External resources are disabled by
+/// `svg_options`, so rendering a document image never reads files or URLs from the SVG.
+pub fn render_svg_to_png(bytes: &[u8], max_dimension: u32) -> Result<Vec<u8>> {
+    use image::ImageEncoder as _;
+
+    if max_dimension == 0 {
+        return Err(invalid("render size must be positive"));
+    }
+    preflight(bytes)?;
+    let tree = usvg::Tree::from_data(bytes, svg_options())
+        .map_err(|error| invalid(format!("could not parse document ({error})")))?;
+    let size = tree.size();
+    let (width, height) = (size.width(), size.height());
+    if !width.is_finite() || !height.is_finite() || width <= 0.0 || height <= 0.0 {
+        return Err(invalid("viewBox or dimensions must be positive and finite"));
+    }
+    let max_dimension = max_dimension.min(4096);
+    let scale = max_dimension as f32 / width.max(height);
+    let pixel_width = (width * scale).round().clamp(1.0, max_dimension as f32) as u32;
+    let pixel_height = (height * scale).round().clamp(1.0, max_dimension as f32) as u32;
+    let mut pixmap = resvg::tiny_skia::Pixmap::new(pixel_width, pixel_height)
+        .ok_or_else(|| invalid("render dimensions are too large"))?;
+    resvg::render(
+        &tree,
+        resvg::tiny_skia::Transform::from_scale(scale, scale),
+        &mut pixmap.as_mut(),
+    );
+
+    let rgba = pixmap.take_demultiplied();
+    let mut png = Vec::new();
+    image::codecs::png::PngEncoder::new(&mut png)
+        .write_image(
+            &rgba,
+            pixel_width,
+            pixel_height,
+            image::ExtendedColorType::Rgba8,
+        )
+        .map_err(|error| invalid(format!("could not encode rendered image ({error})")))?;
+    Ok(png)
+}
+
 fn point_to_panel(
     point: usvg::tiny_skia_path::Point,
     transform: usvg::Transform,

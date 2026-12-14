@@ -1309,13 +1309,14 @@ impl Desktop {
                 if let Some(path) = rfd::FileDialog::new()
                     .set_title("Insert title-page image")
                     .add_filter("PNG image", &["png"])
+                    .add_filter("SVG image", &["svg"])
                     .pick_file()
                 {
                     use std::io::Read;
                     let loaded = (|| -> Result<Vec<u8>, std::io::Error> {
                         let mut bytes = Vec::new();
                         std::fs::File::open(path)?
-                            .take(1024 * 1024 + 1)
+                            .take(8 * 1024 * 1024 + 1)
                             .read_to_end(&mut bytes)?;
                         Ok(bytes)
                     })();

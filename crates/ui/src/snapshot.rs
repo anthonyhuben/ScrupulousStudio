@@ -649,7 +649,8 @@ fn draw_title_page(
 ) {
     let (width, height) = page_size;
     if let Some(image) = &document.title_page.image
-        && let Ok(decoded) = image::load_from_memory(&image.png)
+        && let Ok(png) = crate::open_peeps::title_image_png(image, 2048)
+        && let Ok(decoded) = image::load_from_memory(&png)
     {
         let rgba = decoded.to_rgba8();
         let texture = ctx.load_texture(

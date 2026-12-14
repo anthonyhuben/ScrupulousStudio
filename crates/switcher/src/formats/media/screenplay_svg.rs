@@ -148,8 +148,18 @@ fn render_title_page(document: &Document, fonts: &Fonts, paper: Paper) -> Result
     let (width, height) = paper.size();
     let mut svg = svg_start(width, height, Color(255, 255, 255));
     if let Some(image) = &document.title_page.image {
-        let decoded = image::load_from_memory(&image.png)
-            .map_err(|error| Error::Invalid(format!("Could not read title-page image: {error}")))?;
+        let (image_bytes, mime, decoded) = if let Some(svg_image) = &image.svg {
+            let preview = crate::svg::render_svg_to_png(svg_image.as_bytes(), 2048)?;
+            let decoded = image::load_from_memory(&preview).map_err(|error| {
+                Error::Invalid(format!("Could not read title-page SVG image: {error}"))
+            })?;
+            (svg_image.as_bytes(), "image/svg+xml", decoded)
+        } else {
+            let decoded = image::load_from_memory(&image.png).map_err(|error| {
+                Error::Invalid(format!("Could not read title-page image: {error}"))
+            })?;
+            (image.png.as_slice(), "image/png", decoded)
+        };
         let image_width = decoded.width() as f32;
         let image_height = decoded.height() as f32;
         let scale = (216.0 / image_width).min(120.0 / image_height);
@@ -157,11 +167,11 @@ fn render_title_page(document: &Document, fonts: &Fonts, paper: Paper) -> Result
         let rendered_height = image_height * scale;
         let x = (width - rendered_width) * 0.5;
         let y = height * 0.2 - rendered_height * 0.5;
-        let data = STANDARD.encode(&image.png);
+        let data = STANDARD.encode(image_bytes);
         append_fmt(
             &mut svg,
             format_args!(
-                "<image x=\"{x:.3}\" y=\"{y:.3}\" width=\"{rendered_width:.3}\" height=\"{rendered_height:.3}\" href=\"data:image/png;base64,{data}\"/>"
+                "<image x=\"{x:.3}\" y=\"{y:.3}\" width=\"{rendered_width:.3}\" height=\"{rendered_height:.3}\" href=\"data:{mime};base64,{data}\"/>"
             ),
         );
     }

@@ -1315,25 +1315,28 @@ fn cache_pdf_title_image(ctx: &egui::Context, state: &mut PdfExportWindow) {
     };
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     source.png.hash(&mut hasher);
+    source.svg.hash(&mut hasher);
     let key = hasher.finish();
     if state.title_image_key == Some(key) {
         return;
     }
-    let png = source.png.clone();
-    state.title_image = image::load_from_memory(&png).ok().map(|decoded| {
-        let rgba = decoded.to_rgba8();
-        (
-            key,
-            ctx.load_texture(
-                "pdf-export-title-image",
-                egui::ColorImage::from_rgba_unmultiplied(
-                    [rgba.width() as usize, rgba.height() as usize],
-                    rgba.as_raw(),
+    let png = crate::open_peeps::title_image_png(source, 2048).ok();
+    state.title_image = png
+        .and_then(|png| image::load_from_memory(&png).ok())
+        .map(|decoded| {
+            let rgba = decoded.to_rgba8();
+            (
+                key,
+                ctx.load_texture(
+                    "pdf-export-title-image",
+                    egui::ColorImage::from_rgba_unmultiplied(
+                        [rgba.width() as usize, rgba.height() as usize],
+                        rgba.as_raw(),
+                    ),
+                    egui::TextureOptions::LINEAR,
                 ),
-                egui::TextureOptions::LINEAR,
-            ),
-        )
-    });
+            )
+        });
     state.title_image_key = Some(key);
 }
 

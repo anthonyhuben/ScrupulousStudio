@@ -85,14 +85,46 @@ impl TitleFormat {
         }
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TitleImage {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub png: Vec<u8>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub svg: Option<String>,
 }
 impl TitleImage {
+    const MAX_PNG_BYTES: usize = 1024 * 1024;
+    const MAX_SVG_BYTES: usize = 8 * 1024 * 1024;
+
+    pub fn from_png(png: Vec<u8>) -> Self {
+        Self { png, svg: None }
+    }
+
+    pub fn from_svg(svg: String) -> Self {
+        Self {
+            png: Vec::new(),
+            svg: Some(svg),
+        }
+    }
+
+    pub fn storage_len(&self) -> usize {
+        self.svg.as_ref().map_or(self.png.len(), String::len)
+    }
+
     pub(crate) fn valid_header(&self) -> bool {
+        if let Some(svg) = &self.svg {
+            if !self.png.is_empty() || svg.len() > Self::MAX_SVG_BYTES || svg.contains('\0') {
+                return false;
+            }
+            let svg = svg.trim_start_matches('\u{feff}').trim_start();
+            return svg.starts_with("<svg")
+                || (svg.starts_with("<?xml")
+                    && svg.find("<svg").is_some_and(|position| position < 1024));
+        }
+
         if self.png.len() < 33
-            || self.png.len() > 1024 * 1024
+            || self.png.len() > Self::MAX_PNG_BYTES
             || !self.png.starts_with(b"\x89PNG\r\n\x1a\n")
             || self.png.get(12..16) != Some(b"IHDR")
         {

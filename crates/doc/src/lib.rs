@@ -938,7 +938,7 @@ impl Document {
             && !image.valid_header()
         {
             return Err(Error(
-                "Title-page images must be PNG files up to 1 MiB and 4096 pixels per side".into(),
+                "Title-page images must be PNG files up to 1 MiB or SVG files up to 8 MiB".into(),
             ));
         }
         if let Some(source) = &self.fdx_source {
@@ -1349,7 +1349,7 @@ impl Document {
                 .title_page
                 .image
                 .as_ref()
-                .map_or(0, |image| image.png.len())
+                .map_or(0, |image| image.storage_len())
             + self
                 .tags
                 .iter()
