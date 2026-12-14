@@ -27,11 +27,11 @@ fn before_or_after_boundary(text: &str, at: usize) -> bool {
 }
 
 pub fn pairs(text: &str) -> Vec<Pair> {
-    if !text.contains(['*', '_', '~', '+']) {
+    if !text.contains(['*', '_', '~', '+']) && !text.contains("%%") {
         return Vec::new();
     }
     let mut pairs = Vec::new();
-    let mut pending: [Option<(usize, usize)>; 5] = [None; 5];
+    let mut pending: [Option<(usize, usize)>; 6] = [None; 6];
     let mut destinations = if text.contains("](") {
         crate::markup::links(text)
     } else {
@@ -57,6 +57,24 @@ pub fn pairs(text: &str) -> Vec<Pair> {
         } else if c == '\\' {
             i += 1;
             i += text[i..].chars().next().map_or(0, char::len_utf8);
+            continue;
+        } else if rest.starts_with("%%") {
+            let end = i + 2;
+            let before = text[..i].chars().next_back();
+            let after = text[end..].chars().next();
+            if before.is_some_and(|character| !character.is_whitespace())
+                && let Some((open, 2)) = pending[5]
+            {
+                pairs.push(Pair {
+                    open: open..open + 2,
+                    close: i..end,
+                });
+                pending[5] = None;
+            }
+            if after.is_some_and(|character| !character.is_whitespace()) {
+                pending[5] = Some((i, 2));
+            }
+            i = end;
             continue;
         } else if c == '*'
             || c == '_'
@@ -175,7 +193,10 @@ pub fn plain_text(text: &str) -> String {
 
 /// Quickly identifies text that could contain a delimiter or escaped punctuation.
 pub fn may_contain(text: &str) -> bool {
-    text.contains(['*', '_', '~', '+', '\\']) || text.contains("](") || text.contains(" :: ")
+    text.contains(['*', '_', '~', '+', '\\'])
+        || text.contains("%%")
+        || text.contains("](")
+        || text.contains(" :: ")
 }
 
 /// Byte offsets of escape characters that belong to printable punctuation.
@@ -235,10 +256,14 @@ pub fn styled_chars_with(text: &str, enabled: impl Fn(&str) -> bool) -> Vec<Styl
         if !enabled(pair.marker(text)) {
             continue;
         }
-        if let Some(marker) = MARKERS
-            .iter()
-            .position(|marker| *marker == pair.marker(text))
-        {
+        let marker = if pair.marker(text) == "%%" {
+            Some(5)
+        } else {
+            MARKERS
+                .iter()
+                .position(|marker| *marker == pair.marker(text))
+        };
+        if let Some(marker) = marker {
             delimiters.push((pair.open, marker, true));
             delimiters.push((pair.close, marker, false));
         }

@@ -1,14 +1,15 @@
 use crate::{ScriptApp, dictionary};
-use egui::{Color32, Frame, Label, Layout, RichText, Stroke};
-use scrupulous_studio_doc::QuickQueryAnswer;
+use scrupulous_studio_engine::Command;
 use scrupulous_suggest::{LookupResult, WordNet};
 
-const MAX_QUICK_QUERY_CARDS: usize = 64;
 const MAX_QUICK_QUERY_CHOICES: usize = 24;
 
 pub(crate) enum QuickQueryMutation {
     Clear,
-    Add(QuickQueryAnswer),
+    Insert {
+        paragraph: scrupulous_studio_doc::Id,
+        text: String,
+    },
 }
 
 impl ScriptApp {
@@ -37,82 +38,48 @@ impl ScriptApp {
             "words" => moby_words(query),
             _ => return None,
         };
-        Some(QuickQueryMutation::Add(QuickQueryAnswer {
+        let answer = answer.replace("%%", "% %");
+        Some(QuickQueryMutation::Insert {
             paragraph,
-            command: input.trim().chars().take(72).collect(),
-            answer,
-            source,
-        }))
+            text: format!("%%{answer} — {source}%%"),
+        })
     }
 
-    pub(crate) fn apply_quick_query_mutation(&mut self, mutation: QuickQueryMutation) {
+    pub(crate) fn apply_quick_query_mutation(
+        &mut self,
+        mutation: QuickQueryMutation,
+        command_paragraph: scrupulous_studio_doc::Id,
+    ) {
         match mutation {
             QuickQueryMutation::Clear => {
-                self.session.document.quick_query_answers.clear();
+                let updates = self
+                    .session
+                    .document
+                    .paragraphs
+                    .iter()
+                    .filter_map(|paragraph| {
+                        let text = clear_quick_query_markup(&paragraph.text);
+                        (text != paragraph.text).then_some((paragraph.id, text))
+                    })
+                    .collect::<Vec<_>>();
+                self.session.end_typing_group();
+                for (id, text) in updates {
+                    self.command(Command::SetText { id, text });
+                }
+                self.command(Command::SetText {
+                    id: command_paragraph,
+                    text: String::new(),
+                });
+                self.session.end_typing_group();
                 self.status = "Quick Query answers cleared".into();
             }
-            QuickQueryMutation::Add(answer) => {
-                self.session.document.quick_query_answers.push(answer);
-                if self.session.document.quick_query_answers.len() > MAX_QUICK_QUERY_CARDS {
-                    self.session.document.quick_query_answers.remove(0);
-                }
+            QuickQueryMutation::Insert { paragraph, text } => {
+                self.command(Command::SetText {
+                    id: paragraph,
+                    text,
+                });
                 self.status = "Quick Query ready".into();
             }
-        }
-    }
-
-    pub(crate) fn render_quick_query_cards(
-        &mut self,
-        ui: &mut egui::Ui,
-        paragraph: scrupulous_studio_doc::Id,
-    ) {
-        for (index, card) in self
-            .session
-            .document
-            .quick_query_answers
-            .iter()
-            .enumerate()
-            .filter(|(_, card)| card.paragraph == paragraph)
-        {
-            let gold = if ui.visuals().dark_mode {
-                Color32::from_rgb(244, 199, 100)
-            } else {
-                Color32::from_rgb(139, 91, 0)
-            };
-            let fill = if ui.visuals().dark_mode {
-                Color32::from_rgba_unmultiplied(244, 199, 100, 22)
-            } else {
-                Color32::from_rgba_unmultiplied(190, 137, 24, 18)
-            };
-            let response = Frame::group(ui.style())
-                .fill(fill)
-                .stroke(Stroke::new(1.0, gold.gamma_multiply(0.55)))
-                .inner_margin(8.0)
-                .show(ui, |ui| {
-                    let width = ui.available_width();
-                    ui.set_width(width);
-                    ui.horizontal(|ui| {
-                        ui.label(
-                            RichText::new(format!("Quick Query · {}", card.command))
-                                .small()
-                                .strong()
-                                .color(gold),
-                        );
-                        ui.with_layout(Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.small_button("Copy").clicked() {
-                                ui.ctx().copy_text(card.answer.clone());
-                            }
-                        });
-                    });
-                    ui.add(Label::new(RichText::new(&card.answer).color(gold)).wrap());
-                    ui.horizontal(|ui| {
-                        ui.label(RichText::new(&card.source).small().weak());
-                    });
-                });
-            self.control_rects.insert(
-                format!("Quick Query Card {paragraph} {index}"),
-                response.response.rect,
-            );
         }
     }
 }
@@ -130,6 +97,20 @@ fn parse_command(input: &str) -> Option<(&str, &str)> {
     }
     let query = body.get(command_end..).unwrap_or_default().trim();
     Some((command, query))
+}
+
+fn clear_quick_query_markup(input: &str) -> String {
+    let mut ranges = scrupulous_studio_doc::emphasis::pairs(input)
+        .into_iter()
+        .filter(|pair| pair.marker(input) == "%%")
+        .map(|pair| pair.open.start..pair.close.end)
+        .collect::<Vec<_>>();
+    ranges.sort_unstable_by_key(|range| std::cmp::Reverse(range.start));
+    let mut text = input.to_owned();
+    for range in ranges {
+        text.replace_range(range, "");
+    }
+    text
 }
 
 fn quick_definition(query: &str) -> (String, String) {

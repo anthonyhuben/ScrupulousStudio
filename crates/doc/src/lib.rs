@@ -575,9 +575,6 @@ pub struct Document {
     pub saved_cursor_position: Option<SavedCursorPosition>,
     /// Words of at least four letters that occur more than once in the screenplay.
     pub script_dictionary: Vec<String>,
-    /// Local research answers displayed beneath their source paragraphs.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub quick_query_answers: Vec<QuickQueryAnswer>,
     /// Explicit assignments, keyed by the normalized character cue name.
     pub character_genders: BTreeMap<String, Gender>,
     pub smart_types: SmartTypes,
@@ -630,7 +627,6 @@ impl Default for Document {
             writer_preferences: WriterPreferences::default(),
             saved_cursor_position: None,
             script_dictionary: Vec::new(),
-            quick_query_answers: Vec::new(),
             element_definitions: standard_elements(),
             character_genders: BTreeMap::new(),
             smart_types: SmartTypes::default(),
@@ -668,26 +664,6 @@ impl Default for Document {
             include_title_page: false,
             page_goal: 110,
             next_id: 2,
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct QuickQueryAnswer {
-    pub paragraph: Id,
-    pub command: String,
-    pub answer: String,
-    pub source: String,
-}
-
-impl Default for QuickQueryAnswer {
-    fn default() -> Self {
-        Self {
-            paragraph: 0,
-            command: String::new(),
-            answer: String::new(),
-            source: String::new(),
         }
     }
 }

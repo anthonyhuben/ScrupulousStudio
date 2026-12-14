@@ -936,6 +936,7 @@ impl ScriptApp {
                         let italic_pairs = find_pairs("*");
                         let underline_pairs = find_pairs("_");
                         let highlight_pairs = find_pairs("+");
+                        let quick_query_pairs = find_pairs("%%");
                         let escapes = scrupulous_studio_doc::emphasis::escapes(s);
                         let placeholder_spans: Vec<(usize, usize)> =
                             if is_novel && s.contains("[XXX]") {
@@ -966,6 +967,7 @@ impl ScriptApp {
                             || !italic_pairs.is_empty()
                             || !underline_pairs.is_empty()
                             || !highlight_pairs.is_empty()
+                            || !quick_query_pairs.is_empty()
                             || !links.is_empty()
                             || term.is_some()
                             || !placeholder_spans.is_empty()
@@ -1124,6 +1126,9 @@ impl ScriptApp {
                                 || underline_pairs
                                     .iter()
                                     .any(|(o, _, c)| o.contains(&b) || c.contains(&b));
+                            let in_quick_query_marker = quick_query_pairs
+                                .iter()
+                                .any(|(o, _, c)| o.contains(&b) || c.contains(&b));
                             let link = links.iter().find(|link| {
                                 (link.label.start - 1..=link.destination.end).contains(&b)
                             });
@@ -1141,7 +1146,11 @@ impl ScriptApp {
                                 return SpanStyle { is_marker: true, marker_visible: focused, ..Default::default() };
                             }
                             let highlight = highlight_pairs.iter().any(|(_, inner, _)| inner.contains(&b));
-                            let in_marker = in_marker || highlight_pairs.iter().any(|(open, _, close)| open.contains(&b) || close.contains(&b));
+                            let in_marker = in_marker
+                                || highlight_pairs
+                                    .iter()
+                                    .any(|(open, _, close)| open.contains(&b) || close.contains(&b))
+                                || in_quick_query_marker;
                             if in_marker {
                                 return SpanStyle {
                                     is_marker: true,
@@ -1149,7 +1158,8 @@ impl ScriptApp {
                                         || marker_visible_for(&strike_pairs)
                                         || marker_visible_for(&italic_pairs)
                                         || marker_visible_for(&underline_pairs)
-                                        || marker_visible_for(&highlight_pairs),
+                                        || marker_visible_for(&highlight_pairs)
+                                        || marker_visible_for(&quick_query_pairs),
                                     ..Default::default()
                                 };
                             }
@@ -1163,6 +1173,9 @@ impl ScriptApp {
                                 underline_pairs.iter().any(|(_, inn, _)| inn.contains(&b));
                             let strikethrough =
                                 strike_pairs.iter().any(|(_, inn, _)| inn.contains(&b));
+                            let is_quick_query = quick_query_pairs
+                                .iter()
+                                .any(|(_, inner, _)| inner.contains(&b));
                             SpanStyle {
                                 is_marker: false,
                                 marker_visible: false,
@@ -1174,6 +1187,7 @@ impl ScriptApp {
                                 is_tag,
                                 is_placeholder,
                                 is_link: link.is_some() && palette.details.notes.is_some(),
+                                is_quick_query,
                             }
                         };
 
@@ -1256,6 +1270,13 @@ impl ScriptApp {
                                         if r.style.strikethrough {
                                             fmt.strikethrough = Stroke::new(0.7, fmt.color);
                                         }
+                                    }
+                                    if current_style.is_quick_query {
+                                        fmt.color = if ui.visuals().dark_mode {
+                                            Color32::from_rgb(244, 199, 100)
+                                        } else {
+                                            Color32::from_rgb(139, 91, 0)
+                                        };
                                     }
                                     if current_selected {
                                         fmt.background = sel_bg;
@@ -1991,18 +2012,20 @@ impl ScriptApp {
                         && let Some(mutation) =
                             self.prepare_quick_query_command(p.id, &text)
                     {
-                        self.command(Command::SetText {
-                            id: p.id,
-                            text: String::new(),
-                        });
-                        self.apply_quick_query_mutation(mutation);
+                        let cursor = match &mutation {
+                            quick_query::QuickQueryMutation::Clear => 0,
+                            quick_query::QuickQueryMutation::Insert { text, .. } => {
+                                text.chars().count()
+                            }
+                        };
+                        self.apply_quick_query_mutation(mutation, p.id);
                         if let Some(mut state) =
                             egui::text_edit::TextEditState::load(ui.ctx(), id)
                         {
                             state
                                 .cursor
                                 .set_char_range(Some(egui::text::CCursorRange::one(
-                                    egui::text::CCursor::new(0),
+                                    egui::text::CCursor::new(cursor),
                                 )));
                             state.store(ui.ctx(), id);
                         }
@@ -2686,24 +2709,12 @@ impl ScriptApp {
                             );
                         }
                     }
-                    self.render_quick_query_cards(ui, p.id);
                 });
             });
         });
     }
 
     pub(crate) fn writing(&mut self, ui: &mut egui::Ui) {
-        let paragraph_ids: std::collections::HashSet<_> = self
-            .session
-            .document
-            .paragraphs
-            .iter()
-            .map(|paragraph| paragraph.id)
-            .collect();
-        self.session
-            .document
-            .quick_query_answers
-            .retain(|answer| paragraph_ids.contains(&answer.paragraph));
         if self
             .element_picker_active
             .is_some_and(|(document, paragraph)| {
@@ -5513,6 +5524,7 @@ struct SpanStyle {
     is_tag: bool,
     is_placeholder: bool,
     is_link: bool,
+    is_quick_query: bool,
 }
 
 fn span_format(
