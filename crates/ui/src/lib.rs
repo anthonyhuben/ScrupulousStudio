@@ -685,6 +685,8 @@ pub struct ScriptApp {
     pub batch_watermark_open: bool,
     pub batch_watermark_custom_enabled: bool,
     pub batch_watermark_custom: String,
+    pub batch_watermark_recipients: String,
+    pub batch_watermark_random_noise: bool,
     pub batch_watermark_presets: [bool; 4],
     pub(crate) emoji_picker_open: bool,
     pub(crate) emoji_picker_search: String,
@@ -977,6 +979,8 @@ impl ScriptApp {
             batch_watermark_open: false,
             batch_watermark_custom_enabled: false,
             batch_watermark_custom: String::new(),
+            batch_watermark_recipients: String::new(),
+            batch_watermark_random_noise: false,
             batch_watermark_presets: [true, false, false, false],
             emoji_picker_open: false,
             emoji_picker_search: String::new(),
@@ -3140,7 +3144,7 @@ impl ScriptApp {
                 .open(&mut open)
                 .resizable(false)
                 .show(ctx, |ui| {
-                    ui.label("Generate one PDF for each selected watermark:");
+                    ui.label("Generate a set of watermarked PDFs:");
                     for (selected, label) in self.batch_watermark_presets.iter_mut().zip([
                         "CONFIDENTIAL",
                         "DRAFT",
@@ -3159,13 +3163,26 @@ impl ScriptApp {
                                 .hint_text("Custom watermark text"),
                         );
                     }
+                    ui.add_space(6.0);
+                    ui.label("Optional: create a personalized copy for each recipient");
+                    ui.add(
+                        egui::TextEdit::multiline(&mut self.batch_watermark_recipients)
+                            .desired_rows(3)
+                            .hint_text("One name per line"),
+                    );
+                    ui.checkbox(
+                        &mut self.batch_watermark_random_noise,
+                        "Use random noise fill",
+                    );
                     ui.horizontal(|ui| {
                         if ui.button("Generate PDFs").clicked() {
                             if self
                                 .batch_watermark_presets
                                 .iter()
                                 .any(|selected| *selected)
-                                || !self.batch_watermark_custom.trim().is_empty()
+                                || (self.batch_watermark_custom_enabled
+                                    && !self.batch_watermark_custom.trim().is_empty())
+                                || !self.batch_watermark_recipients.trim().is_empty()
                             {
                                 self.file_action = Some(FileAction::BatchWatermark);
                                 request_close = true;

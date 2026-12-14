@@ -8,7 +8,10 @@ use crate::{
 };
 use egui::{Align2, Color32, FontId, Pos2, Rect, RichText, Sense, Stroke, UiBuilder, Vec2};
 use scrupulous_studio_doc::{Document, Element, Paper, TitleAlignment, TitleField};
-use scrupulous_switcher::pdf::{PdfExportOptions, PdfLinePitch, PdfPassword, RasterPdfMode};
+use scrupulous_switcher::pdf::{
+    PdfExportOptions, PdfLinePitch, PdfPassword, RasterPdfMode, WatermarkLayer, WatermarkOptions,
+    WatermarkOrientation, WatermarkPages, WatermarkPosition,
+};
 
 pub(crate) struct PdfExportWindow {
     document: Id,
@@ -215,9 +218,16 @@ impl ScriptApp {
         }
         if state.tab == 2 {
             let mut preview_options = state.options.clone();
-            preview_options.watermark = state
-                .watermark_enabled
-                .then(|| state.watermark_text.trim().to_owned());
+            if state.watermark_enabled {
+                let mut watermark = preview_watermark_options(&state);
+                watermark.text = state.watermark_text.trim().to_owned();
+                watermark.opacity = state.options.watermark_opacity;
+                preview_options.watermark = None;
+                preview_options.watermark_options = Some(watermark);
+            } else {
+                preview_options.watermark = None;
+                preview_options.watermark_options = None;
+            }
             let key = format!(
                 "{}:{:?}:{preview_options:?}",
                 self.session.generation, self.session.document.writer_preferences.markup,
@@ -355,9 +365,16 @@ impl ScriptApp {
             && (!state.password_enabled
                 || (1..=PdfPassword::MAX_LENGTH).contains(&state.password.chars().count()))
         {
-            state.options.watermark = state
-                .watermark_enabled
-                .then(|| state.watermark_text.trim().to_string());
+            if state.watermark_enabled {
+                let mut watermark = preview_watermark_options(&state);
+                watermark.text = state.watermark_text.trim().to_string();
+                watermark.opacity = state.options.watermark_opacity;
+                state.options.watermark = None;
+                state.options.watermark_options = Some(watermark);
+            } else {
+                state.options.watermark = None;
+                state.options.watermark_options = None;
+            }
             state.options.password = if state.password_enabled {
                 match PdfPassword::new(state.password.clone()) {
                     Ok(password) => Some(password),
@@ -966,14 +983,16 @@ fn pdf_preview_options(ui: &mut egui::Ui, state: &mut PdfExportWindow, palette: 
         palette,
     );
     if preview.watermark.as_ref().is_some_and(|watermark| {
-        watermark.position == scrupulous_switcher::pdf::WatermarkPosition::Tiled
-            || !matches!(
-                watermark.orientation,
-                scrupulous_switcher::pdf::WatermarkOrientation::Horizontal
-            )
+        !watermark.random_noise
+            && (watermark.position == scrupulous_switcher::pdf::WatermarkPosition::Tiled
+                || watermark.position == scrupulous_switcher::pdf::WatermarkPosition::LowerRight
+                || !matches!(
+                    watermark.orientation,
+                    scrupulous_switcher::pdf::WatermarkOrientation::Horizontal
+                ))
     }) {
         ui.label(
-            RichText::new("Watermark rotation and tiling are approximate in this preview.")
+            RichText::new("Rotation and tiled placement are approximate in this preview.")
                 .size(9.5)
                 .color(palette.muted),
         );
@@ -1079,7 +1098,9 @@ fn paint_pdf_preview_page_inner(
         && let Some(watermark) = &preview.watermark
         && watermark.layer == scrupulous_switcher::pdf::WatermarkLayer::BehindText
     {
-        paint_preview_watermark(painter, rect, preview, watermark, page, page_label, scale);
+        paint_preview_watermark(
+            painter, rect, preview, watermark, page, page_label, index, scale,
+        );
     }
 
     if !title_page && let Some(page) = page {
@@ -1162,7 +1183,9 @@ fn paint_pdf_preview_page_inner(
         && let Some(watermark) = &preview.watermark
         && watermark.layer == scrupulous_switcher::pdf::WatermarkLayer::InFrontOfText
     {
-        paint_preview_watermark(painter, rect, preview, watermark, page, page_label, scale);
+        paint_preview_watermark(
+            painter, rect, preview, watermark, page, page_label, index, scale,
+        );
     }
 }
 
@@ -1366,8 +1389,38 @@ fn paint_preview_watermark(
     watermark: &scrupulous_switcher::pdf::WatermarkOptions,
     page: Option<&scrupulous_studio_layout::Page>,
     page_label: &str,
+    output_page_index: usize,
     scale: f32,
 ) {
+    if watermark.random_noise {
+        let stamps = scrupulous_switcher::pdf::watermark_noise_stamps_for_preview(
+            preview,
+            output_page_index,
+        );
+        if let Some(stamp) = stamps.first() {
+            let image = egui::ColorImage::from_rgba_unmultiplied(
+                [stamp.pixel_width as usize, stamp.pixel_height as usize],
+                &stamp.rgba,
+            );
+            let texture = painter.ctx().load_texture_cached(
+                "pdf-watermark-noise",
+                egui::Id::NULL.with(("pdf-watermark-noise", output_page_index)),
+                image,
+                egui::TextureOptions::NEAREST,
+            );
+            for stamp in &stamps {
+                paint_watermark_noise_stamp(
+                    painter,
+                    rect,
+                    stamp,
+                    &texture,
+                    watermark.opacity,
+                    scale,
+                );
+            }
+        }
+        return;
+    }
     let scene = page.and_then(|page| {
         page.lines.iter().find_map(|line| {
             preview
@@ -1388,31 +1441,81 @@ fn paint_preview_watermark(
         scene,
         watermark.recipient.as_deref(),
     );
-    let position = match watermark.position {
+    let font_size =
+        preview_watermark_font_size(watermark, &text, preview.document.paper.size().0) * scale;
+    let center = match watermark.position {
         scrupulous_switcher::pdf::WatermarkPosition::Top => {
             Pos2::new(rect.center().x, rect.top() + rect.height() * 0.2)
         }
         scrupulous_switcher::pdf::WatermarkPosition::Bottom => {
             Pos2::new(rect.center().x, rect.bottom() - rect.height() * 0.2)
         }
+        scrupulous_switcher::pdf::WatermarkPosition::LowerRight => Pos2::new(
+            rect.right() - 72.0 * scale - text.chars().count() as f32 * font_size * 0.25,
+            rect.bottom() - 72.0 * scale,
+        ),
         scrupulous_switcher::pdf::WatermarkPosition::Center
-        | scrupulous_switcher::pdf::WatermarkPosition::Tiled => rect.center(),
+        | scrupulous_switcher::pdf::WatermarkPosition::Tiled
+        | scrupulous_switcher::pdf::WatermarkPosition::Triple => rect.center(),
     };
     let color = watermark.color;
-    let font_size =
-        preview_watermark_font_size(watermark, &text, preview.document.paper.size().0) * scale;
-    painter.text(
-        position,
-        Align2::CENTER_CENTER,
-        text,
-        FontId::monospace(font_size),
-        Color32::from_rgba_unmultiplied(
-            color.0,
-            color.1,
-            color.2,
-            (watermark.opacity.clamp(0.0, 1.0) * 255.0) as u8,
-        ),
-    );
+    let positions: Vec<Pos2> = if watermark.position == WatermarkPosition::Triple {
+        [0.25, 0.5, 0.75]
+            .into_iter()
+            .map(|vertical| Pos2::new(rect.center().x, rect.top() + rect.height() * vertical))
+            .collect()
+    } else {
+        vec![center]
+    };
+    for position in positions {
+        painter.text(
+            position,
+            Align2::CENTER_CENTER,
+            text.clone(),
+            FontId::monospace(font_size),
+            Color32::from_rgba_unmultiplied(
+                color.0,
+                color.1,
+                color.2,
+                (watermark.opacity.clamp(0.0, 1.0) * 255.0) as u8,
+            ),
+        );
+    }
+}
+
+fn paint_watermark_noise_stamp(
+    painter: &egui::Painter,
+    page_rect: Rect,
+    stamp: &scrupulous_switcher::pdf::WatermarkNoiseStamp,
+    texture: &egui::TextureHandle,
+    opacity: f32,
+    scale: f32,
+) {
+    let angle = stamp.angle.to_radians();
+    let (sin, cos) = angle.sin_cos();
+    let corners = [
+        (stamp.x, stamp.y, 0.0, 0.0),
+        (stamp.x + stamp.width, stamp.y, 1.0, 0.0),
+        (stamp.x + stamp.width, stamp.y + stamp.height, 1.0, 1.0),
+        (stamp.x, stamp.y + stamp.height, 0.0, 1.0),
+    ];
+    let alpha = (opacity.clamp(0.0, 1.0) * 255.0) as u8;
+    let mut mesh = egui::Mesh::with_texture(texture.id());
+    for (x, y, u, v) in corners {
+        let dx = x - stamp.center_x;
+        let dy = y - stamp.center_y;
+        let rotated = Pos2::new(
+            stamp.center_x + dx * cos - dy * sin,
+            stamp.center_y + dx * sin + dy * cos,
+        );
+        mesh.vertices.push(egui::epaint::Vertex {
+            pos: page_rect.min + rotated.to_vec2() * scale,
+            uv: Pos2::new(u, v),
+            color: Color32::from_white_alpha(alpha),
+        });
+    }
+    mesh.indices.extend_from_slice(&[0, 1, 2, 0, 2, 3]);
+    painter.add(egui::Shape::mesh(mesh));
 }
 
 fn preview_watermark_font_size(
@@ -1426,18 +1529,17 @@ fn preview_watermark_font_size(
     if watermark.position == scrupulous_switcher::pdf::WatermarkPosition::Tiled {
         return 18.0;
     }
-    let lines: Vec<_> = text.split('\n').collect();
-    if lines.len() <= 1 {
+    let max_length = text
+        .split('\n')
+        .map(|line| line.chars().count())
+        .max()
+        .unwrap_or(1);
+    let target_width = (paper_width * 0.78).min(500.0);
+    let base_width = max_length as f32 * scrupulous_studio_layout::CHAR_WIDTH;
+    if base_width <= 0.0 {
         54.0
     } else {
-        let max_length = lines
-            .iter()
-            .map(|line| line.chars().count())
-            .max()
-            .unwrap_or(1);
-        let target_width = (paper_width * 0.75).min(500.0);
-        (target_width / (max_length as f32 * scrupulous_studio_layout::CHAR_WIDTH / 12.0))
-            .clamp(20.0, 48.0)
+        (target_width * 12.0 / base_width).clamp(18.0, 54.0)
     }
 }
 
@@ -1518,10 +1620,10 @@ fn watermark_options(
     settings::heading(
         ui,
         "Watermark",
-        "Add a light diagonal watermark behind the text on every page.",
+        "Personalize the stamp, choose how it looks, and control which pages receive it.",
         palette,
     );
-    section_header(ui, "Distribution", None, palette, accent);
+    section_header(ui, "Text and recipient", None, palette, accent);
     settings::checkbox(
         ui,
         &mut state.watermark_enabled,
@@ -1544,6 +1646,26 @@ fn watermark_options(
                 .hint_text("e.g. CONFIDENTIAL"),
         );
         controls.insert("PDF Export Watermark Text".into(), response.rect);
+        ui.label(
+            RichText::new("Use a new line for multiple rows. Tokens: {{Recipient}}, {{Title}}, {{Author}}, {{Date}}, {{Page}}.")
+                .size(10.5)
+                .color(palette.muted),
+        );
+        ui.add_space(6.0);
+        let mut watermark = preview_watermark_options(state);
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Recipient").size(11.0).color(palette.ink));
+            let recipient = watermark.recipient.get_or_insert_with(String::new);
+            let response = ui.add_sized(
+                [ui.available_width(), 26.0],
+                egui::TextEdit::singleline(recipient)
+                    .hint_text("Optional name for {{Recipient}}"),
+            );
+            controls.insert("PDF Export Watermark Recipient".into(), response.rect);
+        });
+        if watermark.recipient.as_deref().is_some_and(str::is_empty) {
+            watermark.recipient = None;
+        }
         ui.add_space(10.0);
         ui.label(RichText::new("OPACITY").size(9.0).color(palette.muted));
         let mut percent = state.options.watermark_opacity * 100.0;
@@ -1556,6 +1678,107 @@ fn watermark_options(
             state.options.watermark_opacity = percent / 100.0;
         }
         controls.insert("PDF Export Watermark Opacity".into(), response.rect);
+
+        section_header(ui, "Look", None, palette, accent);
+        let mut fit_to_width = watermark.font_size.is_none();
+        ui.checkbox(&mut fit_to_width, "Fit long text to page width");
+        if fit_to_width {
+            watermark.font_size = None;
+        } else {
+            let size = watermark.font_size.get_or_insert(54.0);
+            ui.horizontal(|ui| {
+                ui.label(RichText::new("Text size").size(11.0).color(palette.ink));
+                ui.add(egui::Slider::new(size, 12.0..=120.0).suffix(" pt"));
+            });
+        }
+        ui.horizontal(|ui| {
+            ui.checkbox(&mut watermark.bold, "Bold");
+            ui.checkbox(&mut watermark.italic, "Italic");
+        });
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Ink color").size(11.0).color(palette.ink));
+            let mut rgb = [watermark.color.0, watermark.color.1, watermark.color.2];
+            if ui.color_edit_button_srgb(&mut rgb).changed() {
+                watermark.color = scrupulous_studio_doc::Color(rgb[0], rgb[1], rgb[2]);
+            }
+            ui.label(RichText::new("Solid").size(10.5).color(palette.muted));
+            ui.checkbox(&mut watermark.random_noise, "Random noise fill");
+        });
+        ui.label(
+            RichText::new("Replaces solid ink with a randomized dot texture clipped to the letter shapes.")
+                .size(10.5)
+                .color(palette.muted),
+        );
+
+        section_header(ui, "Placement and scope", None, palette, accent);
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Placement").size(11.0).color(palette.ink));
+            egui::ComboBox::from_id_salt("pdf-export-watermark-position")
+                .selected_text(watermark_position_label(watermark.position))
+                .show_ui(ui, |ui| {
+                    for (position, label) in [
+                        (WatermarkPosition::Center, "Center"),
+                        (WatermarkPosition::Triple, "Triple"),
+                        (WatermarkPosition::Tiled, "Tiled"),
+                        (WatermarkPosition::LowerRight, "Lower right"),
+                        (WatermarkPosition::Top, "Header"),
+                        (WatermarkPosition::Bottom, "Footer"),
+                    ] {
+                        ui.selectable_value(&mut watermark.position, position, label);
+                    }
+                });
+        });
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Angle").size(11.0).color(palette.ink));
+            egui::ComboBox::from_id_salt("pdf-export-watermark-orientation")
+                .selected_text(watermark_orientation_label(watermark.orientation))
+                .show_ui(ui, |ui| {
+                    for (orientation, label) in [
+                        (WatermarkOrientation::DiagonalDescending, "Diagonal ↘"),
+                        (WatermarkOrientation::DiagonalAscending, "Diagonal ↗"),
+                        (WatermarkOrientation::Horizontal, "Horizontal"),
+                        (WatermarkOrientation::Vertical, "Vertical"),
+                    ] {
+                        ui.selectable_value(&mut watermark.orientation, orientation, label);
+                    }
+                });
+        });
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Text layer").size(11.0).color(palette.ink));
+            egui::ComboBox::from_id_salt("pdf-export-watermark-layer")
+                .selected_text(match watermark.layer {
+                    WatermarkLayer::BehindText => "Behind document text",
+                    WatermarkLayer::InFrontOfText => "In front of document text",
+                })
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(
+                        &mut watermark.layer,
+                        WatermarkLayer::BehindText,
+                        "Behind document text",
+                    );
+                    ui.selectable_value(
+                        &mut watermark.layer,
+                        WatermarkLayer::InFrontOfText,
+                        "In front of document text",
+                    );
+                });
+        });
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Pages").size(11.0).color(palette.ink));
+            egui::ComboBox::from_id_salt("pdf-export-watermark-pages")
+                .selected_text(watermark_pages_label(watermark.pages))
+                .show_ui(ui, |ui| {
+                    for (pages, label) in [
+                        (WatermarkPages::All, "All pages"),
+                        (WatermarkPages::ScriptOnly, "Script pages only"),
+                        (WatermarkPages::TitlePageOnly, "Title page only"),
+                        (WatermarkPages::FirstScriptPageOnly, "First script page"),
+                    ] {
+                        ui.selectable_value(&mut watermark.pages, pages, label);
+                    }
+                });
+        });
+        state.options.watermark_options = Some(watermark);
     });
     if state.watermark_enabled && state.watermark_text.trim().is_empty() {
         ui.add_space(8.0);
@@ -1564,6 +1787,44 @@ fn watermark_options(
                 .size(11.0)
                 .color(palette.muted),
         );
+    }
+}
+
+fn preview_watermark_options(state: &PdfExportWindow) -> WatermarkOptions {
+    state
+        .options
+        .watermark_options
+        .clone()
+        .unwrap_or_else(|| WatermarkOptions::new(state.watermark_text.trim()))
+}
+
+fn watermark_position_label(position: WatermarkPosition) -> &'static str {
+    match position {
+        WatermarkPosition::Center => "Center",
+        WatermarkPosition::Top => "Header",
+        WatermarkPosition::Bottom => "Footer",
+        WatermarkPosition::LowerRight => "Lower right",
+        WatermarkPosition::Triple => "Triple",
+        WatermarkPosition::Tiled => "Tiled",
+    }
+}
+
+fn watermark_orientation_label(orientation: WatermarkOrientation) -> String {
+    match orientation {
+        WatermarkOrientation::DiagonalDescending => "Diagonal ↘".into(),
+        WatermarkOrientation::DiagonalAscending => "Diagonal ↗".into(),
+        WatermarkOrientation::Horizontal => "Horizontal".into(),
+        WatermarkOrientation::Vertical => "Vertical".into(),
+        WatermarkOrientation::Custom(angle) => format!("Custom ({angle:.0}°)"),
+    }
+}
+
+fn watermark_pages_label(pages: WatermarkPages) -> &'static str {
+    match pages {
+        WatermarkPages::All => "All pages",
+        WatermarkPages::ScriptOnly => "Script pages only",
+        WatermarkPages::TitlePageOnly => "Title page only",
+        WatermarkPages::FirstScriptPageOnly => "First script page",
     }
 }
 

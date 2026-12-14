@@ -11,12 +11,16 @@ use krilla::{
     paint::{Fill, Stroke},
     text::{Font, Tag, TextDirection},
 };
+use rand::{RngExt, SeedableRng, rngs::StdRng};
+use rustybuzz::{UnicodeBuffer, Variation};
 use scrupulous_studio_doc::{
     DisplayFontWeights, Document, Element, NovelFont, ScreenplayFont, TitleAlignment, TitleField,
 };
 use scrupulous_studio_layout::{
     CHAR_WIDTH, FONT_SIZE, Page, PrintSettings, character_width, paginate_with_metrics, wrap,
 };
+use std::sync::Arc;
+use ttf_parser::OutlineBuilder;
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::UnicodeWidthStr;
 use write_fonts::{
@@ -46,8 +50,25 @@ pub struct PdfPreview {
     pub include_title_page: bool,
     pub colored_pages: bool,
     pub watermark: Option<WatermarkOptions>,
+    noise_seed: u64,
     print_settings: PrintSettings,
     running_pages: Vec<RunningPage>,
+}
+
+/// A randomized watermark texture at a specific page position, for PDF and raster previews.
+#[derive(Clone, Debug)]
+pub struct WatermarkNoiseStamp {
+    pub x: f32,
+    pub y: f32,
+    pub width: f32,
+    pub height: f32,
+    pub center_x: f32,
+    pub center_y: f32,
+    pub angle: f32,
+    pub pixel_width: u32,
+    pub pixel_height: u32,
+    pub rgba: Arc<Vec<u8>>,
+    image: Image,
 }
 
 impl PdfPreview {
@@ -491,6 +512,86 @@ fn draw_plain_document_text(
     }
 }
 
+fn watermark_angle(orientation: WatermarkOrientation) -> f32 {
+    match orientation {
+        WatermarkOrientation::DiagonalDescending => -35.0,
+        WatermarkOrientation::DiagonalAscending => 35.0,
+        WatermarkOrientation::Horizontal => 0.0,
+        WatermarkOrientation::Vertical => -90.0,
+        WatermarkOrientation::Custom(angle) => angle,
+    }
+}
+
+fn watermark_font_size(
+    options: &WatermarkOptions,
+    lines: &[&str],
+    document: &Document,
+    page_width: f32,
+) -> f32 {
+    if let Some(font_size) = options.font_size {
+        return font_size.max(6.0);
+    }
+    if options.position == WatermarkPosition::Tiled {
+        return 18.0;
+    }
+    let max_width = lines
+        .iter()
+        .map(|line| pdf_text_width(document, line, FONT_SIZE))
+        .fold(0.0_f32, f32::max);
+    let target_width = (page_width * 0.78).min(500.0);
+    if max_width <= 0.0 {
+        54.0
+    } else {
+        (target_width * FONT_SIZE / max_width).clamp(18.0, 54.0)
+    }
+}
+
+fn watermark_block_positions(
+    position: WatermarkPosition,
+    lines: &[&str],
+    document: &Document,
+    font_size: f32,
+    page_width: f32,
+    page_height: f32,
+) -> Vec<(f32, f32)> {
+    match position {
+        WatermarkPosition::Tiled => {
+            let mut positions = Vec::new();
+            let mut row = 0;
+            let mut y = -60.0;
+            while y < page_height + 120.0 {
+                let offset_x = if row % 2 == 1 { 120.0 } else { 0.0 };
+                let mut x = -60.0 + offset_x;
+                while x < page_width + 120.0 {
+                    positions.push((x, y));
+                    x += 240.0;
+                }
+                y += 150.0;
+                row += 1;
+            }
+            positions
+        }
+        WatermarkPosition::Center => vec![(page_width * 0.5, page_height * 0.5)],
+        WatermarkPosition::Top => vec![(page_width * 0.5, page_height * 0.22)],
+        WatermarkPosition::Bottom => vec![(page_width * 0.5, page_height * 0.78)],
+        WatermarkPosition::LowerRight => {
+            let max_width = lines
+                .iter()
+                .map(|line| pdf_text_width(document, line, font_size))
+                .fold(0.0_f32, f32::max);
+            vec![(
+                (page_width - 72.0 - max_width * 0.5).max(24.0),
+                page_height - 72.0,
+            )]
+        }
+        WatermarkPosition::Triple => vec![
+            (page_width * 0.5, page_height * 0.25),
+            (page_width * 0.5, page_height * 0.5),
+            (page_width * 0.5, page_height * 0.75),
+        ],
+    }
+}
+
 fn draw_watermark(
     surface: &mut krilla::surface::Surface<'_>,
     fonts: &[Font],
@@ -527,33 +628,10 @@ fn draw_watermark(
     let font_idx = usize::from(options.bold) + 2 * usize::from(options.italic);
     let face = fonts[font_idx.min(fonts.len() - 1)].clone();
 
-    let angle = match options.orientation {
-        WatermarkOrientation::DiagonalDescending => -35.0,
-        WatermarkOrientation::DiagonalAscending => 35.0,
-        WatermarkOrientation::Horizontal => 0.0,
-        WatermarkOrientation::Vertical => -90.0,
-        WatermarkOrientation::Custom(a) => a,
-    };
+    let angle = watermark_angle(options.orientation);
 
     let lines: Vec<&str> = expanded.split('\n').collect();
-
-    let font_size = if let Some(fs) = options.font_size {
-        fs.max(6.0)
-    } else {
-        match options.position {
-            WatermarkPosition::Tiled => 18.0,
-            _ => {
-                if lines.len() <= 1 {
-                    54.0
-                } else {
-                    let max_len = lines.iter().map(|l| l.chars().count()).max().unwrap_or(1);
-                    let target_w = (w * 0.75).min(500.0);
-                    let calculated = target_w / (max_len as f32 * CHAR_WIDTH / FONT_SIZE);
-                    calculated.clamp(20.0, 48.0)
-                }
-            }
-        }
-    };
+    let font_size = watermark_font_size(options, &lines, d, w);
 
     let line_height = font_size * 1.25;
     let total_block_h = (lines.len().saturating_sub(1)) as f32 * line_height;
@@ -565,82 +643,54 @@ fn draw_watermark(
         ..Fill::default()
     }));
 
-    match options.position {
-        WatermarkPosition::Tiled => {
-            let step_x = 240.0;
-            let step_y = 150.0;
-            let mut row = 0;
-            let mut y = -60.0;
-            while y < h + 120.0 {
-                let offset_x = if row % 2 == 1 { step_x * 0.5 } else { 0.0 };
-                let mut x = -60.0 + offset_x;
-                while x < w + 120.0 {
-                    draw_watermark_block(
-                        surface,
-                        d,
-                        &face,
-                        &lines,
-                        font_size,
-                        line_height,
-                        total_block_h,
-                        x,
-                        y,
-                        angle,
-                    )?;
-                    x += step_x;
-                }
-                y += step_y;
-                row += 1;
-            }
-        }
-        WatermarkPosition::Center => {
-            let cx = w * 0.5;
-            let cy = h * 0.5;
-            draw_watermark_block(
-                surface,
+    let positions = watermark_block_positions(options.position, &lines, d, font_size, w, h);
+    let noise_template = if options.random_noise {
+        if let Some((cx, cy)) = positions.first().copied() {
+            let max_width = lines
+                .iter()
+                .map(|line| pdf_text_width(d, line, font_size))
+                .fold(0.0_f32, f32::max);
+            let image_x = cx - max_width * 0.5 - 4.0;
+            let image_y = cy - total_block_h * 0.5 - font_size * 0.65 - 4.0;
+            watermark_noise_fill(
                 d,
-                &face,
+                options,
                 &lines,
                 font_size,
                 line_height,
                 total_block_h,
                 cx,
                 cy,
+                image_x,
+                image_y,
+                max_width + 8.0,
+                total_block_h + font_size * 1.4 + 8.0,
                 angle,
-            )?;
+                rand::rng().random::<u64>(),
+            )?
+        } else {
+            None
         }
-        WatermarkPosition::Top => {
-            let cx = w * 0.5;
-            let cy = h * 0.22;
-            draw_watermark_block(
-                surface,
-                d,
-                &face,
-                &lines,
-                font_size,
-                line_height,
-                total_block_h,
-                cx,
-                cy,
-                angle,
-            )?;
-        }
-        WatermarkPosition::Bottom => {
-            let cx = w * 0.5;
-            let cy = h * 0.78;
-            draw_watermark_block(
-                surface,
-                d,
-                &face,
-                &lines,
-                font_size,
-                line_height,
-                total_block_h,
-                cx,
-                cy,
-                angle,
-            )?;
-        }
+    } else {
+        None
+    };
+    for (cx, cy) in positions {
+        let noise_stamp = noise_template
+            .as_ref()
+            .map(|stamp| translated_noise_stamp(stamp, cx, cy));
+        draw_watermark_block(
+            surface,
+            d,
+            &face,
+            &lines,
+            font_size,
+            line_height,
+            total_block_h,
+            cx,
+            cy,
+            angle,
+            noise_stamp.as_ref(),
+        )?;
     }
 
     surface.set_fill(Some(Fill::default()));
@@ -659,9 +709,19 @@ fn draw_watermark_block(
     cx: f32,
     cy: f32,
     angle: f32,
+    noise_stamp: Option<&WatermarkNoiseStamp>,
 ) -> Result<()> {
     surface.push_transform(&Transform::from_rotate_at(angle, cx, cy));
     let start_y = cy - total_block_h * 0.5 + font_size * 0.35;
+    if let Some(stamp) = noise_stamp {
+        let size = Size::from_wh(stamp.width, stamp.height)
+            .ok_or_else(|| Error::Invalid("Invalid watermark texture size".into()))?;
+        surface.push_transform(&Transform::from_translate(stamp.x, stamp.y));
+        surface.draw_image(stamp.image.clone(), size);
+        surface.pop();
+        surface.pop();
+        return Ok(());
+    }
     for (i, line) in lines.iter().enumerate() {
         let text_w = pdf_text_width(d, line, font_size);
         let x = cx - text_w * 0.5;
@@ -677,6 +737,188 @@ fn draw_watermark_block(
     }
     surface.pop();
     Ok(())
+}
+
+fn translated_noise_stamp(
+    template: &WatermarkNoiseStamp,
+    center_x: f32,
+    center_y: f32,
+) -> WatermarkNoiseStamp {
+    let offset_x = center_x - template.center_x;
+    let offset_y = center_y - template.center_y;
+    let mut stamp = template.clone();
+    stamp.x += offset_x;
+    stamp.y += offset_y;
+    stamp.center_x = center_x;
+    stamp.center_y = center_y;
+    stamp
+}
+
+struct WatermarkGlyphOutline<'a> {
+    path: &'a mut resvg::tiny_skia::PathBuilder,
+    origin_x: f32,
+    baseline: f32,
+    scale_x: f32,
+    scale_y: f32,
+    image_x: f32,
+    image_y: f32,
+}
+
+impl OutlineBuilder for WatermarkGlyphOutline<'_> {
+    fn move_to(&mut self, x: f32, y: f32) {
+        let _ = self.path.move_to(
+            self.origin_x + x * self.scale_x - self.image_x,
+            self.baseline - y * self.scale_y - self.image_y,
+        );
+    }
+
+    fn line_to(&mut self, x: f32, y: f32) {
+        let _ = self.path.line_to(
+            self.origin_x + x * self.scale_x - self.image_x,
+            self.baseline - y * self.scale_y - self.image_y,
+        );
+    }
+
+    fn quad_to(&mut self, x1: f32, y1: f32, x: f32, y: f32) {
+        let _ = self.path.quad_to(
+            self.origin_x + x1 * self.scale_x - self.image_x,
+            self.baseline - y1 * self.scale_y - self.image_y,
+            self.origin_x + x * self.scale_x - self.image_x,
+            self.baseline - y * self.scale_y - self.image_y,
+        );
+    }
+
+    fn curve_to(&mut self, x1: f32, y1: f32, x2: f32, y2: f32, x: f32, y: f32) {
+        let _ = self.path.cubic_to(
+            self.origin_x + x1 * self.scale_x - self.image_x,
+            self.baseline - y1 * self.scale_y - self.image_y,
+            self.origin_x + x2 * self.scale_x - self.image_x,
+            self.baseline - y2 * self.scale_y - self.image_y,
+            self.origin_x + x * self.scale_x - self.image_x,
+            self.baseline - y * self.scale_y - self.image_y,
+        );
+    }
+
+    fn close(&mut self) {
+        self.path.close();
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn watermark_noise_fill(
+    d: &Document,
+    options: &WatermarkOptions,
+    lines: &[&str],
+    font_size: f32,
+    line_height: f32,
+    total_block_h: f32,
+    cx: f32,
+    cy: f32,
+    image_x: f32,
+    image_y: f32,
+    image_width: f32,
+    image_height: f32,
+    angle: f32,
+    noise_seed: u64,
+) -> Result<Option<WatermarkNoiseStamp>> {
+    let (upright, italic, _, _, weights, _) = document_pdf_fonts(d);
+    let source = if options.italic { italic } else { upright };
+    let weight = f32::from(weights.weight(options.bold));
+    let mut shaping_face = rustybuzz::Face::from_slice(source.bytes, source.index)
+        .ok_or_else(|| Error::Invalid("Unable to load watermark font".into()))?;
+    shaping_face.set_variations(&[Variation {
+        tag: ttf_parser::Tag::from_bytes(b"wght"),
+        value: weight,
+    }]);
+    let mut outline_face = ttf_parser::Face::parse(source.bytes, source.index)
+        .map_err(|error| Error::Invalid(format!("Unable to load watermark font: {error}")))?;
+    outline_face
+        .set_variation(ttf_parser::Tag::from_bytes(b"wght"), weight)
+        .ok_or_else(|| Error::Invalid("Unable to set watermark font weight".into()))?;
+
+    let units_per_em = f32::from(outline_face.units_per_em());
+    let scale = font_size / units_per_em;
+    let horizontal_scale = if d.kind.is_screenplay() {
+        character_width(d, FONT_SIZE) / (FONT_SIZE * 614.0 / 1024.0)
+    } else {
+        1.0
+    };
+    let mut path = resvg::tiny_skia::PathBuilder::new();
+    let start_y = cy - total_block_h * 0.5 + font_size * 0.35;
+    for (line_index, line) in lines.iter().enumerate() {
+        let mut buffer = UnicodeBuffer::new();
+        buffer.push_str(line);
+        buffer.guess_segment_properties();
+        let shaped = rustybuzz::shape(&shaping_face, &[], buffer);
+        let line_width = pdf_text_width(d, line, font_size);
+        let mut pen_x = cx - line_width * 0.5;
+        let baseline = start_y + line_index as f32 * line_height;
+        for (glyph, position) in shaped.glyph_infos().iter().zip(shaped.glyph_positions()) {
+            let mut outline = WatermarkGlyphOutline {
+                path: &mut path,
+                origin_x: pen_x + position.x_offset as f32 * scale * horizontal_scale,
+                baseline: baseline - position.y_offset as f32 * scale,
+                scale_x: scale * horizontal_scale,
+                scale_y: scale,
+                image_x,
+                image_y,
+            };
+            let _ = outline_face
+                .outline_glyph(ttf_parser::GlyphId(glyph.glyph_id as u16), &mut outline);
+            pen_x += position.x_advance as f32 * scale * horizontal_scale;
+        }
+    }
+    let Some(path) = path.finish() else {
+        return Ok(None);
+    };
+
+    let pixel_scale = (2.0_f32)
+        .min(2048.0 / image_width.max(1.0))
+        .min(2048.0 / image_height.max(1.0));
+    let pixel_width = (image_width * pixel_scale).ceil().max(1.0) as u32;
+    let pixel_height = (image_height * pixel_scale).ceil().max(1.0) as u32;
+    let pixel_count = (pixel_width as usize).saturating_mul(pixel_height as usize);
+    let Some(mut mask) = resvg::tiny_skia::Mask::new(pixel_width, pixel_height) else {
+        return Ok(None);
+    };
+    mask.fill_path(
+        &path,
+        resvg::tiny_skia::FillRule::Winding,
+        true,
+        resvg::tiny_skia::Transform::from_scale(pixel_scale, pixel_scale),
+    );
+    let mut randomness = vec![0_u8; pixel_count];
+    StdRng::seed_from_u64(noise_seed).fill(randomness.as_mut_slice());
+    let color = options.color;
+    let mut pixels = vec![0_u8; pixel_count.saturating_mul(4)];
+    for ((noise, coverage), pixel) in randomness
+        .into_iter()
+        .zip(mask.data())
+        .zip(pixels.chunks_exact_mut(4))
+    {
+        pixel[0] = color.0;
+        pixel[1] = color.1;
+        pixel[2] = color.2;
+        pixel[3] = if noise > 128 {
+            0
+        } else {
+            ((u16::from(*coverage) * 220) / 255) as u8
+        };
+    }
+    let image = Image::from_rgba8(pixels.clone(), pixel_width, pixel_height);
+    Ok(Some(WatermarkNoiseStamp {
+        x: image_x,
+        y: image_y,
+        width: image_width,
+        height: image_height,
+        center_x: cx,
+        center_y: cy,
+        angle,
+        pixel_width,
+        pixel_height,
+        rgba: Arc::new(pixels),
+        image,
+    }))
 }
 
 struct PdfParagraphLinks<'a> {
@@ -1358,9 +1600,109 @@ pub fn preview_with_options(d: &Document, options: &PdfExportOptions) -> Result<
         include_title_page: prepared.include_title_page,
         colored_pages,
         watermark: prepared.watermark,
+        noise_seed: rand::rng().random::<u64>(),
         print_settings: prepared.print_settings,
         running_pages: prepared.running_pages,
     })
+}
+
+/// Returns the noise texture stamps for one page of a PDF preview.
+pub fn watermark_noise_stamps_for_preview(
+    preview: &PdfPreview,
+    output_page_index: usize,
+) -> Vec<WatermarkNoiseStamp> {
+    let Some(options) = preview
+        .watermark
+        .as_ref()
+        .filter(|options| options.random_noise)
+    else {
+        return Vec::new();
+    };
+    let title_page = preview.include_title_page && output_page_index == 0;
+    let page = if title_page {
+        None
+    } else {
+        preview
+            .pages
+            .get(output_page_index.saturating_sub(usize::from(preview.include_title_page)))
+    };
+    if !title_page && page.is_none() {
+        return Vec::new();
+    }
+    let applies = match options.pages {
+        WatermarkPages::All => true,
+        WatermarkPages::ScriptOnly => !title_page,
+        WatermarkPages::TitlePageOnly => title_page,
+        WatermarkPages::FirstScriptPageOnly => {
+            !title_page && page.is_some_and(|page| page.number == 1)
+        }
+    };
+    if !applies {
+        return Vec::new();
+    }
+    let page_num = page.map_or(0, |page| page.number);
+    let page_label = page.map_or("", |page| page.label.as_str());
+    let page_revision = page.and_then(|page| page.revision);
+    let page_scene = page.and_then(|page| first_scene(&preview.document, page));
+    let text = expand_tokens(
+        &options.text,
+        &preview.document,
+        page_num,
+        page_label,
+        page_revision,
+        page_scene,
+        options.recipient.as_deref(),
+    );
+    if text.trim().is_empty() {
+        return Vec::new();
+    }
+    let lines: Vec<&str> = text.split('\n').collect();
+    let (width, height) = preview.document.paper.size();
+    let font_size = watermark_font_size(options, &lines, &preview.document, width);
+    let line_height = font_size * 1.25;
+    let total_block_h = (lines.len().saturating_sub(1)) as f32 * line_height;
+    let angle = watermark_angle(options.orientation);
+    let positions = watermark_block_positions(
+        options.position,
+        &lines,
+        &preview.document,
+        font_size,
+        width,
+        height,
+    );
+    let Some((cx, cy)) = positions.first().copied() else {
+        return Vec::new();
+    };
+    let max_width = lines
+        .iter()
+        .map(|line| pdf_text_width(&preview.document, line, font_size))
+        .fold(0.0_f32, f32::max);
+    let image_x = cx - max_width * 0.5 - 4.0;
+    let image_y = cy - total_block_h * 0.5 - font_size * 0.65 - 4.0;
+    let Some(template) = watermark_noise_fill(
+        &preview.document,
+        options,
+        &lines,
+        font_size,
+        line_height,
+        total_block_h,
+        cx,
+        cy,
+        image_x,
+        image_y,
+        max_width + 8.0,
+        total_block_h + font_size * 1.4 + 8.0,
+        angle,
+        preview.noise_seed ^ (output_page_index as u64).rotate_left(17),
+    )
+    .ok()
+    .flatten() else {
+        return Vec::new();
+    };
+    positions
+        .into_iter()
+        .map(|(center_x, center_y)| translated_noise_stamp(&template, center_x, center_y))
+        .collect()
 }
 
 /// Give Krilla a distinct name for the bold instance. It derives PDF subset

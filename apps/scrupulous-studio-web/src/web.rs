@@ -1624,16 +1624,29 @@ impl WebApp {
                     )
                     .filter(|text| !text.is_empty())
                     .collect::<Vec<_>>();
+                let recipients = self
+                    .app
+                    .batch_watermark_recipients
+                    .lines()
+                    .map(str::trim)
+                    .filter(|name| !name.is_empty())
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>();
+                let mut generated = true;
                 for text in texts {
                     let filename = format!(
                         "{}.pdf",
                         text.to_lowercase()
                             .chars()
                             .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+                            .take(80)
                             .collect::<String>()
                     );
-                    let options =
-                        scrupulous_switcher::pdf::PdfExportOptions::default().with_watermark(text);
+                    let options = scrupulous_switcher::pdf::PdfExportOptions::default()
+                        .with_watermark_options(
+                            scrupulous_switcher::pdf::WatermarkOptions::new(text)
+                                .with_random_noise(self.app.batch_watermark_random_noise),
+                        );
                     match scrupulous_switcher::pdf::write_with_options(
                         &self.app.session.document,
                         &options,
@@ -1643,11 +1656,48 @@ impl WebApp {
                         }
                         Err(e) => {
                             self.app.error = Some(e.to_string());
+                            generated = false;
                             break;
                         }
                     }
                 }
-                self.app.status = "Generated batch watermark PDFs".into();
+                if generated && !recipients.is_empty() {
+                    let recipient_refs = recipients.iter().map(String::as_str).collect::<Vec<_>>();
+                    let options = PdfExportOptions::default().with_watermark_options(
+                        scrupulous_switcher::pdf::WatermarkOptions::new(
+                            "CONFIDENTIAL - {{Recipient}}",
+                        )
+                        .with_random_noise(self.app.batch_watermark_random_noise),
+                    );
+                    match scrupulous_switcher::pdf::write_distribution_copies(
+                        &self.app.session.document,
+                        &options,
+                        &recipient_refs,
+                    ) {
+                        Ok(copies) => {
+                            for (index, (name, bytes)) in copies.into_iter().enumerate() {
+                                let stem = name
+                                    .to_lowercase()
+                                    .chars()
+                                    .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+                                    .take(80)
+                                    .collect::<String>()
+                                    .trim_matches('-')
+                                    .to_string();
+                                let stem = if stem.is_empty() { "recipient" } else { &stem };
+                                let filename = format!("{stem}-{}.pdf", index + 1);
+                                let _ = trigger_download(&filename, &bytes, "application/pdf");
+                            }
+                        }
+                        Err(error) => {
+                            self.app.error = Some(error.to_string());
+                            generated = false;
+                        }
+                    }
+                }
+                if generated {
+                    self.app.status = "Generated batch watermark PDFs".into();
+                }
             }
             FileAction::PrintTitlePage => {
                 let filename = "Title Page.pdf";

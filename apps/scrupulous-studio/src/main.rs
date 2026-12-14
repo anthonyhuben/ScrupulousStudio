@@ -7,7 +7,7 @@ use scrupulous_studio_engine::{
 };
 use scrupulous_studio_ui::snapshot::{RasterPdfExport, RasterPdfProgress};
 use scrupulous_studio_ui::{Appearance, FileAction, ScriptApp, ToolbarIconColor};
-use scrupulous_switcher::pdf::{PdfExportOptions, RasterPdfMode};
+use scrupulous_switcher::pdf::{PdfExportOptions, RasterPdfMode, WatermarkOptions};
 mod clipboard;
 mod mp4_export;
 mod speech;
@@ -1267,6 +1267,14 @@ impl Desktop {
                 {
                     texts.push(self.app.batch_watermark_custom.trim().to_string());
                 }
+                let recipients = self
+                    .app
+                    .batch_watermark_recipients
+                    .lines()
+                    .map(str::trim)
+                    .filter(|name| !name.is_empty())
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>();
                 if let Some(folder) = rfd::FileDialog::new()
                     .set_title("Choose Batch Watermark Output Folder")
                     .pick_folder()
@@ -1281,7 +1289,10 @@ impl Desktop {
                                 .collect::<String>()
                         );
                         let options = scrupulous_switcher::pdf::PdfExportOptions::default()
-                            .with_watermark(text.clone());
+                            .with_watermark_options(
+                                WatermarkOptions::new(text.clone())
+                                    .with_random_noise(self.app.batch_watermark_random_noise),
+                            );
                         match scrupulous_switcher::pdf::write_with_options(
                             &self.app.session.document,
                             &options,
@@ -1297,6 +1308,45 @@ impl Desktop {
                                 self.app.error = Some(e.to_string());
                                 generated = false;
                                 break;
+                            }
+                        }
+                    }
+                    if generated && !recipients.is_empty() {
+                        let recipient_refs =
+                            recipients.iter().map(String::as_str).collect::<Vec<_>>();
+                        let options = PdfExportOptions::default().with_watermark_options(
+                            WatermarkOptions::new("CONFIDENTIAL - {{Recipient}}")
+                                .with_random_noise(self.app.batch_watermark_random_noise),
+                        );
+                        match scrupulous_switcher::pdf::write_distribution_copies(
+                            &self.app.session.document,
+                            &options,
+                            &recipient_refs,
+                        ) {
+                            Ok(copies) => {
+                                for (index, (name, bytes)) in copies.into_iter().enumerate() {
+                                    let stem = name
+                                        .to_lowercase()
+                                        .chars()
+                                        .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+                                        .take(80)
+                                        .collect::<String>()
+                                        .trim_matches('-')
+                                        .to_string();
+                                    let stem = if stem.is_empty() { "recipient" } else { &stem };
+                                    let filename = format!("{stem}-{}.pdf", index + 1);
+                                    if let Err(error) =
+                                        io::atomic_write(&folder.join(filename), &bytes)
+                                    {
+                                        self.app.error = Some(error.to_string());
+                                        generated = false;
+                                        break;
+                                    }
+                                }
+                            }
+                            Err(error) => {
+                                self.app.error = Some(error.to_string());
+                                generated = false;
                             }
                         }
                     }

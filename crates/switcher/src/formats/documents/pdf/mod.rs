@@ -18,6 +18,7 @@ pub use raster::{
     write_raster_pdf_with_options,
 };
 pub use writer::{
-    PdfPreview, RunningTextLine, preview_with_options, write, write_distribution_copies,
-    write_title_page, write_with_options,
+    PdfPreview, RunningTextLine, WatermarkNoiseStamp, preview_with_options,
+    watermark_noise_stamps_for_preview, write, write_distribution_copies, write_title_page,
+    write_with_options,
 };

@@ -74,6 +74,10 @@ pub enum WatermarkPosition {
     Top,
     /// Placed in the bottom portion of the page (footer region).
     Bottom,
+    /// Placed at the lower-right corner, inside the page margins.
+    LowerRight,
+    /// Repeated three times down the page.
+    Triple,
     /// Security grid / tiled: repeated across the entire page in a security matrix
     /// preventing cropping or partial leaks.
     Tiled,
@@ -122,6 +126,9 @@ pub struct WatermarkOptions {
     pub font_size: Option<f32>,
     /// Color of the watermark (default: gray `RGB(128, 128, 128)`).
     pub color: scrupulous_studio_doc::Color,
+    /// Fill the watermark glyphs with randomized dots instead of a solid color.
+    #[serde(default)]
+    pub random_noise: bool,
     /// Font style (bold, italic). Default: bold.
     pub bold: bool,
     pub italic: bool,
@@ -140,6 +147,7 @@ impl Default for WatermarkOptions {
             pages: WatermarkPages::All,
             font_size: None,
             color: scrupulous_studio_doc::Color(128, 128, 128),
+            random_noise: false,
             bold: true,
             italic: false,
             recipient: None,
@@ -187,6 +195,11 @@ impl WatermarkOptions {
 
     pub fn with_color(mut self, color: scrupulous_studio_doc::Color) -> Self {
         self.color = color;
+        self
+    }
+
+    pub fn with_random_noise(mut self, random_noise: bool) -> Self {
+        self.random_noise = random_noise;
         self
     }
 

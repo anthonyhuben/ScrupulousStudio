@@ -45,6 +45,8 @@ Turn on **Open format-specific export settings** in Writer Preferences to review
 
 Paginated formats can choose US Letter, A4, US Legal, A5 or ISO B5. Plain-text and XML exports can choose LF or CRLF line endings and an optional UTF-8 byte-order mark. HTML and EPUB offer linked scene or chapter navigation. PDF settings additionally cover bookmarks, revision-page filtering and colors, and watermarks.
 
+PDF watermarks can use recipient and document tokens, fitted text, custom size and color, bold or italic type, opacity, placement, angle, layer, and page scope. Center, triple, tiled, lower-right, header, and footer placements are available. Random noise fill replaces solid ink with randomized dots clipped to the watermark letters, which makes clean removal harder. Batch watermark export can also generate personalized copies from one recipient name per line.
+
 ## Text styling
 
 Bold, italic, underline, and strikethrough are retained as paragraph styles in Scrupulous documents and in formats with a style representation: FDX, Fade In, DOCX, ODT, RTF, HTML, DITA, LaTeX, AsciiDoc, Org-mode, reStructuredText, EPUB, FictionBook 2, Markdown, Fountain, Adobe Story, Celtx, and StudioBinder. PDF export draws all four styles. Markdown uses HTML underline tags and `~~` for strikethrough; Fountain uses its underline syntax and Scrupulous's `~~` strikethrough extension.
