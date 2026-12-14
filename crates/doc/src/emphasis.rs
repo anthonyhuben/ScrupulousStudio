@@ -70,8 +70,7 @@ pub fn pairs(text: &str) -> Vec<Pair> {
                     close: i..end,
                 });
                 pending[5] = None;
-            }
-            if after.is_some_and(|character| !character.is_whitespace()) {
+            } else if after.is_some_and(|character| !character.is_whitespace()) {
                 pending[5] = Some((i, 2));
             }
             i = end;
@@ -279,7 +278,9 @@ pub fn styled_chars_with(text: &str, enabled: impl Fn(&str) -> bool) -> Vec<Styl
             .is_some_and(|(range, _, _)| range.start == index)
             && let Some((range, marker, open)) = delimiters.next()
         {
-            *set(&mut style, marker) = open;
+            if marker < MARKERS.len() {
+                *set(&mut style, marker) = open;
+            }
             while chars.peek().is_some_and(|(_, (byte, _))| *byte < range.end) {
                 chars.next();
             }

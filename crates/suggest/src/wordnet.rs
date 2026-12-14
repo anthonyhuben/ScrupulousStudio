@@ -411,7 +411,8 @@ impl WordNet {
         results
     }
 
-    fn lookup_name(&self, query: &str) -> Option<CharacterNameInfo> {
+    /// Finds a name in the bundled character names database.
+    pub fn lookup_name(&self, query: &str) -> Option<CharacterNameInfo> {
         let q_lower = query.trim().to_lowercase();
         let names = self.names();
         let entry = names.entries.get(q_lower.as_str())?;

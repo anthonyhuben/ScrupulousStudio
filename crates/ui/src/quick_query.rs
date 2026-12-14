@@ -1,303 +1,459 @@
 use crate::{ScriptApp, dictionary};
+use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
-use scrupulous_suggest::{LookupResult, WordNet};
+use scrupulous_suggest::{CharacterNameInfo, WordNet, dict, webster, wiktionary};
+use std::{collections::HashSet, ops::Range};
 
-const MAX_QUICK_QUERY_CHOICES: usize = 24;
+const MAX_CHOICES: usize = 30;
+const MAX_TERM_CHARS: usize = 120;
+const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Use /wordnet, /wiktionary, or /webster with a word to choose a dictionary. /clear removes earlier answers.";
 
 pub(crate) enum QuickQueryMutation {
-    Clear,
-    Insert {
-        paragraph: scrupulous_studio_doc::Id,
-        text: String,
-    },
+    Clear(Range<usize>),
+    Answer { line: Range<usize>, answer: String },
+}
+
+impl QuickQueryMutation {
+    pub(crate) fn prepare(text: &str, cursor: usize) -> Option<Self> {
+        let end = text
+            .char_indices()
+            .nth(cursor)
+            .map_or(text.len(), |(i, _)| i);
+        if end < text.len() && !text[end..].starts_with('\n') {
+            return None;
+        }
+        let start = text[..end].rfind('\n').map_or(0, |newline| newline + 1);
+        let request = request_body(&text[start..end])?;
+        let line = start..end;
+        if request.eq_ignore_ascii_case("clear") {
+            return Some(Self::Clear(line));
+        }
+        let (answer, source) = answer(request);
+        // Keep externally supplied text from opening another markup span.
+        let answer = answer.replace("%%", "% %");
+        let answer = answer
+            .chars()
+            .flat_map(|c| {
+                let escape = matches!(c, '\\' | '*' | '_' | '~' | '+');
+                escape.then_some('\\').into_iter().chain(std::iter::once(c))
+            })
+            .collect::<String>();
+        let credit = source.map_or_else(String::new, |name| format!(" — {name}"));
+        Some(Self::Answer {
+            line,
+            answer: format!("%%{answer}{credit}%%"),
+        })
+    }
 }
 
 impl ScriptApp {
-    pub(crate) fn prepare_quick_query_command(
-        &self,
-        paragraph: scrupulous_studio_doc::Id,
-        input: &str,
-    ) -> Option<QuickQueryMutation> {
-        let Some((command, query)) = parse_command(input) else {
-            return None;
-        };
-        let command_name = command.to_ascii_lowercase();
-        if command_name == "clear" {
-            return Some(QuickQueryMutation::Clear);
-        }
-
-        let (answer, source) = match command_name.as_str() {
-            "help" | "?" => (
-                "Type /quick <word> for a short definition. Use /synonyms <word>, /antonyms <word>, /name <person>, or /words <prefix> for other built-in sources. Enter /clear to remove all answers.".to_string(),
-                "Commands".to_string(),
-            ),
-            "quick" | "define" => quick_definition(query),
-            "synonyms" | "similar" => related_words(query, false),
-            "antonyms" => related_words(query, true),
-            "name" => name_profile(query),
-            "words" => moby_words(query),
-            _ => return None,
-        };
-        let answer = answer.replace("%%", "% %");
-        Some(QuickQueryMutation::Insert {
-            paragraph,
-            text: format!("%%{answer} — {source}%%"),
-        })
-    }
-
     pub(crate) fn apply_quick_query_mutation(
         &mut self,
+        paragraph: &Paragraph,
         mutation: QuickQueryMutation,
-        command_paragraph: scrupulous_studio_doc::Id,
-    ) {
-        match mutation {
-            QuickQueryMutation::Clear => {
-                let updates = self
-                    .session
-                    .document
-                    .paragraphs
-                    .iter()
-                    .filter_map(|paragraph| {
-                        let text = clear_quick_query_markup(&paragraph.text);
-                        (text != paragraph.text).then_some((paragraph.id, text))
-                    })
-                    .collect::<Vec<_>>();
-                self.session.end_typing_group();
-                for (id, text) in updates {
-                    self.command(Command::SetText { id, text });
+    ) -> Option<(Id, usize)> {
+        let id = paragraph.id;
+        let (commands, status, focus) = match mutation {
+            QuickQueryMutation::Clear(line) => {
+                let mut cursor = 0;
+                let mut commands = Vec::new();
+                for paragraph in &self.session.document.paragraphs {
+                    let mut removals = answer_removals(&paragraph.text);
+                    if removals.is_empty() && paragraph.id != id {
+                        continue;
+                    }
+                    let mut text = paragraph.text.clone();
+                    if paragraph.id == id {
+                        cursor = text[..line.start].chars().count();
+                        for removal in &removals {
+                            if removal.start >= line.start {
+                                break;
+                            }
+                            cursor -= text[removal.start..removal.end.min(line.start)]
+                                .chars()
+                                .count();
+                        }
+                        removals.push(line.clone());
+                    }
+                    let removals = merge_ranges(removals);
+                    if paragraph.id != id && removals.as_slice() == [0..text.len()] {
+                        commands.push(Command::Delete { id: paragraph.id });
+                        continue;
+                    }
+                    // Apply each deletion locally so retained prose keeps its character ranges.
+                    for removal in removals.into_iter().rev() {
+                        text.replace_range(removal, "");
+                        commands.push(Command::SetText {
+                            id: paragraph.id,
+                            text: text.clone(),
+                        });
+                    }
                 }
-                self.command(Command::SetText {
-                    id: command_paragraph,
-                    text: String::new(),
-                });
-                self.session.end_typing_group();
-                self.status = "Quick Query answers cleared".into();
+                (commands, "Quick Query answers cleared", Some((id, cursor)))
             }
-            QuickQueryMutation::Insert { paragraph, text } => {
-                self.command(Command::SetText {
-                    id: paragraph,
-                    text,
-                });
-                self.status = "Quick Query ready".into();
+            QuickQueryMutation::Answer { line, answer } => {
+                let mut text = paragraph.text.clone();
+                let last_line = line.end == text.len();
+                let end = text[..line.start].chars().count() + answer.chars().count();
+                text.replace_range(line, &answer);
+                let mut commands = vec![Command::SetText { id, text }];
+                let focus = if last_line {
+                    commands.push(Command::Split { id, offset: end });
+                    None
+                } else {
+                    Some((id, end + 1))
+                };
+                (commands, "Quick Query ready", focus)
             }
+        };
+        self.session.end_typing_group();
+        if let Err(error) = self.session.execute_batch(commands) {
+            self.error = Some(error.to_string());
+            return None;
+        }
+        let (id, cursor) = focus.unwrap_or((self.session.selected, 0));
+        self.status = status.into();
+        Some((id, cursor))
+    }
+}
+
+/// Identify slash lines without taking over URL-like text or absolute paths.
+fn request_body(line: &str) -> Option<&str> {
+    let body = line.trim().strip_prefix('/')?.trim_start();
+    let first = body.split_whitespace().next().unwrap_or_default();
+    (!first.contains('/')).then_some(body)
+}
+
+pub(crate) fn editing_request(text: &str, cursor: usize) -> bool {
+    let offset = text
+        .char_indices()
+        .nth(cursor)
+        .map_or(text.len(), |(i, _)| i);
+    let start = text[..offset].rfind('\n').map_or(0, |newline| newline + 1);
+    let end = text[offset..]
+        .find('\n')
+        .map_or(text.len(), |newline| offset + newline);
+    request_body(&text[start..end]).is_some()
+}
+
+pub(crate) fn request_spans(text: &str) -> Vec<Range<usize>> {
+    let mut start = 0;
+    text.split_inclusive('\n')
+        .filter_map(|line| {
+            let offset = start;
+            start += line.len();
+            request_body(line).map(|_| {
+                let slash = line.len() - line.trim_start().len();
+                offset + slash..offset + line.trim_end_matches('\n').len()
+            })
+        })
+        .collect()
+}
+
+fn answer_removals(text: &str) -> Vec<Range<usize>> {
+    if !text.contains("%%") {
+        return Vec::new();
+    }
+    let mut removals = Vec::new();
+    let mut start = 0;
+    for line in text.split_inclusive('\n') {
+        let end = start + line.len();
+        let pairs = emphasis::pairs(line)
+            .into_iter()
+            .filter(|pair| pair.marker(line) == "%%")
+            .map(|pair| pair.open.start..pair.close.end)
+            .collect();
+        let ranges = merge_ranges(pairs);
+        let mut cursor = 0;
+        if !ranges.is_empty()
+            && ranges.iter().all(|range| {
+                let blank = line[cursor..range.start].trim().is_empty();
+                cursor = range.end;
+                blank
+            })
+            && line[cursor..].trim().is_empty()
+        {
+            let start = if end == text.len() && !line.ends_with('\n') {
+                start.saturating_sub(1)
+            } else {
+                start
+            };
+            removals.push(start..end);
+        } else {
+            removals.extend(
+                ranges
+                    .into_iter()
+                    .map(|range| start + range.start..start + range.end),
+            );
+        }
+        start = end;
+    }
+    merge_ranges(removals)
+}
+
+fn merge_ranges(mut ranges: Vec<Range<usize>>) -> Vec<Range<usize>> {
+    ranges.sort_unstable_by_key(|range| range.start);
+    let mut merged: Vec<Range<usize>> = Vec::new();
+    for range in ranges {
+        if let Some(previous) = merged.last_mut()
+            && range.start <= previous.end
+        {
+            previous.end = previous.end.max(range.end);
+        } else {
+            merged.push(range);
         }
     }
+    merged
 }
 
-fn parse_command(input: &str) -> Option<(&str, &str)> {
-    let input = input.trim();
-    if input.contains('\n') {
-        return None;
+type Answer = (String, Option<&'static str>);
+
+fn answer(request: &str) -> Answer {
+    let request = request.trim_end_matches(['?', '!', '.']).trim();
+    if request.is_empty() || matches!(request.to_ascii_lowercase().as_str(), "help" | "commands") {
+        return (HELP.into(), None);
     }
-    let body = input.strip_prefix('/')?;
-    let command_end = body.find(char::is_whitespace).unwrap_or(body.len());
-    let command = body.get(..command_end)?;
-    if command.is_empty() {
-        return None;
+
+    let normalized = request.to_lowercase();
+    if request.chars().count() > MAX_TERM_CHARS {
+        return (
+            "Try a word or a short phrase. Enter /help for examples.".into(),
+            None,
+        );
     }
-    let query = body.get(command_end..).unwrap_or_default().trim();
-    Some((command, query))
+
+    for (prefix, command) in [
+        ("what rhymes with ", "rhyme"),
+        ("another word for ", "synonym"),
+        ("opposite of ", "antonym"),
+        ("how do you pronounce ", "pronounce"),
+        ("how to pronounce ", "pronounce"),
+        ("what is the meaning of ", "define"),
+        ("definition of ", "define"),
+        ("meaning of ", "define"),
+        ("what is ", "define"),
+        ("what are ", "define"),
+    ] {
+        if normalized.starts_with(prefix) {
+            return answer_command(command, &request[prefix.len()..]);
+        }
+    }
+    if normalized.starts_with("what does ")
+        && normalized.ends_with(" mean")
+        && let Some(term) = request.get(10..request.len() - 5)
+    {
+        return answer_command("define", term);
+    }
+
+    let end = request.find(char::is_whitespace).unwrap_or(request.len());
+    let (keyword, term) = request.split_at(end);
+    let command = match keyword.to_ascii_lowercase().as_str() {
+        "quick" | "define" | "definition" => "define",
+        "synonym" | "synonyms" | "similar" => "synonym",
+        "antonym" | "antonyms" | "opposite" => "antonym",
+        "rhyme" | "rhymes" => "rhyme",
+        "pronounce" | "pronunciation" | "ipa" => "pronounce",
+        "example" | "examples" | "usage" => "example",
+        "forms" | "inflections" => "forms",
+        "related" | "hypernyms" => "related",
+        "name" | "origin" => "name",
+        "words" | "prefix" => "words",
+        "wordnet" => "wordnet",
+        "wiktionary" => "wiktionary",
+        "webster" => "webster",
+        "clear" => {
+            return (
+                "Enter /clear by itself to remove earlier answers.".into(),
+                None,
+            );
+        }
+        _ => return answer_command("define", request),
+    };
+    answer_command(command, term.trim())
 }
 
-fn clear_quick_query_markup(input: &str) -> String {
-    let mut ranges = scrupulous_studio_doc::emphasis::pairs(input)
+fn answer_command(command: &str, term: &str) -> Answer {
+    let term = term.trim_matches(['"', '\'', '“', '”', '‘', '’']).trim();
+    if term.is_empty() {
+        return (
+            format!("Add a word or phrase after /{command}. Enter /help for examples."),
+            None,
+        );
+    }
+
+    let definition = |text: &str, source| (concise(text, 320), Some(source));
+    let result = match command {
+        "name" => WordNet::get().lookup_name(term).map(name_answer),
+        "words" => choices(dict::moby_suggest(term, MAX_CHOICES), "Moby word list"),
+        "rhyme" => choices(wiktionary::rhymes(term, MAX_CHOICES), "Wiktionary"),
+        "wiktionary" | "pronounce" | "forms" => {
+            wiktionary::lookup(term).and_then(|entry| match command {
+                "pronounce" => entry
+                    .pronunciation
+                    .map(|ipa| (format!("{} · {ipa}", entry.word), Some("Wiktionary"))),
+                "forms" => choices(entry.forms, "Wiktionary"),
+                _ => entry
+                    .definitions
+                    .first()
+                    .map(|text| definition(text, "Wiktionary")),
+            })
+        }
+        "webster" => webster::lookup(term).and_then(|entry| {
+            entry
+                .entries
+                .iter()
+                .find_map(|entry| dictionary::webster_quick_definition(entry))
+                .map(|text| definition(text, "Webster’s 1913"))
+        }),
+        _ => WordNet::get()
+            .lookup(term)
+            .and_then(|result| match command {
+                "synonym" | "antonym" => {
+                    let mut seen =
+                        HashSet::from([result.query.to_lowercase(), result.lemma.to_lowercase()]);
+                    let wordnet = result
+                        .senses
+                        .iter()
+                        .flat_map(|sense| {
+                            if command == "synonym" {
+                                sense.words.iter().chain(&sense.similar)
+                            } else {
+                                sense.antonyms.iter().chain(&[])
+                            }
+                        })
+                        .filter(|word| seen.insert(word.to_lowercase()))
+                        .take(MAX_CHOICES)
+                        .collect::<Vec<_>>();
+                    let wiki = result
+                        .wiktionary
+                        .iter()
+                        .flat_map(|entry| {
+                            if command == "synonym" {
+                                &entry.synonyms
+                            } else {
+                                &entry.antonyms
+                            }
+                        })
+                        .filter(|word| seen.insert(word.to_lowercase()))
+                        .take(MAX_CHOICES - wordnet.len())
+                        .collect::<Vec<_>>();
+                    let source = match (wordnet.is_empty(), wiki.is_empty()) {
+                        (false, false) => "WordNet · Wiktionary",
+                        (true, _) => "Wiktionary",
+                        _ => "WordNet",
+                    };
+                    choices(wordnet.into_iter().chain(wiki), source)
+                }
+                "related" => choices(
+                    result.senses.iter().flat_map(|sense| &sense.hypernyms),
+                    "WordNet",
+                ),
+                "example" => result
+                    .senses
+                    .iter()
+                    .flat_map(|sense| &sense.examples)
+                    .find(|example| !example.trim().is_empty())
+                    .map(|text| definition(text, "WordNet")),
+                _ => {
+                    let sense = result
+                        .senses
+                        .iter()
+                        .find(|sense| !sense.definition.trim().is_empty());
+                    if let Some(sense) = sense {
+                        return Some((
+                            format!(
+                                "{} · {}",
+                                sense.pos.as_str(),
+                                concise(&sense.definition, 320)
+                            ),
+                            Some("WordNet"),
+                        ));
+                    }
+                    if command == "wordnet" {
+                        return None;
+                    }
+                    if let Some(text) = result
+                        .wiktionary
+                        .as_ref()
+                        .and_then(|entry| entry.definitions.first())
+                    {
+                        return Some(definition(text, "Wiktionary"));
+                    }
+                    if let Some(text) = result.webster.as_ref().and_then(|entry| {
+                        entry
+                            .entries
+                            .iter()
+                            .find_map(|entry| dictionary::webster_quick_definition(entry))
+                    }) {
+                        return Some(definition(text, "Webster’s 1913"));
+                    }
+                    result.name_info.map(name_answer)
+                }
+            }),
+    };
+    result.unwrap_or_else(|| {
+        let missing = match command {
+            "rhyme" => "rhymes",
+            "synonym" => "synonyms",
+            "antonym" => "antonyms",
+            "example" => "examples",
+            "forms" => "word forms",
+            "related" => "related words",
+            "pronounce" => "pronunciation",
+            "name" => "name profile",
+            _ => "matching entry",
+        };
+        (
+            format!("No {missing} found for “{term}”. Enter /help for other ways to ask."),
+            None,
+        )
+    })
+}
+
+fn name_answer(profile: CharacterNameInfo) -> Answer {
+    let title = format!("{} · {} name", profile.name, profile.gender);
+    let answer = if profile.cultures.is_empty() {
+        title
+    } else {
+        format!("{title} · {}", profile.cultures.join(", "))
+    };
+    (concise(&answer, 320), Some("Names"))
+}
+
+fn choices(
+    words: impl IntoIterator<Item = impl AsRef<str>>,
+    source: &'static str,
+) -> Option<Answer> {
+    let mut seen = HashSet::new();
+    let mut used = 0;
+    let words = words
         .into_iter()
-        .filter(|pair| pair.marker(input) == "%%")
-        .map(|pair| pair.open.start..pair.close.end)
+        .filter_map(|word| {
+            let word = word.as_ref().trim();
+            (!word.is_empty() && seen.insert(word.to_lowercase())).then(|| word.to_owned())
+        })
+        .take(MAX_CHOICES)
+        .take_while(|word| {
+            used += word.chars().count() + 3;
+            used <= 600
+        })
         .collect::<Vec<_>>();
-    ranges.sort_unstable_by_key(|range| std::cmp::Reverse(range.start));
-    let mut text = input.to_owned();
-    for range in ranges {
-        text.replace_range(range, "");
-    }
-    text
-}
-
-fn quick_definition(query: &str) -> (String, String) {
-    if query.is_empty() {
-        return (
-            "Add a word or phrase after /quick. Enter /help for more commands.".into(),
-            "Quick Query".into(),
-        );
-    }
-    let Some(result) = WordNet::get().lookup(query) else {
-        return no_match(query);
-    };
-    if let Some(sense) = result
-        .senses
-        .iter()
-        .find(|sense| !sense.definition.trim().is_empty())
-    {
-        return (concise(&sense.definition, 360), "WordNet".into());
-    }
-    if let Some(definition) = result
-        .wiktionary
-        .as_ref()
-        .and_then(|entry| entry.definitions.first())
-    {
-        return (concise(definition, 360), "Wiktionary".into());
-    }
-    if let Some(definition) = result
-        .webster
-        .as_ref()
-        .and_then(|entry| entry.entries.first())
-        .and_then(|entry| dictionary::webster_quick_definition(entry))
-    {
-        return (concise(definition, 360), "Webster’s 1913".into());
-    }
-    if let Some(profile) = result.name_info {
-        return (
-            format!(
-                "{} is listed as a {} name. Cultural origins: {}.",
-                profile.name,
-                profile.gender.to_lowercase(),
-                profile.cultures.join(", ")
-            ),
-            "Names".into(),
-        );
-    }
-    no_match(query)
-}
-
-fn related_words(query: &str, antonyms: bool) -> (String, String) {
-    if query.is_empty() {
-        return (
-            "Add a word after the command. Enter /help for more commands.".into(),
-            "Quick Query".into(),
-        );
-    }
-    let Some(result) = WordNet::get().lookup(query) else {
-        return no_match(query);
-    };
-    let words = if antonyms {
-        result.all_antonyms()
-    } else {
-        result.all_synonyms()
-    };
-    if words.is_empty() {
-        return (
-            format!(
-                "No {} found for {}.",
-                if antonyms { "antonyms" } else { "synonyms" },
-                query
-            ),
-            sources(&result),
-        );
-    }
-    (
-        words
-            .iter()
-            .take(MAX_QUICK_QUERY_CHOICES)
-            .cloned()
-            .collect::<Vec<_>>()
-            .join(" · "),
-        sources(&result),
-    )
-}
-
-fn name_profile(query: &str) -> (String, String) {
-    if query.is_empty() {
-        return (
-            "Add a person’s name after /name. Enter /help for more commands.".into(),
-            "Quick Query".into(),
-        );
-    }
-    let Some(profile) = WordNet::get()
-        .lookup(query)
-        .and_then(|result| result.name_info)
-    else {
-        return (
-            format!("No name profile found for {query}."),
-            "Names".into(),
-        );
-    };
-    let origins = if profile.cultures.is_empty() {
-        "not listed".to_string()
-    } else {
-        profile.cultures.join(", ")
-    };
-    (
-        format!(
-            "{} · {} name · Cultural origins: {origins}",
-            profile.name, profile.gender
-        ),
-        "Names".into(),
-    )
-}
-
-fn moby_words(prefix: &str) -> (String, String) {
-    if prefix.is_empty() {
-        return (
-            "Add a prefix after /words to see matching words.".into(),
-            "Moby word list".into(),
-        );
-    }
-    let words = scrupulous_suggest::dict::moby_suggest(prefix, MAX_QUICK_QUERY_CHOICES);
-    if words.is_empty() {
-        return no_match(prefix);
-    }
-    (words.join(" · "), "Moby word list".into())
-}
-
-fn no_match(query: &str) -> (String, String) {
-    (
-        format!("No matching entry found for {query}. Try /words with a shorter prefix."),
-        "Built-in sources".into(),
-    )
-}
-
-fn sources(result: &LookupResult) -> String {
-    let mut values = Vec::new();
-    if !result.senses.is_empty() {
-        values.push("WordNet");
-    }
-    if result
-        .wiktionary
-        .as_ref()
-        .is_some_and(|entry| !entry.definitions.is_empty() || !entry.synonyms.is_empty())
-    {
-        values.push("Wiktionary");
-    }
-    if result
-        .webster
-        .as_ref()
-        .is_some_and(|entry| !entry.entries.is_empty())
-    {
-        values.push("Webster’s 1913");
-    }
-    if result.name_info.is_some() {
-        values.push("Names");
-    }
-    if values.is_empty() {
-        "Built-in sources".into()
-    } else {
-        values.join(" · ")
-    }
+    (!words.is_empty()).then(|| (words.join(" · "), Some(source)))
 }
 
 fn concise(text: &str, max_chars: usize) -> String {
     let normalized = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    let mut sentences = 0;
-    let mut boundary = None;
-    for (index, character) in normalized.char_indices() {
-        if matches!(character, '.' | '!' | '?')
-            && normalized
-                .get(index + character.len_utf8()..)
-                .is_none_or(|tail| tail.starts_with(char::is_whitespace))
-        {
-            sentences += 1;
-            if sentences == 2 {
-                boundary = Some(index + character.len_utf8());
-                break;
-            }
-        }
-    }
-    let text = boundary
-        .and_then(|end| normalized.get(..end))
-        .unwrap_or(&normalized)
-        .trim();
-    let mut output = text.chars().take(max_chars).collect::<String>();
-    if text.chars().count() > max_chars {
+    let end = normalized
+        .char_indices()
+        .filter(|&(i, character)| {
+            matches!(character, '.' | '!' | '?')
+                && normalized[i + 1..].starts_with(char::is_whitespace)
+        })
+        .nth(1)
+        .map_or(normalized.len(), |(i, _)| i + 1);
+    let mut chars = normalized[..end].chars();
+    let mut output: String = chars.by_ref().take(max_chars).collect();
+    if chars.next().is_some() {
         output.pop();
         output.push('…');
     }

@@ -13785,3 +13785,83 @@ fn transcription_library_switches_files_and_jumps_to_a_distant_search_match() {
     assert_eq!(app.session.document, document);
     assert!(app.unsaved());
 }
+
+#[test]
+fn quick_query_answers_inline_and_clears_in_one_undo_step() {
+    use scrupulous_studio_doc::Paragraph;
+
+    let request = "/what rhymes with design?";
+    let mut document = Document::default();
+    document.include_title_page = false;
+    document.paragraphs = vec![
+        Paragraph::new(1, Element::Action, "First %%earlier answer%% line."),
+        Paragraph::new(2, Element::Action, "Café.\n"),
+    ];
+    document.next_id = 3;
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    app.view = View::Writing;
+    app.select(2);
+    app.pending_cursor = Some((2, "Café.\n".chars().count()));
+    let ctx = egui::Context::default();
+    ScriptApp::configure(&ctx, false);
+    frame(&mut app, &ctx, vec![], 0.0);
+
+    frame(&mut app, &ctx, vec![Event::Text(request.into())], 0.1);
+    let before_answer = format!("Café.\n{request}");
+    assert_eq!(app.session.document.paragraph(2).unwrap().text, before_answer);
+    let preview = typing_frame(&mut app, &ctx, 0.15, vec![]);
+    let job = &painted_galley(&preview, &before_answer).job;
+    let prose = job.sections.first().unwrap().format.color;
+    let query = job.sections.last().unwrap().format.color;
+    assert_ne!(prose, query);
+    frame(&mut app, &ctx, vec![key(Key::Enter)], 0.2);
+    let answer = app.session.document.paragraph(2).unwrap().text.clone();
+    assert!(answer.starts_with("Café.\n%%"), "{answer}");
+    assert!(answer.contains("sign") && answer.ends_with("Wiktionary%%"), "{answer}");
+    let continuation = app.session.selected;
+    assert_ne!(continuation, 2);
+    assert!(app.session.document.paragraph(continuation).unwrap().text.is_empty());
+    frame(&mut app, &ctx, vec![], 0.3);
+    assert!(ctx.memory(|m| m.has_focus(egui::Id::unique(("paragraph", continuation)))));
+    frame(&mut app, &ctx, vec![Event::Text("/clear".into())], 0.4);
+    frame(&mut app, &ctx, vec![key(Key::Enter)], 0.5);
+    assert_eq!(app.session.document.paragraph(1).unwrap().text, "First  line.");
+    assert_eq!(app.session.document.paragraph(2).unwrap().text, "Café.");
+    assert!(app.session.document.paragraph(continuation).unwrap().text.is_empty());
+    assert!(app.session.undo());
+    assert_eq!(app.session.document.paragraph(2).unwrap().text, answer);
+    assert_eq!(
+        app.session.document.paragraph(1).unwrap().text,
+        "First %%earlier answer%% line."
+    );
+    assert!(app.session.undo());
+    assert!(app.session.undo());
+    assert_eq!(app.session.document.paragraph(2).unwrap().text, before_answer);
+}
+
+#[test]
+fn quick_query_preserves_other_lines_and_routes_to_bundled_sources() {
+    use crate::quick_query::QuickQueryMutation;
+    for (request, source) in [
+        ("/what does serendipity mean?", "WordNet"),
+        ("/pronounce epitome", "Wiktionary"),
+        ("/webster apple", "Webster’s 1913"),
+        ("/name Akala", "Names"),
+        ("/words moon", "Moby word list"),
+    ] {
+        let text = format!("Café.\n{request}\nContinue.");
+        let cursor = "Café.\n".chars().count() + request.chars().count();
+        let Some(QuickQueryMutation::Answer { line, answer }) =
+            QuickQueryMutation::prepare(&text, cursor)
+        else {
+            panic!("request was not answered: {request}");
+        };
+        assert_eq!(text.get(line), Some(request));
+        assert!(answer.ends_with(&format!(" — {source}%%")), "{answer}");
+    }
+    for text in ["/usr/bin", "// comment", "Literal /name Akala"] {
+        assert!(QuickQueryMutation::prepare(text, text.chars().count()).is_none());
+    }
+    assert!(QuickQueryMutation::prepare("/define serendipity", 4).is_none());
+    assert!(QuickQueryMutation::prepare("/what does mean", 15).is_some());
+}

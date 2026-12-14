@@ -611,6 +611,16 @@ impl ScriptApp {
                     } else {
                         self.session.document.paragraph_text(p)
                     };
+                    let quick_query_enabled = !p.omitted
+                        && !format.uppercase
+                        && !matches!(
+                            p.kind,
+                            Element::Character
+                                | Element::Parenthetical
+                                | Element::SceneHeading
+                                | Element::Transition
+                                | Element::Shot
+                        );
                     if picker_open {
                         let names: Vec<_> = self
                             .session
@@ -654,6 +664,7 @@ impl ScriptApp {
                         self.completion_dismissed = false;
                     }
                     let completion_count = if focused
+                        && !(quick_query_enabled && quick_query::editing_request(&text, cursor))
                         && !picker_open
                         && self.completion_active == Some(p.id)
                         && self.elements_editor.is_none()
@@ -937,6 +948,11 @@ impl ScriptApp {
                         let underline_pairs = find_pairs("_");
                         let highlight_pairs = find_pairs("+");
                         let quick_query_pairs = find_pairs("%%");
+                        let quick_query_requests = if quick_query_enabled && s.contains('/') {
+                            quick_query::request_spans(s)
+                        } else {
+                            Vec::new()
+                        };
                         let escapes = scrupulous_studio_doc::emphasis::escapes(s);
                         let placeholder_spans: Vec<(usize, usize)> =
                             if is_novel && s.contains("[XXX]") {
@@ -968,6 +984,7 @@ impl ScriptApp {
                             || !underline_pairs.is_empty()
                             || !highlight_pairs.is_empty()
                             || !quick_query_pairs.is_empty()
+                            || !quick_query_requests.is_empty()
                             || !links.is_empty()
                             || term.is_some()
                             || !placeholder_spans.is_empty()
@@ -1173,9 +1190,12 @@ impl ScriptApp {
                                 underline_pairs.iter().any(|(_, inn, _)| inn.contains(&b));
                             let strikethrough =
                                 strike_pairs.iter().any(|(_, inn, _)| inn.contains(&b));
-                            let is_quick_query = quick_query_pairs
+                            let is_quick_query = quick_query_requests
                                 .iter()
-                                .any(|(_, inner, _)| inner.contains(&b));
+                                .any(|line| line.contains(&b))
+                                || quick_query_pairs
+                                    .iter()
+                                    .any(|(_, inner, _)| inner.contains(&b));
                             SpanStyle {
                                 is_marker: false,
                                 marker_visible: false,
@@ -1665,7 +1685,19 @@ impl ScriptApp {
                             Stroke::new(2.0, theme::accent_color(ui.visuals().dark_mode)),
                         );
                     }
-                    if output.response.changed() {
+                    let edit_range = output.cursor_range.or(range);
+                    let edit_cursor = edit_range
+                        .map_or_else(|| text.chars().count(), |range| range.primary.index.0);
+                    if output.response.changed()
+                        && quick_query_enabled
+                        && quick_query::editing_request(&text, edit_cursor)
+                    {
+                        self.last_space_press = None;
+                        self.command(Command::SetText {
+                            id: p.id,
+                            text: text.clone(),
+                        });
+                    } else if output.response.changed() {
                         let now = ui.input(|i| i.time);
                         let mut chars: Vec<char> = text.chars().collect();
                         let current_range = egui::text_edit::TextEditState::load(ui.ctx(), id)
@@ -2000,43 +2032,34 @@ impl ScriptApp {
                         return;
                     }
                     if enter
-                        && !p.omitted
-                        && !matches!(
-                            p.kind,
-                            Element::Character
-                                | Element::Parenthetical
-                                | Element::SceneHeading
-                                | Element::Transition
-                                | Element::Shot
-                        )
+                        && quick_query_enabled
+                        && edit_range
+                            .is_none_or(|range| range.primary.index == range.secondary.index)
                         && let Some(mutation) =
-                            self.prepare_quick_query_command(p.id, &text)
+                            quick_query::QuickQueryMutation::prepare(&text, edit_cursor)
+                        && let Some(paragraph) = self.session.document.paragraph(p.id).cloned()
                     {
-                        let cursor = match &mutation {
-                            quick_query::QuickQueryMutation::Clear => 0,
-                            quick_query::QuickQueryMutation::Insert { text, .. } => {
-                                text.chars().count()
-                            }
-                        };
-                        self.apply_quick_query_mutation(mutation, p.id);
-                        if let Some(mut state) =
-                            egui::text_edit::TextEditState::load(ui.ctx(), id)
+                        if let Some((target, offset)) =
+                            self.apply_quick_query_mutation(&paragraph, mutation)
                         {
-                            state
-                                .cursor
-                                .set_char_range(Some(egui::text::CCursorRange::one(
-                                    egui::text::CCursor::new(cursor),
-                                )));
-                            state.store(ui.ctx(), id);
+                            self.active_selection = None;
+                            self.completion_active = None;
+                            self.completion_rect = None;
+                            self.completion_source_rect = None;
+                            self.last_space_press = None;
+                            if target != p.id {
+                                self.select(target);
+                            } else {
+                                self.session.select(target);
+                            }
+                            self.pending_cursor = Some((target, offset));
+                            let editor_id = egui::Id::unique(("paragraph", target));
+                            ui.ctx().memory_mut(|memory| {
+                                memory.request_focus(editor_id);
+                                memory.move_focus(egui::FocusDirection::None);
+                            });
+                            ui.ctx().request_repaint();
                         }
-                        self.active_selection = None;
-                        self.completion_active = None;
-                        output.response.request_focus();
-                        ui.ctx().memory_mut(|memory| {
-                            memory.request_focus(id);
-                            memory.move_focus(egui::FocusDirection::None);
-                        });
-                        ui.ctx().request_repaint();
                         return;
                     }
                     let accepts_guessed_character = enter

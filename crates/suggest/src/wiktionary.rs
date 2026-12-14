@@ -2,6 +2,8 @@
 
 use crate::dictionary_shard::{Dictionary, dictionary_shards};
 use serde::Deserialize;
+use std::collections::{HashMap, HashSet};
+use std::sync::OnceLock;
 
 const DICTIONARY: Dictionary = dictionary_shards!("wiktionary/english");
 
@@ -66,6 +68,38 @@ pub fn suggest(prefix: &str, max: usize) -> Vec<String> {
         return Vec::new();
     }
     DICTIONARY.suggest(prefix, max)
+}
+
+/// Words whose recorded pronunciation shares a stressed ending with the query.
+pub fn rhymes(word: &str, max: usize) -> Vec<&'static str> {
+    if max == 0 || word.is_empty() || !word.chars().all(char::is_alphabetic) {
+        return Vec::new();
+    }
+    static INDEX: OnceLock<HashMap<&'static str, Vec<&'static str>>> = OnceLock::new();
+    let index = INDEX.get_or_init(|| {
+        let bytes = include_bytes!("../assets/wiktionary/rhymes.zlib");
+        let text = miniz_oxide::inflate::decompress_to_vec_zlib(bytes)
+            .ok()
+            .and_then(|bytes| String::from_utf8(bytes).ok())
+            .unwrap_or_default();
+        let mut index = HashMap::<_, Vec<_>>::new();
+        for group in text.leak().lines() {
+            for member in group.split('\t') {
+                index.entry(member).or_default().push(group);
+            }
+        }
+        index
+    });
+    let word = word.to_lowercase();
+    let mut seen = HashSet::new();
+    index
+        .get(word.as_str())
+        .into_iter()
+        .flatten()
+        .flat_map(|group| group.split('\t'))
+        .filter(|candidate| *candidate != word && seen.insert(*candidate))
+        .take(max)
+        .collect()
 }
 
 #[cfg(test)]

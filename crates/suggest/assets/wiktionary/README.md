@@ -38,6 +38,14 @@ python3 scripts/build_wiktionary_wordlist.py
 The app loads these list shards only when the experimental Wiktionary Words
 completion option is enabled. The list does not affect spelling checks.
 
+`rhymes.zlib` contains groups of headwords with the same stressed IPA ending.
+It is derived from pronunciation records in the bundled shards and ranked using
+the bundled Moby single-word list. Regenerate it after updating the English shards:
+
+```sh
+python3 scripts/build_wiktionary_rhymes.py
+```
+
 ## Attribution and licensing
 
 Dictionary text is by Wiktionary contributors. The extraction and processing
