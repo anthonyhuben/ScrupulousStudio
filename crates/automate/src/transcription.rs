@@ -16,7 +16,6 @@ use std::{
     time::{Duration, Instant},
 };
 use symphonia::core::{
-    audio::SampleBuffer,
     codecs::audio::AudioDecoderOptions,
     errors::Error as MediaError,
     formats::{FormatOptions, TrackType, probe::Hint},
@@ -907,7 +906,7 @@ fn decode_media_to_chunks(
             MetadataOptions::default(),
         )
         .map_err(|error| format!("Could not read this media container. {error}"))?;
-    let mut format = probed.format;
+    let mut format = probed;
     let track = format
         .default_track(TrackType::Audio)
         .ok_or_else(|| "No audio track was found in this file.".to_string())?;
@@ -948,21 +947,20 @@ fn decode_media_to_chunks(
             Err(MediaError::DecodeError(_)) | Err(MediaError::IoError(_)) => continue,
             Err(error) => return Err(format!("Could not decode media audio. {error}")),
         };
-        let channels = decoded.spec().channels.count();
+        let channels = decoded.spec().channels().count();
         if channels == 0 {
             return Err("The selected audio track has no channels.".into());
         }
-        let sample_rate = decoded.spec().rate;
+        let sample_rate = decoded.spec().rate();
         if resampler.is_none() {
             resampler = Some(LinearResampler::new(sample_rate)?);
         }
         let Some(resampler) = resampler.as_mut() else {
             return Err("Could not initialize audio conversion.".into());
         };
-        let mut interleaved = SampleBuffer::<f32>::new(decoded.capacity() as u64, *decoded.spec());
-        interleaved.copy_interleaved_ref(decoded);
+        let mut interleaved = Vec::<f32>::new();
+        decoded.copy_to_vec_interleaved(&mut interleaved);
         let mono: Vec<f32> = interleaved
-            .samples()
             .chunks_exact(channels)
             .map(|frame| frame.iter().copied().sum::<f32>() / channels as f32)
             .collect();
