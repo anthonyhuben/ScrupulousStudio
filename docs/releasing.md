@@ -22,7 +22,7 @@ packaging/build-dmg.sh --all
 
 ## Windows
 
-Use PowerShell, a Rust MSVC toolchain, the Visual Studio C++ build tools and Windows SDK for the selected architecture, CMake, and LLVM with libclang. Inno Setup 6.3 or later produces the Setup EXE. The installer defaults to a per-user install and offers an all-users option.
+Use PowerShell, a Rust MSVC toolchain, the Visual Studio C++ build tools and Windows SDK for the selected architecture, CMake, and LLVM with libclang. Put NASM on `PATH` for x86 and x64 builds. Inno Setup 6.3 or later produces the Setup EXE. The installer defaults to a per-user install and offers an all-users option.
 
 ```powershell
 pwsh packaging/build-windows.ps1 -Arch x64 -RequireInstaller

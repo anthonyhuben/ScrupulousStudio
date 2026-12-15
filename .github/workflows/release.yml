@@ -153,6 +153,15 @@ jobs:
             choco install innosetup --yes --no-progress
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+          if ($env:WINDOWS_ARCH -ne 'arm64') {
+            $NasmZip = Join-Path $env:RUNNER_TEMP 'nasm.zip'
+            Invoke-WebRequest https://www.nasm.us/pub/nasm/releasebuilds/3.02/win64/nasm-3.02-win64.zip -OutFile $NasmZip
+            if ((Get-FileHash -LiteralPath $NasmZip -Algorithm SHA256).Hash -ne '161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7') {
+              throw 'NASM ZIP checksum verification failed.'
+            }
+            Expand-Archive -LiteralPath $NasmZip -DestinationPath $env:RUNNER_TEMP
+            $env:PATH = "$(Join-Path $env:RUNNER_TEMP 'nasm-3.02');$env:PATH"
+          }
           ./packaging/build-windows.ps1 -Arch $env:WINDOWS_ARCH -RequireInstaller
           Get-Item "dist/Scrupulous-$env:VERSION-Setup-$env:WINDOWS_ARCH.exe"
           $Unpacked = Join-Path $env:RUNNER_TEMP 'portable'
