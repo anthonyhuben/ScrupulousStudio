@@ -48,9 +48,6 @@ jobs:
             runner: ubuntu-22.04-arm
             linux_arch: aarch64
             deb_arch: arm64
-          - platform: openbsd-amd64
-            runner: ubuntu-24.04
-            openbsd_arch: amd64
           - platform: windows-x64
             runner: windows-2022
             windows_arch: x64
