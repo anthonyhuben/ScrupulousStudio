@@ -6,8 +6,9 @@
 #ifndef MyAppVersion
 #error Build with packaging/build-windows.ps1 to set the workspace version.
 #endif
-#define MyAppPublisher "Scrupulous-Studio"
+#define MyAppPublisher "Scrupulous Studio"
 #define MyAppURL "https://github.com/anthonyhuben/ScrupulousStudio"
+#define MyAppSupportURL "https://github.com/anthonyhuben/ScrupulousStudio/issues"
 #define MyAppExeName "scrupulous-studio.exe"
 #define MyCliExeName "scrupulous-studio-cli.exe"
 #ifndef MyAppArch
@@ -15,6 +16,9 @@
 #endif
 #ifndef MyAppStage
 #error Build with packaging/build-windows.ps1 to stage the distribution files.
+#endif
+#ifndef MyAppLicense
+#error Build with packaging/build-windows.ps1 to generate the combined license page.
 #endif
 #ifndef MyAppOutputDir
 #define MyAppOutputDir "..\dist"
@@ -26,18 +30,19 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
-AppSupportURL={#MyAppURL}
+AppSupportURL={#MyAppSupportURL}
 AppUpdatesURL={#MyAppURL}
+AppComments=Screenwriting and story development for Windows.
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-LicenseFile={#MyAppStage}\LICENSE-MIT
+LicenseFile="{#MyAppLicense}"
 OutputDir="{#MyAppOutputDir}"
 OutputBaseFilename=Scrupulous-{#MyAppVersion}-Setup-{#MyAppArch}
-SetupIconFile={#MyAppStage}\scrupulous.ico
-UninstallDisplayIcon={app}\{#MyAppExeName}
+SetupIconFile="{#MyAppStage}\scrupulous.ico"
+UninstallDisplayIcon="{app}\{#MyAppExeName}"
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -59,7 +64,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "associate_scrupulous"; Description: "Associate .scrupulous files with Scrupulous"; GroupDescription: "File Associations:"
+Name: "associate_scrupulous"; Description: "Associate Scrupulous documents (.scrupulous, .scrupulous-deck, .scrupulous-board, .scrupulous-subs, .scrupulous-project)"; GroupDescription: "File Associations:"
 Name: "associate_fountain"; Description: "Associate .fountain files with Scrupulous"; GroupDescription: "File Associations:"; Flags: unchecked
 Name: "associate_scruple"; Description: "Associate .scrupule files with Scrupulous"; GroupDescription: "File Associations:"; Flags: unchecked
 Name: "associate_fdx"; Description: "Associate .fdx files with Scrupulous"; GroupDescription: "File Associations:"; Flags: unchecked
@@ -71,6 +76,7 @@ Source: "{#MyAppStage}\README.md"; DestDir: "{app}"; Flags: isreadme
 Source: "{#MyAppStage}\LICENSE-MIT"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MyAppStage}\LICENSE-APACHE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MyAppStage}\scrupulous.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppStage}\BUILD-INFO.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\scrupulous.ico"

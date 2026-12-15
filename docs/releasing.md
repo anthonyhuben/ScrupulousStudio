@@ -35,7 +35,9 @@ pwsh packaging/build-windows.ps1 -Arch arm64 -RequireInstaller
 pwsh packaging/build-windows.ps1 -Arch x86 -PortableOnly
 ```
 
-The portable ZIP and installer use the same staged GUI and CLI binaries. The script checks the PE architecture and GUI or console subsystem before packaging. Windows artifacts are unsigned.
+The portable ZIP and installer use the same staged GUI and CLI binaries. The script checks each PE architecture and GUI or console subsystem, smoke-checks the CLI when the build host can run it, validates the ZIP contents, and records the source revision and UTC build date in `BUILD-INFO.txt`. The Inno Setup license page is generated from both workspace license files.
+
+Windows signing is optional. Set `WINDOWS_CERTIFICATE` to a base64-encoded PFX and optionally `WINDOWS_CERTIFICATE_PASSWORD`, or set all six `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT`, and `AZURE_CERT_PROFILE` variables for Azure Trusted Signing. The packager signs the GUI and CLI before creating the ZIP, then signs the installer. Unsigned local builds emit a warning; add `-RequireSigning` to fail when signing credentials are missing. `WINDOWS_TIMESTAMP_URL` and `SIGNTOOL` can override the timestamp service and Windows SDK `signtool.exe` path. The release workflow forwards optional repository secrets with these names.
 
 ## Linux
 
