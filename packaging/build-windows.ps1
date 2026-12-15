@@ -138,9 +138,9 @@ if ($BuildDate -cnotmatch '^\d{4}-\d{2}-\d{2}$') { throw "Expected SCRUPULOUS_BU
 
 $Iscc = if (-not $PortableOnly) { Find-InnoSetup }
 if ($Iscc) {
-    $InnoVersionText = (Get-Item -LiteralPath $Iscc).VersionInfo.ProductVersion
-    if (-not $InnoVersionText) { $InnoVersionText = (Get-Item -LiteralPath $Iscc).VersionInfo.FileVersion }
-    if ($InnoVersionText -notmatch '^(\d+\.\d+(?:\.\d+){0,2})') {
+    # ISCC.exe may have no version resource, so query the compiler directly.
+    $InnoVersionText = (& $Iscc --version | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0 -or $InnoVersionText -notmatch '(\d+\.\d+(?:\.\d+){0,2})') {
         throw "Could not determine the Inno Setup version from '$Iscc' ($InnoVersionText)."
     }
     if ([version] $Matches[1] -lt [version] '6.3') {
