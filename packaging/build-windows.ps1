@@ -162,7 +162,8 @@ if (-not $NoBuild) {
         LLAMA_BUILD_SHARED_LIBS = '0'
     }
     $ToolchainVariable = 'CMAKE_TOOLCHAIN_FILE_' + ($Target -replace '-', '_')
-    $BuildEnvironment[$ToolchainVariable] = Join-Path $PSScriptRoot 'windows/static-crt.cmake'
+    $ToolchainFile = if ($Arch -eq 'arm64') { 'windows/static-crt-arm64.cmake' } else { 'windows/static-crt.cmake' }
+    $BuildEnvironment[$ToolchainVariable] = Join-Path $PSScriptRoot $ToolchainFile
     if ($Arch -eq 'arm64') {
         # llama.cpp needs Clang to build a portable ARM64 CPU baseline on Windows.
         $BuildEnvironment['CMAKE_GENERATOR_aarch64_pc_windows_msvc'] = 'Ninja'
