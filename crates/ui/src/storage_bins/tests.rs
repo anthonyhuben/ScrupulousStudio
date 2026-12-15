@@ -105,7 +105,7 @@ fn storage_bins_drag_copy_cut_reorder_edit_reuse_and_delete() {
     }
 }
 
-fn exercise_storage_bins(view: View) {
+fn open_storage_bins(view: View) -> (ScriptApp, egui::Context, egui::FullOutput) {
     let mut app = ScriptApp::new(
         Session::new(Document {
             paragraphs: vec![
@@ -125,7 +125,11 @@ fn exercise_storage_bins(view: View) {
     let tab = app.control_rects["Inspector Storage Bins"].center();
     click(&mut app, &ctx, tab, 0.1);
     let output = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.2);
+    (app, ctx, output)
+}
 
+fn exercise_storage_bins(view: View) {
+    let (mut app, ctx, output) = open_storage_bins(view);
     let line = "Save Café for Act Two.";
     let start = text_pos(&output, line, 5);
     let inside = text_pos(&output, line, 7);
@@ -210,6 +214,122 @@ fn exercise_storage_bins(view: View) {
     assert!(app.session.undo());
     assert_eq!(app.session.document.paragraphs[1].text, "Next beat.");
     assert_eq!(app.session.document.storage_bins[0].id, cut);
+}
+
+#[test]
+fn storage_bin_preview_follows_drag_then_flies_to_the_new_card() {
+    let (mut app, ctx, output) = open_storage_bins(View::Writing);
+    let line = "Save Café for Act Two.";
+    let start = text_pos(&output, line, 5);
+    let inside = text_pos(&output, line, 7);
+    let end = text_pos(&output, line, 9);
+    drag(&mut app, &ctx, start, end, Modifiers::NONE, 0.3);
+    frame(
+        &mut app,
+        &ctx,
+        vec![
+            Event::PointerMoved(inside),
+            button(inside, true, Modifiers::NONE),
+        ],
+        Modifiers::NONE,
+        0.5,
+    );
+    let shelf = app.control_rects["Storage Bins Shelf"].center();
+    let between = inside.lerp(shelf, 0.5);
+    let dragging = frame(
+        &mut app,
+        &ctx,
+        vec![Event::PointerMoved(between)],
+        Modifiers::NONE,
+        0.53,
+    );
+    let over_shelf = frame(
+        &mut app,
+        &ctx,
+        vec![Event::PointerMoved(shelf)],
+        Modifiers::NONE,
+        0.6,
+    );
+    let preview = |frame: &egui::FullOutput| {
+        frame
+            .shapes
+            .iter()
+            .rev()
+            .find_map(|entry| match &entry.shape {
+                egui::Shape::Text(shape) if shape.galley.text() == "Café" => Some(shape.pos),
+                _ => None,
+            })
+            .unwrap()
+    };
+    assert!(preview(&over_shelf).distance(shelf) < 60.0);
+    assert!(preview(&dragging).distance(between) < 60.0);
+    assert_eq!(app.session.document.paragraphs[0].text, line);
+
+    let dropped = frame(
+        &mut app,
+        &ctx,
+        vec![button(shelf, false, Modifiers::NONE)],
+        Modifiers::NONE,
+        0.61,
+    );
+    assert_eq!(
+        app.session.document.paragraphs[0].text,
+        "Save  for Act Two."
+    );
+    let bin = app.session.document.storage_bins[0].id;
+    let landing = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.73);
+    let resting = app.control_rects[&format!("Storage Bin {bin} Card")].center_top();
+    assert!(preview(&landing).distance(resting) < preview(&dropped).distance(resting));
+
+    let settled = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.93);
+    assert!(app.storage_bin_motion.is_none());
+    assert!(preview(&settled).distance(resting) < 25.0);
+}
+
+#[test]
+fn storage_bin_preview_disappears_on_cancel_and_respects_disabled_animation() {
+    let (mut app, ctx, output) = open_storage_bins(View::Writing);
+    let line = "Save Café for Act Two.";
+    let start = text_pos(&output, line, 5);
+    let inside = text_pos(&output, line, 7);
+    let end = text_pos(&output, line, 9);
+    drag(&mut app, &ctx, start, end, Modifiers::NONE, 0.3);
+    let outside = egui::pos2(80.0, 700.0);
+    frame(
+        &mut app,
+        &ctx,
+        vec![
+            Event::PointerMoved(inside),
+            button(inside, true, Modifiers::NONE),
+        ],
+        Modifiers::NONE,
+        0.5,
+    );
+    frame(
+        &mut app,
+        &ctx,
+        vec![Event::PointerMoved(outside)],
+        Modifiers::NONE,
+        0.53,
+    );
+    assert!(app.storage_bin_motion.is_some());
+    frame(
+        &mut app,
+        &ctx,
+        vec![button(outside, false, Modifiers::NONE)],
+        Modifiers::NONE,
+        0.6,
+    );
+    assert!(app.storage_bin_motion.is_none());
+    assert!(app.session.document.storage_bins.is_empty());
+    assert_eq!(app.session.document.paragraphs[0].text, line);
+
+    ctx.style_mut_of(ctx.theme(), |style| style.animation_time = 0.0);
+    let shelf = app.control_rects["Storage Bins Shelf"].center();
+    drag(&mut app, &ctx, inside, shelf, Modifiers::ALT, 0.8);
+    assert!(app.storage_bin_motion.is_none());
+    assert_eq!(app.session.document.storage_bins[0].blocks[0].text, "Café");
+    assert_eq!(app.session.document.paragraphs[0].text, line);
 }
 
 #[test]

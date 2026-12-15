@@ -4,6 +4,9 @@ use egui::{CursorIcon, Key, Pos2, Rect, Sense, Stroke, StrokeKind};
 use scrupulous_studio_doc::StorageBin;
 use scrupulous_studio_engine::StorageBinEdit;
 
+mod motion;
+pub(crate) use motion::StorageBinMotion;
+
 #[derive(Clone, Copy)]
 pub(crate) struct StorageBinDrag {
     document: Id,
@@ -159,6 +162,7 @@ impl ScriptApp {
         } else if moved {
             self.storage_bin_press = None;
             if let StorageBinSource::Selection(selection) = drag.source {
+                self.lift_storage_bin_preview(ctx, selection);
                 self.multi_selection = Some(selection);
                 self.active_selection = None;
                 self.all_selected = false;
@@ -209,6 +213,7 @@ impl ScriptApp {
                     }
                 });
             });
+        self.locate_storage_bin_landing(shelf, &card_rects);
 
         let (Some(drag), Some(pos)) = (
             self.storage_bin_payload(ui.ctx()),
@@ -277,9 +282,15 @@ impl ScriptApp {
                     before,
                     copy,
                 };
-                if self.edit_storage_bins(edit) && !copy {
-                    let id = self.session.selected;
-                    self.finish_storage_bin_transfer(id, if id == first { a } else { 0 });
+                if self.edit_storage_bins(edit) {
+                    let index = drop_at.unwrap_or(bins.len());
+                    if let Some(bin) = self.session.document.storage_bins.get(index) {
+                        self.land_storage_bin_preview(ui.ctx(), pos, bin.id);
+                    }
+                    if !copy {
+                        let id = self.session.selected;
+                        self.finish_storage_bin_transfer(id, if id == first { a } else { 0 });
+                    }
                 }
             }
             StorageBinSource::Card(id) => {
@@ -299,6 +310,7 @@ impl ScriptApp {
         let editing = self.storage_bin_editor == Some(key);
         let card = ui
             .push_id(key, |ui| {
+                ui.multiply_opacity(self.storage_bin_arrival_opacity(ui.ctx(), bin.id));
                 egui::Frame::NONE
                     .fill(palette.lane)
                     .stroke(Stroke::new(

@@ -660,6 +660,7 @@ pub struct ScriptApp {
     pub inspector_tab: usize,
     storage_bin_press: Option<(storage_bins::StorageBinDrag, egui::Pos2)>,
     storage_bin_editor: Option<(Id, Id)>,
+    storage_bin_motion: Option<storage_bins::StorageBinMotion>,
     pub inspector_filter: String,
     pub inspector_show_omitted: bool,
     pub inspector_unmapped_only: bool,
@@ -956,6 +957,7 @@ impl ScriptApp {
             inspector_tab: 0,
             storage_bin_press: None,
             storage_bin_editor: None,
+            storage_bin_motion: None,
             inspector_filter: String::new(),
             inspector_show_omitted: true,
             inspector_unmapped_only: false,
@@ -2345,6 +2347,7 @@ impl ScriptApp {
         self.script_note_window(&ctx);
         self.quick_elements(&ctx);
         self.emoji_picker_window(&ctx);
+        self.paint_storage_bin_motion(&ctx);
         self.show_close_dialog(root);
         if self.file_action.is_some() {
             self.finish_storyboard_drawing();
