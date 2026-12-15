@@ -2,6 +2,10 @@
 ; Inno Setup Script for Scrupulous
 ; Requires Inno Setup 6.3 or later (https://jrsoftware.org/isdl.php)
 
+#if PREPROCVER < 0x06030000
+#error Inno Setup 6.3 or later is required.
+#endif
+
 #define MyAppName "Scrupulous"
 #ifndef MyAppVersion
 #error Build with packaging/build-windows.ps1 to set the workspace version.

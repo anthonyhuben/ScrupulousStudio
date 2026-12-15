@@ -93,7 +93,7 @@ function Find-InnoSetup {
         }
     }
     # Chocolatey adds a shim named ISCC.exe to PATH. Prefer the actual compiler
-    # installation above so its version metadata is used for release validation.
+    # installation above when it is available.
     $Command = Get-Command 'ISCC.exe' -CommandType Application -ErrorAction SilentlyContinue
     if ($Command) { return $Command.Source }
 }
@@ -137,16 +137,6 @@ $BuildDate = if ($env:SCRUPULOUS_BUILD_DATE) { $env:SCRUPULOUS_BUILD_DATE } else
 if ($BuildDate -cnotmatch '^\d{4}-\d{2}-\d{2}$') { throw "Expected SCRUPULOUS_BUILD_DATE in YYYY-MM-DD format, got '$BuildDate'." }
 
 $Iscc = if (-not $PortableOnly) { Find-InnoSetup }
-if ($Iscc) {
-    # ISCC.exe may have no version resource, so query the compiler directly.
-    $InnoVersionText = (& $Iscc --version | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0 -or $InnoVersionText -notmatch '(\d+\.\d+(?:\.\d+){0,2})') {
-        throw "Could not determine the Inno Setup version from '$Iscc' ($InnoVersionText)."
-    }
-    if ([version] $Matches[1] -lt [version] '6.3') {
-        throw "Inno Setup 6.3 or later is required; found $InnoVersionText at '$Iscc'."
-    }
-}
 if ($RequireInstaller -and -not $Iscc) { throw 'Install Inno Setup 6.3 or later to create the installer.' }
 
 $Dist = if ($env:DIST) { $env:DIST } else { Join-Path $Root 'dist' }
