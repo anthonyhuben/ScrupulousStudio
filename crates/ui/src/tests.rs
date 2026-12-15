@@ -13817,7 +13817,10 @@ fn quick_query_answers_inline_and_clears_in_one_undo_step() {
     frame(&mut app, &ctx, vec![key(Key::Enter)], 0.2);
     let answer = app.session.document.paragraph(2).unwrap().text.clone();
     assert!(answer.starts_with("Café.\n%%"), "{answer}");
-    assert!(answer.contains("sign") && answer.ends_with("Wiktionary%%"), "{answer}");
+    assert!(
+        answer.contains("sign") && answer.ends_with("CMUdict · Wiktionary%%"),
+        "{answer}"
+    );
     let continuation = app.session.selected;
     assert_ne!(continuation, 2);
     assert!(app.session.document.paragraph(continuation).unwrap().text.is_empty());

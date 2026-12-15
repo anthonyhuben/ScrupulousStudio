@@ -8,6 +8,7 @@
     clippy::todo
 )]
 
+pub mod cmudict;
 pub mod dict;
 mod dictionary_shard;
 pub mod grammar;

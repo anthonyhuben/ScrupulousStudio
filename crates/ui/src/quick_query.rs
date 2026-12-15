@@ -5,12 +5,12 @@ pub use facts::QuickQueryProvider;
 use crate::{ScriptApp, dictionary};
 use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
-use scrupulous_suggest::{CharacterNameInfo, WordNet, dict, webster, wiktionary};
+use scrupulous_suggest::{CharacterNameInfo, WordNet, cmudict, dict, webster, wiktionary};
 use std::{collections::HashSet, ops::Range};
 
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
-const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Use /wordnet, /wiktionary, or /webster with a word to choose a dictionary. /clear removes earlier answers.";
+const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, or /webster with a word to choose a dictionary. /clear removes earlier answers.";
 const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
 
 pub(crate) enum QuickQueryMutation {
@@ -90,7 +90,12 @@ fn looks_like_fact(request: &str) -> bool {
     };
     if request.starts_with("what if ")
         || request.starts_with("what rhymes ")
+        || request.starts_with("what sounds like ")
+        || request.starts_with("what alliterates with ")
+        || request.starts_with("what near-rhymes with ")
+        || request.starts_with("what slant-rhymes with ")
         || request.starts_with("what is the meaning of ")
+        || request.starts_with("how many syllables ")
         || (first == "what" && rest.trim_end_matches('?').ends_with(" mean"))
         || request.starts_with("how do you pronounce ")
         || request.starts_with("how to pronounce ")
@@ -349,6 +354,12 @@ fn answer(request: &str) -> Answer {
 
     for (prefix, command) in [
         ("what rhymes with ", "rhyme"),
+        ("what near-rhymes with ", "near-rhyme"),
+        ("what slant-rhymes with ", "near-rhyme"),
+        ("what sounds like ", "homophones"),
+        ("what alliterates with ", "alliterate"),
+        ("how many syllables in ", "syllables"),
+        ("number of syllables in ", "syllables"),
         ("another word for ", "synonym"),
         ("opposite of ", "antonym"),
         ("how do you pronounce ", "pronounce"),
@@ -377,6 +388,12 @@ fn answer(request: &str) -> Answer {
         "synonym" | "synonyms" | "similar" => "synonym",
         "antonym" | "antonyms" | "opposite" => "antonym",
         "rhyme" | "rhymes" => "rhyme",
+        "near-rhyme" | "near-rhymes" | "nearrhyme" | "nearrhymes" | "slant-rhyme" | "slant" => {
+            "near-rhyme"
+        }
+        "homophone" | "homophones" | "soundalike" | "soundalikes" => "homophones",
+        "alliterate" | "alliteration" => "alliterate",
+        "syllable" | "syllables" => "syllables",
         "pronounce" | "pronunciation" | "ipa" => "pronounce",
         "example" | "examples" | "usage" => "example",
         "forms" | "inflections" => "forms",
@@ -410,7 +427,23 @@ fn answer_command(command: &str, term: &str) -> Answer {
     let result = match command {
         "name" => WordNet::get().lookup_name(term).map(name_answer),
         "words" => choices(dict::moby_suggest(term, MAX_CHOICES), "Moby word list"),
-        "rhyme" => choices(wiktionary::rhymes(term, MAX_CHOICES), "Wiktionary"),
+        "rhyme" => {
+            let (words, source) = cmudict::rhymes(term, MAX_CHOICES);
+            choices(words, source)
+        }
+        "near-rhyme" => choices(cmudict::near_rhymes(term, MAX_CHOICES), "CMUdict"),
+        "homophones" => choices(cmudict::homophones(term, MAX_CHOICES), "CMUdict"),
+        "alliterate" => choices(cmudict::alliterative(term, MAX_CHOICES), "CMUdict"),
+        "syllables" => cmudict::syllable_counts(term).and_then(|counts| {
+            let minimum = *counts.first()?;
+            let maximum = counts.last().copied().unwrap_or(minimum);
+            let answer = if minimum == maximum {
+                format!("{term} · {minimum} {}", syllable_word(minimum))
+            } else {
+                format!("{term} · {minimum}–{maximum} syllables (varies by pronunciation)")
+            };
+            Some((answer, Some("CMUdict")))
+        }),
         "wiktionary" | "pronounce" | "forms" => {
             wiktionary::lookup(term).and_then(|entry| match command {
                 "pronounce" => entry
@@ -519,6 +552,10 @@ fn answer_command(command: &str, term: &str) -> Answer {
     result.unwrap_or_else(|| {
         let missing = match command {
             "rhyme" => "rhymes",
+            "near-rhyme" => "near-rhymes",
+            "homophones" => "homophones",
+            "alliterate" => "alliterative words",
+            "syllables" => "syllable count",
             "synonym" => "synonyms",
             "antonym" => "antonyms",
             "example" => "examples",
@@ -533,6 +570,10 @@ fn answer_command(command: &str, term: &str) -> Answer {
             None,
         )
     })
+}
+
+fn syllable_word(count: u8) -> &'static str {
+    if count == 1 { "syllable" } else { "syllables" }
 }
 
 fn name_answer(profile: CharacterNameInfo) -> Answer {

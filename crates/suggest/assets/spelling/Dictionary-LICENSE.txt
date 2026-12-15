@@ -53,3 +53,11 @@ English Wiktionary entry text is offered under CC BY-SA 4.0 and GFDL 1.1 or
 later. Attribution, source details, and license texts are in
 assets/wiktionary/README.md and assets/wiktionary/licenses/.
 
+CMUdict-derived pronunciation indexes
+-------------------------------------
+Quick Query's bundled rhyme, near-rhyme, homophone, alliteration, and syllable
+indexes are derived from the Carnegie Mellon Pronouncing Dictionary. Its
+copyright notice and redistribution conditions are retained in
+assets/cmudict/LICENSE.txt; source version, checksum, and index details are in
+assets/cmudict/README.md.
+

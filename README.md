@@ -64,7 +64,7 @@ Scrupulous is a native screenwriting, novel-writing, and production application 
 - **Writing View vs. Page View.** Toggle between **Writing View** (Normal view: continuous paper with subtle break lines) and **Page View** (distinct physical sheets with realistic page gaps and thin edges). Both retain direct in-place typing, rich text selection, inline formatting (`⌘B`, `⌘I`, `⌘U`), spellcheck proofing, and unlimited undo.
 - **Storage Bins.** Open the **Storage Bins** tab in the Inspector to keep screenplay snippets, notes, and checklists beside the document. Drag selected text onto the shelf to move it; hold **Option** (Alt) to shelve a copy. Snippets retain screenplay formatting and record their source scene. Use **Insert copy** to insert a snippet after the current cursor or selection while keeping it on the shelf, or drag a snippet back into the script to move it out. Add and edit notes, manage checklist items, reorder cards, filter by type, and search their contents. Cards are saved with the document in native Scrupulous files and projects.
 - **Fixed margin ruler & zoom.** A precision inch ruler tracks the selected element's left and right margins; toggle it with **View ▸ Ruler** (`⌘R`). Status zoom presets range from 60% through 500% alongside responsive **Fit Width** that automatically recalculates when panels open or close.
-- **Quick Query.** Start a line with `/`, type a word or a request such as `/rhyme design`, and press Return. Scrupulous inserts a short, attributed answer from its offline dictionaries and moves the caret forward. Enter `/help` for more commands or `/clear` to remove answers from the document.
+- **Quick Query.** Start a line with `/` and press Return to insert an attributed offline answer. Look up meanings, synonyms, antonyms, examples, forms, names, pronunciations, word lists, and related words. Wordplay tools find perfect and near rhymes, homophones, alliterations by sound, and syllable counts. Try `/rhyme design`, `/near-rhyme cat`, `/homophones lead`, `/alliterate knight`, `/syllables beautiful`, `/what rhymes with design`, or `/how many syllables in orange`. Results combine Wiktionary with CMUdict’s North American pronunciation database. Enter `/help` for more commands, or `/clear` to remove answers from the document.
 - **Optional local facts.** In the desktop editor, enter `/fact settings` or open **Writer’s Preferences → Workspace → Quick Query**. Enable the local fact model and choose **Download model**. Once installed, questions such as `/Who invented the telephone?` can fall back to the on-device model when the bundled dictionaries have no answer. `/fact` followed by a question asks the model directly. Model answers are labeled as unverified.
 - **Show Invisibles (`⌘J` / `Ctrl+J`).** Reveal space dots, tab arrows, line-break arrows, and paragraph marks (`¶`) in Writing View, Page View, and split previews. Marks adapt to the active manuscript font and never alter pagination, clipboard data, saved scripts, prints, or exports.
 - **Smart copy and paste.** Screenwriting mode preserves bold, italic, underline, and strikethrough, cleans excess spaces, and fits pasted text into the surrounding sentence. Source detection retains screenplay elements, restores document paragraphs, and unwraps page-wrapped prose. HTML lists retain their labels, headings retain emphasis, and tables become readable rows. Each paste is one undoable edit.
@@ -566,6 +566,40 @@ Copyright &copy; 2026 Scrupulous-Studio contributors.
 - **Audio.** Mechanical typewriter clips come from Graeme Gott's FocusWriter and retain their upstream GPL-3.0-or-later license. [Typewriter recording credits](crates/soundscapes/assets/sounds/README.md) · [Ambient recording credits](crates/soundscapes/assets/sounds/soundscapes/README.md)
 - **Names Database:** The 204,574 name corpus is from [BeatPlugins](https://github.com/lparppei/BeatPlugins) and [Trelby](https://www.trelby.org/), licensed under the MIT License and GPL.
 - **Sample Screenplay:** *Turning Over a New Leaf* is copyright &copy; Anthony Huben, used with permission.
+
+The bundled CMUdict pronunciation indexes are derived from Carnegie Mellon
+Pronouncing Dictionary. Their required redistribution notice is reproduced
+below and is also kept in
+[`crates/suggest/assets/cmudict/LICENSE.txt`](crates/suggest/assets/cmudict/LICENSE.txt).
+
+> Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+>
+> Redistribution and use in source and binary forms, with or without
+> modification, are permitted provided that the following conditions are met:
+>
+> 1. Redistributions of source code must retain the above copyright notice,
+>    this list of conditions and the following disclaimer. The contents of
+>    this file are deemed to be source code.
+> 2. Redistributions in binary form must reproduce the above copyright notice,
+>    this list of conditions and the following disclaimer in the documentation
+>    and/or other materials provided with the distribution.
+>
+> This work was supported in part by funding from the Defense Advanced Research
+> Projects Agency, the Office of Naval Research and the National Science
+> Foundation of the United States of America, and by member companies of the
+> Carnegie Mellon Sphinx Speech Consortium. We acknowledge the contributions of
+> many volunteers to the expansion and improvement of this dictionary.
+>
+> THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND ANY
+> EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+> WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+> DISCLAIMED. IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY NOR ITS EMPLOYEES BE
+> LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+> CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+> GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+> HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+> LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+> OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Scrupulous is an independent, clean-room implementation. Every icon is drawn programmatically in vector code.
 

@@ -40,7 +40,9 @@ completion option is enabled. The list does not affect spelling checks.
 
 `rhymes.zlib` contains groups of headwords with the same stressed IPA ending.
 It is derived from pronunciation records in the bundled shards and ranked using
-the bundled Moby single-word list. Regenerate it after updating the English shards:
+the bundled Moby single-word list. Quick Query combines these results with the
+CMUdict rhyme index, which improves coverage of common North American
+pronunciations. Regenerate the Wiktionary index after updating the English shards:
 
 ```sh
 python3 scripts/build_wiktionary_rhymes.py
