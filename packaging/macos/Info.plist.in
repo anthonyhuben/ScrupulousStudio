@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Substituted by packaging/build-dmg.sh. -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleDisplayName</key>
+  <string>Scrupulous</string>
+  <key>CFBundleName</key>
+  <string>Scrupulous</string>
+  <key>CFBundleExecutable</key>
+  <string>Scrupulous</string>
+  <key>CFBundleIdentifier</key>
+  <string>@APP_ID@</string>
+  <key>CFBundleIconFile</key>
+  <string>scrupulous.icns</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleSignature</key>
+  <string>????</string>
+  <key>CFBundleShortVersionString</key>
+  <string>@SHORT_VERSION@</string>
+  <key>CFBundleVersion</key>
+  <string>@SHORT_VERSION@</string>
+  <key>ScrupulousVersion</key>
+  <string>@VERSION@</string>
+  <key>ScrupulousBuildCommit</key>
+  <string>@BUILD_SHA@</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>@MINIMUM_SYSTEM_VERSION@</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.productivity</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSSupportsAutomaticGraphicsSwitching</key>
+  <true/>
+  <key>NSRequiresAquaSystemAppearance</key>
+  <false/>
+  <key>NSHumanReadableCopyright</key>
+  <string>Copyright © the Scrupulous authors. MIT OR Apache-2.0.</string>
+
+  <!-- Native document types registered by Scrupulous. -->
+  <key>UTExportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key><string>@APP_ID@.screenplay</string>
+      <key>UTTypeDescription</key><string>Scrupulous Screenplay</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><string>scrupulous</string></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>@APP_ID@.pitch-deck</string>
+      <key>UTTypeDescription</key><string>Scrupulous Pitch Deck</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><string>scrupulous-deck</string></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>@APP_ID@.storyboard</string>
+      <key>UTTypeDescription</key><string>Scrupulous Storyboard</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><string>scrupulous-board</string></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>@APP_ID@.subtitle-track</string>
+      <key>UTTypeDescription</key><string>Scrupulous Subtitle Track</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><string>scrupulous-subs</string></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>@APP_ID@.scruple</string>
+      <key>UTTypeDescription</key><string>Scruple Modern Screenplay</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><string>scrupule</string></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>@APP_ID@.project</string>
+      <key>UTTypeDescription</key><string>Scrupulous Project Workspace</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key>
+      <dict><key>public.filename-extension</key><array><string>scrupulous-project</string><string>scrupulous-project-recovery</string></array></dict>
+    </dict>
+  </array>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key><string>Scrupulous Screenplay</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>@APP_ID@.screenplay</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Scrupulous Pitch Deck</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>@APP_ID@.pitch-deck</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Scrupulous Storyboard</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>@APP_ID@.storyboard</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Scrupulous Subtitle Track</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>@APP_ID@.subtitle-track</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Scruple Modern Screenplay</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>@APP_ID@.scruple</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Scrupulous Project Workspace</string>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Owner</string>
+      <key>LSItemContentTypes</key><array><string>@APP_ID@.project</string></array>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Final Draft XML</string>
+      <key>CFBundleTypeExtensions</key><array><string>fdx</string></array>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Fountain Screenplay</string>
+      <key>CFBundleTypeExtensions</key><array><string>fountain</string></array>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Rich Text Format</string>
+      <key>CFBundleTypeExtensions</key><array><string>rtf</string></array>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Plain Text Screenplay</string>
+      <key>CFBundleTypeExtensions</key><array><string>txt</string><string>md</string><string>markdown</string></array>
+      <key>CFBundleTypeRole</key><string>Editor</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+    </dict>
+  </array>
+</dict>
+</plist>

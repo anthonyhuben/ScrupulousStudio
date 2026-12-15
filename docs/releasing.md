@@ -19,7 +19,9 @@ packaging/build-dmg.sh --arch universal
 packaging/build-dmg.sh --all
 ```
 
-`--arm64` and `--intel` select a single architecture. The default builds both standalone architectures, and `--all` also produces the universal pair. The script checks the executable slices, validates the app's property list, and verifies each disk image and CLI archive. The app and CLI use ad hoc signing for local code integrity. The DMG is distributed without Developer ID signing or notarization.
+`--arm64` and `--intel` select a single architecture. The default builds both standalone architectures, and `--all` also produces the universal pair. Each app bundle declares Scrupulous document types and carries its version and source commit in `Info.plist`. The packager checks the executable slices, clears extended attributes before signing, validates the app's property list and strict code signatures, then mounts each DMG and verifies the app both in place and after copying it out. It also checks the CLI ZIP and its embedded signature. Run `packaging/macos/verify.sh <app.dmg> [cli.zip]` later to repeat those checks.
+
+Local builds use ad hoc code signing by default, so Gatekeeper will not trust them on another Mac. To sign with a Developer ID Application certificate, set `MACOS_SIGN_IDENTITY` to its name or SHA-1 identity; set `MACOS_KEYCHAIN` when it is in a non-default keychain. The release workflow imports an optional `APPLE_CERTIFICATE` PKCS#12 secret and enables Developer ID signing when configured. Add `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password), and `APPLE_TEAM_ID` secrets to also notarize and staple the app and DMGs. The CLI ZIP is submitted for notarization too; its executable cannot carry a stapled ticket. A Developer ID identity and complete notarization credentials enable notarization automatically; pass `--notarize` to require notarization or `--no-notarize` to skip it. `packaging/macos/import-cert.sh` succeeds without a certificate and leaves local/CI packaging ad hoc signed.
 
 ## Windows
 
