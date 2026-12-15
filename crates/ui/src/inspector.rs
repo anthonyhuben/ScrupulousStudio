@@ -3549,7 +3549,7 @@ impl ScriptApp {
                 .id(egui::Id::unique(("inspector-scene-heading", scene.id)))
                 .hint_text("INT. LOCATION - DAY")
                 .font(FontId::proportional(11.0))
-                .horizontal_align(egui::Align::Min)
+                .align(egui::Align2::LEFT_TOP)
                 .desired_width(ui.available_width()),
         );
         self.control_rects

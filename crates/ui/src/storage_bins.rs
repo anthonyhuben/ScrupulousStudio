@@ -196,15 +196,17 @@ impl ScriptApp {
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 egui::Frame::NONE.inner_margin(12).show(ui, |ui| {
-                    ui.label(
-                        egui::RichText::new(if bins.is_empty() {
-                            "Drag selected text here. Hold Option/Alt to copy."
-                        } else {
-                            "Hold Option/Alt to copy selected text."
-                        })
-                        .small()
-                        .horizontal_align(egui::Align::Min)
-                        .color(palette.muted),
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(if bins.is_empty() {
+                                "Drag selected text here. Hold Option/Alt to copy."
+                            } else {
+                                "Hold Option/Alt to copy selected text."
+                            })
+                            .small()
+                            .color(palette.muted),
+                        )
+                        .halign(egui::Align::Min),
                     );
                     ui.add_space(6.0);
                     for bin in &bins {
@@ -335,7 +337,7 @@ impl ScriptApp {
                                         let mut output = egui::TextEdit::multiline(&mut text)
                                             .id(egui::Id::unique(("storage-bin-text", key, block)))
                                             .font(egui::TextStyle::Body)
-                                            .horizontal_align(egui::Align::Min)
+                                            .align(egui::Align2::LEFT_TOP)
                                             .desired_width(width)
                                             .desired_rows(1)
                                             .show(ui);
