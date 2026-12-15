@@ -95,7 +95,10 @@ if has_format appimage || has_format flatpak; then
     fi
 fi
 if has_format appimage; then
-    require_tool appimagetool "AppImages"
+    if [[ -z "${APPIMAGETOOL:-}" || -z "${APPIMAGE_RUNTIME_FILE:-}" ]]; then
+        require_tool curl "downloading pinned AppImage tools"
+        require_tool sha256sum "verifying pinned AppImage tools"
+    fi
     require_tool desktop-file-validate "AppImages"
 fi
 if has_format flatpak; then
@@ -307,8 +310,60 @@ if has_format appimage; then
     ln -s "usr/share/applications/$APP_ID.desktop" "$STAGE/$APP_ID.desktop"
     ln -s "usr/share/icons/hicolor/256x256/apps/$APP_ID.png" "$STAGE/$APP_ID.png"
     ln -s "$APP_ID.png" "$STAGE/.DirIcon"
-    IMAGE_ARCH="$ARCH"
-    if [[ "$ARCH" == armv7hl ]]; then IMAGE_ARCH=armhf; fi
+    APPIMAGETOOL_VERSION=1.9.1
+    APPIMAGE_RUNTIME_VERSION=20251108
+    case "$ARCH" in
+        x86_64)
+            APPIMAGETOOL_SHA256=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+            APPIMAGE_RUNTIME_SHA256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
+            ;;
+        aarch64)
+            APPIMAGETOOL_SHA256=f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158
+            APPIMAGE_RUNTIME_SHA256=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
+            ;;
+        *) APPIMAGETOOL_SHA256='' APPIMAGE_RUNTIME_SHA256='' ;;
+    esac
+    fetch_pinned() {
+        local url="$1" expected_sha="$2" target="$3"
+        if [[ ! -x "$target" ]]; then
+            rm -f "$target.download"
+            curl --proto '=https' -fsSL --retry 3 -o "$target.download" "$url"
+            printf '%s  %s\n' "$expected_sha" "$target.download" | sha256sum -c -
+            chmod 755 "$target.download"
+            mv "$target.download" "$target"
+        fi
+        printf '%s  %s\n' "$expected_sha" "$target" | sha256sum -c -
+    }
+    mkdir -p "$CARGO_TARGET_DIR"
+    TOOL="${APPIMAGETOOL:-}"
+    if [[ -z "$TOOL" ]]; then
+        if [[ -z "$APPIMAGETOOL_SHA256" ]]; then
+            echo "No pinned appimagetool for $ARCH; set APPIMAGETOOL to a compatible executable." >&2
+            exit 2
+        fi
+        TOOL="$CARGO_TARGET_DIR/appimagetool-$APPIMAGETOOL_VERSION-$ARCH.AppImage"
+        fetch_pinned "https://github.com/AppImage/appimagetool/releases/download/$APPIMAGETOOL_VERSION/appimagetool-$ARCH.AppImage" \
+            "$APPIMAGETOOL_SHA256" "$TOOL"
+    elif [[ "$TOOL" == */* ]]; then
+        TOOL="$(cd "$(dirname "$TOOL")" && pwd)/$(basename "$TOOL")"
+    else
+        TOOL="$(command -v "$TOOL" || true)"
+        [[ -n "$TOOL" ]] || { echo "APPIMAGETOOL executable was not found." >&2; exit 1; }
+    fi
+    RUNTIME="${APPIMAGE_RUNTIME_FILE:-}"
+    if [[ -z "$RUNTIME" ]]; then
+        if [[ -z "$APPIMAGE_RUNTIME_SHA256" ]]; then
+            echo "No pinned AppImage runtime for $ARCH; set APPIMAGE_RUNTIME_FILE to a compatible runtime." >&2
+            exit 2
+        fi
+        RUNTIME="$CARGO_TARGET_DIR/appimage-runtime-$APPIMAGE_RUNTIME_VERSION-$ARCH"
+        fetch_pinned "https://github.com/AppImage/type2-runtime/releases/download/$APPIMAGE_RUNTIME_VERSION/runtime-$ARCH" \
+            "$APPIMAGE_RUNTIME_SHA256" "$RUNTIME"
+    elif [[ "$RUNTIME" != /* ]]; then
+        RUNTIME="$PWD/$RUNTIME"
+    fi
+    [[ -x "$TOOL" ]] || { echo "AppImage tool is not executable: $TOOL" >&2; exit 1; }
+    [[ -f "$RUNTIME" ]] || { echo "AppImage runtime file was not found: $RUNTIME" >&2; exit 1; }
     UPDATE_REPOSITORY="${SCRUPULOUS_UPDATE_REPOSITORY:-anthonyhuben/ScrupulousStudio}"
     if [[ ! "$UPDATE_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
         echo "SCRUPULOUS_UPDATE_REPOSITORY must be in OWNER/REPOSITORY form." >&2
@@ -316,11 +371,13 @@ if has_format appimage; then
     fi
     UPDATE="gh-releases-zsync|${UPDATE_REPOSITORY%/*}|${UPDATE_REPOSITORY#*/}|latest|$APP_NAME-*-linux-$ARCH.AppImage.zsync"
     APPIMAGE_ARGS=(--no-appstream --updateinformation "$UPDATE")
-    if [[ -n "${APPIMAGE_RUNTIME_FILE:-}" ]]; then APPIMAGE_ARGS+=(--runtime-file "$APPIMAGE_RUNTIME_FILE"); fi
-    ARCH="$IMAGE_ARCH" VERSION="$VERSION" APPIMAGE_EXTRACT_AND_RUN=1 \
-        appimagetool "${APPIMAGE_ARGS[@]}" "$STAGE" "$OUTPUT/$BASE_NAME.AppImage"
+    ARCH="$ARCH" VERSION="$VERSION" APPIMAGE_EXTRACT_AND_RUN=1 \
+        "$TOOL" "${APPIMAGE_ARGS[@]}" --runtime-file "$RUNTIME" "$STAGE" "$OUTPUT/$BASE_NAME.AppImage"
+    test -s "$OUTPUT/$BASE_NAME.AppImage"
     if command -v zsyncmake >/dev/null; then
         test -s "$OUTPUT/$BASE_NAME.AppImage.zsync"
+    else
+        echo "warning: zsyncmake is not installed; AppImage delta-update metadata was not created." >&2
     fi
 fi
 

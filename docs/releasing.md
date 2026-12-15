@@ -7,6 +7,7 @@ Run the packagers from a checkout of Scrupulous Studio. They read `[workspace.pa
 | macOS | Apple Silicon, Intel, and universal DMG and CLI ZIP |
 | Windows | x64, x86, and ARM64 Setup EXE and portable ZIP |
 | Linux | x86_64 and ARM64 AppImage, zsync update metadata, Flatpak, Debian package, RPM, and tarball |
+| OpenBSD | amd64 tarball for OpenBSD 8.0 and newer |
 | Web | Static site ZIP with the editor and PDF import worker |
 
 ## macOS
@@ -44,10 +45,20 @@ packaging/package-linux.sh --formats "appimage flatpak" --skip-build
 ```
 
 - **Debian and RPM.** Install `dpkg-deb` and `rpmbuild`, respectively. `packaging/build-deb.sh` and `packaging/build-rpm.sh` remain available. The tarball includes an `install.sh` that accepts `PREFIX` (default `/usr/local`) and `DESTDIR`.
-- **AppImage.** Put [appimagetool](https://github.com/AppImage/appimagetool/releases) on `PATH` and install `desktop-file-utils`. Add `zsyncmake` for the update file. Use `APPIMAGE_RUNTIME_FILE` to supply a local AppImage runtime, and `SCRUPULOUS_UPDATE_REPOSITORY=OWNER/REPOSITORY` for update metadata pointing at a fork. Run the CLI with `./<file>.AppImage --cli --version`. On hosts without FUSE, set `APPIMAGE_EXTRACT_AND_RUN=1`.
+- **AppImage.** Install `desktop-file-utils` and add `zsyncmake` for the update file. The packager downloads pinned `appimagetool` and runtime builds into `CARGO_TARGET_DIR` and checks their SHA-256 hashes. Set `APPIMAGETOOL` or `APPIMAGE_RUNTIME_FILE` to supply a custom executable/runtime. Set `SCRUPULOUS_UPDATE_REPOSITORY=OWNER/REPOSITORY` to point update metadata at a fork. Run the CLI with `./<file>.AppImage --cli --version`. On hosts without FUSE, set `APPIMAGE_EXTRACT_AND_RUN=1`.
 - **Flatpak.** Install `flatpak`, `flatpak-builder`, and the SVG pixbuf loader (for example, `librsvg2-common` on Ubuntu). The packager installs the Freedesktop 25.08 build dependencies in the current user's Flatpak installation from Flathub. Install the resulting file with `flatpak install --user ./<file>.flatpak`.
 
 AppImage and Flatpak packaging run on a matching native Linux architecture. For other targets, use a provisioned Rust cross-toolchain and pass `--target <triple>` with a format it supports. Desktop and AppStream metadata are validated when the corresponding tools are available.
+
+## OpenBSD
+
+Build on OpenBSD 8.0 or newer on amd64. Install Rust/Cargo, CMake, Ninja, LLVM with libclang, and Python 3. The release workflow builds in an OpenBSD 8.0 VM and smoke-checks the CLI after extracting the archive.
+
+```sh
+packaging/package-openbsd.sh
+```
+
+The `scrupulous-studio-<version>-openbsd-amd64.tar.gz` archive installs under `/usr/local`; its `INSTALL-OPENBSD.txt` describes installation. The desktop app needs the OpenBSD base X11 and OpenGL components. The current CPAL audio backend has no OpenBSD device, so typewriter sounds and soundscapes are unavailable there.
 
 ## Web
 

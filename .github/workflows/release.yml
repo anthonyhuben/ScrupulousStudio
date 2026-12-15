@@ -33,7 +33,7 @@ jobs:
   package:
     name: Package ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -44,14 +44,13 @@ jobs:
             runner: ubuntu-22.04
             linux_arch: x86_64
             deb_arch: amd64
-            appimagetool_sha: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
-            appimage_runtime_sha: 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
           - platform: linux-arm64
             runner: ubuntu-22.04-arm
             linux_arch: aarch64
             deb_arch: arm64
-            appimagetool_sha: f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158
-            appimage_runtime_sha: 00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
+          - platform: openbsd-amd64
+            runner: ubuntu-24.04
+            openbsd_arch: amd64
           - platform: windows-x64
             runner: windows-2022
             windows_arch: x64
@@ -99,22 +98,9 @@ jobs:
       - name: Install Linux packaging tools
         if: matrix.linux_arch
         shell: bash
-        env:
-          LINUX_ARCH: ${{ matrix.linux_arch }}
-          TOOL_SHA: ${{ matrix.appimagetool_sha }}
-          RUNTIME_SHA: ${{ matrix.appimage_runtime_sha }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libfontconfig1-dev libgl1-mesa-dev libxkbcommon-dev libclang-dev cmake pkg-config rpm desktop-file-utils appstream flatpak flatpak-builder librsvg2-common zsync
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/appimagetool" \
-            "https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-$LINUX_ARCH.AppImage"
-          echo "$TOOL_SHA  $RUNNER_TEMP/appimagetool" | sha256sum --check -
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/appimage-runtime" \
-            "https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-$LINUX_ARCH"
-          echo "$RUNTIME_SHA  $RUNNER_TEMP/appimage-runtime" | sha256sum --check -
-          chmod +x "$RUNNER_TEMP/appimagetool"
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-          echo "APPIMAGE_RUNTIME_FILE=$RUNNER_TEMP/appimage-runtime" >> "$GITHUB_ENV"
+          sudo apt-get install -y libasound2-dev libfontconfig1-dev libgl1-mesa-dev libxkbcommon-dev libclang-dev cmake pkg-config rpm desktop-file-utils appstream flatpak flatpak-builder librsvg2-common zsync curl
 
       - name: Build and verify Linux packages
         if: matrix.linux_arch
@@ -134,6 +120,29 @@ jobs:
           test "$(APPIMAGE_EXTRACT_AND_RUN=1 "dist/$base.AppImage" --cli --version)" = "Scrupulous $VERSION"
           flatpak install --user --noninteractive "dist/$base.flatpak"
           test "$(flatpak run --user --command=scrupulous-studio-cli ai.storyteller.scrupulous-studio --version)" = "Scrupulous $VERSION"
+
+      - name: Build and verify OpenBSD package
+        if: matrix.openbsd_arch
+        uses: vmactions/openbsd-vm@v1
+        with:
+          release: '8.0'
+          arch: amd64
+          prepare: pkg_add bash cmake git llvm ninja pkgconf python3 rust
+          run: |
+            set -eu
+            export CARGO_TARGET_DIR=/tmp/scrupulous-cargo-target
+            export CARGO_NET_GIT_FETCH_WITH_CLI=true
+            export CMAKE_GENERATOR=Ninja
+            LIBCLANG_PATH="$(llvm-config --libdir)"
+            export LIBCLANG_PATH
+            export SCRUPULOUS_BUILD_SHA="${GITHUB_SHA:-unknown}"
+            bash packaging/package-openbsd.sh --arch amd64
+            version=$(awk '/^\[workspace\.package\]/{in_package=1;next} /^\[/{in_package=0} in_package && /^version[[:space:]]*=/{gsub(/["[:space:]]/, "", $3); print $3; exit}' Cargo.toml)
+            base="scrupulous-studio-$version-openbsd-amd64"
+            mkdir -p /tmp/scrupulous-openbsd-package
+            tar -xzf "dist/$base.tar.gz" -C /tmp/scrupulous-openbsd-package --strip-components=1
+            output="$(/tmp/scrupulous-openbsd-package/usr/local/bin/scrupulous-studio-cli --version)"
+            test "$output" = "Scrupulous $version"
 
       - name: Build and verify Windows packages
         if: runner.os == 'Windows'
