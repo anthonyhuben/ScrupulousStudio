@@ -84,6 +84,76 @@ pub fn render_sized_with_overlay(
     Ok(())
 }
 
+/// Render the Storage Bins workspace with numbered highlights for the user manual.
+pub fn render_storage_bins_guide(
+    app: &mut ScriptApp,
+    path: &Path,
+    size: [u32; 2],
+    retina: bool,
+) -> Result<(), Box<dyn std::error::Error>> {
+    render_sized_with_overlay(app, path, size, retina, |app, ctx| {
+        let snippet = app
+            .session
+            .document
+            .storage_bins
+            .iter()
+            .find(|bin| bin.kind == scrupulous_studio_doc::StorageBinKind::Snippet)
+            .map(|bin| bin.id);
+        let note = app
+            .session
+            .document
+            .storage_bins
+            .iter()
+            .find(|bin| bin.kind == scrupulous_studio_doc::StorageBinKind::Note)
+            .map(|bin| bin.id);
+        let todo = app
+            .session
+            .document
+            .storage_bins
+            .iter()
+            .find(|bin| bin.kind == scrupulous_studio_doc::StorageBinKind::Todo)
+            .map(|bin| bin.id);
+        let mut targets = vec![
+            ("Storage Bins Filter Snippets".to_owned(), 1),
+            ("Storage Bins Search".to_owned(), 2),
+        ];
+        if let Some(id) = snippet {
+            targets.push((format!("Storage Bin {id} Insert Copy"), 3));
+        }
+        if let Some(id) = note {
+            targets.push((format!("Storage Bin {id} Card"), 4));
+        }
+        if let Some(id) = todo {
+            targets.push((format!("Storage Bin {id} Card"), 5));
+        }
+        let painter = ctx.layer_painter(egui::LayerId::new(
+            egui::Order::Foreground,
+            egui::Id::unique("storage-bins-guide-highlights"),
+        ));
+        let accent = app.palette().accent;
+        for (key, number) in targets {
+            let Some(rect) = app.control_rects.get(&key).copied() else {
+                continue;
+            };
+            painter.rect_stroke(
+                rect.expand(2.0),
+                4,
+                egui::Stroke::new(1.8, accent),
+                egui::StrokeKind::Outside,
+            );
+            let badge = egui::pos2(rect.left() + 2.0, rect.top() + 2.0);
+            painter.circle_filled(badge, 8.0, accent);
+            painter.text(
+                badge,
+                egui::Align2::CENTER_CENTER,
+                number.to_string(),
+                egui::FontId::proportional(9.0),
+                egui::Color32::WHITE,
+            );
+        }
+    })
+}
+
 fn apply_texture_deltas(
     textures: &mut HashMap<TextureId, ColorImage>,
     deltas: &egui::TexturesDelta,

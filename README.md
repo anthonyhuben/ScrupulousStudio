@@ -531,6 +531,7 @@ cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/light.png pages 141
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/dark.png pages-dark 1410 861 retina
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/title.png title 800 1122 retina
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/cards.png cards 1410 861 retina
+cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/storage-bins.png storage-bins 1410 861
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/board.png board-demo 1410 861 retina
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/scene-mapping.png scene-mapping-demo 1410 861
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/themes.png themes 1410 861 retina

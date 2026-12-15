@@ -275,19 +275,25 @@ impl ScriptApp {
                                 for (filter, label) in
                                     [(0, "All"), (1, "Snippets"), (2, "Notes"), (3, "To-do")]
                                 {
-                                    ui.selectable_value(
+                                    let response = ui.selectable_value(
                                         &mut self.storage_bin_filter,
                                         filter,
                                         label,
                                     );
+                                    self.control_rects.insert(
+                                        format!("Storage Bins Filter {label}"),
+                                        response.rect,
+                                    );
                                 }
                             });
                         });
-                        ui.add(
+                        let search = ui.add(
                             egui::TextEdit::singleline(&mut self.storage_bin_search)
                                 .hint_text("Search shelf")
                                 .desired_width(ui.available_width()),
                         );
+                        self.control_rects
+                            .insert("Storage Bins Search".into(), search.rect);
                         ui.add_space(6.0);
                         if visible_bins.is_empty() {
                             let message = if bins.is_empty() {
@@ -426,10 +432,24 @@ impl ScriptApp {
                     .inner_margin(8)
                     .show(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
-                            let handle = ui.add(
-                                egui::Label::new(egui::RichText::new("⠿").color(palette.muted))
-                                    .sense(Sense::click_and_drag()),
+                            let (handle_rect, handle) = ui.allocate_exact_size(
+                                egui::vec2(14.0, 18.0),
+                                Sense::click_and_drag(),
                             );
+                            for x in [handle_rect.center().x - 2.5, handle_rect.center().x + 2.5] {
+                                for y in [
+                                    handle_rect.top() + 4.0,
+                                    handle_rect.center().y,
+                                    handle_rect.bottom() - 4.0,
+                                ] {
+                                    ui.painter().circle_filled(
+                                        egui::pos2(x, y),
+                                        1.1,
+                                        palette.muted,
+                                    );
+                                }
+                            }
+                            let handle = handle.on_hover_cursor(CursorIcon::Grab);
                             if handle.drag_started_by(egui::PointerButton::Primary) {
                                 self.start_storage_bin_drag(
                                     ui.ctx(),
@@ -463,10 +483,15 @@ impl ScriptApp {
                                         .color(palette.muted),
                                 );
                             }
-                            if bin.kind == StorageBinKind::Snippet
-                                && ui.small_button("Insert copy").clicked()
-                            {
-                                self.insert_storage_bin_copy(ui.ctx(), bin.id);
+                            if bin.kind == StorageBinKind::Snippet {
+                                let insert = ui.small_button("Insert copy");
+                                self.control_rects.insert(
+                                    format!("Storage Bin {} Insert Copy", bin.id),
+                                    insert.rect,
+                                );
+                                if insert.clicked() {
+                                    self.insert_storage_bin_copy(ui.ctx(), bin.id);
+                                }
                             }
                             let remove = ui
                                 .add(egui::Button::new("×").small())
@@ -637,6 +662,8 @@ impl ScriptApp {
             .inner
             .response
             .rect;
+        self.control_rects
+            .insert(format!("Storage Bin {} Card", bin.id), card);
         if editing
             && ui.input(|i| {
                 i.pointer.primary_pressed()

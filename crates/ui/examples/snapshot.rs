@@ -2,7 +2,7 @@ use scrupulous_studio_ui::{DocumentTheme, IndexCardMode, ScriptApp, View};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let path = args.first().ok_or(
-        "Usage: snapshot OUTPUT.png [blank|blank-dark|home|projects|schedule|write|pages|board|cards|reports|pitch-deck|pitch-deck-dark|dark] [WIDTH HEIGHT] [retina]",
+        "Usage: snapshot OUTPUT.png [blank|blank-dark|home|projects|schedule|write|pages|board|cards|reports|storage-bins|pitch-deck|pitch-deck-dark|dark] [WIDTH HEIGHT] [retina]",
     )?;
     let mode = args.get(1).map(String::as_str).unwrap_or("write");
     let session = if mode.starts_with("pitch-deck") {
@@ -48,6 +48,77 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("title" | "title-dark") => View::TitlePage,
         _ => View::Writing,
     };
+    if mode.starts_with("storage-bins") {
+        app.view = View::Pages;
+        app.inspector_tab = 4;
+        app.zoom = 0.78;
+        let source = app
+            .session
+            .document
+            .paragraphs
+            .iter()
+            .enumerate()
+            .find(|(_, paragraph)| {
+                paragraph.kind == scrupulous_studio_doc::Element::Character
+                    && paragraph.text.trim() == "BRANCH"
+            })
+            .and_then(|(index, cue)| {
+                app.session
+                    .document
+                    .paragraphs
+                    .get(index + 1)
+                    .filter(|paragraph| paragraph.kind == scrupulous_studio_doc::Element::Dialogue)
+                    .map(|dialogue| (cue.id, dialogue.id, dialogue.text.chars().count()))
+            });
+
+        app.command(scrupulous_studio_engine::Command::EditStorageBins {
+            edit: scrupulous_studio_engine::StorageBinEdit::CreateTodo,
+        });
+        let todo_id = app.session.document.storage_bins.first().map(|bin| bin.id);
+        if let Some(todo_id) = todo_id {
+            for text in [
+                "Plant the storm clue before the reveal",
+                "Check Leaf’s arc in the final scene",
+            ] {
+                app.command(scrupulous_studio_engine::Command::EditStorageBins {
+                    edit: scrupulous_studio_engine::StorageBinEdit::AddTodoItem {
+                        id: todo_id,
+                        text: text.into(),
+                    },
+                });
+            }
+            app.command(scrupulous_studio_engine::Command::EditStorageBins {
+                edit: scrupulous_studio_engine::StorageBinEdit::SetTodoDone {
+                    id: todo_id,
+                    item: 0,
+                    done: true,
+                },
+            });
+        }
+        app.command(scrupulous_studio_engine::Command::EditStorageBins {
+            edit: scrupulous_studio_engine::StorageBinEdit::CreateNote,
+        });
+        let note_id = app.session.document.storage_bins.first().map(|bin| bin.id);
+        if let Some(note_id) = note_id {
+            app.command(scrupulous_studio_engine::Command::EditStorageBins {
+                edit: scrupulous_studio_engine::StorageBinEdit::SetNote {
+                    id: note_id,
+                    text: "Let Branch notice the first hint of the storm before Leaf turns it into a joke.".into(),
+                },
+            });
+        }
+        if let (Some((cue, dialogue, dialogue_len)), Some(note_id)) = (source, note_id) {
+            app.command(scrupulous_studio_engine::Command::EditStorageBins {
+                edit: scrupulous_studio_engine::StorageBinEdit::Store {
+                    start: (cue, 0),
+                    end: (dialogue, dialogue_len),
+                    before: Some(note_id),
+                    copy: true,
+                },
+            });
+        }
+        app.session.checkpoint();
+    }
     if mode.starts_with("pitch-deck") {
         app.view = View::Pages;
         app.native_menu = true;
@@ -289,10 +360,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|s| s.parse::<u32>())
         .transpose()?
         .unwrap_or(861);
-    scrupulous_studio_ui::snapshot::render_sized(
-        &mut app,
-        std::path::Path::new(path),
-        [w, h],
-        args.iter().any(|s| s == "retina"),
-    )
+    if mode.starts_with("storage-bins") {
+        scrupulous_studio_ui::snapshot::render_storage_bins_guide(
+            &mut app,
+            std::path::Path::new(path),
+            [w, h],
+            args.iter().any(|s| s == "retina"),
+        )
+    } else {
+        scrupulous_studio_ui::snapshot::render_sized(
+            &mut app,
+            std::path::Path::new(path),
+            [w, h],
+            args.iter().any(|s| s == "retina"),
+        )
+    }
 }
