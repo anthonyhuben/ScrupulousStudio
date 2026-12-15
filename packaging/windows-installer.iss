@@ -7,9 +7,18 @@
 #define MyAppVersion "0.4.0"
 #endif
 #define MyAppPublisher "Scrupulous-Studio"
-#define MyAppURL "https://github.com/anthonyhuben/ScrupulousStudio"
+#define MyAppURL "https://github.com/anthonyhuben/Scrupulous-Studio"
 #define MyAppExeName "scrupulous-studio.exe"
 #define MyCliExeName "scrupulous-studio-cli.exe"
+#ifndef MyAppArch
+#define MyAppArch "x64"
+#endif
+#ifndef MyAppBinDir
+#define MyAppBinDir "..\target\x86_64-pc-windows-msvc\release"
+#endif
+#ifndef MyAppOutputDir
+#define MyAppOutputDir "..\dist"
+#endif
 
 [Setup]
 AppId={{D37E6085-A6B1-4F54-9C8F-44F4911855F2}
@@ -19,17 +28,19 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
 LicenseFile=..\LICENSE-MIT
-OutputDir=..\dist
-OutputBaseFilename={#MyAppName}-{#MyAppVersion}-Setup
+OutputDir="{#MyAppOutputDir}"
+OutputBaseFilename=Scrupulous-{#MyAppVersion}-Setup-{#MyAppArch}
 SetupIconFile=..\assets\app-icon\scrupulous.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
+ArchitecturesAllowed=x86 x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 
@@ -44,8 +55,8 @@ Name: "associate_scruple"; Description: "Associate .scrupule files with Scrupulo
 Name: "associate_fdx"; Description: "Associate .fdx files with Scrupulous"; GroupDescription: "File Associations:"; Flags: unchecked
 
 [Files]
-Source: "..\target\release\Scrupulous.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
-Source: "..\target\release\{#MyCliExeName}"; DestDir: "{app}"; Flags: ignoreversion; Tasks: 
+Source: "{#MyAppBinDir}\Scrupulous.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
+Source: "{#MyAppBinDir}\{#MyCliExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: isreadme
 Source: "..\LICENSE-MIT"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE-APACHE"; DestDir: "{app}"; Flags: ignoreversion

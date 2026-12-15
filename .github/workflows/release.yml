@@ -37,11 +37,9 @@ jobs:
             macos_flag: --intel
           - platform: linux-amd64
             runner: ubuntu-22.04
-            deb_arch: amd64
             rpm_arch: x86_64
           - platform: linux-arm64
             runner: ubuntu-22.04-arm
-            deb_arch: arm64
             rpm_arch: aarch64
           - platform: windows-x86_64
             runner: windows-2022
@@ -76,18 +74,15 @@ jobs:
           MACOS_FLAG: ${{ matrix.macos_flag }}
         run: bash packaging/build-dmg.sh "$MACOS_FLAG"
 
-      - name: Build Debian and RPM packages
+      - name: Build Linux packages
         if: runner.os == 'Linux'
         shell: bash
         env:
-          DEB_ARCH: ${{ matrix.deb_arch }}
           RPM_ARCH: ${{ matrix.rpm_arch }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libfontconfig1-dev libgl1-mesa-dev libxkbcommon-dev libclang-dev cmake pkg-config rpm
-          cargo build --locked --release -p scrupulous-studio -p scrupulous-studio-cli
-          bash packaging/build-deb.sh --no-build --arch "$DEB_ARCH"
-          bash packaging/build-rpm.sh --no-build --arch "$RPM_ARCH"
+          sudo apt-get install -y libasound2-dev libfontconfig1-dev libgl1-mesa-dev libxkbcommon-dev libclang-dev cmake pkg-config rpm desktop-file-utils appstream
+          bash packaging/package-linux.sh --formats "deb rpm tar" --arch "$RPM_ARCH"
 
       - name: Build Windows installer and portable archive
         if: runner.os == 'Windows'
@@ -100,15 +95,14 @@ jobs:
           git config --global core.longpaths true
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:LIBCLANG_PATH = Join-Path $env:ProgramFiles 'LLVM\bin'
-          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+          $programFilesX86 = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
+          if (!(Test-Path (Join-Path $programFilesX86 'Inno Setup 6\ISCC.exe'))) {
             choco install innosetup --yes --no-progress
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          cargo build --locked --release -p scrupulous-studio -p scrupulous-studio-cli
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./packaging/build-windows.ps1 -NoBuild
-          Get-Item "dist/Scrupulous-$env:VERSION-Setup.exe"
-          Get-Item "dist/Scrupulous-$env:VERSION-windows-x86_64.zip"
+          ./packaging/build-windows.ps1 -Arch x64
+          Get-Item "dist/Scrupulous-$env:VERSION-Setup-x64.exe"
+          Get-Item "dist/Scrupulous-$env:VERSION-windows-x64-portable.zip"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -141,6 +135,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cd packages
-          sha256sum -- * > SHA256SUMS.tmp
-          mv SHA256SUMS.tmp SHA256SUMS
+          find . -maxdepth 1 -type f ! -name 'SHA256SUMS.txt' ! -name 'SHA256SUMS.tmp' -print0 \
+            | sort -z \
+            | xargs -0 sha256sum > SHA256SUMS.tmp
+          mv SHA256SUMS.tmp SHA256SUMS.txt
           gh release create "$RELEASE_TAG" --verify-tag --generate-notes --title "Scrupulous $RELEASE_TAG" -- *

@@ -424,32 +424,35 @@ cargo run -p scrupulous-studio -- screenplay.fdx
 cargo build --release --workspace
 ```
 
-### macOS DMG packages
+### Desktop release packages
 
-Build both macOS architectures by default:
+All packaging scripts read the version from `[workspace.package]` in `Cargo.toml`, build locked release binaries, and fail if an expected binary or license file is missing. Set `DIST` or `CARGO_TARGET_DIR` to change the output or Cargo target directory. Use `--no-build` to package existing binaries. The produced builds are unsigned.
+
+macOS packages are built on macOS. The default builds both architectures and writes a drag-to-Applications DMG plus a separate CLI ZIP for each:
 
 ```sh
 packaging/build-dmg.sh
 ```
 
-The script builds `aarch64-apple-darwin` and `x86_64-apple-darwin` separately, keeping their Cargo outputs under `target/<triple>/release/`. It writes these installers to `dist/`:
+Use `--arm64`, `--intel`, `--universal`, or `--target <Rust target triple>` to select the package architecture. A universal package combines Apple Silicon and Intel binaries with `lipo`.
 
-- `Scrupulous-<version>-macOS-arm64.dmg`, containing `Scrupulous.app`
-- `Scrupulous-<version>-macOS-x86_64.dmg`, containing `Scrupulous.app`
+Windows packaging supports x64, x86, and ARM64 portable ZIPs. Inno Setup 6 is optional and adds installers for x64 and x86; ARM64 is distributed as a portable ZIP:
 
-The assembled app bundles also remain in `dist/` as `Scrupulous-arm64.app` and `Scrupulous-x86_64.app`.
-
-Use `--no-build` to package existing binaries from those two target directories. `--arm64`, `--intel`, `--universal`, and `--target <Rust target triple>` select a single-architecture or universal package instead.
-
-### Linux RPM package
-
-Build a native RPM package with `rpmbuild` installed:
-
-```sh
-packaging/build-rpm.sh
+```powershell
+pwsh packaging/build-windows.ps1 -Arch x64
+pwsh packaging/build-windows.ps1 -Arch arm64
 ```
 
-The script builds the desktop app and CLI, then writes the RPM to `dist/`. To package an existing release build, use `--no-build`; to build for another Linux target, pass `--target <Rust target triple>` (for example, `aarch64-unknown-linux-gnu`). The RPM architecture can be set directly with `--arch <RPM architecture>`.
+The script verifies that both packaged PE files match the selected machine type and that the desktop executable uses the GUI subsystem while the CLI keeps its console subsystem.
+
+Linux packaging stages one complete FHS tree and can produce a Debian package, RPM, portable tarball, or any combination. Install `dpkg-deb` for Debian packages and `rpmbuild` for RPMs. `desktop-file-validate` and `appstreamcli` validate the desktop launcher and metadata when installed.
+
+```sh
+packaging/package-linux.sh --formats "deb rpm tar"
+packaging/package-linux.sh --formats deb --arch arm64 --target aarch64-unknown-linux-gnu
+```
+
+`packaging/build-deb.sh` and `packaging/build-rpm.sh` remain as compatible shortcuts. The tarball contains the FHS tree and an `install.sh` that accepts `PREFIX` and `DESTDIR` for local or staged installs. The release workflow builds macOS DMGs and CLI archives, Linux `.deb`/`.rpm`/`.tar.gz`, and Windows installers and portable ZIPs, then publishes a sorted `SHA256SUMS.txt` alongside them.
 
 ### CLI and inspection
 

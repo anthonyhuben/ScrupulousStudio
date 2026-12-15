@@ -31,7 +31,7 @@ icons = [
 chunks = []
 for chunk_type, relative_path, expected_side in icons:
     png = (asset_dir / relative_path).read_bytes()
-    if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+    if len(png) < 24 or not png.startswith(b"\x89PNG\r\n\x1a\n"):
         raise SystemExit(f"not a PNG: {relative_path}")
     width, height = struct.unpack(">II", png[16:24])
     if (width, height) != (expected_side, expected_side):
@@ -41,4 +41,7 @@ for chunk_type, relative_path, expected_side in icons:
     chunks.append(chunk_type.encode("ascii") + struct.pack(">I", len(png) + 8) + png)
 
 body = b"".join(chunks)
-output.write_bytes(b"icns" + struct.pack(">I", len(body) + 8) + body)
+output.parent.mkdir(parents=True, exist_ok=True)
+temporary = output.with_suffix(output.suffix + ".tmp")
+temporary.write_bytes(b"icns" + struct.pack(">I", len(body) + 8) + body)
+temporary.replace(output)

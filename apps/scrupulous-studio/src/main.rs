@@ -1,3 +1,5 @@
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+
 use scrupulous_automate::{
     AiWorkstation, QuickQueryModel, VideoReview, run_scene_writing_worker, run_video_action_worker,
 };
