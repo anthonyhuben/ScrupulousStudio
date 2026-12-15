@@ -12,7 +12,7 @@
   <a href="#license-and-credits"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-8b5cf6"></a>
   <img alt="Written in pure Rust" src="https://img.shields.io/badge/pure-Rust-6a3fd6?logo=rust&logoColor=white">
   <img alt="Runs on macOS, Windows and Linux" src="https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-8b5cf6">
-  <a href="#status"><img alt="Status: release 0.4.0" src="https://img.shields.io/badge/status-release%200.4.0-6a3fd6"></a>
+  <a href="#status"><img alt="Status: release 0.5.0" src="https://img.shields.io/badge/status-release%200.5.0-6a3fd6"></a>
 </p>
 
 <br>
@@ -550,7 +550,7 @@ See [ScrupulousSandbox](../ScrupulousSandbox/README.md) for integration tests, f
 
 ## Status
 
-Scrupulous is in active development with release **0.4.0**.
+Scrupulous is in active development with release **0.5.0**.
 
 - **What works today:** Complete screenplay editing, multi-track outline lanes, index cards, beat board, scene mapping, typewriter mode with audio, names database (204k entries), rename character tool, appearances timeline, gender analysis, production revisions, scene numbering, page locking, title page editor, native FDX round-tripping, Fountain import/export, and PDF publishing.
 - **Intentional limits:** Cloud collaboration, proprietary binary `.fdr` / `.fdxt` templates, Adobe Story `.astx` / `.stdoc` binary archives, and native platform print dialogs are deliberately out of scope for this release. All printing is handled via high-fidelity PDF output.
