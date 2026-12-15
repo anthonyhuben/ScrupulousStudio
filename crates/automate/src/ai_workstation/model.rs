@@ -36,18 +36,12 @@ pub(super) fn total_system_ram() -> Option<u64> {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum WritingModel {
-    Aesir,
-    LittleHorror,
     HuihuiQwenOpus,
     QuickQuery,
 }
 
 impl WritingModel {
-    pub const ALL: [Self; 3] = [Self::Aesir, Self::LittleHorror, Self::HuihuiQwenOpus];
-
-    pub fn is_adult_fiction(self) -> bool {
-        self == Self::Aesir
-    }
+    pub const ALL: [Self; 1] = [Self::HuihuiQwenOpus];
 
     pub fn fitting_ram(total_ram: Option<u64>) -> impl Iterator<Item = Self> {
         Self::ALL
@@ -57,18 +51,12 @@ impl WritingModel {
 
     fn estimated_ram(self) -> u64 {
         // Estimate from the weights, 2 GiB for the system and editor, and inference buffers.
-        // Little Horror's deeper Llama merge needs extra room for the attention cache.
-        let inference_gib = match self {
-            Self::LittleHorror => 3,
-            _ => u64::from(self.context_size()) / 4096,
-        };
+        let inference_gib = u64::from(self.context_size()) / 4096;
         self.file().bytes + (2 + inference_gib) * GIB
     }
 
     pub fn key(self) -> &'static str {
         match self {
-            Self::Aesir => "aesir",
-            Self::LittleHorror => "little-llm-of-horror",
             Self::HuihuiQwenOpus => "huihui-qwen35-opus",
             Self::QuickQuery => "quick-query",
         }
@@ -76,8 +64,6 @@ impl WritingModel {
 
     pub fn name(self) -> &'static str {
         match self {
-            Self::Aesir => "Aesir 3B",
-            Self::LittleHorror => "Little LLM of Horror 14.6B",
             Self::HuihuiQwenOpus => "Huihui Qwen3.5 Opus 4B",
             Self::QuickQuery => "Qwen2.5 0.5B Instruct",
         }
@@ -85,8 +71,6 @@ impl WritingModel {
 
     pub fn description(self) -> &'static str {
         match self {
-            Self::Aesir => "Adult fiction and in-character roleplay",
-            Self::LittleHorror => "Slow-building horror and dark humor",
             Self::HuihuiQwenOpus => "Compact reasoning model for scene outlines and revisions",
             Self::QuickQuery => "Short factual answers",
         }
@@ -100,18 +84,6 @@ impl WritingModel {
                 bytes: 491_400_032,
                 sha256: "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
             },
-            Self::Aesir => ModelFile {
-                name: "Llama-3.2-3b-NSFW_Aesir_Uncensored.gguf",
-                url: "https://huggingface.co/Novaciano/Llama-3.2-3b-NSFW_Aesir_Uncensored-GGUF/resolve/82eddb1bd4a8950ee1ea2313c9faab398ea0f407/Llama-3.2-3b-NSFW_Aesir_Uncensored.gguf?download=true",
-                bytes: 2_038_423_936,
-                sha256: "cd5fdd9ced03be7a3010d2a9d033261f6ba72bb2c5e1803433d02907a2215e55",
-            },
-            Self::LittleHorror => ModelFile {
-                name: "Llama3-Little-LLM-Of-Horror_N_Fiction-14.6B-D_AU-Q4_K_M.gguf",
-                url: "https://huggingface.co/DavidAU/Llama3-Little-LLM-Of-Horror_N_Fiction-14.6B-GGUF/resolve/7903d18ba4775e90a59dbb5538f119b7da6415fe/Llama3-Little-LLM-Of-Horror_N_Fiction-14.6B-D_AU-Q4_K_M.gguf?download=true",
-                bytes: 8_829_317_152,
-                sha256: "c468a508685baedd6e371132bc7e64cd4d62b6d8c772d9c80e610da379cb8d47",
-            },
             Self::HuihuiQwenOpus => ModelFile {
                 name: "Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated.Q4_K_M.gguf",
                 url: "https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated-GGUF/resolve/f0a33561eeb80c501b79d06ba4e8aca0f740884a/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated.Q4_K_M.gguf?download=true",
@@ -123,19 +95,13 @@ impl WritingModel {
 
     fn context_size(self) -> u32 {
         match self {
-            Self::Aesir => 4096,
             Self::QuickQuery => 1024,
-            Self::LittleHorror | Self::HuihuiQwenOpus => 8192,
+            Self::HuihuiQwenOpus => 8192,
         }
     }
 
     fn prompt_turn(self) -> (&'static [u8], &'static [u8], &'static [u8]) {
         match self {
-            Self::Aesir | Self::LittleHorror => (
-                b"<|start_header_id|>system<|end_header_id|>\n\n",
-                b"<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
-                b"<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
-            ),
             Self::QuickQuery => (
                 b"<|im_start|>system\n",
                 b"<|im_end|>\n<|im_start|>user\n",
@@ -265,7 +231,7 @@ fn complete(
         Request::Fact(_) => (FACT_ROLE.into(), 80, 0.0),
     };
     // ChatML starts directly with the first role marker.
-    let add_special = matches!(model, WritingModel::Aesir | WritingModel::LittleHorror);
+    let add_special = false;
     let mut tokens = vocab.tokenize(system, add_special, true);
     // Message text is literal, including strings that resemble chat markers.
     let encode = |text: &str| vocab.tokenize(text.as_bytes(), false, false);

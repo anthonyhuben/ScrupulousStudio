@@ -754,26 +754,11 @@ impl AiWorkstation {
                 .selected_text(size_label(selected))
                 .show_ui(ui, |ui| {
                     ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
-                    let mut needs_separator = false;
-                    for (heading, adult) in
-                        [("General creative writing", false), ("Adult fiction", true)]
-                    {
-                        let mut models = WritingModel::fitting_ram(self.total_ram)
-                            .filter(|model| model.is_adult_fiction() == adult)
-                            .peekable();
-                        if models.peek().is_none() {
-                            continue;
-                        }
-                        if needs_separator {
-                            ui.separator();
-                        }
-                        ui.strong(heading);
-                        needs_separator = true;
-                        for model in models {
-                            let label = format!("{}\n{}", size_label(model), model.description());
-                            if ui.selectable_value(&mut selected, model, label).changed() {
-                                self.download_error = None;
-                            }
+                    ui.strong("General creative writing");
+                    for model in WritingModel::fitting_ram(self.total_ram) {
+                        let label = format!("{}\n{}", size_label(model), model.description());
+                        if ui.selectable_value(&mut selected, model, label).changed() {
+                            self.download_error = None;
                         }
                     }
                 });
@@ -1618,17 +1603,14 @@ mod tests {
             (None, None),
             (Some(2 * GIB), None),
             (Some(4 * GIB), None),
-            (Some(5 * GIB), Some(WritingModel::Aesir)),
-            (Some(8 * GIB), Some(WritingModel::Aesir)),
+            (Some(5 * GIB), None),
+            (Some(8 * GIB), Some(WritingModel::HuihuiQwenOpus)),
         ] {
             let workstation = AiWorkstation::with_total_ram(cache.path().into(), ram);
             assert_eq!(workstation.model, expected);
         }
-        assert!(WritingModel::fitting_ram(Some(5 * GIB)).eq([WritingModel::Aesir]));
-        assert!(
-            WritingModel::fitting_ram(Some(8 * GIB))
-                .eq([WritingModel::Aesir, WritingModel::HuihuiQwenOpus])
-        );
+        assert!(WritingModel::fitting_ram(Some(5 * GIB)).eq([]));
+        assert!(WritingModel::fitting_ram(Some(8 * GIB)).eq([WritingModel::HuihuiQwenOpus]));
         assert!(WritingModel::fitting_ram(Some(16 * GIB)).eq(WritingModel::ALL));
     }
 

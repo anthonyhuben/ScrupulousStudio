@@ -39,11 +39,9 @@ For generated scenes, the workstation uses the screenplay's page width to target
 
 | Model | Focus | Quantization | Download | Context |
 | --- | --- | --- | ---: | ---: |
-| [Little LLM of Horror 14.6B](https://huggingface.co/DavidAU/Llama3-Little-LLM-Of-Horror_N_Fiction-14.6B-GGUF?not-for-all-audiences=true) | Slow-building horror and dark humor | Q4_K_M | 8.83 GB | 8,192 tokens |
-| [Aesir 3B](https://huggingface.co/Novaciano/Llama-3.2-3b-NSFW_Aesir_Uncensored-GGUF) | Adult fiction and in-character roleplay | IQ4_XS | 2.04 GB | 4,096 tokens |
 | [Huihui Qwen3.5 Opus 4B](https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated-GGUF) | Compact reasoning model for scene outlines and revisions | Q4_K_M | 2.71 GB | 8,192 tokens |
 
-The picker groups models under **General creative writing** and **Adult fiction** and shows each model’s writing focus and download size. It lists models estimated to fit within total physical RAM, allowing room for inference buffers, the operating system, and the editor. Writing model downloads are capped at 10 GB per preset. The workstation prefers a compatible cached model and otherwise selects the compatible preset with the smallest download. After the verified download, generation runs offline and screenplay text and notes stay on the device.
+The picker lists models estimated to fit within total physical RAM, allowing room for inference buffers, the operating system, and the editor. Writing model downloads are capped at 10 GB per preset. The workstation prefers a compatible cached model and otherwise selects the compatible preset with the smallest download. After the verified download, generation runs offline and screenplay text and notes stay on the device.
 
 Studio’s Switcher crate provides timed-text parsing, document conversion, and PDF/image OCR. [Switcher](../switcher/README.md)
 
