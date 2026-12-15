@@ -39,6 +39,7 @@ For generated scenes, the workstation uses the screenplay's page width to target
 
 | Model | Focus | Quantization | Download | Context |
 | --- | --- | --- | ---: | ---: |
+| [Huihui Qwythos 9B Claude Mythos](https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF) | Long-context creative writing and scene revision | Q4_K | 5.78 GB | 65,536 tokens |
 | [Huihui Qwen3.5 Opus 4B](https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated-GGUF) | Compact reasoning model for scene outlines and revisions | Q4_K_M | 2.71 GB | 8,192 tokens |
 
 The picker lists models estimated to fit within total physical RAM, allowing room for inference buffers, the operating system, and the editor. Writing model downloads are capped at 10 GB per preset. The workstation prefers a compatible cached model and otherwise selects the compatible preset with the smallest download. After the verified download, generation runs offline and screenplay text and notes stay on the device.

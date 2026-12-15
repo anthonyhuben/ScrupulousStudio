@@ -37,11 +37,12 @@ pub(super) fn total_system_ram() -> Option<u64> {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum WritingModel {
     HuihuiQwenOpus,
+    HuihuiQwythos,
     QuickQuery,
 }
 
 impl WritingModel {
-    pub const ALL: [Self; 1] = [Self::HuihuiQwenOpus];
+    pub const ALL: [Self; 2] = [Self::HuihuiQwenOpus, Self::HuihuiQwythos];
 
     pub fn fitting_ram(total_ram: Option<u64>) -> impl Iterator<Item = Self> {
         Self::ALL
@@ -58,6 +59,7 @@ impl WritingModel {
     pub fn key(self) -> &'static str {
         match self {
             Self::HuihuiQwenOpus => "huihui-qwen35-opus",
+            Self::HuihuiQwythos => "huihui-qwythos-9b-mythos",
             Self::QuickQuery => "quick-query",
         }
     }
@@ -65,6 +67,7 @@ impl WritingModel {
     pub fn name(self) -> &'static str {
         match self {
             Self::HuihuiQwenOpus => "Huihui Qwen3.5 Opus 4B",
+            Self::HuihuiQwythos => "Huihui Qwythos 9B Claude Mythos",
             Self::QuickQuery => "Qwen2.5 0.5B Instruct",
         }
     }
@@ -72,6 +75,7 @@ impl WritingModel {
     pub fn description(self) -> &'static str {
         match self {
             Self::HuihuiQwenOpus => "Compact reasoning model for scene outlines and revisions",
+            Self::HuihuiQwythos => "Long-context creative writing and scene revision",
             Self::QuickQuery => "Short factual answers",
         }
     }
@@ -90,6 +94,12 @@ impl WritingModel {
                 bytes: 2_708_801_536,
                 sha256: "b285e4d65bc55ec4cb9f984bbf0bc7c58f0e3fb40789a792677c1ea8b318d7af",
             },
+            Self::HuihuiQwythos => ModelFile {
+                name: "Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-Q4_K.gguf",
+                url: "https://huggingface.co/huihui-ai/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-GGUF/resolve/a56bb66534a758a99991ae502316b07c18950941/Huihui-Qwythos-9B-Claude-Mythos-5-1M-abliterated-Q4_K.gguf?download=true",
+                bytes: 5_780_091_040,
+                sha256: "11d81ce53c9f1003e9332652d7be00b7f343bbb4345aafeba450ec1beb2d6dd5",
+            },
         }
     }
 
@@ -97,6 +107,7 @@ impl WritingModel {
         match self {
             Self::QuickQuery => 1024,
             Self::HuihuiQwenOpus => 8192,
+            Self::HuihuiQwythos => 65_536,
         }
     }
 
@@ -109,6 +120,11 @@ impl WritingModel {
             ),
             // Close the Qwen3.5 reasoning block before the generated reply.
             Self::HuihuiQwenOpus => (
+                b"<|im_start|>system\n",
+                b"<|im_end|>\n<|im_start|>user\n",
+                b"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+            ),
+            Self::HuihuiQwythos => (
                 b"<|im_start|>system\n",
                 b"<|im_end|>\n<|im_start|>user\n",
                 b"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",

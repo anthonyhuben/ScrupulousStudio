@@ -1611,7 +1611,8 @@ mod tests {
         }
         assert!(WritingModel::fitting_ram(Some(5 * GIB)).eq([]));
         assert!(WritingModel::fitting_ram(Some(8 * GIB)).eq([WritingModel::HuihuiQwenOpus]));
-        assert!(WritingModel::fitting_ram(Some(16 * GIB)).eq(WritingModel::ALL));
+        assert!(WritingModel::fitting_ram(Some(16 * GIB)).eq([WritingModel::HuihuiQwenOpus]));
+        assert!(WritingModel::fitting_ram(Some(24 * GIB)).eq(WritingModel::ALL));
     }
 
     #[test]
