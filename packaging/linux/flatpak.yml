@@ -3,6 +3,9 @@ runtime: org.freedesktop.Platform
 runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
 command: scrupulous-studio
+# Single-file bundles ship the metainfo directly. The 25.08 SDK lacks the
+# legacy catalog composer used by Ubuntu 22.04's flatpak-builder.
+appstream-compose: false
 finish-args:
   - --socket=wayland
   - --socket=fallback-x11
