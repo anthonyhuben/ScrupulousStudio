@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # Shared helpers for Scrupulous release packaging.
+# shellcheck disable=SC2034 # Variables are used by the scripts that source this file.
 
 set -euo pipefail
 
 PACKAGING_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$PACKAGING_DIR/.." && pwd)"
+APP_NAME=scrupulous-studio
+APP_ID=ai.storyteller.scrupulous-studio
+REPOSITORY_URL=https://github.com/anthonyhuben/ScrupulousStudio
 DIST="${DIST:-$ROOT/dist}"
 if [[ "$DIST" != /* ]]; then
     DIST="$ROOT/$DIST"
@@ -13,17 +17,14 @@ TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
 if [[ "$TARGET_DIR" != /* ]]; then
     TARGET_DIR="$ROOT/$TARGET_DIR"
 fi
+export CARGO_TARGET_DIR="$TARGET_DIR"
 
-scrupulous_version() {
-    if [[ -n "${SCRUPULOUS_VERSION:-}" ]]; then
-        printf '%s\n' "$SCRUPULOUS_VERSION"
-        return
-    fi
-
-    awk '
-        /^\[workspace\.package\]$/ { in_workspace_package = 1; next }
-        /^\[/ { in_workspace_package = 0 }
-        in_workspace_package && /^[[:space:]]*version[[:space:]]*=/ {
+scrupulous_workspace_value() {
+    local key="$1"
+    awk -v key="$key" '
+        /^[[:space:]]*\[workspace\.package\][[:space:]]*(#.*)?$/ { in_workspace_package = 1; next }
+        /^[[:space:]]*\[/ { in_workspace_package = 0 }
+        in_workspace_package && $0 ~ "^[[:space:]]*" key "[[:space:]]*=" {
             if (match($0, /"[^"]+"/)) {
                 print substr($0, RSTART + 1, RLENGTH - 2)
                 found = 1
@@ -32,9 +33,22 @@ scrupulous_version() {
         }
         END { if (!found) exit 1 }
     ' "$ROOT/Cargo.toml" || {
-        echo "Could not read [workspace.package] version from $ROOT/Cargo.toml" >&2
+        echo "Could not read [workspace.package] $key from $ROOT/Cargo.toml" >&2
         return 1
     }
+}
+
+scrupulous_version() {
+    local version="${SCRUPULOUS_VERSION:-}"
+    local pattern='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+    if [[ -z "$version" ]]; then
+        version="$(scrupulous_workspace_value version)" || return
+    fi
+    if [[ ! "$version" =~ $pattern ]]; then
+        echo "Expected a Cargo version, got '$version'." >&2
+        return 1
+    fi
+    printf '%s\n' "$version"
 }
 
 scrupulous_target_dir() {
@@ -46,17 +60,23 @@ scrupulous_target_dir() {
     fi
 }
 
-scrupulous_build_release() {
+scrupulous_build_release() (
     local target="${1:-}"
+    local cmake="${2:-}"
     local args=(build --locked --release -p scrupulous-studio -p scrupulous-studio-cli)
+    cd "$ROOT"
     if [[ -n "$target" ]]; then
         if command -v rustup >/dev/null 2>&1; then
             rustup target add "$target"
         fi
         args+=(--target "$target")
     fi
-    (cd "$ROOT" && cargo "${args[@]}")
-}
+    if [[ -n "$cmake" ]]; then
+        env "CMAKE=$cmake" "CMAKE_$target=$cmake" "CMAKE_${target//-/_}=$cmake" cargo "${args[@]}"
+    else
+        cargo "${args[@]}"
+    fi
+)
 
 scrupulous_require_binaries() {
     local bin_dir="$1"

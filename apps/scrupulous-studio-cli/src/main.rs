@@ -4012,7 +4012,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     match a.first().map(String::as_str).unwrap_or("--help") {
         "--help" | "-h" | "help" => println!("{HELP}"),
-        "--version" => println!("Scrupulous 0.4.0"),
+        "--version" => println!("Scrupulous {}", env!("CARGO_PKG_VERSION")),
         "mcp" => mcp::run(&a[1..])?,
         "screenplay" => match a.get(1).map(String::as_str).unwrap_or("help") {
             "help" | "--help" | "-h" => println!("{SCREENPLAY_HELP}"),

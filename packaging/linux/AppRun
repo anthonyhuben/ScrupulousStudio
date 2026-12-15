@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+appdir=${APPDIR:-$(dirname "$(readlink -f "$0")")}
+export PATH="$appdir/usr/bin:$PATH"
+export XDG_DATA_DIRS="$appdir/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+if [ "${1:-}" = "--cli" ]; then
+    shift
+    exec "$appdir/usr/bin/scrupulous-studio-cli" "$@"
+fi
+exec "$appdir/usr/bin/scrupulous-studio" "$@"

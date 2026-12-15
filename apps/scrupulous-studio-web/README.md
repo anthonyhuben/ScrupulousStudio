@@ -42,15 +42,13 @@ Trunk compiles the app to WebAssembly, watches files for hot-reloading, and open
 
 ### Build for Production Deployment
 
-From the web app directory, produce optimized static assets by building the PDF worker first, then the app:
+From the workspace root, build both the app and the PDF worker and create a static site archive:
 
 ```bash
-cd ../scrupulous-studio-web-pdf-worker
-trunk build --release
-cd ../scrupulous-studio-web
-trunk build --release
+packaging/package-web.sh
 ```
-The output is generated in each app's `dist/` directory. From the ScrupulousStudio workspace root, pass both builds to the website checkout's packaging tool:
+
+The archive in `dist/` includes hosting instructions. For the existing GitHub Pages deployment, pass the two Trunk output directories to the website checkout's packaging tool:
 
 ```bash
 python3 ../anthonyhuben.github.io/tools/package_scrupulous_web.py \

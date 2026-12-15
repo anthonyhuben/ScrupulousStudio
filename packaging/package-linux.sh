@@ -1,26 +1,23 @@
 #!/usr/bin/env bash
-# Stage and package Scrupulous for Linux as .deb, .rpm, and portable FHS tar.gz.
+# Package Scrupulous for Linux from one shared installation tree.
 #
-# Usage: packaging/package-linux.sh [--formats "deb rpm tar"] [--target TRIPLE]
-#        [--arch ARCH] [--no-build]
+# Usage: packaging/package-linux.sh [--formats "appimage flatpak deb rpm tar"]
+#        [--target TRIPLE] [--arch ARCH] [--no-build]
 #
-# Requires Cargo. Debian/RPM formats also require dpkg-deb/rpmbuild respectively.
+# Default formats: deb rpm tar. See docs/releasing.md for the optional formats.
 
 set -euo pipefail
 # shellcheck source=common.sh
 . "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
-APP_NAME="scrupulous-studio"
 APP_DISPLAY_NAME="Scrupulous"
-APP_ID="ai.storyteller.scrupulous-studio"
-VERSION="$(scrupulous_version)"
 TARGET=""
 ARCH_OVERRIDE=""
 FORMATS="deb rpm tar"
 DO_BUILD=1
 
 usage() {
-    sed -n '2,9p' "$0"
+    sed -n '2,7p' "$0"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -46,20 +43,20 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-declare -A REQUESTED_FORMATS=()
-for format in $FORMATS; do
-    case "$format" in
-        deb|rpm|tar) REQUESTED_FORMATS["$format"]=1 ;;
-        *) echo "Unsupported Linux package format '$format' (choose deb, rpm, and/or tar)." >&2; exit 2 ;;
-    esac
-done
-if [[ ${#REQUESTED_FORMATS[@]} -eq 0 ]]; then
+if [[ -z "${FORMATS//[[:space:]]/}" ]]; then
     echo "Choose at least one Linux package format." >&2
     exit 2
 fi
-has_format() { [[ -n "${REQUESTED_FORMATS[$1]:-}" ]]; }
+read -r -a REQUESTED_FORMATS <<< "${FORMATS//$'\n'/ }"
+for format in "${REQUESTED_FORMATS[@]}"; do
+    case "$format" in
+        appimage|flatpak|deb|rpm|tar) ;;
+        *) echo "Unsupported Linux package format '$format'." >&2; exit 2 ;;
+    esac
+done
+has_format() { [[ " ${REQUESTED_FORMATS[*]} " == *" $1 "* ]]; }
 
-if [[ -n "$TARGET" && "$TARGET" != *linux* ]]; then
+if [[ -n "$TARGET" && ! "$TARGET" =~ ^[a-z0-9_]+-[a-z0-9_-]*linux(-[a-z0-9_]+)?$ ]]; then
     echo "Linux packages require a Linux Rust target; received '$TARGET'." >&2
     exit 2
 fi
@@ -85,6 +82,29 @@ else
     ARCH="$TARGET_ARCH"
 fi
 
+require_tool() {
+    command -v "$1" >/dev/null || { echo "$1 is required for $2." >&2; exit 1; }
+}
+require_tool python3 "binary validation"
+if has_format deb; then require_tool dpkg-deb ".deb packages"; fi
+if has_format rpm; then require_tool rpmbuild ".rpm packages"; fi
+if has_format appimage || has_format flatpak; then
+    if [[ "$(uname -s)" != Linux || "$ARCH" != "$(scrupulous_linux_arch)" ]]; then
+        echo "AppImage and Flatpak packaging require a native Linux host for $ARCH." >&2
+        exit 2
+    fi
+fi
+if has_format appimage; then
+    require_tool appimagetool "AppImages"
+    require_tool desktop-file-validate "AppImages"
+fi
+if has_format flatpak; then
+    require_tool flatpak "Flatpaks"
+    require_tool flatpak-builder "Flatpaks"
+fi
+
+VERSION="$(scrupulous_version)"
+BASE_NAME="$APP_NAME-$VERSION-linux-$ARCH"
 BIN_DIR="$(scrupulous_target_dir "$TARGET")"
 echo "==> Packaging $APP_DISPLAY_NAME $VERSION for Linux ($ARCH): $FORMATS"
 if [[ "$DO_BUILD" == 1 ]]; then
@@ -109,7 +129,8 @@ expected = {
 }[arch]
 for name in ("Scrupulous", "scrupulous-studio-cli"):
     path = bin_dir / name
-    header = path.read_bytes()[:20]
+    with path.open("rb") as binary:
+        header = binary.read(20)
     if len(header) < 20 or header[:4] != b"\x7fELF" or header[5] not in (1, 2):
         raise SystemExit(f"{path} is not a valid ELF binary")
     endian = "<" if header[5] == 1 else ">"
@@ -120,34 +141,20 @@ for name in ("Scrupulous", "scrupulous-studio-cli"):
     print(f"    Validated {name}: {arch}")
 PY
 
-if has_format deb; then command -v dpkg-deb >/dev/null || { echo "dpkg-deb is required for .deb packages." >&2; exit 1; }; fi
-if has_format rpm; then command -v rpmbuild >/dev/null || { echo "rpmbuild is required for .rpm packages." >&2; exit 1; }; fi
-
-mkdir -p "$DIST" "$TARGET_DIR"
-WORK="$(mktemp -d "$TARGET_DIR/scrupulous-linux-package.XXXXXX")"
+mkdir -p "$DIST"
+WORK="$(mktemp -d "$DIST/.linux-package.XXXXXX")"
 cleanup() { rm -rf "$WORK"; }
 trap cleanup EXIT
 STAGE="$WORK/root"
+OUTPUT="$WORK/output"
+mkdir "$OUTPUT"
 mkdir -p "$STAGE/usr/bin" "$STAGE/usr/share/applications" \
     "$STAGE/usr/share/mime/packages" "$STAGE/usr/share/icons" \
     "$STAGE/usr/share/metainfo" "$STAGE/usr/share/doc/$APP_NAME"
 
 install -m 755 "$BIN_DIR/Scrupulous" "$STAGE/usr/bin/$APP_NAME"
 install -m 755 "$BIN_DIR/scrupulous-studio-cli" "$STAGE/usr/bin/scrupulous-studio-cli"
-cat > "$STAGE/usr/share/applications/$APP_ID.desktop" <<EOF
-[Desktop Entry]
-Name=$APP_DISPLAY_NAME
-GenericName=Screenplay Editor
-Comment=Professional screenwriting, story planning, and production revisions
-Exec=$APP_NAME %F
-Icon=$APP_ID
-Terminal=false
-Type=Application
-Categories=Office;WordProcessor;AudioVideo;
-MimeType=application/x-scrupulous;application/x-scrupulous-deck;application/x-scrupulous-board;application/x-scrupulous-subs;application/x-scrupulous-project;application/x-scruple;text/x-fountain;application/xml;
-StartupWMClass=scrupulous-studio
-Keywords=screenplay;script;screenwriting;scruple;fountain;fdx;production;
-EOF
+install -m 644 "$PACKAGING_DIR/linux/scrupulous.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 install -m 644 "$ROOT/packaging/scrupulous-mime.xml" "$STAGE/usr/share/mime/packages/scrupulous.xml"
 if [[ -d "$ROOT/assets/app-icon/hicolor" ]]; then
     cp -R "$ROOT/assets/app-icon/hicolor/." "$STAGE/usr/share/icons/hicolor/"
@@ -156,56 +163,18 @@ else
     exit 1
 fi
 
-BUILD_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "$ROOT" log -1 --format=%ct 2>/dev/null || printf '0')}"
-RELEASE_DATE="$(date -u -d "@$BUILD_EPOCH" '+%Y-%m-%d' 2>/dev/null || date -u '+%Y-%m-%d')"
-cat > "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<component type="desktop-application">
-  <id>$APP_ID</id>
-  <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT OR Apache-2.0</project_license>
-  <name>$APP_DISPLAY_NAME</name>
-  <summary>Professional screenwriting and production studio</summary>
-  <developer id="ai.storyteller">
-    <name>Scrupulous Studio contributors</name>
-  </developer>
-  <description>
-    <p>A native screenwriting application for writing, story planning, and production revisions.</p>
-  </description>
-  <launchable type="desktop-id">$APP_ID.desktop</launchable>
-  <icon type="stock">$APP_ID</icon>
-  <url type="homepage">https://github.com/anthonyhuben/Scrupulous-Studio</url>
-  <categories><category>Office</category><category>WordProcessor</category></categories>
-  <keywords>
-    <keyword>screenplay</keyword>
-    <keyword>screenwriting</keyword>
-    <keyword>script</keyword>
-    <keyword>fountain</keyword>
-    <keyword>production</keyword>
-  </keywords>
-  <provides>
-    <binary>$APP_NAME</binary>
-    <mediatype>application/x-scrupulous</mediatype>
-    <mediatype>application/x-scrupulous-deck</mediatype>
-    <mediatype>application/x-scrupulous-board</mediatype>
-    <mediatype>application/x-scrupulous-subs</mediatype>
-    <mediatype>application/x-scrupulous-project</mediatype>
-    <mediatype>application/x-scruple</mediatype>
-  </provides>
-  <content_rating type="oars-1.1"/>
-  <releases>
-    <release version="$VERSION" date="$RELEASE_DATE"/>
-  </releases>
-</component>
-EOF
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "$ROOT" log -1 --format=%ct 2>/dev/null || date -u +%s)}"
+RELEASE_DATE="$(python3 -c 'from datetime import datetime, timezone; import sys; print(datetime.fromtimestamp(int(sys.argv[1]), timezone.utc).date())' "$SOURCE_DATE_EPOCH")"
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@RELEASE_DATE@/$RELEASE_DATE/g" \
+    "$PACKAGING_DIR/linux/scrupulous.metainfo.xml.in" > "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 scrupulous_copy_docs "$STAGE/usr/share/doc/$APP_NAME"
 cat > "$STAGE/usr/share/doc/$APP_NAME/copyright" <<EOF
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: $APP_DISPLAY_NAME
-Source: https://github.com/anthonyhuben/Scrupulous-Studio
+Source: $REPOSITORY_URL
 
 Files: *
-Copyright: $(date -u -d "@$BUILD_EPOCH" '+%Y') Scrupulous-Studio contributors
+Copyright: ${RELEASE_DATE%%-*} Scrupulous Studio contributors
 License: MIT or Apache-2.0
  See the accompanying LICENSE-MIT and LICENSE-APACHE files.
 EOF
@@ -217,78 +186,71 @@ if command -v appstreamcli >/dev/null 2>&1; then
     appstreamcli validate --no-net --explain "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 fi
 
+if has_format flatpak; then
+    FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
+    cp "$PACKAGING_DIR/linux/flatpak.yml" "$WORK/"
+    # Flatpak only exports MIME metadata whose filename matches the application ID.
+    mv "$STAGE/usr/share/mime/packages/scrupulous.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
+    flatpak remote-add --user --if-not-exists flathub "$FLATHUB"
+    flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+        --default-branch=stable --repo="$WORK/repo" --state-dir="$WORK/flatpak-state" \
+        "$WORK/flatpak-build" "$WORK/flatpak.yml"
+    flatpak build-bundle --runtime-repo="$FLATHUB" "$WORK/repo" "$OUTPUT/$BASE_NAME.flatpak" "$APP_ID" stable
+    mv "$STAGE/usr/share/mime/packages/$APP_ID.xml" "$STAGE/usr/share/mime/packages/scrupulous.xml"
+    rm -rf "$WORK/repo" "$WORK/flatpak-state" "$WORK/flatpak-build"
+fi
+
 if has_format tar; then
-    TAR_ROOT="$WORK/$APP_NAME-$VERSION-linux-$ARCH"
+    TAR_ROOT="$WORK/$BASE_NAME"
     mkdir -p "$TAR_ROOT"
     cp -R "$STAGE/usr" "$TAR_ROOT/usr"
-    cat > "$TAR_ROOT/install.sh" <<'INSTALL_EOF'
-#!/usr/bin/env bash
-set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PREFIX="${PREFIX:-/usr/local}"
-DESTDIR="${DESTDIR:-}"
-PREFIX="${PREFIX%/}"
-install -D -m 755 "$ROOT/usr/bin/scrupulous-studio" "$DESTDIR$PREFIX/bin/scrupulous-studio"
-install -D -m 755 "$ROOT/usr/bin/scrupulous-studio-cli" "$DESTDIR$PREFIX/bin/scrupulous-studio-cli"
-install -D -m 644 "$ROOT/usr/share/applications/ai.storyteller.scrupulous-studio.desktop" \
-    "$DESTDIR$PREFIX/share/applications/ai.storyteller.scrupulous-studio.desktop"
-install -D -m 644 "$ROOT/usr/share/mime/packages/scrupulous.xml" "$DESTDIR$PREFIX/share/mime/packages/scrupulous.xml"
-install -D -m 644 "$ROOT/usr/share/metainfo/ai.storyteller.scrupulous-studio.metainfo.xml" \
-    "$DESTDIR$PREFIX/share/metainfo/ai.storyteller.scrupulous-studio.metainfo.xml"
-install -D -m 644 "$ROOT/usr/share/doc/scrupulous-studio/README.md" "$DESTDIR$PREFIX/share/doc/scrupulous-studio/README.md"
-install -D -m 644 "$ROOT/usr/share/doc/scrupulous-studio/LICENSE-MIT" "$DESTDIR$PREFIX/share/doc/scrupulous-studio/LICENSE-MIT"
-install -D -m 644 "$ROOT/usr/share/doc/scrupulous-studio/LICENSE-APACHE" "$DESTDIR$PREFIX/share/doc/scrupulous-studio/LICENSE-APACHE"
-mkdir -p "$DESTDIR$PREFIX/share/icons"
-cp -R "$ROOT/usr/share/icons/hicolor" "$DESTDIR$PREFIX/share/icons/"
-if command -v update-desktop-database >/dev/null 2>&1; then
-    update-desktop-database "$DESTDIR$PREFIX/share/applications" || true
-fi
-if command -v update-mime-database >/dev/null 2>&1; then
-    update-mime-database "$DESTDIR$PREFIX/share/mime" || true
-fi
-printf 'Scrupulous installed under %s\n' "$DESTDIR$PREFIX"
-INSTALL_EOF
-    chmod 755 "$TAR_ROOT/install.sh"
+    install -m 755 "$PACKAGING_DIR/linux/install.sh" "$TAR_ROOT/install.sh"
     cp "$ROOT/LICENSE-MIT" "$ROOT/LICENSE-APACHE" "$TAR_ROOT/"
-    TAR_PATH="$DIST/$APP_NAME-$VERSION-linux-$ARCH.tar.gz"
-    tar --sort=name --mtime="@$BUILD_EPOCH" --owner=0 --group=0 --numeric-owner \
-        -czf "$TAR_PATH" -C "$WORK" "$APP_NAME-$VERSION-linux-$ARCH"
-    echo "    Tarball: $TAR_PATH"
+    tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
+        -czf "$OUTPUT/$BASE_NAME.tar.gz" -C "$WORK" "$BASE_NAME"
+    rm -rf "$TAR_ROOT"
 fi
 
 if has_format deb; then
     DEB_ARCH="$(scrupulous_deb_arch "$ARCH")"
+    DEB_VERSION="$VERSION"
+    if [[ "${VERSION%%+*}" == *-* ]]; then
+        DEB_VERSION="${VERSION%%-*}~${VERSION#*-}"
+    fi
     PKG_ROOT="$WORK/deb-root"
     mkdir -p "$PKG_ROOT/DEBIAN"
     cp -R "$STAGE/." "$PKG_ROOT/"
     INSTALLED_SIZE="$(du -sk "$PKG_ROOT" | awk '{print $1}')"
     cat > "$PKG_ROOT/DEBIAN/control" <<EOF
 Package: $APP_NAME
-Version: $VERSION
+Version: $DEB_VERSION
 Section: editors
 Priority: optional
 Architecture: $DEB_ARCH
 Depends: libc6, libasound2 | libasound2t64, libx11-6, libxcursor1, libxi6, libxrandr2, libxkbcommon0, libgl1, libwayland-client0, libfontconfig1
 Installed-Size: $INSTALLED_SIZE
 Maintainer: Scrupulous-Studio <1820674+anthonyhuben@users.noreply.github.com>
-Homepage: https://github.com/anthonyhuben/Scrupulous-Studio
+Homepage: $REPOSITORY_URL
 Description: Professional screenplay editor and production revisions studio
  $APP_DISPLAY_NAME is a native screenwriting and production application built in Rust.
  It includes screenplay writing, story planning, revision tracking, and FDX/Fountain interchange.
 EOF
     chmod 755 "$PKG_ROOT/DEBIAN"
     chmod 644 "$PKG_ROOT/DEBIAN/control"
-    DEB_PATH="$DIST/${APP_NAME}_${VERSION}_${DEB_ARCH}.deb"
+    DEB_PATH="$OUTPUT/${APP_NAME}_${VERSION}_${DEB_ARCH}.deb"
     dpkg-deb --build --root-owner-group --uniform-compression --compression-level=9 "$PKG_ROOT" "$DEB_PATH"
-    echo "    Debian:  $DEB_PATH"
+    rm -rf "$PKG_ROOT"
 fi
 
 if has_format rpm; then
     RPM_ARCH="$(scrupulous_rpm_arch "$ARCH")"
-    RPM_VERSION="${VERSION%%-*}"
+    RPM_VERSION="${VERSION%%+*}"
+    RPM_VERSION="${RPM_VERSION%%-*}"
     RPM_RELEASE="1"
-    if [[ "$RPM_VERSION" != "$VERSION" ]]; then
-        RPM_RELEASE="0.${VERSION#*-}.1"
+    if [[ "${VERSION%%+*}" == *-* ]]; then
+        PRERELEASE="${VERSION%%+*}"
+        PRERELEASE="${PRERELEASE#*-}"
+        RPM_RELEASE="0.${PRERELEASE//-/.}.1"
     fi
     RPM_TOP="$WORK/rpmbuild"
     mkdir -p "$RPM_TOP/BUILD" "$RPM_TOP/BUILDROOT" "$RPM_TOP/RPMS" \
@@ -304,7 +266,7 @@ Version:        $RPM_VERSION
 Release:        $RPM_RELEASE%{?dist}
 Summary:        Professional screenplay editor and production revisions studio
 License:        MIT OR Apache-2.0
-URL:            https://github.com/anthonyhuben/Scrupulous-Studio
+URL:            $REPOSITORY_URL
 Source0:        %{name}-$VERSION.tar.gz
 BuildArch:      $RPM_ARCH
 Requires:       glibc, alsa-lib, libX11, libXcursor, libXi, libXrandr, libxkbcommon, mesa-libGL, fontconfig
@@ -331,13 +293,39 @@ cp -a ./. %{buildroot}/
 %{_datadir}/icons/hicolor/
 %{_datadir}/doc/$APP_NAME/
 EOF
-    rpmbuild --define "_topdir $RPM_TOP" --define "_rpmdir $RPM_TOP/RPMS" \
+    rpmbuild --target "$RPM_ARCH" --define "_topdir $RPM_TOP" --define "_rpmdir $RPM_TOP/RPMS" \
         -bb "$RPM_TOP/SPECS/$APP_NAME.spec"
     RPM_PATH="$(find "$RPM_TOP/RPMS" -type f -name "$APP_NAME-$RPM_VERSION-$RPM_RELEASE*.rpm" -print -quit)"
     [[ -n "$RPM_PATH" ]] || { echo "rpmbuild did not produce an RPM." >&2; exit 1; }
-    FINAL_RPM="$DIST/$APP_NAME-$VERSION-$RPM_ARCH.rpm"
+    FINAL_RPM="$OUTPUT/$APP_NAME-$VERSION-$RPM_ARCH.rpm"
     install -m 644 "$RPM_PATH" "$FINAL_RPM"
-    echo "    RPM:     $FINAL_RPM"
+    rm -rf "$RPM_TOP"
 fi
 
+if has_format appimage; then
+    install -m 755 "$PACKAGING_DIR/linux/AppRun" "$STAGE/AppRun"
+    ln -s "usr/share/applications/$APP_ID.desktop" "$STAGE/$APP_ID.desktop"
+    ln -s "usr/share/icons/hicolor/256x256/apps/$APP_ID.png" "$STAGE/$APP_ID.png"
+    ln -s "$APP_ID.png" "$STAGE/.DirIcon"
+    IMAGE_ARCH="$ARCH"
+    if [[ "$ARCH" == armv7hl ]]; then IMAGE_ARCH=armhf; fi
+    UPDATE_REPOSITORY="${SCRUPULOUS_UPDATE_REPOSITORY:-anthonyhuben/ScrupulousStudio}"
+    if [[ ! "$UPDATE_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+        echo "SCRUPULOUS_UPDATE_REPOSITORY must be in OWNER/REPOSITORY form." >&2
+        exit 2
+    fi
+    UPDATE="gh-releases-zsync|${UPDATE_REPOSITORY%/*}|${UPDATE_REPOSITORY#*/}|latest|$APP_NAME-*-linux-$ARCH.AppImage.zsync"
+    APPIMAGE_ARGS=(--no-appstream --updateinformation "$UPDATE")
+    if [[ -n "${APPIMAGE_RUNTIME_FILE:-}" ]]; then APPIMAGE_ARGS+=(--runtime-file "$APPIMAGE_RUNTIME_FILE"); fi
+    ARCH="$IMAGE_ARCH" VERSION="$VERSION" APPIMAGE_EXTRACT_AND_RUN=1 \
+        appimagetool "${APPIMAGE_ARGS[@]}" "$STAGE" "$OUTPUT/$BASE_NAME.AppImage"
+    if command -v zsyncmake >/dev/null; then
+        test -s "$OUTPUT/$BASE_NAME.AppImage.zsync"
+    fi
+fi
+
+for artifact in "$OUTPUT/"*; do
+    mv -f "$artifact" "$DIST/"
+    echo "    $DIST/${artifact##*/}"
+done
 echo "==> Linux packaging complete."

@@ -1,20 +1,20 @@
 ; packaging/windows-installer.iss
 ; Inno Setup Script for Scrupulous
-; Requires Inno Setup 6 (https://jrsoftware.org/isdl.php)
+; Requires Inno Setup 6.3 or later (https://jrsoftware.org/isdl.php)
 
 #define MyAppName "Scrupulous"
 #ifndef MyAppVersion
-#define MyAppVersion "0.4.0"
+#error Build with packaging/build-windows.ps1 to set the workspace version.
 #endif
 #define MyAppPublisher "Scrupulous-Studio"
-#define MyAppURL "https://github.com/anthonyhuben/Scrupulous-Studio"
+#define MyAppURL "https://github.com/anthonyhuben/ScrupulousStudio"
 #define MyAppExeName "scrupulous-studio.exe"
 #define MyCliExeName "scrupulous-studio-cli.exe"
 #ifndef MyAppArch
 #define MyAppArch "x64"
 #endif
-#ifndef MyAppBinDir
-#define MyAppBinDir "..\target\x86_64-pc-windows-msvc\release"
+#ifndef MyAppStage
+#error Build with packaging/build-windows.ps1 to stage the distribution files.
 #endif
 #ifndef MyAppOutputDir
 #define MyAppOutputDir "..\dist"
@@ -28,20 +28,30 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-DefaultDirName={localappdata}\Programs\{#MyAppName}
+DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
-LicenseFile=..\LICENSE-MIT
+PrivilegesRequiredOverridesAllowed=dialog
+LicenseFile={#MyAppStage}\LICENSE-MIT
 OutputDir="{#MyAppOutputDir}"
 OutputBaseFilename=Scrupulous-{#MyAppVersion}-Setup-{#MyAppArch}
-SetupIconFile=..\assets\app-icon\scrupulous.ico
+SetupIconFile={#MyAppStage}\scrupulous.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
-ArchitecturesAllowed=x86 x64compatible
+#if MyAppArch == "arm64"
+ArchitecturesAllowed=arm64
+ArchitecturesInstallIn64BitMode=arm64
+#elif MyAppArch == "x64"
+ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+#elif MyAppArch == "x86"
+ArchitecturesAllowed=x86compatible
+#else
+#error Unsupported installer architecture.
+#endif
 ChangesAssociations=yes
 
 [Languages]
@@ -55,12 +65,12 @@ Name: "associate_scruple"; Description: "Associate .scrupule files with Scrupulo
 Name: "associate_fdx"; Description: "Associate .fdx files with Scrupulous"; GroupDescription: "File Associations:"; Flags: unchecked
 
 [Files]
-Source: "{#MyAppBinDir}\Scrupulous.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
-Source: "{#MyAppBinDir}\{#MyCliExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\README.md"; DestDir: "{app}"; Flags: isreadme
-Source: "..\LICENSE-MIT"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\LICENSE-APACHE"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\assets\app-icon\scrupulous.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppStage}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppStage}\{#MyCliExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppStage}\README.md"; DestDir: "{app}"; Flags: isreadme
+Source: "{#MyAppStage}\LICENSE-MIT"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppStage}\LICENSE-APACHE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppStage}\scrupulous.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\scrupulous.ico"

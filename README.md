@@ -424,35 +424,14 @@ cargo run -p scrupulous-studio -- screenplay.fdx
 cargo build --release --workspace
 ```
 
-### Desktop release packages
+### Release packages
 
-All packaging scripts read the version from `[workspace.package]` in `Cargo.toml`, build locked release binaries, and fail if an expected binary or license file is missing. Set `DIST` or `CARGO_TARGET_DIR` to change the output or Cargo target directory. Use `--no-build` to package existing binaries. The produced builds are unsigned.
+- **macOS** — Apple Silicon, Intel, and universal DMGs with matching CLI ZIPs.
+- **Windows** — x64, x86, and ARM64 installers and portable ZIPs.
+- **Linux** — x86_64 and ARM64 AppImages, Flatpaks, Debian packages, RPMs, and FHS tarballs.
+- **Web** — a static site ZIP with the Scrupulous editor and its PDF import worker.
 
-macOS packages are built on macOS. The default builds both architectures and writes a drag-to-Applications DMG plus a separate CLI ZIP for each:
-
-```sh
-packaging/build-dmg.sh
-```
-
-Use `--arm64`, `--intel`, `--universal`, or `--target <Rust target triple>` to select the package architecture. A universal package combines Apple Silicon and Intel binaries with `lipo`.
-
-Windows packaging supports x64, x86, and ARM64 portable ZIPs. Inno Setup 6 is optional and adds installers for x64 and x86; ARM64 is distributed as a portable ZIP:
-
-```powershell
-pwsh packaging/build-windows.ps1 -Arch x64
-pwsh packaging/build-windows.ps1 -Arch arm64
-```
-
-The script verifies that both packaged PE files match the selected machine type and that the desktop executable uses the GUI subsystem while the CLI keeps its console subsystem.
-
-Linux packaging stages one complete FHS tree and can produce a Debian package, RPM, portable tarball, or any combination. Install `dpkg-deb` for Debian packages and `rpmbuild` for RPMs. `desktop-file-validate` and `appstreamcli` validate the desktop launcher and metadata when installed.
-
-```sh
-packaging/package-linux.sh --formats "deb rpm tar"
-packaging/package-linux.sh --formats deb --arch arm64 --target aarch64-unknown-linux-gnu
-```
-
-`packaging/build-deb.sh` and `packaging/build-rpm.sh` remain as compatible shortcuts. The tarball contains the FHS tree and an `install.sh` that accepts `PREFIX` and `DESTDIR` for local or staged installs. The release workflow builds macOS DMGs and CLI archives, Linux `.deb`/`.rpm`/`.tar.gz`, and Windows installers and portable ZIPs, then publishes a sorted `SHA256SUMS.txt` alongside them.
+See [Packaging and releasing](docs/releasing.md) for local build commands and the GitHub release workflow.
 
 ### CLI and inspection
 

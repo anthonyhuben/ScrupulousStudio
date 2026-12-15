@@ -1,0 +1,26 @@
+id: ai.storyteller.scrupulous-studio
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: scrupulous-studio
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-download
+  - --share=network
+build-options:
+  no-debuginfo: true
+  strip: false
+modules:
+  - name: scrupulous-studio
+    buildsystem: simple
+    build-commands:
+      - cp -a bin share /app/
+    sources:
+      - type: dir
+        path: root/usr

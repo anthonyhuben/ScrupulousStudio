@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Scrupulous
+GenericName=Screenplay Editor
+Comment=Professional screenwriting, story planning, and production revisions
+Exec=scrupulous-studio %F
+Icon=ai.storyteller.scrupulous-studio
+Terminal=false
+Type=Application
+Categories=Office;WordProcessor;AudioVideo;
+MimeType=application/x-scrupulous;application/x-scrupulous-deck;application/x-scrupulous-board;application/x-scrupulous-subs;application/x-scrupulous-project;application/x-scruple;text/x-fountain;application/x-final-draft;
+StartupWMClass=scrupulous-studio
+Keywords=screenplay;script;screenwriting;scruple;fountain;fdx;production;

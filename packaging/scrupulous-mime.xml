@@ -24,4 +24,14 @@
     <comment>Scruple Modern Screenplay (.scrupule)</comment>
     <glob pattern="*.scrupule"/>
   </mime-type>
+  <mime-type type="application/x-final-draft">
+    <comment>Final Draft XML screenplay</comment>
+    <sub-class-of type="application/xml"/>
+    <glob pattern="*.fdx"/>
+  </mime-type>
+  <mime-type type="text/x-fountain">
+    <comment>Fountain screenplay</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.fountain"/>
+  </mime-type>
 </mime-info>
