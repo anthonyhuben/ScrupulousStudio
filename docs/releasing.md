@@ -24,6 +24,8 @@ packaging/build-dmg.sh --all
 
 Use PowerShell, a Rust MSVC toolchain, the Visual Studio C++ build tools and Windows SDK for the selected architecture, CMake, and LLVM with libclang. Put NASM on `PATH` for x86 and x64 builds. Inno Setup 6.3 or later produces the Setup EXE. The installer defaults to a per-user install and offers an all-users option.
 
+For ARM64 builds, use a Visual Studio Developer PowerShell session targeting ARM64 with `clang-cl` and `ninja` on `PATH`. This builds llama.cpp for the ARM64 baseline.
+
 ```powershell
 pwsh packaging/build-windows.ps1 -Arch x64 -RequireInstaller
 pwsh packaging/build-windows.ps1 -Arch arm64 -RequireInstaller

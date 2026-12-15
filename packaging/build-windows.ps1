@@ -107,22 +107,33 @@ Write-Host "==> Packaging Scrupulous $Version for Windows $Arch ($Target)" -Fore
 if (-not $NoBuild) {
     $FlagVariable = 'CARGO_TARGET_' + ($Target.ToUpperInvariant() -replace '-', '_') + '_RUSTFLAGS'
     $OldFlags = [Environment]::GetEnvironmentVariable($FlagVariable, 'Process')
-    $OldLlamaCrt = $env:LLAMA_STATIC_CRT
-    $OldLlamaShared = $env:LLAMA_BUILD_SHARED_LIBS
     $NewFlags = if ($OldFlags) { "$OldFlags -C target-feature=+crt-static" } else { '-C target-feature=+crt-static' }
+    $BuildEnvironment = @{
+        $FlagVariable = $NewFlags
+        LLAMA_STATIC_CRT = '1'
+        LLAMA_BUILD_SHARED_LIBS = '0'
+    }
+    if ($Arch -eq 'arm64') {
+        # llama.cpp needs Clang to build a portable ARM64 CPU baseline on Windows.
+        $BuildEnvironment['CMAKE_GENERATOR_aarch64_pc_windows_msvc'] = 'Ninja'
+        $BuildEnvironment['CC_aarch64_pc_windows_msvc'] = 'clang-cl'
+        $BuildEnvironment['CXX_aarch64_pc_windows_msvc'] = 'clang-cl'
+    }
+    $PreviousEnvironment = @{}
     Push-Location $Root
     try {
-        [Environment]::SetEnvironmentVariable($FlagVariable, $NewFlags, 'Process')
-        $env:LLAMA_STATIC_CRT = '1'
-        $env:LLAMA_BUILD_SHARED_LIBS = '0'
+        foreach ($Name in $BuildEnvironment.Keys) {
+            $PreviousEnvironment[$Name] = [Environment]::GetEnvironmentVariable($Name, 'Process')
+            [Environment]::SetEnvironmentVariable($Name, $BuildEnvironment[$Name], 'Process')
+        }
         Invoke-Native "Installing Rust target $Target" { rustup target add $Target }
         Invoke-Native "Building locked release binaries for $Arch" {
             cargo build --locked --release -p scrupulous-studio -p scrupulous-studio-cli --target $Target --target-dir $TargetDir
         }
     } finally {
-        [Environment]::SetEnvironmentVariable($FlagVariable, $OldFlags, 'Process')
-        $env:LLAMA_STATIC_CRT = $OldLlamaCrt
-        $env:LLAMA_BUILD_SHARED_LIBS = $OldLlamaShared
+        foreach ($Name in $PreviousEnvironment.Keys) {
+            [Environment]::SetEnvironmentVariable($Name, $PreviousEnvironment[$Name], 'Process')
+        }
         Pop-Location
     }
 }

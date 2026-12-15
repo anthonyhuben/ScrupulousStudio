@@ -153,7 +153,14 @@ jobs:
             choco install innosetup --yes --no-progress
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          if ($env:WINDOWS_ARCH -ne 'arm64') {
+          if ($env:WINDOWS_ARCH -eq 'arm64') {
+            $VsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+            $VsPath = & $VsWhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 -property installationPath
+            if (-not $VsPath) { throw 'Visual Studio ARM64 C++ tools were not found.' }
+            Import-Module (Join-Path $VsPath 'Common7/Tools/Microsoft.VisualStudio.DevShell.dll')
+            Enter-VsDevShell -VsInstallPath $VsPath -SkipAutomaticLocation -DevCmdArguments '-arch=arm64 -host_arch=arm64'
+            Get-Command clang-cl, ninja -CommandType Application
+          } else {
             $NasmZip = Join-Path $env:RUNNER_TEMP 'nasm.zip'
             Invoke-WebRequest https://www.nasm.us/pub/nasm/releasebuilds/3.02/win64/nasm-3.02-win64.zip -OutFile $NasmZip
             if ((Get-FileHash -LiteralPath $NasmZip -Algorithm SHA256).Hash -ne '161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7') {
