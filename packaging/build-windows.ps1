@@ -86,14 +86,16 @@ function Get-PeHeader([string] $Path) {
 }
 
 function Find-InnoSetup {
-    $Command = Get-Command 'ISCC.exe' -CommandType Application -ErrorAction SilentlyContinue
-    if ($Command) { return $Command.Source }
     foreach ($Base in @([Environment]::GetEnvironmentVariable('ProgramFiles(x86)'), $env:ProgramFiles)) {
         if ($Base) {
             $Candidate = Join-Path $Base 'Inno Setup 6/ISCC.exe'
             if (Test-Path -LiteralPath $Candidate -PathType Leaf) { return $Candidate }
         }
     }
+    # Chocolatey adds a shim named ISCC.exe to PATH. Prefer the actual compiler
+    # installation above so its version metadata is used for release validation.
+    $Command = Get-Command 'ISCC.exe' -CommandType Application -ErrorAction SilentlyContinue
+    if ($Command) { return $Command.Source }
 }
 
 function Get-BuildRevision {

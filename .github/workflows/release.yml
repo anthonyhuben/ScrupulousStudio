@@ -143,6 +143,7 @@ jobs:
           prepare: pkg_add bash cmake git llvm ninja pkgconf python3 rust
           run: |
             set -eu
+            export CARGO_HOME=/tmp/scrupulous-cargo-home
             export CARGO_TARGET_DIR=/tmp/scrupulous-cargo-target
             export CARGO_NET_GIT_FETCH_WITH_CLI=true
             export CMAKE_GENERATOR=Ninja
