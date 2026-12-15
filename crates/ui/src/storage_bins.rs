@@ -225,74 +225,85 @@ impl ScriptApp {
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 egui::Frame::NONE.inner_margin(12).show(ui, |ui| {
-                    ui.horizontal_wrapped(|ui| {
-                        let selection = self.selected_storage_bin_range(ui.ctx());
-                        if let Some((first, start, last, end)) = selection
-                            && ui.small_button("Move selection here").clicked()
-                            && self.edit_storage_bins(StorageBinEdit::Store {
-                                start: (first, start),
-                                end: (last, end),
-                                before: None,
-                                copy: false,
-                            })
-                        {
-                            let selected = self.session.selected;
-                            let offset = self
-                                .session
-                                .document
-                                .paragraph(selected)
-                                .map_or(0, |p| p.text.chars().count());
-                            self.finish_storage_bin_transfer(selected, offset);
-                        }
-                        if ui.small_button("+ Note").clicked()
-                            && self.edit_storage_bins(StorageBinEdit::CreateNote)
-                            && let Some(bin) = self.session.document.storage_bins.first()
-                        {
-                            let key = (self.active_document, bin.id);
-                            self.storage_bin_editor = Some(key);
-                            ui.ctx().memory_mut(|memory| {
-                                memory.request_focus(egui::Id::unique(("storage-bin-note", key)))
-                            });
-                        }
-                        if ui.small_button("+ Checklist").clicked() {
-                            if self.edit_storage_bins(StorageBinEdit::CreateTodo)
+                    ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
+                        ui.horizontal_wrapped(|ui| {
+                            let selection = self.selected_storage_bin_range(ui.ctx());
+                            if let Some((first, start, last, end)) = selection
+                                && ui.small_button("Move selection here").clicked()
+                                && self.edit_storage_bins(StorageBinEdit::Store {
+                                    start: (first, start),
+                                    end: (last, end),
+                                    before: None,
+                                    copy: false,
+                                })
+                            {
+                                let selected = self.session.selected;
+                                let offset = self
+                                    .session
+                                    .document
+                                    .paragraph(selected)
+                                    .map_or(0, |p| p.text.chars().count());
+                                self.finish_storage_bin_transfer(selected, offset);
+                            }
+                            if ui.small_button("+ Note").clicked()
+                                && self.edit_storage_bins(StorageBinEdit::CreateNote)
                                 && let Some(bin) = self.session.document.storage_bins.first()
                             {
                                 let key = (self.active_document, bin.id);
+                                self.storage_bin_editor = Some(key);
                                 ui.ctx().memory_mut(|memory| {
                                     memory
-                                        .request_focus(egui::Id::unique(("storage-bin-todo", key)))
+                                        .request_focus(egui::Id::unique(("storage-bin-note", key)))
                                 });
+                            }
+                            if ui.small_button("+ Checklist").clicked() {
+                                if self.edit_storage_bins(StorageBinEdit::CreateTodo)
+                                    && let Some(bin) = self.session.document.storage_bins.first()
+                                {
+                                    let key = (self.active_document, bin.id);
+                                    ui.ctx().memory_mut(|memory| {
+                                        memory.request_focus(egui::Id::unique((
+                                            "storage-bin-todo",
+                                            key,
+                                        )))
+                                    });
+                                }
+                            }
+                        });
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Min), |ui| {
+                            ui.horizontal_wrapped(|ui| {
+                                for (filter, label) in
+                                    [(0, "All"), (1, "Snippets"), (2, "Notes"), (3, "To-do")]
+                                {
+                                    ui.selectable_value(
+                                        &mut self.storage_bin_filter,
+                                        filter,
+                                        label,
+                                    );
+                                }
+                            });
+                        });
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.storage_bin_search)
+                                .hint_text("Search shelf")
+                                .desired_width(ui.available_width()),
+                        );
+                        ui.add_space(6.0);
+                        if visible_bins.is_empty() {
+                            let message = if bins.is_empty() {
+                                "Nothing shelved yet. Drag text here, or add a note or checklist."
+                            } else {
+                                "No shelf items match this search."
+                            };
+                            ui.label(egui::RichText::new(message).small().color(palette.muted));
+                        } else {
+                            for bin in &visible_bins {
+                                let card = self.storage_bin_card(ui, palette, bin);
+                                card_rects.push((bin.id, card));
+                                ui.add_space(4.0);
                             }
                         }
                     });
-                    ui.horizontal_wrapped(|ui| {
-                        for (filter, label) in
-                            [(0, "All"), (1, "Snippets"), (2, "Notes"), (3, "To-do")]
-                        {
-                            ui.selectable_value(&mut self.storage_bin_filter, filter, label);
-                        }
-                    });
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.storage_bin_search)
-                            .hint_text("Search shelf")
-                            .desired_width(ui.available_width()),
-                    );
-                    ui.add_space(6.0);
-                    if visible_bins.is_empty() {
-                        let message = if bins.is_empty() {
-                            "Nothing shelved yet. Drag text here, or add a note or checklist."
-                        } else {
-                            "No shelf items match this search."
-                        };
-                        ui.label(egui::RichText::new(message).small().color(palette.muted));
-                    } else {
-                        for bin in &visible_bins {
-                            let card = self.storage_bin_card(ui, palette, bin);
-                            card_rects.push((bin.id, card));
-                            ui.add_space(4.0);
-                        }
-                    }
                 });
             });
         self.locate_storage_bin_card_landing(shelf, &card_rects);
@@ -434,7 +445,10 @@ impl ScriptApp {
                                 StorageBinKind::Note => "Note",
                                 StorageBinKind::Todo => "To-do",
                             };
-                            ui.label(egui::RichText::new(label).small().strong());
+                            ui.add(
+                                egui::Label::new(egui::RichText::new(label).small().strong())
+                                    .halign(egui::Align::Min),
+                            );
                             if let Some(scene) = bin.source_scene.as_deref() {
                                 ui.label(
                                     egui::RichText::new(format!("from {scene}"))
@@ -566,13 +580,19 @@ impl ScriptApp {
                                                 done,
                                             });
                                         }
-                                        ui.label(egui::RichText::new(&todo.text).color(
-                                            if todo.done {
-                                                palette.muted
-                                            } else {
-                                                palette.ink
-                                            },
-                                        ));
+                                        ui.add(
+                                            egui::Label::new(
+                                                egui::RichText::new(&todo.text).color(
+                                                    if todo.done {
+                                                        palette.muted
+                                                    } else {
+                                                        palette.ink
+                                                    },
+                                                ),
+                                            )
+                                            .halign(egui::Align::Min)
+                                            .wrap(),
+                                        );
                                         if ui.small_button("×").clicked() {
                                             self.edit_storage_bins(
                                                 StorageBinEdit::DeleteTodoItem { id: bin.id, item },
