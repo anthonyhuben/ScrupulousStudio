@@ -371,8 +371,11 @@ if has_format appimage; then
     fi
     UPDATE="gh-releases-zsync|${UPDATE_REPOSITORY%/*}|${UPDATE_REPOSITORY#*/}|latest|$APP_NAME-*-linux-$ARCH.AppImage.zsync"
     APPIMAGE_ARGS=(--no-appstream --updateinformation "$UPDATE")
-    ARCH="$ARCH" VERSION="$VERSION" APPIMAGE_EXTRACT_AND_RUN=1 \
-        "$TOOL" "${APPIMAGE_ARGS[@]}" --runtime-file "$RUNTIME" "$STAGE" "$OUTPUT/$BASE_NAME.AppImage"
+    (
+        cd "$OUTPUT"
+        ARCH="$ARCH" VERSION="$VERSION" APPIMAGE_EXTRACT_AND_RUN=1 \
+            "$TOOL" "${APPIMAGE_ARGS[@]}" --runtime-file "$RUNTIME" "$STAGE" "$OUTPUT/$BASE_NAME.AppImage"
+    )
     test -s "$OUTPUT/$BASE_NAME.AppImage"
     if command -v zsyncmake >/dev/null; then
         test -s "$OUTPUT/$BASE_NAME.AppImage.zsync"
