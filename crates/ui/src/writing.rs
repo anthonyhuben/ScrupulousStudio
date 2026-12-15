@@ -141,10 +141,9 @@ fn retain_relevant_proof_issues(
     });
 }
 
-fn find_para_at_pos(
-    pos: Pos2,
-    paras: &[(Id, Rect, Pos2, std::sync::Arc<egui::Galley>, usize)],
-) -> Option<(Id, usize)> {
+pub(crate) type VisibleParagraph = (Id, Rect, Pos2, std::sync::Arc<egui::Galley>, usize);
+
+pub(crate) fn find_para_at_pos(pos: Pos2, paras: &[VisibleParagraph]) -> Option<(Id, usize)> {
     if paras.is_empty() {
         return None;
     }
@@ -444,7 +443,7 @@ impl ScriptApp {
         script_chars: &std::collections::HashSet<String>,
         tags_by_paragraph: &std::collections::HashMap<Id, Vec<String>>,
         free_form: bool,
-        visible_paras: &mut Vec<(Id, Rect, Pos2, std::sync::Arc<egui::Galley>, usize)>,
+        visible_paras: &mut Vec<VisibleParagraph>,
         queued: &mut Option<Command>,
     ) {
         ui.push_id(p.id, |ui| {
@@ -2745,6 +2744,7 @@ impl ScriptApp {
     }
 
     pub(crate) fn writing(&mut self, ui: &mut egui::Ui) {
+        let storage_bin_press = self.storage_bin_selection_on_press(ui);
         if self
             .element_picker_active
             .is_some_and(|(document, paragraph)| {
@@ -3629,7 +3629,14 @@ impl ScriptApp {
                     ui.input(|i| i.pointer.interact_pos())
                         .is_some_and(|p| r.contains(p))
                 });
-                if !visible_paras.is_empty() && !interacting_with_completion {
+                if let Some(selection) = storage_bin_press {
+                    self.capture_storage_bin_press(ui, &visible_paras, selection);
+                }
+                let dragging_storage_bin = self.storage_bin_script_drop(ui, &visible_paras);
+                if !dragging_storage_bin
+                    && !visible_paras.is_empty()
+                    && !interacting_with_completion
+                {
                     let primary_down = ui.input(|i| i.pointer.primary_down());
                     let is_decidedly_dragging = ui.input(|i| i.pointer.is_decidedly_dragging());
                     let press_origin = ui.input(|i| i.pointer.press_origin());

@@ -19,6 +19,7 @@ pub fn is_document_empty(doc: &Document, path: Option<&std::path::Path>) -> bool
     doc.paragraphs.iter().all(|p| p.text.trim().is_empty())
         && doc.beats.is_empty()
         && doc.notes.is_empty()
+        && doc.storage_bins.is_empty()
         && doc.tags.is_empty()
         && doc.character_genders.is_empty()
         && doc.scene_mappings.is_empty()

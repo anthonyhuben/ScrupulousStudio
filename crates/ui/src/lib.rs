@@ -73,6 +73,7 @@ pub use cursor::{CursorBlink, CursorColor, CursorSettings, CursorStyle};
 pub mod draft_compare;
 pub use draft_compare::DraftCompareDialog;
 mod pitch_deck;
+mod storage_bins;
 mod storyboard;
 mod subtitle_editor;
 mod transcription_library;
@@ -657,6 +658,8 @@ pub struct ScriptApp {
     pub(crate) control_rects: ControlRects,
     pub show_inspector: bool,
     pub inspector_tab: usize,
+    storage_bin_press: Option<(storage_bins::StorageBinDrag, egui::Pos2)>,
+    storage_bin_editor: Option<(Id, Id)>,
     pub inspector_filter: String,
     pub inspector_show_omitted: bool,
     pub inspector_unmapped_only: bool,
@@ -951,6 +954,8 @@ impl ScriptApp {
             control_rects: Default::default(),
             show_inspector: true,
             inspector_tab: 0,
+            storage_bin_press: None,
+            storage_bin_editor: None,
             inspector_filter: String::new(),
             inspector_show_omitted: true,
             inspector_unmapped_only: false,
@@ -2100,7 +2105,9 @@ impl ScriptApp {
         if self.view != View::SceneMapping {
             self.scene_mapping_drag = None;
         }
+        self.close_storage_bin_editor_on_escape(&ctx);
         self.shortcuts(&ctx);
+        self.update_storage_bin_drag(&ctx);
         if self.focus_mode && !self.focus_mode_active() {
             self.focus_mode = false;
         }

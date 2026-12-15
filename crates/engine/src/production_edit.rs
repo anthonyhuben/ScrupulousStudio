@@ -309,6 +309,8 @@ pub(super) fn split_annotations(
     original: &Paragraph,
     right: &mut Paragraph,
     offset: usize,
+    cut: usize,
+    prefix: usize,
 ) {
     let mut old = original.clone();
     old.migrate_revision();
@@ -335,19 +337,12 @@ pub(super) fn split_annotations(
             .cloned()
             .collect();
     }
-    let removed = original.text.chars().nth(offset).is_some_and(|c| c == '\n') as usize;
-    let cut = offset + removed;
     if original.style_override && original.kind == right.kind {
         right.style = original.style;
         right.style_override = true;
     }
     let right_len = right.text.chars().count();
-    let prefix = usize::from(
-        right.kind == Element::Parenthetical
-            && right.text.starts_with('(')
-            && original.text.chars().nth(cut) != Some('('),
-    )
-    .min(right_len);
+    let prefix = prefix.min(right_len);
     let style_ranges: Vec<_> = original
         .style_ranges
         .iter()

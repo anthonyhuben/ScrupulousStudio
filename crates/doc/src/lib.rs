@@ -567,6 +567,26 @@ pub struct FountainBoneyard {
     pub text: String,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StorageBin {
+    pub id: Id,
+    pub starts_inline: bool,
+    pub ends_inline: bool,
+    pub blocks: std::sync::Arc<Vec<StorageBinBlock>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StorageBinBlock {
+    pub kind: Element,
+    pub text: String,
+    pub definition: Option<String>,
+    pub style: TextStyle,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub style_ranges: Vec<TextStyleRange>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub dual: bool,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Document {
@@ -604,6 +624,8 @@ pub struct Document {
     pub schedule: Vec<ScheduleEntry>,
     pub title_page: TitlePage,
     pub paragraphs: Vec<Paragraph>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub storage_bins: Vec<StorageBin>,
     pub notes: Vec<Note>,
     pub beats: Vec<Beat>,
     pub revisions: Vec<Revision>,
@@ -649,6 +671,7 @@ impl Default for Document {
                 ..TitlePage::default()
             },
             paragraphs: vec![Paragraph::default()],
+            storage_bins: Vec::new(),
             notes: Vec::new(),
             beats: Vec::new(),
             revisions: Vec::new(),
@@ -979,7 +1002,8 @@ impl Document {
             + self.beats.len()
             + self.revisions.len()
             + self.tags.len()
-            + self.versions.len();
+            + self.versions.len()
+            + self.storage_bins.len();
         let mut ids = HashSet::with_capacity(total_ids);
         for id in self
             .paragraphs
@@ -990,9 +1014,30 @@ impl Document {
             .chain(self.revisions.iter().map(|r| r.id))
             .chain(self.tags.iter().map(|t| t.id))
             .chain(self.versions.iter().map(|v| v.id))
+            .chain(self.storage_bins.iter().map(|bin| bin.id))
         {
             if id == 0 || !ids.insert(id) || id >= self.next_id {
                 return Err(Error("Invalid or duplicate document identifier".into()));
+            }
+        }
+        let mut stored_blocks = 0;
+        for bin in &self.storage_bins {
+            stored_blocks += bin.blocks.len();
+            if bin.blocks.is_empty() || stored_blocks > MAX_PARAGRAPHS {
+                return Err(Error("Invalid number of Storage Bin blocks".into()));
+            }
+            for block in bin.blocks.iter() {
+                let len = block.text.chars().count();
+                let mut end = 0;
+                if block.text.len() > 512 * 1024 || block.text.contains('\0') {
+                    return Err(Error("Invalid Storage Bin text".into()));
+                }
+                for range in &block.style_ranges {
+                    if range.start < end || range.start >= range.end || range.end > len {
+                        return Err(Error("Invalid Storage Bin text style range".into()));
+                    }
+                    end = range.end;
+                }
             }
         }
         for p in &self.paragraphs {
@@ -1289,6 +1334,17 @@ impl Document {
                 .highland_source
                 .as_ref()
                 .map_or(0, |source| source.len())
+            + self
+                .storage_bins
+                .iter()
+                .flat_map(|bin| bin.blocks.iter())
+                .map(|block| {
+                    block.text.len()
+                        + block.definition.as_ref().map_or(0, String::len)
+                        + block.style_ranges.len() * std::mem::size_of::<TextStyleRange>()
+                        + 128
+                })
+                .sum::<usize>()
             + self
                 .paragraphs
                 .iter()

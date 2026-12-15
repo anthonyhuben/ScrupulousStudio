@@ -12,6 +12,7 @@ pub mod rename;
 pub mod sample;
 pub mod scene_draft;
 pub mod smart_types;
+mod storage_bins;
 mod storyboard;
 pub mod transcription_library;
 pub use diff::{
@@ -28,6 +29,7 @@ use scrupulous_studio_doc::{
 use scrupulous_studio_layout::{Layout, PaginationCache, paginate};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
+pub use storage_bins::StorageBinEdit;
 pub use storyboard::StoryboardEdit;
 
 #[derive(Debug, thiserror::Error)]
@@ -46,6 +48,9 @@ pub type Result<T> = std::result::Result<T, Error>;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "command", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Command {
+    EditStorageBins {
+        edit: StorageBinEdit,
+    },
     EditStoryboard {
         edit: StoryboardEdit,
     },
@@ -373,6 +378,7 @@ impl History {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum EditGroup {
     Text(Id),
+    StorageBinText(Id, usize),
     SubtitleTiming(Id),
     SceneMapping(Id),
     Fountain,
@@ -692,6 +698,9 @@ impl Session {
         }
 
         let merge_id = match &command {
+            Command::EditStorageBins {
+                edit: StorageBinEdit::SetText { id, block, .. },
+            } => Some(EditGroup::StorageBinText(*id, *block)),
             Command::EditStoryboard {
                 edit: StoryboardEdit::SetDrawingStyle { shot, .. },
             } => Some(EditGroup::StoryboardStyle(*shot)),
@@ -902,6 +911,7 @@ fn reconcile_fountain_document(previous: &Document, parsed: &mut Document) -> Re
     parsed.character_genders = previous.character_genders.clone();
     parsed.smart_types = previous.smart_types.clone();
     parsed.element_definitions = previous.element_definitions.clone();
+    parsed.storage_bins = previous.storage_bins.clone();
     parsed.kind = previous.kind;
     parsed.versions = previous.versions.clone();
     parsed.revisions = previous.revisions.clone();
@@ -1126,6 +1136,23 @@ fn cleanup(d: &mut Document, id: Id, replacement: Option<Id>) {
         }
     }
 }
+
+fn merge_adjacent_paragraphs(d: &mut Document, selected: &mut Id, at: usize) {
+    let right = d.paragraphs.remove(at);
+    let revision = d.recording_revision();
+    let left = &mut d.paragraphs[at - 1];
+    let offset = left.text.chars().count();
+    production_edit::merge_annotations(left, &right, revision);
+    left.text.push_str(&right.text);
+    *selected = left.id;
+    for lock in &mut d.locked_pages {
+        if lock.paragraph == right.id {
+            lock.paragraph = *selected;
+            lock.offset += offset;
+        }
+    }
+    cleanup(d, right.id, Some(*selected));
+}
 fn assign_numbers(d: &mut Document) {
     let mut n = 1;
     for p in &mut d.paragraphs {
@@ -1162,6 +1189,7 @@ fn apply(d: &mut Document, selected: &mut Id, c: Command) -> Result<()> {
         return Ok(());
     }
     match c {
+        Command::EditStorageBins { edit } => storage_bins::apply(d, selected, edit)?,
         Command::SetSubtitleTiming { id, timing } => {
             if timing.is_some_and(|timing| timing.end_ms <= timing.start_ms) {
                 return Err(Error::Invalid(
@@ -1649,23 +1677,7 @@ fn apply(d: &mut Document, selected: &mut Id, c: Command) -> Result<()> {
                     return Ok(());
                 }
             }
-            let p = d.paragraphs.remove(at);
-            let rev = d.recording_revision();
-            let prev = d
-                .paragraphs
-                .get_mut(at - 1)
-                .ok_or_else(|| Error::Invalid("Previous element missing".into()))?;
-            production_edit::merge_annotations(prev, &p, rev);
-            prev.text.push_str(&p.text);
-            *selected = prev.id;
-            let base = prev.text.chars().count() - p.text.chars().count();
-            for lock in &mut d.locked_pages {
-                if lock.paragraph == id {
-                    lock.paragraph = *selected;
-                    lock.offset += base;
-                }
-            }
-            cleanup(d, id, Some(*selected));
+            merge_adjacent_paragraphs(d, selected, at);
         }
         Command::MoveScene { id, before } => {
             let scenes = d.index_cards();
@@ -1960,7 +1972,13 @@ fn apply_split(
         p.style.bold = true;
         p.scene_number = scene_number;
     }
-    production_edit::split_annotations(d, id, &original, &mut p, offset);
+    let cut = offset + usize::from(original.text.chars().nth(offset) == Some('\n'));
+    let prefix = usize::from(
+        p.kind == Element::Parenthetical
+            && p.text.starts_with('(')
+            && original.text.chars().nth(cut) != Some('('),
+    );
+    production_edit::split_annotations(d, id, &original, &mut p, offset, cut, prefix);
     d.paragraphs.insert(at + 1, p);
     *selected = new;
     Ok(())

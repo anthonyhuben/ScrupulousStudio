@@ -752,7 +752,7 @@ impl ScriptApp {
             mode == InspectorMode::Document && self.session.document.kind.is_novel();
         let academic_document =
             mode == InspectorMode::Document && self.session.document.kind.is_academic_writing();
-        let tabs = if novel_document {
+        let mut tabs: Vec<_> = if novel_document {
             [
                 (Icon::OutlineList, "Chapters"),
                 (Icon::Cards, "Draft History"),
@@ -770,6 +770,9 @@ impl ScriptApp {
         } else {
             mode.tabs()
         };
+        if mode == InspectorMode::Document {
+            tabs.push((Icon::ProjectFile, "Storage Bins"));
+        }
         let panel_label = if novel_document {
             "NOVEL"
         } else if academic_document {
@@ -878,6 +881,11 @@ impl ScriptApp {
             [banner_rect.left_bottom(), banner_rect.right_bottom()],
             Stroke::new(1.0, palette.line),
         );
+
+        if mode == InspectorMode::Document && active_tab + 1 == tabs.len() {
+            self.storage_bins_panel(ui, palette);
+            return;
+        }
 
         // Reserve space for the bottom Filter / Action bar (36px)
         let bottom_bar_h = 36.0;
