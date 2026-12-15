@@ -379,6 +379,7 @@ impl History {
 enum EditGroup {
     Text(Id),
     StorageBinText(Id, usize),
+    StorageBinNote(Id),
     SubtitleTiming(Id),
     SceneMapping(Id),
     Fountain,
@@ -701,6 +702,9 @@ impl Session {
             Command::EditStorageBins {
                 edit: StorageBinEdit::SetText { id, block, .. },
             } => Some(EditGroup::StorageBinText(*id, *block)),
+            Command::EditStorageBins {
+                edit: StorageBinEdit::SetNote { id, .. },
+            } => Some(EditGroup::StorageBinNote(*id)),
             Command::EditStoryboard {
                 edit: StoryboardEdit::SetDrawingStyle { shot, .. },
             } => Some(EditGroup::StoryboardStyle(*shot)),

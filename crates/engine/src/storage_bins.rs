@@ -1,5 +1,7 @@
 use super::*;
-use scrupulous_studio_doc::{StorageBin, StorageBinBlock, TextStyleRange};
+use scrupulous_studio_doc::{
+    StorageBin, StorageBinBlock, StorageBinKind, StorageBinTodo, TextStyleRange,
+};
 use std::sync::Arc;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -16,11 +18,34 @@ pub enum StorageBinEdit {
         block: usize,
         text: String,
     },
+    CreateNote,
+    SetNote {
+        id: Id,
+        text: String,
+    },
+    CreateTodo,
+    AddTodoItem {
+        id: Id,
+        text: String,
+    },
+    SetTodoDone {
+        id: Id,
+        item: usize,
+        done: bool,
+    },
+    DeleteTodoItem {
+        id: Id,
+        item: usize,
+    },
     Reorder {
         id: Id,
         before: Option<Id>,
     },
     Insert {
+        id: Id,
+        at: (Id, usize),
+    },
+    InsertCopy {
         id: Id,
         at: (Id, usize),
     },
@@ -73,6 +98,83 @@ pub(super) fn apply(d: &mut Document, selected: &mut Id, edit: StorageBinEdit) -
             );
             block.text = text;
         }
+        StorageBinEdit::CreateNote => {
+            let id = d.allocate_id()?;
+            d.storage_bins.insert(
+                0,
+                StorageBin {
+                    id,
+                    starts_inline: false,
+                    ends_inline: false,
+                    blocks: Arc::new(Vec::new()),
+                    kind: StorageBinKind::Note,
+                    note: String::new(),
+                    todos: Vec::new(),
+                    source_scene: None,
+                    created_at: current_timestamp(),
+                },
+            );
+        }
+        StorageBinEdit::SetNote { id, text } => {
+            let at = bin_index(d, id)?;
+            let bin = &mut d.storage_bins[at];
+            if bin.kind != StorageBinKind::Note {
+                return Err(Error::Invalid("Storage Bin card is not a note".into()));
+            }
+            if text.len() > 512 * 1024 || text.contains('\0') {
+                return Err(Error::Invalid(
+                    "Storage Bin note is too long or invalid".into(),
+                ));
+            }
+            bin.note = text;
+        }
+        StorageBinEdit::CreateTodo => {
+            let id = d.allocate_id()?;
+            d.storage_bins.insert(
+                0,
+                StorageBin {
+                    id,
+                    starts_inline: false,
+                    ends_inline: false,
+                    blocks: Arc::new(Vec::new()),
+                    kind: StorageBinKind::Todo,
+                    note: String::new(),
+                    todos: Vec::new(),
+                    source_scene: None,
+                    created_at: current_timestamp(),
+                },
+            );
+        }
+        StorageBinEdit::AddTodoItem { id, text } => {
+            if text.trim().is_empty() || text.len() > 4096 || text.contains('\0') {
+                return Err(Error::Invalid("Enter a valid checklist item".into()));
+            }
+            let at = bin_index(d, id)?;
+            let bin = &mut d.storage_bins[at];
+            if bin.kind != StorageBinKind::Todo {
+                return Err(Error::Invalid("Storage Bin card is not a checklist".into()));
+            }
+            bin.todos.push(StorageBinTodo { text, done: false });
+        }
+        StorageBinEdit::SetTodoDone { id, item, done } => {
+            let at = bin_index(d, id)?;
+            let bin = &mut d.storage_bins[at];
+            let todo = bin
+                .todos
+                .get_mut(item)
+                .ok_or_else(|| Error::Invalid("Storage Bin checklist item not found".into()))?;
+            todo.done = done;
+        }
+        StorageBinEdit::DeleteTodoItem { id, item } => {
+            let at = bin_index(d, id)?;
+            let bin = &mut d.storage_bins[at];
+            if item >= bin.todos.len() {
+                return Err(Error::Invalid(
+                    "Storage Bin checklist item not found".into(),
+                ));
+            }
+            bin.todos.remove(item);
+        }
         StorageBinEdit::Reorder { id, before } => {
             let from = bin_index(d, id)?;
             let to = bin_position(d, before)?;
@@ -82,6 +184,15 @@ pub(super) fn apply(d: &mut Document, selected: &mut Id, edit: StorageBinEdit) -
         StorageBinEdit::Insert { id, at } => {
             let from = bin_index(d, id)?;
             let bin = d.storage_bins.remove(from);
+            insert(d, selected, &bin, at)?;
+        }
+        StorageBinEdit::InsertCopy { id, at } => {
+            let bin = d.storage_bins[bin_index(d, id)?].clone();
+            if bin.kind != StorageBinKind::Snippet {
+                return Err(Error::Invalid(
+                    "Only snippets can be inserted into the script".into(),
+                ));
+            }
             insert(d, selected, &bin, at)?;
         }
         StorageBinEdit::Delete { id } => {
@@ -144,11 +255,21 @@ fn capture(d: &mut Document, start: (Id, usize), end: (Id, usize)) -> Result<Sto
     let first_len = paragraphs[0].text.chars().count();
     let starts_inline = start.1 > 0 && start.1 < first_len;
     let ends_inline = end.1 > 0 && end.1 < paragraphs[paragraphs.len() - 1].text.chars().count();
+    let source_scene = d.paragraphs[..=first]
+        .iter()
+        .rev()
+        .find(|paragraph| paragraph.kind == Element::SceneHeading)
+        .map(|paragraph| paragraph.text.clone());
     Ok(StorageBin {
         id: d.allocate_id()?,
         starts_inline,
         ends_inline,
         blocks: Arc::new(blocks),
+        kind: StorageBinKind::Snippet,
+        note: String::new(),
+        todos: Vec::new(),
+        source_scene,
+        created_at: current_timestamp(),
     })
 }
 

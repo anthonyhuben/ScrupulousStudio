@@ -98,6 +98,18 @@ fn text_pos(output: &egui::FullOutput, text: &str, offset: usize) -> Pos2 {
     shape.pos + caret.center().to_vec2() + egui::vec2(0.5, 0.0)
 }
 
+fn preview_pos(output: &egui::FullOutput, text: &str) -> Pos2 {
+    output
+        .shapes
+        .iter()
+        .rev()
+        .find_map(|entry| match &entry.shape {
+            egui::Shape::Text(shape) if shape.galley.text() == text => Some(shape.pos),
+            _ => None,
+        })
+        .unwrap()
+}
+
 #[test]
 fn storage_bins_drag_copy_cut_reorder_edit_reuse_and_delete() {
     for view in [View::Writing, View::Pages] {
@@ -250,19 +262,8 @@ fn storage_bin_preview_follows_drag_then_flies_to_the_new_card() {
         Modifiers::NONE,
         0.6,
     );
-    let preview = |frame: &egui::FullOutput| {
-        frame
-            .shapes
-            .iter()
-            .rev()
-            .find_map(|entry| match &entry.shape {
-                egui::Shape::Text(shape) if shape.galley.text() == "Café" => Some(shape.pos),
-                _ => None,
-            })
-            .unwrap()
-    };
-    assert!(preview(&over_shelf).distance(shelf) < 60.0);
-    assert!(preview(&dragging).distance(between) < 60.0);
+    assert!(preview_pos(&over_shelf, "Café").distance(shelf) < 60.0);
+    assert!(preview_pos(&dragging, "Café").distance(between) < 60.0);
     assert_eq!(app.session.document.paragraphs[0].text, line);
 
     let dropped = frame(
@@ -279,11 +280,108 @@ fn storage_bin_preview_follows_drag_then_flies_to_the_new_card() {
     let bin = app.session.document.storage_bins[0].id;
     let landing = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.73);
     let resting = app.control_rects[&format!("Storage Bin {bin} Card")].center_top();
-    assert!(preview(&landing).distance(resting) < preview(&dropped).distance(resting));
+    assert!(
+        preview_pos(&landing, "Café").distance(resting)
+            < preview_pos(&dropped, "Café").distance(resting)
+    );
 
     let settled = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.93);
     assert!(app.storage_bin_motion.is_none());
-    assert!(preview(&settled).distance(resting) < 25.0);
+    assert!(preview_pos(&settled, "Café").distance(resting) < 25.0);
+}
+
+#[test]
+fn storage_bin_cards_animate_when_reordered_and_returned_to_the_script() {
+    for view in [View::Writing, View::Pages] {
+        let (mut app, ctx, _) = open_storage_bins(view);
+        for (a, b) in [(0, 4), (5, 9)] {
+            assert!(app.edit_storage_bins(StorageBinEdit::Store {
+                start: (1, a),
+                end: (1, b),
+                before: None,
+                copy: true,
+            }));
+        }
+        let first = app.session.document.storage_bins[0].id;
+        let second = app.session.document.storage_bins[1].id;
+        frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.30);
+        let card = app.control_rects[&format!("Storage Bin {second} Card")].center();
+        let before = app.control_rects[&format!("Storage Bin {first} Card")].center_top()
+            + egui::vec2(0.0, 1.0);
+        frame(
+            &mut app,
+            &ctx,
+            vec![
+                Event::PointerMoved(card),
+                button(card, true, Modifiers::NONE),
+            ],
+            Modifiers::NONE,
+            0.4,
+        );
+        let reordering = frame(
+            &mut app,
+            &ctx,
+            vec![Event::PointerMoved(before)],
+            Modifiers::NONE,
+            0.45,
+        );
+        assert!(app.storage_bin_motion.is_some());
+        assert!(preview_pos(&reordering, "Café").distance(before) < 60.0);
+        frame(
+            &mut app,
+            &ctx,
+            vec![button(before, false, Modifiers::NONE)],
+            Modifiers::NONE,
+            0.5,
+        );
+        assert_eq!(app.session.document.storage_bins[0].id, second);
+        let shelf_landing = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.62);
+        let reordered = app.control_rects[&format!("Storage Bin {second} Card")].center_top();
+        assert!(preview_pos(&shelf_landing, "Café").distance(reordered) < 40.0);
+
+        let settled = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.8);
+        assert!(app.storage_bin_motion.is_none());
+        let card = app.control_rects[&format!("Storage Bin {second} Card")].center();
+        let insert_at = text_pos(&settled, "Next beat.", 5);
+        frame(
+            &mut app,
+            &ctx,
+            vec![
+                Event::PointerMoved(card),
+                button(card, true, Modifiers::NONE),
+            ],
+            Modifiers::NONE,
+            0.9,
+        );
+        let over_script = frame(
+            &mut app,
+            &ctx,
+            vec![Event::PointerMoved(insert_at)],
+            Modifiers::NONE,
+            0.94,
+        );
+        assert!(preview_pos(&over_script, "Café").distance(insert_at) < 60.0);
+        assert_eq!(app.session.document.paragraphs[1].text, "Next beat.");
+
+        let dropped = frame(
+            &mut app,
+            &ctx,
+            vec![button(insert_at, false, Modifiers::NONE)],
+            Modifiers::NONE,
+            0.98,
+        );
+        let inserted = "Next Cafébeat.";
+        assert_eq!(app.session.document.paragraphs[1].text, inserted);
+        assert_eq!(app.session.document.storage_bins.len(), 1);
+        let script_landing = frame(&mut app, &ctx, vec![], Modifiers::NONE, 1.1);
+        let destination = text_pos(&script_landing, inserted, 5);
+        assert!(
+            preview_pos(&script_landing, "Café").distance(destination)
+                < preview_pos(&dropped, "Café").distance(destination)
+        );
+        frame(&mut app, &ctx, vec![], Modifiers::NONE, 1.3);
+        assert!(app.storage_bin_motion.is_none());
+    }
 }
 
 #[test]

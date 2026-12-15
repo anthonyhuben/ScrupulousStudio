@@ -1,20 +1,21 @@
 use crate::writing::{VisibleParagraph, find_para_at_pos};
 use crate::{Command, Id, InspectorMode, MultiSelection, ScriptApp, theme};
 use egui::{CursorIcon, Key, Pos2, Rect, Sense, Stroke, StrokeKind};
-use scrupulous_studio_doc::StorageBin;
+use scrupulous_studio_doc::{StorageBin, StorageBinKind};
 use scrupulous_studio_engine::StorageBinEdit;
 
 mod motion;
 pub(crate) use motion::StorageBinMotion;
+use motion::{LandingDestination, script_caret_rect};
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) struct StorageBinDrag {
     document: Id,
     generation: u64,
     source: StorageBinSource,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 enum StorageBinSource {
     Selection(MultiSelection),
     Card(Id),
@@ -162,7 +163,6 @@ impl ScriptApp {
         } else if moved {
             self.storage_bin_press = None;
             if let StorageBinSource::Selection(selection) = drag.source {
-                self.lift_storage_bin_preview(ctx, selection);
                 self.multi_selection = Some(selection);
                 self.active_selection = None;
                 self.all_selected = false;
@@ -170,7 +170,7 @@ impl ScriptApp {
                 self.completion_rect = None;
                 self.is_dragging_multi = false;
             }
-            egui::DragAndDrop::set_payload(ctx, drag);
+            self.start_storage_bin_drag(ctx, drag);
         } else if !down {
             self.storage_bin_press = None;
         }
@@ -190,33 +190,112 @@ impl ScriptApp {
         self.control_rects
             .insert("Storage Bins Shelf".into(), shelf);
         let bins = self.session.document.storage_bins.clone();
+        let query = self.storage_bin_search.trim().to_lowercase();
+        let visible_bins = bins
+            .iter()
+            .filter(|bin| {
+                let type_matches = self.storage_bin_filter == 0
+                    || matches!(
+                        (self.storage_bin_filter, bin.kind),
+                        (1, StorageBinKind::Snippet)
+                            | (2, StorageBinKind::Note)
+                            | (3, StorageBinKind::Todo)
+                    );
+                let content_matches = query.is_empty()
+                    || bin.note.to_lowercase().contains(&query)
+                    || bin
+                        .source_scene
+                        .as_deref()
+                        .is_some_and(|scene| scene.to_lowercase().contains(&query))
+                    || bin
+                        .todos
+                        .iter()
+                        .any(|item| item.text.to_lowercase().contains(&query))
+                    || bin
+                        .blocks
+                        .iter()
+                        .any(|block| block.text.to_lowercase().contains(&query));
+                type_matches && content_matches
+            })
+            .cloned()
+            .collect::<Vec<_>>();
         let mut card_rects = Vec::with_capacity(bins.len());
         egui::ScrollArea::vertical()
             .id_salt(("storage-bins-shelf", self.active_document))
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 egui::Frame::NONE.inner_margin(12).show(ui, |ui| {
-                    ui.add(
-                        egui::Label::new(
-                            egui::RichText::new(if bins.is_empty() {
-                                "Drag selected text here. Hold Option/Alt to copy."
-                            } else {
-                                "Hold Option/Alt to copy selected text."
+                    ui.horizontal_wrapped(|ui| {
+                        let selection = self.selected_storage_bin_range(ui.ctx());
+                        if let Some((first, start, last, end)) = selection
+                            && ui.small_button("Move selection here").clicked()
+                            && self.edit_storage_bins(StorageBinEdit::Store {
+                                start: (first, start),
+                                end: (last, end),
+                                before: None,
+                                copy: false,
                             })
-                            .small()
-                            .color(palette.muted),
-                        )
-                        .halign(egui::Align::Min),
+                        {
+                            let selected = self.session.selected;
+                            let offset = self
+                                .session
+                                .document
+                                .paragraph(selected)
+                                .map_or(0, |p| p.text.chars().count());
+                            self.finish_storage_bin_transfer(selected, offset);
+                        }
+                        if ui.small_button("+ Note").clicked()
+                            && self.edit_storage_bins(StorageBinEdit::CreateNote)
+                            && let Some(bin) = self.session.document.storage_bins.first()
+                        {
+                            let key = (self.active_document, bin.id);
+                            self.storage_bin_editor = Some(key);
+                            ui.ctx().memory_mut(|memory| {
+                                memory.request_focus(egui::Id::unique(("storage-bin-note", key)))
+                            });
+                        }
+                        if ui.small_button("+ Checklist").clicked() {
+                            if self.edit_storage_bins(StorageBinEdit::CreateTodo)
+                                && let Some(bin) = self.session.document.storage_bins.first()
+                            {
+                                let key = (self.active_document, bin.id);
+                                ui.ctx().memory_mut(|memory| {
+                                    memory
+                                        .request_focus(egui::Id::unique(("storage-bin-todo", key)))
+                                });
+                            }
+                        }
+                    });
+                    ui.horizontal_wrapped(|ui| {
+                        for (filter, label) in
+                            [(0, "All"), (1, "Snippets"), (2, "Notes"), (3, "To-do")]
+                        {
+                            ui.selectable_value(&mut self.storage_bin_filter, filter, label);
+                        }
+                    });
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.storage_bin_search)
+                            .hint_text("Search shelf")
+                            .desired_width(ui.available_width()),
                     );
                     ui.add_space(6.0);
-                    for bin in &bins {
-                        let card = self.storage_bin_card(ui, palette, bin);
-                        card_rects.push((bin.id, card));
-                        ui.add_space(4.0);
+                    if visible_bins.is_empty() {
+                        let message = if bins.is_empty() {
+                            "Nothing shelved yet. Drag text here, or add a note or checklist."
+                        } else {
+                            "No shelf items match this search."
+                        };
+                        ui.label(egui::RichText::new(message).small().color(palette.muted));
+                    } else {
+                        for bin in &visible_bins {
+                            let card = self.storage_bin_card(ui, palette, bin);
+                            card_rects.push((bin.id, card));
+                            ui.add_space(4.0);
+                        }
                     }
                 });
             });
-        self.locate_storage_bin_landing(shelf, &card_rects);
+        self.locate_storage_bin_card_landing(shelf, &card_rects);
 
         let (Some(drag), Some(pos)) = (
             self.storage_bin_payload(ui.ctx()),
@@ -286,9 +365,15 @@ impl ScriptApp {
                     copy,
                 };
                 if self.edit_storage_bins(edit) {
-                    let index = drop_at.unwrap_or(bins.len());
-                    if let Some(bin) = self.session.document.storage_bins.get(index) {
-                        self.land_storage_bin_preview(ui.ctx(), pos, bin.id);
+                    let new_id = self
+                        .session
+                        .document
+                        .storage_bins
+                        .iter()
+                        .find(|bin| !bins.iter().any(|old| old.id == bin.id))
+                        .map(|bin| bin.id);
+                    if let Some(id) = new_id {
+                        self.land_storage_bin_preview(ui.ctx(), pos, LandingDestination::Card(id));
                     }
                     if !copy {
                         let id = self.session.selected;
@@ -297,7 +382,9 @@ impl ScriptApp {
                 }
             }
             StorageBinSource::Card(id) => {
-                self.edit_storage_bins(StorageBinEdit::Reorder { id, before });
+                if self.edit_storage_bins(StorageBinEdit::Reorder { id, before }) {
+                    self.land_storage_bin_preview(ui.ctx(), pos, LandingDestination::Card(id));
+                }
             }
         }
         ui.ctx().request_repaint();
@@ -313,7 +400,7 @@ impl ScriptApp {
         let editing = self.storage_bin_editor == Some(key);
         let card = ui
             .push_id(key, |ui| {
-                ui.multiply_opacity(self.storage_bin_arrival_opacity(ui.ctx(), bin.id));
+                ui.multiply_opacity(self.storage_bin_card_opacity(ui.ctx(), bin.id));
                 egui::Frame::NONE
                     .fill(palette.lane)
                     .stroke(Stroke::new(
@@ -327,76 +414,46 @@ impl ScriptApp {
                     .corner_radius(5)
                     .inner_margin(8)
                     .show(ui, |ui| {
-                        ui.horizontal_top(|ui| {
-                            let width = (ui.available_width() - 26.0).max(50.0);
-                            ui.vertical(|ui| {
-                                ui.set_width(width);
-                                if editing {
-                                    for (block, content) in bin.blocks.iter().enumerate() {
-                                        let mut text = content.text.clone();
-                                        let mut output = egui::TextEdit::multiline(&mut text)
-                                            .id(egui::Id::unique(("storage-bin-text", key, block)))
-                                            .font(egui::TextStyle::Body)
-                                            .align(egui::Align2::LEFT_TOP)
-                                            .desired_width(width)
-                                            .desired_rows(1)
-                                            .show(ui);
-                                        output.state.clear_undoer();
-                                        output.state.store(ui.ctx(), output.response.id);
-                                        self.control_rects.insert(
-                                            format!("Storage Bin {} Text {}", bin.id, block),
-                                            output.response.rect,
-                                        );
-                                        if output.response.changed() {
-                                            self.edit_storage_bins(StorageBinEdit::SetText {
-                                                id: bin.id,
-                                                block,
-                                                text,
-                                            });
-                                        }
-                                    }
-                                } else {
-                                    let text = bin
-                                        .blocks
-                                        .iter()
-                                        .flat_map(|block| {
-                                            block.text.chars().chain(std::iter::once('\n'))
-                                        })
-                                        .take(600)
-                                        .collect::<String>();
-                                    let preview = if text.trim().is_empty() {
-                                        "Empty card"
-                                    } else {
-                                        text.trim_end()
-                                    };
-                                    let mut job = egui::text::LayoutJob::simple(
-                                        preview.into(),
-                                        egui::TextStyle::Body.resolve(ui.style()),
-                                        palette.ink,
-                                        width,
-                                    );
-                                    job.wrap.max_rows = 5;
-                                    let body = ui
-                                        .add_sized(
-                                            [width, 25.0],
-                                            egui::Label::new(job)
-                                                .halign(egui::Align::Min)
-                                                .wrap()
-                                                .sense(Sense::click_and_drag()),
-                                        )
-                                        .on_hover_cursor(CursorIcon::Grab);
-                                    self.control_rects
-                                        .insert(format!("Storage Bin {} Card", bin.id), body.rect);
-                                    body.dnd_set_drag_payload(StorageBinDrag {
+                        ui.horizontal_wrapped(|ui| {
+                            let handle = ui.add(
+                                egui::Label::new(egui::RichText::new("⠿").color(palette.muted))
+                                    .sense(Sense::click_and_drag()),
+                            );
+                            if handle.drag_started_by(egui::PointerButton::Primary) {
+                                self.start_storage_bin_drag(
+                                    ui.ctx(),
+                                    StorageBinDrag {
                                         document: self.active_document,
                                         generation: self.session.generation,
                                         source: StorageBinSource::Card(bin.id),
-                                    });
-                                    if body.double_clicked() {
-                                        self.begin_storage_bin_edit(ui.ctx(), key);
-                                    }
-                                }
-                            });
+                                    },
+                                );
+                            }
+                            let label = match bin.kind {
+                                StorageBinKind::Snippet => "Snippet",
+                                StorageBinKind::Note => "Note",
+                                StorageBinKind::Todo => "To-do",
+                            };
+                            ui.label(egui::RichText::new(label).small().strong());
+                            if let Some(scene) = bin.source_scene.as_deref() {
+                                ui.label(
+                                    egui::RichText::new(format!("from {scene}"))
+                                        .small()
+                                        .color(palette.muted),
+                                );
+                            }
+                            if !bin.created_at.is_empty() {
+                                ui.label(
+                                    egui::RichText::new(&bin.created_at)
+                                        .small()
+                                        .color(palette.muted),
+                                );
+                            }
+                            if bin.kind == StorageBinKind::Snippet
+                                && ui.small_button("Insert copy").clicked()
+                            {
+                                self.insert_storage_bin_copy(ui.ctx(), bin.id);
+                            }
                             let remove = ui
                                 .add(egui::Button::new("×").small())
                                 .on_hover_text("Delete card");
@@ -408,6 +465,153 @@ impl ScriptApp {
                                 self.storage_bin_editor = None;
                             }
                         });
+
+                        let width = ui.available_width().max(50.0);
+                        match bin.kind {
+                            StorageBinKind::Snippet if editing => {
+                                for (block, content) in bin.blocks.iter().enumerate() {
+                                    let mut text = content.text.clone();
+                                    let output = egui::TextEdit::multiline(&mut text)
+                                        .id(egui::Id::unique(("storage-bin-text", key, block)))
+                                        .font(egui::TextStyle::Body)
+                                        .align(egui::Align2::LEFT_TOP)
+                                        .desired_width(width)
+                                        .desired_rows(1)
+                                        .show(ui);
+                                    output.state.store(ui.ctx(), output.response.id);
+                                    self.control_rects.insert(
+                                        format!("Storage Bin {} Text {}", bin.id, block),
+                                        output.response.rect,
+                                    );
+                                    if output.response.changed() {
+                                        self.edit_storage_bins(StorageBinEdit::SetText {
+                                            id: bin.id,
+                                            block,
+                                            text,
+                                        });
+                                    }
+                                }
+                            }
+                            StorageBinKind::Snippet => {
+                                let text = bin
+                                    .blocks
+                                    .iter()
+                                    .flat_map(|block| {
+                                        block.text.chars().chain(std::iter::once('\n'))
+                                    })
+                                    .take(600)
+                                    .collect::<String>();
+                                let preview = if text.trim().is_empty() {
+                                    "Empty card"
+                                } else {
+                                    text.trim_end()
+                                };
+                                let mut job = egui::text::LayoutJob::simple(
+                                    preview.into(),
+                                    egui::TextStyle::Body.resolve(ui.style()),
+                                    palette.ink,
+                                    width,
+                                );
+                                job.wrap.max_rows = 5;
+                                let body = ui
+                                    .add_sized(
+                                        [width, 25.0],
+                                        egui::Label::new(job)
+                                            .halign(egui::Align::Min)
+                                            .wrap()
+                                            .sense(Sense::click_and_drag()),
+                                    )
+                                    .on_hover_cursor(CursorIcon::PointingHand);
+                                self.control_rects
+                                    .insert(format!("Storage Bin {} Card", bin.id), body.rect);
+                                if body.drag_started_by(egui::PointerButton::Primary) {
+                                    self.start_storage_bin_drag(
+                                        ui.ctx(),
+                                        StorageBinDrag {
+                                            document: self.active_document,
+                                            generation: self.session.generation,
+                                            source: StorageBinSource::Card(bin.id),
+                                        },
+                                    );
+                                }
+                                if body.double_clicked() {
+                                    self.begin_storage_bin_edit(ui.ctx(), key);
+                                }
+                            }
+                            StorageBinKind::Note => {
+                                let mut note = bin.note.clone();
+                                let response = ui.add_sized(
+                                    [width, 56.0],
+                                    egui::TextEdit::multiline(&mut note)
+                                        .id(egui::Id::unique(("storage-bin-note", key)))
+                                        .hint_text("Write a note…")
+                                        .align(egui::Align2::LEFT_TOP)
+                                        .desired_width(width),
+                                );
+                                if response.changed() {
+                                    self.edit_storage_bins(StorageBinEdit::SetNote {
+                                        id: bin.id,
+                                        text: note,
+                                    });
+                                }
+                            }
+                            StorageBinKind::Todo => {
+                                for (item, todo) in bin.todos.iter().enumerate() {
+                                    ui.horizontal(|ui| {
+                                        let mut done = todo.done;
+                                        if ui.checkbox(&mut done, "").changed() {
+                                            self.edit_storage_bins(StorageBinEdit::SetTodoDone {
+                                                id: bin.id,
+                                                item,
+                                                done,
+                                            });
+                                        }
+                                        ui.label(egui::RichText::new(&todo.text).color(
+                                            if todo.done {
+                                                palette.muted
+                                            } else {
+                                                palette.ink
+                                            },
+                                        ));
+                                        if ui.small_button("×").clicked() {
+                                            self.edit_storage_bins(
+                                                StorageBinEdit::DeleteTodoItem { id: bin.id, item },
+                                            );
+                                        }
+                                    });
+                                }
+                                ui.horizontal(|ui| {
+                                    let mut input = self
+                                        .storage_bin_todo_inputs
+                                        .remove(&bin.id)
+                                        .unwrap_or_default();
+                                    let response = ui.add_sized(
+                                        [ui.available_width() - 30.0, 24.0],
+                                        egui::TextEdit::singleline(&mut input)
+                                            .id(egui::Id::unique((
+                                                "storage-bin-todo",
+                                                (self.active_document, bin.id),
+                                            )))
+                                            .hint_text("Add checklist item"),
+                                    );
+                                    let submit = ui.small_button("+").clicked()
+                                        || (response.lost_focus()
+                                            && ui.input(|i| i.key_pressed(Key::Enter)));
+                                    if submit {
+                                        let text = input.trim().to_owned();
+                                        if !text.is_empty()
+                                            && self.edit_storage_bins(StorageBinEdit::AddTodoItem {
+                                                id: bin.id,
+                                                text,
+                                            })
+                                        {
+                                            input.clear();
+                                        }
+                                    }
+                                    self.storage_bin_todo_inputs.insert(bin.id, input);
+                                });
+                            }
+                        }
                     })
             })
             .inner
@@ -452,15 +656,64 @@ impl ScriptApp {
         ctx.request_repaint();
     }
 
+    fn insert_storage_bin_copy(&mut self, ctx: &egui::Context, id: Id) {
+        let target = self
+            .selected_char_range(ctx)
+            .map(|(paragraph, start, end)| (paragraph, start.max(end)))
+            .or_else(|| {
+                let paragraph = self.session.selected;
+                self.session
+                    .document
+                    .paragraph(paragraph)
+                    .map(|p| (paragraph, p.text.chars().count()))
+            });
+        let Some(at) = target else {
+            return;
+        };
+        if self.edit_storage_bins(StorageBinEdit::InsertCopy { id, at }) {
+            let selected = self.session.selected;
+            let offset = self
+                .session
+                .document
+                .paragraph(selected)
+                .map_or(0, |p| p.text.chars().count());
+            self.finish_storage_bin_transfer(selected, offset);
+        }
+        ctx.request_repaint();
+    }
+
+    fn selected_storage_bin_range(&self, ctx: &egui::Context) -> Option<(Id, usize, Id, usize)> {
+        let doc = &self.session.document;
+        if self.all_selected {
+            let first = doc.paragraphs.first()?;
+            let last = doc.paragraphs.last()?;
+            return Some((first.id, 0, last.id, last.text.chars().count()));
+        }
+        if let Some(selection) = self.multi_selection {
+            return selection.ordered(doc);
+        }
+        self.selected_char_range(ctx)
+            .and_then(|(paragraph, start, end)| {
+                (start != end).then_some((paragraph, start.min(end), paragraph, start.max(end)))
+            })
+    }
+
     pub(crate) fn storage_bin_script_drop(
         &mut self,
         ui: &egui::Ui,
         paragraphs: &[VisibleParagraph],
     ) -> bool {
+        self.locate_storage_bin_script_landing(ui.clip_rect(), paragraphs);
         let Some(drag) = self.storage_bin_payload(ui.ctx()) else {
             return false;
         };
         if let StorageBinSource::Card(bin_id) = drag.source
+            && self
+                .session
+                .document
+                .storage_bins
+                .iter()
+                .any(|bin| bin.id == bin_id && bin.kind == StorageBinKind::Snippet)
             && self.storage_bins_active()
             && ui.is_enabled()
             && let Some(pos) = ui
@@ -474,11 +727,8 @@ impl ScriptApp {
                 .paragraph(id)
                 .is_some_and(|p| !p.omitted)
         {
-            if let Some((_, _, origin, galley, _)) = paragraphs.iter().find(|(pid, ..)| *pid == id)
-            {
-                let caret = galley
-                    .pos_from_cursor(egui::text::CCursor::new(offset))
-                    .translate(origin.to_vec2());
+            ui.ctx().set_cursor_icon(CursorIcon::Grabbing);
+            if let Some(caret) = script_caret_rect(paragraphs, id, offset) {
                 ui.painter().vline(
                     caret.min.x,
                     caret.y_range(),
@@ -487,22 +737,40 @@ impl ScriptApp {
             }
             if ui.input(|i| i.pointer.primary_released()) {
                 egui::DragAndDrop::clear_payload(ui.ctx());
-                let inline_end = self
-                    .session
-                    .document
-                    .storage_bins
-                    .iter()
-                    .find(|bin| bin.id == bin_id)
-                    .and_then(|bin| match bin.blocks.as_slice() {
-                        [block] if bin.starts_inline || bin.ends_inline => {
-                            Some(offset + block.text.chars().count())
-                        }
-                        _ => None,
-                    });
+                let doc = &self.session.document;
+                let bin = doc.storage_bins.iter().find(|bin| bin.id == bin_id);
+                let inline_end = bin.and_then(|bin| match bin.blocks.as_slice() {
+                    [block] if bin.starts_inline || bin.ends_inline => {
+                        Some(offset + block.text.chars().count())
+                    }
+                    _ => None,
+                });
+                let first_joins = bin.is_some_and(|bin| bin.starts_inline) && offset > 0;
+                let target_index = doc.index(id);
                 if self.edit_storage_bins(StorageBinEdit::Insert {
                     id: bin_id,
                     at: (id, offset),
                 }) {
+                    // A structural insert either joins the left fragment or starts a new paragraph.
+                    let arrival = if inline_end.is_some() || first_joins {
+                        Some((id, offset))
+                    } else {
+                        target_index
+                            .and_then(|at| {
+                                self.session
+                                    .document
+                                    .paragraphs
+                                    .get(at + usize::from(offset > 0))
+                            })
+                            .map(|paragraph| (paragraph.id, 0))
+                    };
+                    if let Some((paragraph, offset)) = arrival {
+                        self.land_storage_bin_preview(
+                            ui.ctx(),
+                            pos,
+                            LandingDestination::Script { paragraph, offset },
+                        );
+                    }
                     let selected = self.session.selected;
                     let end = self
                         .session

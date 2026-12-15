@@ -573,6 +573,32 @@ pub struct StorageBin {
     pub starts_inline: bool,
     pub ends_inline: bool,
     pub blocks: std::sync::Arc<Vec<StorageBinBlock>>,
+    #[serde(default)]
+    pub kind: StorageBinKind,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub note: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub todos: Vec<StorageBinTodo>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_scene: Option<String>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub created_at: String,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StorageBinKind {
+    #[default]
+    Snippet,
+    Note,
+    Todo,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StorageBinTodo {
+    pub text: String,
+    #[serde(default)]
+    pub done: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -993,6 +1019,7 @@ impl Document {
         }
         if self.notes.len() > MAX_PARAGRAPHS
             || self.beats.len() > MAX_PARAGRAPHS
+            || self.storage_bins.len() > MAX_PARAGRAPHS
             || self.revisions.len() > 1000
         {
             return Err(Error("Too many notes, beats, or revision sets".into()));
@@ -1023,8 +1050,20 @@ impl Document {
         let mut stored_blocks = 0;
         for bin in &self.storage_bins {
             stored_blocks += bin.blocks.len();
-            if bin.blocks.is_empty() || stored_blocks > MAX_PARAGRAPHS {
+            if (bin.kind == StorageBinKind::Snippet && bin.blocks.is_empty())
+                || (bin.kind != StorageBinKind::Snippet && !bin.blocks.is_empty())
+                || stored_blocks > MAX_PARAGRAPHS
+            {
                 return Err(Error("Invalid number of Storage Bin blocks".into()));
+            }
+            if bin.note.len() > 512 * 1024
+                || bin.note.contains('\0')
+                || bin.todos.len() > MAX_PARAGRAPHS
+                || bin.todos.iter().any(|item| {
+                    item.text.is_empty() || item.text.len() > 4096 || item.text.contains('\0')
+                })
+            {
+                return Err(Error("Invalid Storage Bin note or checklist".into()));
             }
             for block in bin.blocks.iter() {
                 let len = block.text.chars().count();
