@@ -241,7 +241,7 @@ EOF
     chmod 755 "$PKG_ROOT/DEBIAN"
     chmod 644 "$PKG_ROOT/DEBIAN/control"
     DEB_PATH="$OUTPUT/${APP_NAME}_${VERSION}_${DEB_ARCH}.deb"
-    dpkg-deb --build --root-owner-group --uniform-compression --compression-level=9 "$PKG_ROOT" "$DEB_PATH"
+    dpkg-deb --build --root-owner-group --uniform-compression -Zxz -z9 "$PKG_ROOT" "$DEB_PATH"
     rm -rf "$PKG_ROOT"
 fi
 
