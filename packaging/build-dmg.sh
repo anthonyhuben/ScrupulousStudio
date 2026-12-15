@@ -92,9 +92,7 @@ mkdir "$WORK/output"
 
 build_target() (
     local target="$1"
-    local cmake
-    cmake="$(command -v cmake)" || { echo "CMake is required to build Scrupulous." >&2; exit 1; }
-    scrupulous_build_release "$target" "$cmake"
+    scrupulous_build_release "$target"
 )
 
 echo "==> Packaging Scrupulous $VERSION for macOS (${PACKAGE_ARCHES[*]})"
