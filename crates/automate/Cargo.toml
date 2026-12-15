@@ -21,7 +21,6 @@ rfd.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.11"
-symphonia = { version = "0.6.1", default-features = false, features = ["all"] }
 tempfile = "3"
 unicode-segmentation.workspace = true
 ureq = "3"

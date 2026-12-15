@@ -28,7 +28,6 @@ pub use names::known_character_name;
 mod open_peeps;
 mod writer_preferences;
 pub use menu::{FormatAction, MenuAction, MenuState, MenuToggle};
-pub use subtitle_editor::SubtitleTranscriptionCue;
 mod editor_state;
 mod export_options;
 mod pdf_export;
@@ -549,8 +548,6 @@ pub struct ScriptApp {
     workspace_epoch: u64,
     pub ai_workstation_available: bool,
     pub show_ai_workstation: bool,
-    pub subtitle_transcription_available: bool,
-    pub show_subtitle_transcription: bool,
     pub(crate) tab_order: Vec<WorkspaceTab>,
     pub project_name: String,
     pub document_name: String,
@@ -847,8 +844,6 @@ impl ScriptApp {
             workspace_epoch: 0,
             ai_workstation_available: false,
             show_ai_workstation: false,
-            subtitle_transcription_available: false,
-            show_subtitle_transcription: false,
             tab_order: Vec::new(),
             project_name: String::new(),
             document_name: String::new(),
@@ -2048,15 +2043,6 @@ impl ScriptApp {
         root: &mut egui::Ui,
         show_workstation: impl FnOnce(&mut Self, &mut egui::Ui),
     ) {
-        self.ui_with_workflows(root, show_workstation, |_, _| {});
-    }
-
-    pub fn ui_with_workflows(
-        &mut self,
-        root: &mut egui::Ui,
-        show_workstation: impl FnOnce(&mut Self, &mut egui::Ui),
-        show_subtitle_transcription: impl FnOnce(&mut Self, &mut egui::Ui),
-    ) {
         let ctx = root.ctx().clone();
         // Zoom shortcuts should scale the screenplay pages, not the entire UI.
         ctx.options_mut(|options| options.zoom_with_keyboard = false);
@@ -2231,18 +2217,6 @@ impl ScriptApp {
                     }
                     show_workstation(self, ui);
                 });
-        }
-        if self.show_subtitle_transcription
-            && self.subtitle_transcription_supported()
-            && !focus_mode
-        {
-            let max_width = (root.available_width() * 0.58).min(480.0);
-            Panel::left("subtitle-local-transcription")
-                .resizable(true)
-                .default_size(325.0_f32.min(max_width))
-                .size_range(255.0_f32.min(max_width)..=max_width)
-                .frame(Frame::NONE.fill(p.chrome).inner_margin(10))
-                .show(root, |ui| show_subtitle_transcription(self, ui));
         }
         self.typing_animation.begin_frame(
             &ctx,

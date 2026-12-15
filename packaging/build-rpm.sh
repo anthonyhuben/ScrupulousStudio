@@ -109,15 +109,9 @@ else
     BIN_DIR="$ROOT/target/release"
 fi
 
-for binary in Scrupulous scrupulous-studio-cli transcribe-cli; do
+for binary in Scrupulous scrupulous-studio-cli; do
     if [[ ! -f "$BIN_DIR/$binary" ]]; then
-        echo "Missing $BIN_DIR/$binary; build the desktop app or omit --no-build." >&2
-        exit 1
-    fi
-done
-for notice in transcribe.cpp-LICENSE transcribe.cpp-THIRD-PARTY-LICENSES.md; do
-    if [[ ! -f "$BIN_DIR/$notice" ]]; then
-        echo "Missing $BIN_DIR/$notice; rebuild the desktop app." >&2
+        echo "Missing $BIN_DIR/$binary; build the release binary or omit --no-build." >&2
         exit 1
     fi
 done
@@ -136,10 +130,6 @@ mkdir -p "$PAYLOAD/usr/bin" "$PAYLOAD/usr/share/applications" \
     "$PAYLOAD/usr/share/icons"
 install -m 755 "$BIN_DIR/Scrupulous" "$PAYLOAD/usr/bin/scrupulous-studio"
 install -m 755 "$BIN_DIR/scrupulous-studio-cli" "$PAYLOAD/usr/bin/scrupulous-studio-cli"
-install -m 755 "$BIN_DIR/transcribe-cli" "$PAYLOAD/usr/bin/transcribe-cli"
-mkdir -p "$PAYLOAD/usr/share/doc/$APP_NAME"
-install -m 644 "$BIN_DIR/transcribe.cpp-LICENSE" "$BIN_DIR/transcribe.cpp-THIRD-PARTY-LICENSES.md" \
-    "$PAYLOAD/usr/share/doc/$APP_NAME/"
 
 cat <<EOF > "$PAYLOAD/usr/share/applications/$APP_ID.desktop"
 [Desktop Entry]
@@ -198,11 +188,8 @@ cp -a root/. %{buildroot}/
 %files
 %{_bindir}/scrupulous-studio
 %{_bindir}/scrupulous-studio-cli
-%{_bindir}/transcribe-cli
 %{_datadir}/applications/$APP_ID.desktop
 %{_datadir}/mime/packages/scrupulous.xml
-%{_datadir}/doc/$APP_NAME/transcribe.cpp-LICENSE
-%{_datadir}/doc/$APP_NAME/transcribe.cpp-THIRD-PARTY-LICENSES.md
 %{_datadir}/icons/hicolor/*/apps/$APP_ID.png
 %{_datadir}/icons/hicolor/scalable/apps/$APP_ID.svg
 %doc README.md

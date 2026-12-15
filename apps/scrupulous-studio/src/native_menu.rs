@@ -486,10 +486,6 @@ impl NativeMenus {
                 scrupulous_studio_ui::AI_WORKSTATION_NAME,
                 MenuToggle::AiWorkstation,
             ),
-            (
-                "Local Subtitle Transcription",
-                MenuToggle::SubtitleTranscription,
-            ),
             ("Outliner Timeline", MenuToggle::OutlinerToolbar),
             ("Ruler", MenuToggle::Ruler),
         ] {

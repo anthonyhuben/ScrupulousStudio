@@ -6,7 +6,6 @@ pub enum MenuToggle {
     Inspector,
     Console,
     AiWorkstation,
-    SubtitleTranscription,
     OutlinerToolbar,
     Ruler,
     Invisibles,
@@ -220,9 +219,6 @@ impl ScriptApp {
             Toggle(MenuToggle::Typewriter) => document && !blocked && editing,
             Toggle(MenuToggle::Console) => true,
             Toggle(MenuToggle::AiWorkstation) => self.ai_workstation_supported() && !blocked,
-            Toggle(MenuToggle::SubtitleTranscription) => {
-                self.subtitle_transcription_supported() && !blocked
-            }
             Toggle(MenuToggle::FocusMode) => {
                 document
                     && !blocked
@@ -458,7 +454,6 @@ impl ScriptApp {
                 MenuToggle::Inspector => self.inspector_is_shown(),
                 MenuToggle::Console => self.console_open,
                 MenuToggle::AiWorkstation => self.show_ai_workstation,
-                MenuToggle::SubtitleTranscription => self.show_subtitle_transcription,
                 MenuToggle::OutlinerToolbar => self.show_outliner_toolbar,
                 MenuToggle::Ruler => self.show_ruler,
                 MenuToggle::Invisibles => self.show_invisibles,
@@ -738,7 +733,6 @@ impl ScriptApp {
                     MenuToggle::Inspector => &mut self.show_inspector,
                     MenuToggle::Console => &mut self.console_open,
                     MenuToggle::AiWorkstation => &mut self.show_ai_workstation,
-                    MenuToggle::SubtitleTranscription => &mut self.show_subtitle_transcription,
                     MenuToggle::OutlinerToolbar => &mut self.show_outliner_toolbar,
                     MenuToggle::Ruler => &mut self.show_ruler,
                     MenuToggle::Invisibles => &mut self.show_invisibles,

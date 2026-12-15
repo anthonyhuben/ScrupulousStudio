@@ -66,13 +66,6 @@ else
     fi
 fi
 
-for binary in Scrupulous scrupulous-studio-cli transcribe-cli; do
-    if [[ ! -f "$BIN_DIR/$binary" ]]; then
-        echo "Missing $BIN_DIR/$binary; build the desktop app or omit --no-build." >&2
-        exit 1
-    fi
-done
-
 mkdir -p "$DIST"
 PKG_DIR="$DIST/pkg-deb"
 rm -rf "$PKG_DIR"
@@ -93,7 +86,6 @@ if [[ -f "$BIN_DIR/scrupulous-studio-cli" ]]; then
     cp "$BIN_DIR/scrupulous-studio-cli" "$PKG_DIR/usr/bin/"
     chmod 755 "$PKG_DIR/usr/bin/scrupulous-studio-cli"
 fi
-install -m 755 "$BIN_DIR/transcribe-cli" "$PKG_DIR/usr/bin/transcribe-cli"
 
 # Desktop launcher entry
 cat <<EOF > "$PKG_DIR/usr/share/applications/$APP_ID.desktop"
@@ -131,8 +123,6 @@ EOF
 if [[ -f "$ROOT/README.md" ]]; then
     cp "$ROOT/README.md" "$PKG_DIR/usr/share/doc/$APP_NAME/"
 fi
-install -m 644 "$BIN_DIR/transcribe.cpp-LICENSE" "$PKG_DIR/usr/share/doc/$APP_NAME/"
-install -m 644 "$BIN_DIR/transcribe.cpp-THIRD-PARTY-LICENSES.md" "$PKG_DIR/usr/share/doc/$APP_NAME/"
 
 # Control file
 INSTALLED_SIZE=$(du -sk "$PKG_DIR" | cut -f 1)
@@ -175,9 +165,6 @@ fi
 if [[ -f "$BIN_DIR/scrupulous-studio-cli" ]]; then
     cp "$BIN_DIR/scrupulous-studio-cli" "$TAR_STAGING/"
 fi
-cp "$BIN_DIR/transcribe-cli" "$TAR_STAGING/"
-cp "$BIN_DIR/transcribe.cpp-LICENSE" "$TAR_STAGING/"
-cp "$BIN_DIR/transcribe.cpp-THIRD-PARTY-LICENSES.md" "$TAR_STAGING/"
 if [[ -f "$ROOT/README.md" ]]; then
     cp "$ROOT/README.md" "$TAR_STAGING/"
 fi
@@ -198,9 +185,6 @@ sudo install -m 755 scrupulous-studio "$PREFIX/bin/"
 if [ -f scrupulous-studio-cli ]; then
     sudo install -m 755 scrupulous-studio-cli "$PREFIX/bin/"
 fi
-sudo install -m 755 transcribe-cli "$PREFIX/bin/"
-sudo install -d -m 755 "$PREFIX/share/doc/scrupulous-studio"
-sudo install -m 644 transcribe.cpp-LICENSE transcribe.cpp-THIRD-PARTY-LICENSES.md "$PREFIX/share/doc/scrupulous-studio/"
 echo "Done! You can run 'scrupulous-studio' from your terminal."
 INSTALL_EOF
 chmod +x "$TAR_STAGING/install.sh"

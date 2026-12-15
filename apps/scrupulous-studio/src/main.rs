@@ -1,6 +1,5 @@
 use scrupulous_automate::{
-    AiWorkstation, QuickQueryModel, TranscriptionPanel, VideoReview, run_scene_writing_worker,
-    run_video_action_worker,
+    AiWorkstation, QuickQueryModel, VideoReview, run_scene_writing_worker, run_video_action_worker,
 };
 use scrupulous_soundscapes::{Audio, TypewriterAudioSettings};
 use scrupulous_studio_engine::{
@@ -168,7 +167,6 @@ struct Desktop {
     mp4_export: Option<ActiveMp4Export>,
     video_review: VideoReview,
     ai_workstation: AiWorkstation,
-    subtitle_transcription: TranscriptionPanel,
     allow_close: bool,
     last_recovery: Instant,
     recovery_file: PathBuf,
@@ -253,7 +251,6 @@ impl Desktop {
         app.set_window_minimize_handler(minimize_macos_window);
         app.mp4_export_available = true;
         app.ai_workstation_available = true;
-        app.subtitle_transcription_available = true;
         app.set_quick_query_provider(QuickQueryModel::new(app_data_dir()));
         app.set_backup_vault_root(backup_vault_dir.clone());
         app.writer_preferences = saved_writer_preferences.clone();
@@ -317,9 +314,6 @@ impl Desktop {
             mp4_export: None,
             video_review: VideoReview::new(app_data_dir().join("models/video-action")),
             ai_workstation: AiWorkstation::new(app_data_dir().join("models/scene-writing")),
-            subtitle_transcription: TranscriptionPanel::new(
-                app_data_dir().join("models/transcription"),
-            ),
             allow_close: false,
             last_recovery: Instant::now(),
             last_vault_backup: Instant::now(),
@@ -3366,7 +3360,6 @@ impl eframe::App for Desktop {
         self.poll_mp4_export(ctx);
         self.video_review.poll_drafting(ctx);
         self.ai_workstation.poll(&self.app);
-        self.subtitle_transcription.poll(&mut self.app, ctx);
         if self
             .smoke_deadline
             .is_some_and(|deadline| Instant::now() >= deadline)
@@ -3407,11 +3400,8 @@ impl eframe::App for Desktop {
             );
         }
         if !self.video_review.show_if_active(&mut self.app, ui) {
-            self.app.ui_with_workflows(
-                ui,
-                |app, ui| self.ai_workstation.show(app, ui),
-                |app, ui| self.subtitle_transcription.show(app, ui),
-            );
+            self.app
+                .ui_with_ai_workstation(ui, |app, ui| self.ai_workstation.show(app, ui));
             self.video_review.show_resume_button(ui.ctx());
         }
         if let Some((screenplay, backup)) = self.app.take_backup_restore_request() {
@@ -4018,7 +4008,6 @@ mod tests {
             mp4_export: None,
             video_review: VideoReview::new(dir.join("models/video-action")),
             ai_workstation: AiWorkstation::new(dir.join("models/scene-writing")),
-            subtitle_transcription: TranscriptionPanel::new(dir.join("models/transcription")),
             allow_close: false,
             last_recovery: Instant::now(),
             last_vault_backup: Instant::now(),
