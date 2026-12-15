@@ -166,7 +166,7 @@ for target in "${TARGETS[@]}"; do
     esac
     for binary in Scrupulous scrupulous-studio-cli; do
         [[ -x "$bin_dir/$binary" ]] || { echo "Release binary is not executable: $bin_dir/$binary" >&2; exit 1; }
-        lipo -verify_arch "$expected_arch" "$bin_dir/$binary"
+        lipo "$bin_dir/$binary" -verify_arch "$expected_arch"
     done
 done
 
@@ -178,7 +178,7 @@ make_binary() {
         universal)
             [[ -n "$ARM_BIN" && -n "$INTEL_BIN" ]] || { echo "Universal output requires both Apple Silicon and Intel binaries." >&2; return 1; }
             lipo -create -output "$output" "$ARM_BIN/$binary" "$INTEL_BIN/$binary"
-            lipo -verify_arch arm64 x86_64 "$output"
+            lipo "$output" -verify_arch arm64 x86_64
             chmod 755 "$output"
             ;;
     esac
