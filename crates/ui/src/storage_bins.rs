@@ -203,6 +203,7 @@ impl ScriptApp {
                             "Hold Option/Alt to copy selected text."
                         })
                         .small()
+                        .horizontal_align(egui::Align::Min)
                         .color(palette.muted),
                     );
                     ui.add_space(6.0);
@@ -334,6 +335,7 @@ impl ScriptApp {
                                         let mut output = egui::TextEdit::multiline(&mut text)
                                             .id(egui::Id::unique(("storage-bin-text", key, block)))
                                             .font(egui::TextStyle::Body)
+                                            .horizontal_align(egui::Align::Min)
                                             .desired_width(width)
                                             .desired_rows(1)
                                             .show(ui);
@@ -376,6 +378,7 @@ impl ScriptApp {
                                         .add_sized(
                                             [width, 25.0],
                                             egui::Label::new(job)
+                                                .halign(egui::Align::Min)
                                                 .wrap()
                                                 .sense(Sense::click_and_drag()),
                                         )

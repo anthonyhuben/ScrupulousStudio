@@ -1345,7 +1345,8 @@ impl ScriptApp {
                                         palette.ink
                                     },
                                 ),
-                            );
+                            )
+                            .halign(egui::Align::Min);
                             let heading_resp = ui.add_sized(
                                 Vec2::new(ui.available_width().max(1.0), 18.0),
                                 heading_label,
@@ -3548,6 +3549,7 @@ impl ScriptApp {
                 .id(egui::Id::unique(("inspector-scene-heading", scene.id)))
                 .hint_text("INT. LOCATION - DAY")
                 .font(FontId::proportional(11.0))
+                .horizontal_align(egui::Align::Min)
                 .desired_width(ui.available_width()),
         );
         self.control_rects
