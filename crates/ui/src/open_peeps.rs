@@ -50,7 +50,7 @@ pub(crate) static ASSETS: &[OpenPeepAsset] = &[
         search: "flat_assets/separate_atoms/accessories/* none.svg * none mix and match · accessories",
         kind: OpenPeepKind::Parts,
         svg: include_str!(
-            "../../../assets/open-peeps/Flat_Assets/Separate_Atoms/accessories/* None.svg"
+            "../../../assets/open-peeps/Flat_Assets/Separate_Atoms/accessories/None.svg"
         ),
     },
     OpenPeepAsset {
@@ -617,7 +617,7 @@ pub(crate) static ASSETS: &[OpenPeepAsset] = &[
         search: "flat_assets/separate_atoms/facial-hair/* none.svg * none mix and match · facial-hair",
         kind: OpenPeepKind::Parts,
         svg: include_str!(
-            "../../../assets/open-peeps/Flat_Assets/Separate_Atoms/facial-hair/* None.svg"
+            "../../../assets/open-peeps/Flat_Assets/Separate_Atoms/facial-hair/None.svg"
         ),
     },
     OpenPeepAsset {

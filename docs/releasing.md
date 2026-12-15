@@ -60,7 +60,7 @@ The script builds the PDF import worker first, then the static site. Both are bu
 ## GitHub Actions
 
 1. Update the workspace version and commit the corresponding lockfile update on `main`.
-2. Run **Desktop and web release** against `main` without a tag to test the complete packaging matrix. Changes to the packagers, release workflow, or app icons on `main` also trigger a build. These runs upload their packages as workflow artifacts.
+2. Run **Desktop and web release** against `main` without a tag to test the complete packaging matrix. Changes to the packagers, release workflow, or bundled assets on `main` also trigger a build. These runs upload their packages as workflow artifacts.
 3. Push a `v<version>` tag for the release commit. You can also manually build an existing tag and select **Dry run** if you only need workflow artifacts.
 4. Review the draft release, check its packages and `SHA256SUMS.txt`, and publish the draft when ready. Use `sha256sum -c SHA256SUMS.txt` from the directory with all downloaded release files.
 
