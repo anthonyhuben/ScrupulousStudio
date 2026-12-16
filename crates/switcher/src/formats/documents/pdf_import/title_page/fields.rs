@@ -12,8 +12,15 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
             normalized
         })
         .collect::<Vec<_>>();
-    let normalized_lines = split_embedded_revision_stamps(normalized_lines);
+    let normalized_lines =
+        join_revision_page_rows(split_embedded_revision_stamps(normalized_lines));
     let lines = normalized_lines.as_slice();
+    let day_first = cover_lines.iter().any(|line| {
+        find_date_in_str(&line.text)
+            .as_deref()
+            .and_then(numeric_date_parts)
+            .is_some_and(|(first, _, _)| first > 12)
+    });
 
     let mut title_lines = Vec::new();
     let mut credit_line = String::new();
@@ -31,14 +38,28 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
     let mut draft_date = cover_date.unwrap_or_default();
     let mut revision_date = None;
     let mut in_contact_section = false;
+    let mut legal_footer = None;
 
     for (line_index, line) in lines.iter().enumerate() {
-        let writer_credit = writer_credit_at(lines, line_index);
+        if line.y > 580.0
+            && (is_legal_notice_line(&line.text)
+                || legal_footer.is_some_and(|(y, x): (f32, f32)| {
+                    (0.0..=19.0).contains(&(line.y - y)) && (line.min_x - x).abs() <= 12.0
+                }))
+        {
+            legal_footer = Some((line.y, line.min_x));
+            continue;
+        }
+        let writer_credit = writer_credit_at(lines, line_index).or_else(|| {
+            author_lines
+                .is_empty()
+                .then(|| revision_credit(&line.text))
+                .flatten()
+        });
         if let Some(date) = dated_revision_line(&line.text) {
-            if revision_date
-                .as_ref()
-                .is_none_or(|current: &String| numeric_date_key(&date) > numeric_date_key(current))
-            {
+            if revision_date.as_ref().is_none_or(|current: &String| {
+                date_key(&date, day_first) > date_key(current, day_first)
+            }) {
                 revision_date = Some(date);
             }
             in_author_section = false;
@@ -101,6 +122,12 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
             footer_author_section = line.y > 580.0;
             in_source_section = false;
             in_contact_section = false;
+        } else if let Some((label, name)) = revision_credit(&line.text) {
+            in_author_section = false;
+            in_source_section = false;
+            if name.is_empty() {
+                pending_secondary_credit = Some((label.to_owned(), false));
+            }
         } else if is_secondary_credit_line(&lower) {
             in_author_section = false;
             in_source_section = false;
@@ -116,9 +143,14 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
                 pending_secondary_credit = Some((line.text.trim().to_string(), false));
             }
         } else if is_date_only_line(&line.text) {
-            if let Some(date) = find_date_in_str(&line.text) {
+            if let Some(date) = find_date_in_str(&line.text)
+                && (draft_date.is_empty()
+                    || date_key(&date, day_first) >= date_key(&draft_date, day_first))
+            {
                 draft_date = date;
             }
+            in_author_section = false;
+            in_source_section = false;
         } else if is_partial_month_day_line(&line.text) {
             in_author_section = false;
             in_source_section = false;
@@ -131,6 +163,12 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
             if let Some(date) = find_date_in_str(&line.text) {
                 draft_date = date;
             }
+        } else if !title_lines.is_empty() && is_outline_label(&line.text) {
+            if let Some(date) = find_date_in_str(&line.text) {
+                draft_date = date;
+            }
+            in_author_section = false;
+            in_source_section = false;
         } else if is_episode_identifier(&line.text) {
             in_author_section = false;
             in_source_section = false;
@@ -186,15 +224,6 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
     }
 
     for bline in bottom_lines {
-        if let Some(date) = dated_revision_line(&bline) {
-            if revision_date
-                .as_ref()
-                .is_none_or(|current| numeric_date_key(&date) > numeric_date_key(current))
-            {
-                revision_date = Some(date);
-            }
-            continue;
-        }
         if is_revision_stamp_line(&bline) {
             revision_lines.push(bline.trim().trim_end_matches(['.', ' ']).to_string());
             continue;
@@ -228,7 +257,9 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
         }
     }
 
-    if let Some(date) = revision_date {
+    if let Some(date) = revision_date
+        && (draft_date.is_empty() || date_key(&date, day_first) > date_key(&draft_date, day_first))
+    {
         draft_date = date;
     }
     if !revision_lines.is_empty() && draft_date.is_empty() {
@@ -346,20 +377,43 @@ fn isolate_centered_cover(lines: &[LineFragment]) -> (Vec<LineFragment>, Option<
     }
     let date = lines.iter().enumerate().find_map(|(index, line)| {
         let upper = line.text.to_ascii_uppercase();
-        (upper.contains("SHOOTING SCRIPT") || upper.contains("FINAL DRAFT"))
-            .then(|| {
-                find_date_in_str(&line.text).or_else(|| {
-                    lines
-                        .get(index + 1)
-                        .filter(|next| (0.0..=24.0).contains(&(next.y - line.y)))
-                        .and_then(|next| find_date_in_str(&next.text))
-                })
+        [
+            "SHOOTING SCRIPT",
+            "PRODUCTION SCRIPT",
+            "PRODUCTION DRAFT",
+            "FINAL DRAFT",
+        ]
+        .iter()
+        .any(|label| upper.contains(label))
+        .then(|| {
+            find_date_in_str(&line.text).or_else(|| {
+                lines
+                    .get(index + 1)
+                    .filter(|next| (0.0..=24.0).contains(&(next.y - line.y)))
+                    .and_then(|next| find_date_in_str(&next.text))
             })
-            .flatten()
+        })
+        .flatten()
     });
+    let latest_revision = join_revision_page_rows(lines.to_vec())
+        .iter()
+        .filter(|line| line.y > 500.0)
+        .filter_map(|line| dated_revision_line(&normalize_numeric_date_spacing(&line.text)))
+        .max_by_key(|date| date_key(date, false));
+    let date = match (date, latest_revision) {
+        (Some(draft), Some(revision)) if date_key(&draft, false) >= date_key(&revision, false) => {
+            Some(draft)
+        }
+        (draft, revision) => revision.or(draft),
+    };
     let center = lines
         .iter()
-        .filter(|line| (190.0..=400.0).contains(&line.min_x) && (100.0..=580.0).contains(&line.y))
+        .filter(|line| {
+            let x = line.min_x;
+            (100.0..=580.0).contains(&line.y)
+                && ((190.0..=400.0).contains(&x)
+                    || (125.0..190.0).contains(&x) && line.text.starts_with(['"', '“']))
+        })
         .cloned()
         .collect();
     (center, date)
@@ -370,6 +424,14 @@ pub(in crate::pdf_import) fn has_title_page_credit(lines: &[LineFragment]) -> bo
         writer_credit_at(lines, index)
             .is_some_and(|(label, _)| !label.trim_end_matches(':').eq_ignore_ascii_case("by"))
     })
+}
+
+pub(in crate::pdf_import) fn is_cover_credit_line(text: &str) -> bool {
+    split_writer_credit(text).is_some_and(|(label, author)| {
+        !label.eq_ignore_ascii_case("by")
+            || author.is_empty()
+            || author.starts_with(char::is_uppercase)
+    }) || revision_credit(text).is_some()
 }
 
 fn writer_credit_at(lines: &[LineFragment], index: usize) -> Option<(&str, &str)> {
@@ -399,40 +461,72 @@ fn writer_credit_at(lines: &[LineFragment], index: usize) -> Option<(&str, &str)
 }
 
 fn split_writer_credit(text: &str) -> Option<(&str, &str)> {
+    split_credit(
+        text,
+        &[
+            "written and created by",
+            "created and written by",
+            "created & written by",
+            "written & created by",
+            "created & co-written by",
+            "written by",
+            "created by",
+            "teleplay by",
+            "screenplay by",
+            "original story by",
+            "story pitch by",
+            "story by",
+            "by",
+        ],
+    )
+}
+
+fn revision_credit(text: &str) -> Option<(&str, &str)> {
+    split_credit(
+        text,
+        &[
+            "story revision by",
+            "story revisions by",
+            "teleplay revisions by",
+            "revisions by",
+            "revised by",
+            "re-break by",
+        ],
+    )
+}
+
+fn split_credit<'a>(text: &'a str, labels: &[&str]) -> Option<(&'a str, &'a str)> {
     let text = text.trim();
+    let text = text
+        .strip_prefix('(')
+        .and_then(|text| text.strip_suffix(')'))
+        .unwrap_or(text);
     let lower = text.to_ascii_lowercase();
-    for label in [
-        "written and created by",
-        "created and written by",
-        "created & written by",
-        "written & created by",
-        "created & co-written by",
-        "written by",
-        "created by",
-        "teleplay by",
-        "screenplay by",
-        "story by",
-        "by",
-    ] {
+    for &label in labels {
         if let Some(rest) = lower.strip_prefix(label)
             && (rest.is_empty() || rest.starts_with(':') || rest.starts_with(char::is_whitespace))
         {
             let credit_end = label.len() + usize::from(rest.starts_with(':'));
-            return Some((&text[..credit_end], text[credit_end..].trim()));
+            let name = text[credit_end..].trim();
+            let name = if let Some(date) = find_date_in_str(name)
+                && let Some(name) = name.strip_suffix(&date)
+            {
+                name.trim_end_matches([' ', ',', '('])
+            } else {
+                name
+            };
+            return Some((&text[..credit_end], name));
         }
     }
     None
 }
 
 fn dated_revision_line(text: &str) -> Option<String> {
+    let text = text.trim_end_matches([' ', '*']);
     let date = find_date_in_str(text)?;
-    numeric_date_key(&date)?;
-    let label = text
-        .strip_prefix(&date)
-        .or_else(|| text.strip_suffix(&date))?
-        .trim()
-        .trim_matches('-')
-        .trim();
+    date_key(&date, false)?;
+    let label = text.replacen(&date, "", 1);
+    let label = label.trim_matches([' ', '-', '–', '—']);
     let lower = label
         .trim_start_matches(|character: char| !character.is_alphanumeric())
         .to_ascii_lowercase();
@@ -466,20 +560,54 @@ fn dated_revision_line(text: &str) -> Option<String> {
                     | "script"
             )
         });
-    (is_color_revision || is_revision_stamp_line(label) || is_draft_metadata_line(label))
-        .then_some(date)
+    (is_color_revision
+        || is_revision_pages_line(label)
+        || is_revision_stamp_line(label)
+        || is_draft_metadata_line(label) && !lower.contains(" by"))
+    .then_some(date)
 }
 
-fn numeric_date_key(text: &str) -> Option<(u16, u8, u8)> {
-    let parts = text.split(['/', '-', '.']).collect::<Vec<_>>();
-    if parts.len() != 3 {
+fn numeric_date_parts(text: &str) -> Option<(u8, u8, u16)> {
+    let mut parts = text.split(['/', '-', '.']);
+    let (first, second, year) = (parts.next()?, parts.next()?, parts.next()?);
+    if parts.next().is_some() || first.len() > 2 || second.len() > 2 {
         return None;
     }
-    let mut year = parts[2].parse::<u16>().ok()?;
-    if parts[2].len() == 2 {
-        year += if year >= 70 { 1900 } else { 2000 };
+    let (first, second) = (first.parse::<u8>().ok()?, second.parse::<u8>().ok()?);
+    ((1..=31).contains(&first) && (1..=31).contains(&second) && first.min(second) <= 12)
+        .then_some((first, second, full_year(year)?))
+}
+
+fn full_year(text: &str) -> Option<u16> {
+    let text = text.trim_matches(['.', ',', '(', ')', '*']);
+    let year = text.parse::<u16>().ok()?;
+    match text.len() {
+        2 => Some(year + if year >= 70 { 1900 } else { 2000 }),
+        4 => Some(year),
+        _ => None,
     }
-    Some((year, parts[0].parse().ok()?, parts[1].parse().ok()?))
+}
+
+fn date_key(text: &str, day_first: bool) -> Option<(u16, u8, u8)> {
+    if let Some((first, second, year)) = numeric_date_parts(text) {
+        return Some(if first > 12 || day_first && second <= 12 {
+            (year, second, first)
+        } else {
+            (year, first, second)
+        });
+    }
+    let words = text.split_whitespace().collect::<Vec<_>>();
+    match words.as_slice() {
+        [month, day, year] if month_number(month).is_some() => {
+            Some((full_year(year)?, month_number(month)?, day_number(day)?))
+        }
+        [day, month, year] => Some((full_year(year)?, month_number(month)?, day_number(day)?)),
+        [month, day_and_year] => {
+            let (day, year) = day_and_year.split_once('/')?;
+            Some((full_year(year)?, month_number(month)?, day_number(day)?))
+        }
+        _ => None,
+    }
 }
 
 fn normalize_numeric_date_spacing(text: &str) -> String {
@@ -675,6 +803,29 @@ fn is_draft_metadata_line(text: &str) -> bool {
         )
 }
 
+pub(in crate::pdf_import) fn is_outline_label(text: &str) -> bool {
+    let text = text.trim().trim_matches(['(', ')']).to_ascii_lowercase();
+    [
+        "outline",
+        "beat sheet",
+        "story break",
+        "story pitch",
+        "treatment",
+        "stream of consciousness document",
+    ]
+    .iter()
+    .any(|label| {
+        text == *label
+            || (text.split_whitespace().count() <= 8
+                && (text.ends_with(&format!(" {label}"))
+                    || text.split_once(label).is_some_and(|(before, after)| {
+                        !before.ends_with(char::is_alphabetic)
+                            && (after.trim_matches([' ', '-', '–', '—', ':']).is_empty()
+                                || find_date_in_str(after).is_some())
+                    })))
+    })
+}
+
 /// Some handwritten script titles lose their apostrophe and are grouped as three tokens,
 /// such as `DAWSON S CREEK`. Repair only that isolated middle `S` pattern in a title line.
 fn repair_title_possessive_s(title: &str) -> String {
@@ -738,7 +889,11 @@ fn is_episode_identifier(text: &str) -> bool {
         .or_else(|| normalized.strip_prefix("production"))
     {
         let number = number.trim().trim_start_matches(['#', ':', ' ']);
-        if !number.is_empty() && number.bytes().all(|c| c.is_ascii_digit()) {
+        if !number.is_empty()
+            && number
+                .split('-')
+                .all(|part| !part.is_empty() && part.bytes().all(|c| c.is_ascii_digit()))
+        {
             return true;
         }
     }
@@ -783,19 +938,20 @@ fn is_revision_pages_line(text: &str) -> bool {
         "pink",
         "yellow",
         "green",
+        "gold",
         "goldenrod",
         "buff",
         "salmon",
         "cherry",
     ];
-    let mut normalized = text
+    let normalized = text
         .trim()
         .trim_start_matches(|character: char| !character.is_alphanumeric())
         .to_ascii_lowercase();
-    if let Some(rest) = normalized.strip_prefix("double ") {
-        normalized = rest.to_owned();
-    }
-
+    let normalized = ["full ", "double ", "2nd ", "3rd ", "4th "]
+        .iter()
+        .find_map(|prefix| normalized.strip_prefix(prefix))
+        .unwrap_or(&normalized);
     let mut words = normalized.split_whitespace();
     let Some(color) = words.next() else {
         return false;
@@ -803,10 +959,40 @@ fn is_revision_pages_line(text: &str) -> bool {
     REVISION_COLORS.contains(&color)
         && words.next().is_some_and(|word| {
             matches!(
-                word.trim_end_matches([':', '.']),
-                "page" | "pages" | "script" | "draft" | "revision" | "revisions" | "revised"
-            )
+                word.split([':', '.']).next().unwrap_or_default(),
+                "pg" | "pgs"
+                    | "page"
+                    | "pages"
+                    | "script"
+                    | "draft"
+                    | "revision"
+                    | "revisions"
+                    | "revised"
+            ) || word == "-" && words.next() == Some("full")
         })
+}
+
+fn join_revision_page_rows(lines: Vec<LineFragment>) -> Vec<LineFragment> {
+    let mut joined = Vec::<LineFragment>::with_capacity(lines.len());
+    for line in lines {
+        if let Some(previous) = joined.last_mut()
+            && previous.text.trim_end().ends_with(',')
+            && is_revision_pages_line(&previous.text)
+            && (2.0..=24.0).contains(&(line.y - previous.y))
+            && line
+                .text
+                .trim_start()
+                .starts_with(|c: char| c.is_ascii_digit())
+            && line.text.contains(',')
+        {
+            previous.text.push(' ');
+            previous.text.push_str(&line.text);
+            previous.y = line.y;
+        } else {
+            joined.push(line);
+        }
+    }
+    joined
 }
 
 fn close_unmatched_title_quotes(title: &str) -> String {
@@ -860,7 +1046,14 @@ fn is_date_only_line(text: &str) -> bool {
 }
 
 fn is_fuzzy_month_date_only(text: &str) -> bool {
-    matches!(text.split_whitespace().count(), 2 | 3) && repair_ocr_month_date(text).is_some()
+    let words = text.split_whitespace().collect::<Vec<_>>();
+    if matches!(words.len(), 2 | 3) && repair_ocr_month_date(text).is_some() {
+        return true;
+    }
+    matches!(words.as_slice(), [day, month, year]
+        if day_number(day).is_some()
+            && full_year(year).is_some()
+            && closest_month(&month.to_ascii_lowercase(), 2).is_some())
 }
 
 pub(super) fn is_partial_month_day_line(text: &str) -> bool {
@@ -885,22 +1078,49 @@ pub(super) fn is_partial_month_day_line(text: &str) -> bool {
             .is_ok_and(|day| (1..=31).contains(&day))
 }
 
+const MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
+
+fn month_number(text: &str) -> Option<u8> {
+    let text = text.trim_matches(|c: char| !c.is_ascii_alphabetic());
+    MONTHS
+        .iter()
+        .position(|month| {
+            month.eq_ignore_ascii_case(text)
+                || (text.len() == 3 && month[..3].eq_ignore_ascii_case(text))
+                || (month == &"September" && text.eq_ignore_ascii_case("sept"))
+        })
+        .map(|index| index as u8 + 1)
+}
+
 fn is_month_name_line(text: &str) -> bool {
-    [
-        "january",
-        "february",
-        "march",
-        "april",
-        "may",
-        "june",
-        "july",
-        "august",
-        "september",
-        "october",
-        "november",
-        "december",
-    ]
-    .contains(&text.trim().to_ascii_lowercase().as_str())
+    month_number(text).is_some()
+}
+
+fn day_number(text: &str) -> Option<u8> {
+    let day = text
+        .trim_matches(|c: char| !c.is_ascii_alphanumeric())
+        .to_ascii_lowercase();
+    let digits = ["st", "nd", "rd", "th"]
+        .iter()
+        .find_map(|suffix| day.strip_suffix(suffix))
+        .unwrap_or(&day);
+    digits
+        .parse::<u8>()
+        .ok()
+        .filter(|day| (1..=31).contains(day))
 }
 
 fn is_noise_contact_fragment(text: &str) -> bool {
@@ -1030,26 +1250,10 @@ pub(in crate::pdf_import) fn find_date_in_str(s: &str) -> Option<String> {
     let s = normalized.as_str();
     for part in s.split_whitespace() {
         let clean = part.trim_matches(|c: char| !c.is_ascii_digit());
-        let Some(separator) = clean.chars().find(|c| matches!(c, '/' | '-' | '.')) else {
-            continue;
-        };
-        let components = clean.split(separator).collect::<Vec<_>>();
-        if components.len() == 3
-            && components[0].len() <= 2
-            && components[1].len() <= 2
-            && matches!(components[2].len(), 2 | 4)
-            && components.iter().all(|component| {
-                !component.is_empty()
-                    && component
-                        .chars()
-                        .all(|character| character.is_ascii_digit())
-            })
-            && components[0]
-                .parse::<u8>()
-                .is_ok_and(|month| (1..=12).contains(&month))
-            && components[1]
-                .parse::<u8>()
-                .is_ok_and(|day| (1..=31).contains(&day))
+        if clean
+            .bytes()
+            .all(|c| c.is_ascii_digit() || matches!(c, b'/' | b'-' | b'.'))
+            && numeric_date_parts(clean).is_some()
         {
             return Some(clean.to_string());
         }
@@ -1061,30 +1265,20 @@ pub(in crate::pdf_import) fn find_date_in_str(s: &str) -> Option<String> {
     let words = s.split_whitespace().collect::<Vec<_>>();
     // Day-first dates are common on shooting covers, including ordinal days.
     for triple in words.windows(3) {
-        let day = triple[0]
-            .trim_matches(|c: char| !c.is_ascii_alphanumeric())
-            .to_ascii_lowercase();
-        let digits = ["st", "nd", "rd", "th"]
-            .iter()
-            .find_map(|suffix| day.strip_suffix(suffix))
-            .unwrap_or(&day);
-        if digits
-            .parse::<u8>()
-            .is_ok_and(|day| (1..=31).contains(&day))
-            && is_month_name_line(triple[1].trim_end_matches(','))
-            && triple[2].trim_end_matches(['.', ',']).len() == 4
-            && triple[2]
-                .trim_end_matches(['.', ','])
-                .bytes()
-                .all(|c| c.is_ascii_digit())
+        if day_number(triple[0]).is_some()
+            && triple[2].trim_matches(|c: char| !c.is_ascii_digit()).len() == 4
+            && full_year(triple[2]).is_some()
         {
-            return Some(triple.join(" "));
+            if is_month_name_line(triple[1]) {
+                return Some(triple.join(" "));
+            }
+            let month = triple[1].to_ascii_lowercase();
+            if let Some(repaired) = closest_month(&month, 2) {
+                return Some(format!("{} {repaired} {}", triple[0], triple[2]));
+            }
         }
     }
-    let is_year = |word: &str| {
-        let digits = word.trim_end_matches(['.', ',', ')']);
-        digits.len() == 4 && digits.bytes().all(|byte| byte.is_ascii_digit())
-    };
+    let is_year = |word: &str| full_year(word).is_some();
     for (index, month) in words.iter().enumerate() {
         if !is_month_name_line(month.trim_start_matches('(')) {
             continue;
@@ -1092,7 +1286,13 @@ pub(in crate::pdf_import) fn find_date_in_str(s: &str) -> Option<String> {
         let Some(&next) = words.get(index + 1) else {
             break;
         };
-        if is_year(next) {
+        if let Some((day, year)) = next.trim_end_matches(['.', ',', ')']).split_once('/')
+            && day_number(day).is_some()
+            && full_year(year).is_some()
+        {
+            return Some(words[index..=index + 1].join(" "));
+        }
+        if next.trim_end_matches(['.', ',', ')']).len() == 4 && is_year(next) {
             return Some(words[index..=index + 1].join(" "));
         }
         let day_token = next.trim_end_matches(',');
@@ -1120,20 +1320,6 @@ pub(in crate::pdf_import) fn find_date_in_str(s: &str) -> Option<String> {
 /// SAMUARY). Repair only when the token is followed by a valid day and four-digit year, so
 /// ordinary screenplay prose and titles are never rewritten as dates.
 fn repair_ocr_month_date(text: &str) -> Option<String> {
-    const MONTHS: [&str; 12] = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
     let words = text.split_whitespace().collect::<Vec<_>>();
     for index in 0..words.len().saturating_sub(1) {
         let candidate = words[index]
@@ -1167,28 +1353,25 @@ fn repair_ocr_month_date(text: &str) -> Option<String> {
         {
             continue;
         }
-        let mut best = None;
-        let mut tied = false;
-        for month in MONTHS {
-            let distance = ascii_edit_distance(&candidate, &month.to_ascii_lowercase());
-            match best {
-                None => best = Some((month, distance)),
-                Some((_, best_distance)) if distance < best_distance => {
-                    best = Some((month, distance));
-                    tied = false;
-                }
-                Some((_, best_distance)) if distance == best_distance => tied = true,
-                _ => {}
-            }
-        }
-        if let Some((month, distance)) = best
-            && distance <= 3
-            && !tied
-        {
+        if let Some(month) = closest_month(&candidate, 3) {
             return Some(format!("{month} {}, {year}", day_digits));
         }
     }
     None
+}
+
+fn closest_month(candidate: &str, max_distance: usize) -> Option<&'static str> {
+    if !(5..=12).contains(&candidate.len()) || !candidate.bytes().all(|c| c.is_ascii_lowercase()) {
+        return None;
+    }
+    let mut distances = MONTHS.map(|month| {
+        (
+            ascii_edit_distance(candidate, &month.to_ascii_lowercase()),
+            month,
+        )
+    });
+    distances.sort_unstable();
+    (distances[0].0 <= max_distance && distances[0].0 < distances[1].0).then_some(distances[0].1)
 }
 
 fn ascii_edit_distance(left: &str, right: &str) -> usize {

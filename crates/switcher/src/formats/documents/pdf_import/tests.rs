@@ -56,6 +56,216 @@ fn cover_credit_and_day_first_dates_are_recognized() {
 }
 
 #[test]
+fn shooting_cover_preserves_the_current_date_and_primary_writing_credit() {
+    let lines = [
+        (260.0, 210.0, "NORTH POINT"),
+        (280.0, 260.0, "Story by"),
+        (270.0, 280.0, "First Writer"),
+        (265.0, 300.0, "Story revisions by"),
+        (270.0, 320.0, "Revision Writer"),
+        (275.0, 365.0, "Teleplay by"),
+        (265.0, 385.0, "Second Writer"),
+        (235.0, 420.0, "BLUE SHOOTING SCRIPT"),
+        (235.0, 435.0, "17th Decemeber 2022"),
+        (375.0, 545.0, "Full Pink 21/11/22"),
+        (375.0, 560.0, "Blue Pgs: 1,3,4-5 12/12/22"),
+    ]
+    .map(|(min_x, y, text)| LineFragment {
+        min_x,
+        y,
+        text: text.into(),
+        style: Default::default(),
+        style_ranges: Vec::new(),
+    });
+    let mut doc = Document::default();
+    extract_title_page(&lines, &mut doc);
+    assert_eq!(doc.title_page.title, "NORTH POINT");
+    assert_eq!(doc.title_page.author, "Second Writer");
+    assert_eq!(doc.title_page.source, "Story by\nFirst Writer");
+    assert_eq!(doc.title_page.draft_date, "17th December 2022");
+    assert_eq!(
+        find_date_in_str("Full Blue Nov 22/02"),
+        Some("Nov 22/02".into())
+    );
+}
+
+#[test]
+fn dates_at_the_right_margin_keep_positioned_digits() {
+    let tokens = [
+        (365.0, "BLUE DRAFT:"),
+        (490.0, "17/"),
+        (511.6, "12"),
+        (526.0, "/"),
+        (533.2, "22"),
+        (575.0, "*"),
+    ]
+    .map(|(x, text)| TextToken {
+        x,
+        y: 520.0,
+        char_width: 7.2,
+        text: text.into(),
+        geometry: None,
+        style: Default::default(),
+        underlines: Vec::new(),
+    })
+    .to_vec();
+    let text = group_tokens_into_lines(tokens, 792.0)
+        .into_iter()
+        .map(|line| line.text)
+        .collect::<Vec<_>>()
+        .join(" ");
+    assert_eq!(find_date_in_str(&text), Some("17/12/22".into()));
+    assert!(!text.contains('*'));
+}
+
+#[test]
+fn treatment_pdf_keeps_the_first_page_prose_and_reassembles_printed_wraps() {
+    use pdf_writer::{Content, Finish, Name, Pdf, Rect, Ref, Str};
+
+    let opening: &[(f32, f32, &str)] = &[
+        (245.0, 45.0, "NORTH POINT 1."),
+        (245.0, 90.0, "\"The Island\""),
+        (250.0, 110.0, "Story Outline"),
+        (260.0, 123.0, "By A. Writer"),
+        (250.0, 136.0, "Nov 22/02"),
+        (
+            90.0,
+            170.0,
+            "A lighthouse keeper returns after a year at sea",
+        ),
+        (
+            90.0,
+            194.0,
+            "and finds a box on the bridge beside the blinking light.",
+        ),
+        (
+            126.0,
+            218.0,
+            "Inside the box, a notebook describes the island.",
+        ),
+        (90.0, 242.0, "The handwriting looks like her own."),
+        (90.0, 285.0, "TEASER:"),
+        (90.0, 310.0, "1. INT. LIGHTHOUSE - DAY"),
+        (
+            90.0,
+            334.0,
+            "She studies the cover of the notebook with care",
+        ),
+        (
+            90.0,
+            358.0,
+            "and photographs the markings to send by radio.",
+        ),
+        (
+            90.0,
+            710.0,
+            "She follows the path across the empty harbor to",
+        ),
+    ];
+    let second: &[(f32, f32, &str)] = &[
+        (245.0, 45.0, "NORTH POINT 2."),
+        (90.0, 94.0, "find the signal lamp still burning."),
+        (
+            90.0,
+            140.0,
+            "2. A voice calls out from behind the lighthouse.",
+        ),
+        (
+            108.0,
+            164.0,
+            "She turns and shines the lamp toward the sound.",
+        ),
+    ];
+    let third: &[(f32, f32, &str)] = &[
+        (245.0, 45.0, "NORTH POINT 3."),
+        (90.0, 94.0, "The lamp flickers and the voice goes quiet."),
+    ];
+    let mut pdf = Pdf::new();
+    let root = Ref::new(1);
+    let tree = Ref::new(2);
+    let font = Ref::new(3);
+    pdf.catalog(root).pages(tree);
+    pdf.pages(tree)
+        .kids([Ref::new(4), Ref::new(6), Ref::new(8)])
+        .count(3);
+    pdf.type1_font(font).base_font(Name(b"Courier"));
+    for (id, lines) in [(4, opening), (6, second), (8, third)] {
+        let stream = Ref::new(id + 1);
+        let mut page = pdf.page(Ref::new(id));
+        page.parent(tree)
+            .media_box(Rect::new(0.0, 0.0, 612.0, 792.0))
+            .contents(stream);
+        page.resources().fonts().pair(Name(b"F1"), font);
+        page.finish();
+        let mut content = Content::new();
+        for &(x, y, text) in lines {
+            content
+                .begin_text()
+                .set_font(Name(b"F1"), 12.0)
+                .set_text_matrix([1.0, 0.0, 0.0, 1.0, x, 792.0 - y])
+                .show(Str(text.as_bytes()))
+                .end_text();
+        }
+        pdf.stream(stream, &content.finish());
+    }
+    let mut continued = false;
+    let (doc, page_count) = read_with_updates(&pdf.finish(), |event| {
+        if let PdfImportEvent::ScreenplayPage {
+            index: 1, elements, ..
+        } = event
+        {
+            continued = elements
+                .iter()
+                .any(|element| element.continued_from_previous_page);
+        }
+        true
+    })
+    .unwrap();
+    assert_eq!(page_count, Some(3));
+    assert!(continued);
+    assert_eq!(doc.title_page.title, "NORTH POINT\n\"The Island\"");
+    assert_eq!(doc.title_page.author, "A. Writer");
+    assert_eq!(doc.title_page.draft_date, "Nov 22/02");
+    let paragraphs = doc
+        .paragraphs
+        .iter()
+        .map(|p| (p.kind, p.text.as_str()))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        paragraphs,
+        [
+            (
+                Element::Action,
+                "A lighthouse keeper returns after a year at sea and finds a box on the bridge beside the blinking light."
+            ),
+            (
+                Element::Action,
+                "Inside the box, a notebook describes the island. The handwriting looks like her own."
+            ),
+            (Element::Centered, "TEASER:"),
+            (Element::SceneHeading, "INT. LIGHTHOUSE - DAY"),
+            (
+                Element::Action,
+                "She studies the cover of the notebook with care and photographs the markings to send by radio."
+            ),
+            (
+                Element::Action,
+                "She follows the path across the empty harbor to find the signal lamp still burning."
+            ),
+            (
+                Element::Action,
+                "2. A voice calls out from behind the lighthouse. She turns and shines the lamp toward the sound."
+            ),
+            (
+                Element::Action,
+                "The lamp flickers and the voice goes quiet."
+            ),
+        ]
+    );
+    assert_eq!(doc.paragraphs[3].scene_number.as_deref(), Some("1"));
+}
+
+#[test]
 fn visual_openings_and_camera_treatments_are_structural() {
     let (number, heading, _) = parse_scene_heading("1 BLACK. VOICEMAIL.").unwrap();
     assert_eq!(number.as_deref(), Some("1"));

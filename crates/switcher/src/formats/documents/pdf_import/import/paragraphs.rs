@@ -1,6 +1,7 @@
 //! Converts screenplay lines into document paragraphs, preserving wraps and continuations.
 mod element_writer;
 mod layout;
+pub(super) mod treatment;
 
 use super::super::line_layout::is_front_matter_page;
 use super::super::model::{ClassifiedLine, LineFragment};
@@ -22,20 +23,26 @@ pub(super) fn import_body_pages(
     pages_lines: &[Vec<LineFragment>],
     start_page_idx: usize,
 ) -> Result<()> {
-    import_body_pages_with_trace(doc, pages_lines, start_page_idx, None)
+    import_body_pages_with_trace(doc, pages_lines, start_page_idx, false, None)
 }
 
 pub(super) fn import_body_pages_with_trace(
     doc: &mut Document,
     pages_lines: &[Vec<LineFragment>],
     start_page_idx: usize,
+    treatment: bool,
     mut progress: Option<&mut ImportProgress<'_>>,
 ) -> Result<()> {
     // Track state across pages for cross-page paragraph continuation.
     let mut last_character_cue: Option<String> = None;
     let mut parenthetical_left: Option<f32> = None;
     let mut previous_dialogue_left: Option<f32> = None;
-    let speakers = layout::speaker_names(pages_lines.get(start_page_idx..).unwrap_or(&[]));
+    let mut previous_prose_line = None;
+    let speakers = if treatment {
+        Default::default()
+    } else {
+        layout::speaker_names(pages_lines.get(start_page_idx..).unwrap_or(&[]))
+    };
 
     if let Some(progress) = progress.as_deref_mut() {
         for page_index in 0..start_page_idx.min(pages_lines.len()) {
@@ -43,7 +50,7 @@ pub(super) fn import_body_pages_with_trace(
         }
     }
     for (page_index, page_lines) in pages_lines.iter().enumerate().skip(start_page_idx) {
-        if is_front_matter_page(page_lines) {
+        if !treatment && is_front_matter_page(page_lines) {
             if let Some(progress) = progress.as_deref_mut() {
                 progress.screenplay_page(page_index, PdfScreenplayPageStatus::FrontMatter, &[])?;
             }
@@ -54,6 +61,18 @@ pub(super) fn import_body_pages_with_trace(
             .paragraphs
             .last()
             .map(|paragraph| (paragraph.id, paragraph.text.clone()));
+        if treatment {
+            treatment::write_page(doc, page_lines, previous_prose_line)?;
+            previous_prose_line = page_lines.last();
+            trace_body_page(
+                doc,
+                page_index,
+                page_paragraph_start,
+                previous_paragraph,
+                &mut progress,
+            )?;
+            continue;
+        }
         let layout = layout::PageLayout::infer_with_speakers(page_lines, &speakers);
         let dialogue_left = layout.as_ref().map(layout::PageLayout::dialogue_left);
         let fallback_action_margin = layout
@@ -319,24 +338,39 @@ pub(super) fn import_body_pages_with_trace(
             }
             row_idx += 1;
         }
-        if let Some(progress) = progress.as_deref_mut() {
-            let mut elements = doc.paragraphs[page_paragraph_start..]
-                .iter()
-                .map(|paragraph| output_element(paragraph, false))
-                .collect::<Vec<_>>();
-            if let Some((previous_id, previous_text)) = previous_paragraph
-                && let Some(paragraph) = doc
-                    .paragraphs
-                    .iter()
-                    .find(|paragraph| paragraph.id == previous_id)
-                && paragraph.text != previous_text
-            {
-                elements.insert(0, output_element(paragraph, true));
-            }
-            progress.screenplay_page(page_index, PdfScreenplayPageStatus::Body, &elements)?;
-        }
+        trace_body_page(
+            doc,
+            page_index,
+            page_paragraph_start,
+            previous_paragraph,
+            &mut progress,
+        )?;
     }
 
+    Ok(())
+}
+
+fn trace_body_page(
+    doc: &Document,
+    page_index: usize,
+    paragraph_start: usize,
+    previous_paragraph: Option<(u64, String)>,
+    progress: &mut Option<&mut ImportProgress<'_>>,
+) -> Result<()> {
+    if let Some(progress) = progress {
+        let mut elements = doc.paragraphs[paragraph_start..]
+            .iter()
+            .map(|paragraph| output_element(paragraph, false))
+            .collect::<Vec<_>>();
+        if let Some((previous_id, previous_text)) = previous_paragraph
+            && let Some(paragraph) = doc.paragraphs.get(paragraph_start.saturating_sub(1))
+            && paragraph.id == previous_id
+            && paragraph.text != previous_text
+        {
+            elements.insert(0, output_element(paragraph, true));
+        }
+        progress.screenplay_page(page_index, PdfScreenplayPageStatus::Body, &elements)?;
+    }
     Ok(())
 }
 

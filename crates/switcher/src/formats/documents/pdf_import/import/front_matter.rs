@@ -62,7 +62,7 @@ pub(super) fn find_body_start(page_lines: &[Vec<LineFragment>], doc: &mut Docume
 
 /// Some scripts open on dialogue or an unnumbered visual before the first slugline.
 /// Require repeated cue/speech geometry so a centered cover credit cannot start the body.
-fn has_dialogue_opening(lines: &[LineFragment]) -> bool {
+pub(super) fn has_dialogue_opening(lines: &[LineFragment]) -> bool {
     let pairs = lines
         .windows(2)
         .filter(|pair| {
@@ -164,8 +164,8 @@ pub(super) fn remove_repeated_running_headers(
         .filter(|page| !page.is_empty() && !is_front_matter_page(page))
         .count();
     let minimum_page_count = match body_page_count {
-        0..=2 => return,
-        3 => 2,
+        0..=1 => return,
+        2..=3 => 2,
         4..=6 => 3,
         count => (count * 2).div_ceil(5).max(3),
     };
@@ -191,12 +191,13 @@ pub(super) fn remove_repeated_running_headers(
             if line.y > 132.0 || is_running_header_content(line) {
                 continue;
             }
-            let key = compact_header_text(&line.text);
+            let key = running_header_key(line);
             let title_match = known_title_labels.contains(&key);
-            let label_words = line.text.split_whitespace().count();
-            let sentence_like = line.text.trim().ends_with(['.', ',', '?', '!', ';', ':']);
+            let label = header_label(line);
+            let label_words = label.split_whitespace().count();
+            let sentence_like = label.trim().ends_with(['.', ',', '?', '!', ';', ':']);
             if !(4..=90).contains(&key.len())
-                || (!title_match && (label_words > 10 || sentence_like))
+                || (!title_match && (body_page_count == 2 || label_words > 10 || sentence_like))
                 || !seen_on_page.insert(key.clone())
             {
                 continue;
@@ -208,7 +209,7 @@ pub(super) fn remove_repeated_running_headers(
         }
     }
 
-    let mut repeated = BTreeSet::new();
+    let mut repeated = BTreeMap::new();
     for (key, entries) in observations {
         let title_match = known_title_labels.contains(&key);
         let required = if title_match {
@@ -216,7 +217,7 @@ pub(super) fn remove_repeated_running_headers(
         } else {
             minimum_page_count
         };
-        let mut best_cluster = 0;
+        let mut clusters = Vec::new();
         for &(_, anchor_x, anchor_y) in &entries {
             let pages_in_cluster = entries
                 .iter()
@@ -224,10 +225,12 @@ pub(super) fn remove_repeated_running_headers(
                 .map(|(page, _, _)| *page)
                 .collect::<BTreeSet<_>>()
                 .len();
-            best_cluster = best_cluster.max(pages_in_cluster);
+            if pages_in_cluster >= required {
+                clusters.push((anchor_x, anchor_y));
+            }
         }
-        if best_cluster >= required {
-            repeated.insert(key);
+        if !clusters.is_empty() {
+            repeated.insert(key, clusters);
         }
     }
 
@@ -250,10 +253,73 @@ pub(super) fn remove_repeated_running_headers(
             if line.y > 132.0 || is_running_header_content(line) {
                 return true;
             }
-            let key = compact_header_text(&line.text);
-            !repeated.contains(&key) || likely_character_cues[index]
+            let key = running_header_key(line);
+            likely_character_cues[index]
+                || !repeated.get(&key).is_some_and(|positions| {
+                    positions
+                        .iter()
+                        .any(|(x, y)| (line.min_x - x).abs() <= 54.0 && (line.y - y).abs() <= 20.0)
+                })
         });
     }
+}
+
+fn running_header_key(line: &LineFragment) -> String {
+    compact_header_text(header_label(line))
+}
+
+fn header_label(line: &LineFragment) -> &str {
+    if line.y <= 75.0 {
+        without_header_page_number(&line.text).unwrap_or(&line.text)
+    } else {
+        &line.text
+    }
+}
+
+fn without_header_page_number(text: &str) -> Option<&str> {
+    let (label, number) = text.trim().rsplit_once(char::is_whitespace)?;
+    let number = number.trim_end_matches('.');
+    let label = label.trim_end();
+    (!label.ends_with(['.', ','])
+        && number.len() <= 4
+        && !number.is_empty()
+        && number.bytes().all(|c| c.is_ascii_digit()))
+    .then_some(label)
+}
+
+/// A running header can be printed above the same page's treatment title block.
+pub(super) fn treatment_cover_lines(
+    cover: &[LineFragment],
+    later: &[Vec<LineFragment>],
+) -> Vec<LineFragment> {
+    cover
+        .iter()
+        .cloned()
+        .filter_map(|mut line| {
+            if line.y <= 75.0
+                && let Some(label) = without_header_page_number(&line.text)
+            {
+                let key = compact_header_text(label);
+                let repeats = later
+                    .iter()
+                    .filter(|page| {
+                        page.iter().take_while(|next| next.y <= 75.0).any(|next| {
+                            without_header_page_number(&next.text).is_some()
+                                && running_header_key(next) == key
+                        })
+                    })
+                    .take(2)
+                    .count();
+                if repeats >= 2 {
+                    if line.min_x < 150.0 && cover.iter().any(|other| other.min_x >= 170.0) {
+                        return None;
+                    }
+                    line.replace_text(label.to_owned());
+                }
+            }
+            Some(line)
+        })
+        .collect()
 }
 
 fn is_likely_character_cue(page: &[LineFragment], index: usize, line: &LineFragment) -> bool {

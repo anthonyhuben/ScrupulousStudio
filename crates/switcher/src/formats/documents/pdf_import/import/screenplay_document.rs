@@ -1,8 +1,10 @@
 use super::super::model::LineFragment;
 use super::super::screenplay::normalize_imported_document;
 use super::super::title_page::extract_info_metadata;
-use super::front_matter::{find_body_start, remove_repeated_running_headers};
-use super::paragraphs::import_body_pages_with_trace;
+use super::front_matter::{
+    find_body_start, remove_repeated_running_headers, treatment_cover_lines,
+};
+use super::paragraphs::{import_body_pages_with_trace, treatment};
 use crate::Result;
 use crate::pdf_import::progress::ImportProgress;
 use scrupulous_studio_doc::Document;
@@ -16,11 +18,28 @@ pub(super) fn import_screenplay_document(
 ) -> Result<Document> {
     let mut doc = Document::default();
     doc.paragraphs.clear();
-    let start_page_idx = find_body_start(&pages_lines, &mut doc);
+    let treatment_opening = treatment::opening(&pages_lines);
+    let start_page_idx = if let Some((page, cover_end)) = treatment_opening {
+        if cover_end > 0 {
+            let cover =
+                treatment_cover_lines(&pages_lines[page][..cover_end], &pages_lines[page + 1..]);
+            treatment::extract_cover(&cover, &mut doc);
+            pages_lines[page].drain(..cover_end);
+        }
+        page
+    } else {
+        find_body_start(&pages_lines, &mut doc)
+    };
     progress.screenplay_body_start(start_page_idx)?;
     extract_info_metadata(bytes, objects, &mut doc);
     remove_repeated_running_headers(&mut pages_lines, start_page_idx, &doc.title_page.title);
-    import_body_pages_with_trace(&mut doc, &pages_lines, start_page_idx, Some(progress))?;
+    import_body_pages_with_trace(
+        &mut doc,
+        &pages_lines,
+        start_page_idx,
+        treatment_opening.is_some(),
+        Some(progress),
+    )?;
     normalize_imported_document(&mut doc);
     let has_imported_scene_numbers = doc.paragraphs.iter().any(|paragraph| {
         paragraph.kind == scrupulous_studio_doc::Element::SceneHeading

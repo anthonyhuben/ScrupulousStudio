@@ -2,7 +2,9 @@ use super::super::super::model::{LineFragment, TextToken};
 use super::dual_dialogue::{DualDialogueLayout, token_end};
 use super::line_fragment::build_line_fragments;
 use super::margin_noise::is_margin_noise_token;
-use crate::pdf_import::screenplay::{is_scene_heading, is_scene_number_token};
+use crate::pdf_import::screenplay::{
+    is_scene_heading, is_scene_number_token, normalized_scene_number_token,
+};
 
 pub(in crate::pdf_import) fn group_tokens_into_lines(
     tokens: Vec<TextToken>,
@@ -56,7 +58,21 @@ pub(in crate::pdf_import) fn group_tokens_into_lines(
             ) {
             line_tokens.pop()
         } else {
-            line_tokens.retain(|token| !is_margin_noise_token(token, page_height));
+            let mut previous_end = None;
+            let left_label = line_tokens
+                .first()
+                .filter(|token| token.x <= 75.0)
+                .and_then(|token| normalized_scene_number_token(&token.text));
+            line_tokens.retain(|token| {
+                let keep = !is_margin_noise_token(token, page_height)
+                    || (previous_end.is_some_and(|end| token.x - end <= 12.0)
+                        && normalized_scene_number_token(&token.text)
+                            .is_some_and(|number| Some(&number) != left_label.as_ref()));
+                if keep {
+                    previous_end = Some(token_end(token));
+                }
+                keep
+            });
             None
         };
         if line_tokens.is_empty() {

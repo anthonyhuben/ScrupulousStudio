@@ -16,8 +16,15 @@ or with repeated cue and speech pairs before the first conventional slugline.
 It preserves camera treatments such as slow motion as shots and joins wrapped
 scene revision notes to their headings. On covers with clearly separated staff
 columns, it uses the centered writing credits for the title fields and retains
-the shooting-script date when available. Page-margin filtering checks for
-metadata labels before removing lines containing dates or revision words.
+the shooting-script date when available. Import recognizes dated color revisions
+and wrapped lists of revised pages, including abbreviated month names and dates
+printed day first. It also removes recurring headers with changing page numbers
+and preserves digits in dates and scene headings that reach the right margin.
+
+Prose treatments and beat outlines can share the first page with a title and
+byline. Import uses those cues, the body margins, and line spacing to recover
+editable paragraphs, numbered beats, act breaks, and standalone scene headings.
+It can also join a prose paragraph that wraps across a page break.
 
 | PDF evidence | Fountain result | What can be lost or need review |
 | --- | --- | --- |

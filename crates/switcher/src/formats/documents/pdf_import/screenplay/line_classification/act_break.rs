@@ -3,7 +3,7 @@ use super::super::text_utils::is_all_caps;
 pub(in crate::pdf_import) fn is_centered_or_act_break(text: &str, min_x: f32) -> bool {
     let upper = text.trim().to_uppercase();
     let normalized = upper
-        .trim_matches(['*', '_', '-', '=', '~', '.', '•'])
+        .trim_matches(['*', '_', '-', '=', '~', '.', ':', '•'])
         .trim();
 
     const EXACT_MATCHES: &[&str] = &[
