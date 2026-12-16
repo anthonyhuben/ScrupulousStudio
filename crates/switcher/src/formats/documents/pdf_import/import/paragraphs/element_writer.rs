@@ -1,9 +1,26 @@
 use super::super::super::model::{ClassifiedLine, LineFragment};
-use super::super::super::screenplay::split_cue_extension_and_parenthetical;
+use super::super::super::screenplay::{
+    classify_screenplay_line, normalized_scene_number_token, split_cue_extension_and_parenthetical,
+};
 use crate::Result;
 use scrupulous_studio_doc::{
     Document, Element, Paragraph, ParagraphFormatOverride, TitleAlignment,
 };
+
+pub(super) fn classify_numbered_row(line: &LineFragment, row: &[&LineFragment]) -> ClassifiedLine {
+    let classified = classify_screenplay_line(&line.text, line.min_x);
+    if line.min_x <= 105.0
+        && matches!(classified, ClassifiedLine::Action(_))
+        && let [_, .., right] = row
+        && right.min_x >= 465.0
+        && let Some((left, _)) = line.text.split_once(char::is_whitespace)
+        && let Some(number) = normalized_scene_number_token(left)
+        && normalized_scene_number_token(&right.text).as_deref() == Some(&number)
+    {
+        return classify_screenplay_line(&format!("{} {number}", line.text), line.min_x);
+    }
+    classified
+}
 
 /// Appends one classified line or folds a wrap into the preceding paragraph.
 pub(super) fn write_classified_paragraph(

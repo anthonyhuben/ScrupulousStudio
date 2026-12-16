@@ -18,13 +18,17 @@ scene revision notes to their headings. On covers with clearly separated staff
 columns, it uses the centered writing credits for the title fields and retains
 the shooting-script date when available. Import recognizes dated color revisions
 and wrapped lists of revised pages, including abbreviated month names and dates
-printed day first. It also removes recurring headers with changing page numbers
-and preserves digits in dates and scene headings that reach the right margin.
+printed day first. It also removes recurring production headers as their act,
+date, revision color, or page number changes, and filters continuation labels
+that carry alphanumeric scene numbers. Numbered camera setups and deleted scenes
+retain their production scene numbers. Action and dialogue can rejoin across
+page breaks when the text and columns indicate a continuation.
 
 Prose treatments and beat outlines can share the first page with a title and
 byline. Import uses those cues, the body margins, and line spacing to recover
-editable paragraphs, numbered beats, act breaks, and standalone scene headings.
-It can also join a prose paragraph that wraps across a page break.
+editable paragraphs, numbered beats, act breaks, and scene headings. When a
+printed outline places a location heading and prose on the same line, import
+can recover them as separate screenplay elements.
 
 | PDF evidence | Fountain result | What can be lost or need review |
 | --- | --- | --- |

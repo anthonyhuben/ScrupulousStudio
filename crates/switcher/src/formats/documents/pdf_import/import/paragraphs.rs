@@ -38,6 +38,7 @@ pub(super) fn import_body_pages_with_trace(
     let mut parenthetical_left: Option<f32> = None;
     let mut previous_dialogue_left: Option<f32> = None;
     let mut previous_prose_line = None;
+    let mut previous_screenplay_line = None;
     let speakers = if treatment {
         Default::default()
     } else {
@@ -51,6 +52,7 @@ pub(super) fn import_body_pages_with_trace(
     }
     for (page_index, page_lines) in pages_lines.iter().enumerate().skip(start_page_idx) {
         if !treatment && is_front_matter_page(page_lines) {
+            previous_screenplay_line = None;
             if let Some(progress) = progress.as_deref_mut() {
                 progress.screenplay_page(page_index, PdfScreenplayPageStatus::FrontMatter, &[])?;
             }
@@ -113,6 +115,7 @@ pub(super) fn import_body_pages_with_trace(
         let mut row_idx = 0;
         let mut prev_y: Option<f32> = None;
         let mut prev_x: Option<f32> = None;
+        let mut last_written_line = None;
         let dialogue_column = dialogue_left.unwrap_or(180.0);
         while row_idx < rows.len() {
             let row = &rows[row_idx];
@@ -121,6 +124,7 @@ pub(super) fn import_body_pages_with_trace(
                 prev_x = None;
                 last_character_cue = None;
                 parenthetical_left = None;
+                last_written_line = None;
                 row_idx = next_row_idx;
                 continue;
             }
@@ -137,7 +141,12 @@ pub(super) fn import_body_pages_with_trace(
                             Element::Character | Element::Dialogue | Element::Parenthetical
                         )
                     });
+                let previous_kind = doc.paragraphs.last().map(|p| p.kind);
+                let wraps_page = row_idx == 0
+                    && prev_y.is_none()
+                    && previous_screenplay_line.is_some_and(|last| layout::wraps_page(last, line));
                 let speech_spaced = is_single_spaced
+                    || wraps_page && previous_kind == Some(Element::Dialogue)
                     || layout
                         .as_ref()
                         .is_some_and(|layout| layout.speech_continuation(line, dy));
@@ -167,6 +176,7 @@ pub(super) fn import_body_pages_with_trace(
                     }
                     prev_y = Some(line.y);
                     prev_x = Some(line.min_x);
+                    last_written_line = Some(*line);
                     continue;
                 }
 
@@ -214,7 +224,7 @@ pub(super) fn import_body_pages_with_trace(
                 {
                     ClassifiedLine::Parenthetical(line.text.clone())
                 } else {
-                    let original = classify_screenplay_line(&line.text, line.min_x);
+                    let original = element_writer::classify_numbered_row(line, row);
                     if line.min_x < dialogue_column - 32.0
                         && matches!(original, ClassifiedLine::Parenthetical(_))
                     {
@@ -295,6 +305,7 @@ pub(super) fn import_body_pages_with_trace(
                         line.append_to(last_paragraph, &line.text);
                         prev_y = Some(line.y);
                         prev_x = Some(line.min_x);
+                        last_written_line = Some(*line);
                         continue;
                     }
                     // A lost closing parenthesis must not swallow the speaker's next
@@ -315,10 +326,14 @@ pub(super) fn import_body_pages_with_trace(
                 {
                     line.append_to(last_paragraph, &line.text);
                     prev_y = Some(line.y);
+                    last_written_line = Some(*line);
                     continue;
                 }
 
                 let merge_spacing = is_single_spaced
+                    || wraps_page
+                        && previous_kind == Some(Element::Action)
+                        && matches!(&classified, ClassifiedLine::Action(_))
                     || (in_speech
                         && speech_spaced
                         && matches!(&classified, ClassifiedLine::Dialogue(_)));
@@ -335,9 +350,11 @@ pub(super) fn import_body_pages_with_trace(
                 )?;
                 prev_y = Some(line.y);
                 prev_x = Some(line.min_x);
+                last_written_line = Some(*line);
             }
             row_idx += 1;
         }
+        previous_screenplay_line = last_written_line;
         trace_body_page(
             doc,
             page_index,

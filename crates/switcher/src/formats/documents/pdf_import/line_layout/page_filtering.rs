@@ -1,7 +1,24 @@
 use super::super::model::LineFragment;
-use super::super::screenplay::{is_scene_heading, is_shot};
+use super::super::screenplay::{is_scene_heading, is_scene_number_token, is_shot};
 
 pub(in crate::pdf_import) fn is_continuation_marker(text: &str, in_page_margin: bool) -> bool {
+    // Production copies repeat alphanumeric scene numbers on both sides of
+    // CONTINUED and may include a parenthesized continuation count.
+    let mut words = text.split_whitespace().peekable();
+    if words.peek().is_some_and(|word| is_scene_number_token(word)) {
+        words.next();
+    }
+    if let Some(label) = words.next()
+        && matches!(
+            label.to_ascii_uppercase().as_str(),
+            "(MORE)" | "(CONTINUED)" | "CONTINUED:" | "(CONT'D)" | "(CONT’D)"
+        )
+        && (in_page_margin || !text.chars().any(char::is_lowercase))
+        && words.all(|word| is_scene_number_token(word) || word.chars().all(|c| c == '*'))
+    {
+        return true;
+    }
+
     let mut rest = text.to_ascii_uppercase();
     rest.retain(|c| !c.is_whitespace());
     let leading_digits = rest.bytes().take_while(u8::is_ascii_digit).count();

@@ -5,6 +5,7 @@ use crate::Result;
 use crate::pdf_import::model::{ClassifiedLine, LineFragment};
 use crate::pdf_import::screenplay::{
     classify_screenplay_line, is_centered_or_act_break, is_scene_heading,
+    normalized_scene_number_token, parse_scene_heading, split_inline_location,
 };
 use crate::pdf_import::title_page::{
     extract_title_page, find_date_in_str, has_readable_title_text, is_cover_credit_line,
@@ -78,8 +79,10 @@ fn is_act(line: &LineFragment) -> bool {
 fn beat_label(text: &str) -> Option<(&str, &str)> {
     let (marker, rest) = text.split_once(char::is_whitespace)?;
     let number = marker.strip_suffix(['.', ')'])?;
-    (!number.is_empty() && number.len() <= 3 && number.bytes().all(|c| c.is_ascii_digit()))
-        .then_some((number, rest.trim_start()))
+    (number.len() <= 4
+        && number.starts_with(|c: char| c.is_ascii_digit())
+        && normalized_scene_number_token(number).is_some())
+    .then_some((number, rest.trim_start()))
 }
 
 pub(in crate::pdf_import::import) fn extract_cover(lines: &[LineFragment], doc: &mut Document) {
@@ -147,6 +150,13 @@ pub(super) fn write_page(
     let mut previous = previous_page_end;
     let mut cue = None;
     for (index, line) in lines.iter().enumerate() {
+        if let Some((heading, action)) = inline_scene(line) {
+            for classified in [heading, ClassifiedLine::Action(action.to_owned())] {
+                write_classified_paragraph(doc, line, classified, false, false, &mut cue, index)?;
+            }
+            previous = Some(line);
+            continue;
+        }
         let classified = classify(line);
         let continues = matches!(classified, ClassifiedLine::Action(_))
             && beat_label(&line.text).is_none()
@@ -183,6 +193,30 @@ pub(super) fn write_page(
         previous = Some(line);
     }
     Ok(())
+}
+
+fn inline_scene(line: &LineFragment) -> Option<(ClassifiedLine, &str)> {
+    let text = line.text.trim();
+    let beat = beat_label(text);
+    let (heading, action) = split_inline_location(beat.map_or(text, |(_, text)| text))?;
+    let (_, heading, omitted) = parse_scene_heading(heading).or_else(|| {
+        // A return to an established location can be written as RESUME INT./EXT.
+        let (resume, location) = heading.split_once(' ')?;
+        if !resume.eq_ignore_ascii_case("resume") {
+            return None;
+        }
+        let (_, location, omitted) = parse_scene_heading(location)?;
+        Some((None, format!("{resume} {location}"), omitted))
+    })?;
+    let scene_num = beat.and_then(|(number, _)| normalized_scene_number_token(number));
+    Some((
+        ClassifiedLine::SceneHeading {
+            scene_num,
+            heading,
+            omitted,
+        },
+        action,
+    ))
 }
 
 fn is_separator(line: &LineFragment) -> bool {

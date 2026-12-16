@@ -4,7 +4,7 @@ use super::super::screenplay::{
     is_centered_or_act_break, is_character_cue_line, is_scene_heading, is_shot, is_transition,
 };
 use super::super::title_page::{
-    extract_title_page, has_readable_title_text, has_title_page_credit,
+    extract_title_page, find_date_in_str, has_readable_title_text, has_title_page_credit,
 };
 use scrupulous_studio_doc::Document;
 use std::collections::{BTreeMap, BTreeSet};
@@ -181,8 +181,8 @@ pub(super) fn remove_repeated_running_headers(
         .filter(|line| line.len() >= 4)
         .collect::<BTreeSet<_>>();
 
-    let mut observations = BTreeMap::<String, Vec<(usize, f32, f32)>>::new();
-    for (page_index, page) in pages.iter().enumerate().skip(body_start) {
+    let mut observations = BTreeMap::<String, Vec<(f32, f32, bool)>>::new();
+    for page in pages.iter().skip(body_start) {
         if page.is_empty() || is_front_matter_page(page) {
             continue;
         }
@@ -191,13 +191,15 @@ pub(super) fn remove_repeated_running_headers(
             if line.y > 132.0 || is_running_header_content(line) {
                 continue;
             }
-            let key = running_header_key(line);
-            let title_match = known_title_labels.contains(&key);
             let label = header_label(line);
+            let (key, production) = running_header_key(line);
+            let title_match = known_title_labels.contains(&key);
             let label_words = label.split_whitespace().count();
             let sentence_like = label.trim().ends_with(['.', ',', '?', '!', ';', ':']);
             if !(4..=90).contains(&key.len())
-                || (!title_match && (body_page_count == 2 || label_words > 10 || sentence_like))
+                || (!title_match
+                    && !production
+                    && (body_page_count == 2 || label_words > 10 || sentence_like))
                 || !seen_on_page.insert(key.clone())
             {
                 continue;
@@ -205,28 +207,33 @@ pub(super) fn remove_repeated_running_headers(
             observations
                 .entry(key)
                 .or_default()
-                .push((page_index, line.min_x, line.y));
+                .push((line.min_x, line.y, production));
         }
     }
 
     let mut repeated = BTreeMap::new();
     for (key, entries) in observations {
         let title_match = known_title_labels.contains(&key);
-        let required = if title_match {
-            minimum_page_count.min(2)
-        } else {
-            minimum_page_count
-        };
         let mut clusters = Vec::new();
-        for &(_, anchor_x, anchor_y) in &entries {
+        for &(anchor_x, anchor_y, production) in &entries {
+            let required = if title_match || production {
+                2
+            } else {
+                minimum_page_count
+            };
+            // Act and revision fields change the length of centered headers.
+            let x_tolerance = if production { 108.0 } else { 54.0 };
             let pages_in_cluster = entries
                 .iter()
-                .filter(|(_, x, y)| (*x - anchor_x).abs() <= 54.0 && (*y - anchor_y).abs() <= 20.0)
-                .map(|(page, _, _)| *page)
-                .collect::<BTreeSet<_>>()
-                .len();
+                .filter(|&&(x, y, other)| {
+                    production == other
+                        && (x - anchor_x).abs() <= x_tolerance
+                        && (y - anchor_y).abs() <= 20.0
+                })
+                .take(required)
+                .count();
             if pages_in_cluster >= required {
-                clusters.push((anchor_x, anchor_y));
+                clusters.push((anchor_x, anchor_y, production));
             }
         }
         if !clusters.is_empty() {
@@ -253,19 +260,68 @@ pub(super) fn remove_repeated_running_headers(
             if line.y > 132.0 || is_running_header_content(line) {
                 return true;
             }
-            let key = running_header_key(line);
+            let (key, production) = running_header_key(line);
             likely_character_cues[index]
                 || !repeated.get(&key).is_some_and(|positions| {
-                    positions
-                        .iter()
-                        .any(|(x, y)| (line.min_x - x).abs() <= 54.0 && (line.y - y).abs() <= 20.0)
+                    let x_tolerance = if production { 108.0 } else { 54.0 };
+                    positions.iter().any(|(x, y, anchor_is_production)| {
+                        production == *anchor_is_production
+                            && (line.min_x - x).abs() <= x_tolerance
+                            && (line.y - y).abs() <= 20.0
+                    })
                 })
         });
     }
 }
 
-fn running_header_key(line: &LineFragment) -> String {
-    compact_header_text(header_label(line))
+fn running_header_key(line: &LineFragment) -> (String, bool) {
+    let label = header_label(line);
+    if line.y <= 65.0
+        && let Some(title) = production_header_title(label)
+    {
+        (compact_header_text(title), true)
+    } else {
+        (compact_header_text(label), false)
+    }
+}
+
+/// A production header can vary by act, draft date, and revision color on adjacent pages.
+/// Use its printed title when the suffix contains corroborating production fields.
+fn production_header_title(text: &str) -> Option<&str> {
+    text.match_indices(['-', '–', '—'])
+        .find_map(|(index, dash)| {
+            let (title, suffix) = (&text[..index], &text[index + dash.len()..]);
+            if !title.ends_with(char::is_whitespace) || !suffix.starts_with(char::is_whitespace) {
+                return None;
+            }
+            let suffix = suffix.trim();
+            let first_field = suffix.split(['–', '—']).next()?.split(" - ").next()?.trim();
+            let is_section = is_centered_or_act_break(first_field, 250.0);
+            let starts_with_date = find_date_in_str(first_field).is_some();
+            let has_revision_color = suffix
+                .split(|c: char| !c.is_ascii_alphabetic())
+                .any(|word| {
+                    matches!(
+                        word.to_ascii_uppercase().as_str(),
+                        "WHITE"
+                            | "BLUE"
+                            | "PINK"
+                            | "YELLOW"
+                            | "GREEN"
+                            | "GOLD"
+                            | "GOLDENROD"
+                            | "BUFF"
+                            | "SALMON"
+                            | "CHERRY"
+                            | "REVISED"
+                            | "RESHOOTS"
+                            | "DRAFT"
+                    )
+                });
+            (find_date_in_str(suffix).is_some()
+                && (is_section || starts_with_date && has_revision_color))
+                .then_some(title.trim_end())
+        })
 }
 
 fn header_label(line: &LineFragment) -> &str {
@@ -279,12 +335,13 @@ fn header_label(line: &LineFragment) -> &str {
 fn without_header_page_number(text: &str) -> Option<&str> {
     let (label, number) = text.trim().rsplit_once(char::is_whitespace)?;
     let number = number.trim_end_matches('.');
+    let digits = number.trim_end_matches(|c: char| c.is_ascii_alphabetic());
     let label = label.trim_end();
     (!label.ends_with(['.', ','])
-        && number.len() <= 4
-        && !number.is_empty()
-        && number.bytes().all(|c| c.is_ascii_digit()))
-    .then_some(label)
+        && (1..=4).contains(&digits.len())
+        && number.len() - digits.len() <= 1
+        && digits.bytes().all(|c| c.is_ascii_digit()))
+    .then_some(label.strip_suffix(" Page").unwrap_or(label))
 }
 
 /// A running header can be printed above the same page's treatment title block.
@@ -305,7 +362,7 @@ pub(super) fn treatment_cover_lines(
                     .filter(|page| {
                         page.iter().take_while(|next| next.y <= 75.0).any(|next| {
                             without_header_page_number(&next.text).is_some()
-                                && running_header_key(next) == key
+                                && running_header_key(next).0 == key
                         })
                     })
                     .take(2)

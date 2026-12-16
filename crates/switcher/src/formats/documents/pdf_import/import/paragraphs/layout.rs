@@ -387,3 +387,16 @@ fn column(values: &mut [f32], minimum: usize, dominant: bool) -> Option<f32> {
     }
     Some(values[best.0 + count / 2])
 }
+/// Page breaks can split an action or speech sentence. Match the printed column
+/// and require a lowercase continuation to avoid merging a new block.
+pub(super) fn wraps_page(previous: &LineFragment, next: &LineFragment) -> bool {
+    let ending = previous.text.trim_end_matches(['"', '”', ')']);
+    let open_sentence = !ending.ends_with(['.', '?', '!', ':']) || ending.ends_with("...");
+    (0.0..=132.0).contains(&next.y)
+        && (next.min_x - previous.min_x).abs() <= 12.0
+        && open_sentence
+        && next
+            .text
+            .trim_start_matches(['"', '“', '‘'])
+            .starts_with(char::is_lowercase)
+}

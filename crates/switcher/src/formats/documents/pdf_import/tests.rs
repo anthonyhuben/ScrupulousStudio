@@ -120,8 +120,6 @@ fn dates_at_the_right_margin_keep_positioned_digits() {
 
 #[test]
 fn treatment_pdf_keeps_the_first_page_prose_and_reassembles_printed_wraps() {
-    use pdf_writer::{Content, Finish, Name, Pdf, Rect, Ref, Str};
-
     let opening: &[(f32, f32, &str)] = &[
         (245.0, 45.0, "NORTH POINT 1."),
         (245.0, 90.0, "\"The Island\""),
@@ -145,15 +143,14 @@ fn treatment_pdf_keeps_the_first_page_prose_and_reassembles_printed_wraps() {
         ),
         (90.0, 242.0, "The handwriting looks like her own."),
         (90.0, 285.0, "TEASER:"),
-        (90.0, 310.0, "1. INT. LIGHTHOUSE - DAY"),
         (
             90.0,
-            334.0,
-            "She studies the cover of the notebook with care",
+            310.0,
+            "1. INT. LIGHTHOUSE - DAY . She studies the notebook",
         ),
         (
-            90.0,
-            358.0,
+            126.0,
+            334.0,
             "and photographs the markings to send by radio.",
         ),
         (
@@ -180,36 +177,9 @@ fn treatment_pdf_keeps_the_first_page_prose_and_reassembles_printed_wraps() {
         (245.0, 45.0, "NORTH POINT 3."),
         (90.0, 94.0, "The lamp flickers and the voice goes quiet."),
     ];
-    let mut pdf = Pdf::new();
-    let root = Ref::new(1);
-    let tree = Ref::new(2);
-    let font = Ref::new(3);
-    pdf.catalog(root).pages(tree);
-    pdf.pages(tree)
-        .kids([Ref::new(4), Ref::new(6), Ref::new(8)])
-        .count(3);
-    pdf.type1_font(font).base_font(Name(b"Courier"));
-    for (id, lines) in [(4, opening), (6, second), (8, third)] {
-        let stream = Ref::new(id + 1);
-        let mut page = pdf.page(Ref::new(id));
-        page.parent(tree)
-            .media_box(Rect::new(0.0, 0.0, 612.0, 792.0))
-            .contents(stream);
-        page.resources().fonts().pair(Name(b"F1"), font);
-        page.finish();
-        let mut content = Content::new();
-        for &(x, y, text) in lines {
-            content
-                .begin_text()
-                .set_font(Name(b"F1"), 12.0)
-                .set_text_matrix([1.0, 0.0, 0.0, 1.0, x, 792.0 - y])
-                .show(Str(text.as_bytes()))
-                .end_text();
-        }
-        pdf.stream(stream, &content.finish());
-    }
+    let pdf = positioned_pdf(&[opening, second, third]);
     let mut continued = false;
-    let (doc, page_count) = read_with_updates(&pdf.finish(), |event| {
+    let (doc, page_count) = read_with_updates(&pdf, |event| {
         if let PdfImportEvent::ScreenplayPage {
             index: 1, elements, ..
         } = event
@@ -246,7 +216,7 @@ fn treatment_pdf_keeps_the_first_page_prose_and_reassembles_printed_wraps() {
             (Element::SceneHeading, "INT. LIGHTHOUSE - DAY"),
             (
                 Element::Action,
-                "She studies the cover of the notebook with care and photographs the markings to send by radio."
+                "She studies the notebook and photographs the markings to send by radio."
             ),
             (
                 Element::Action,
@@ -263,6 +233,126 @@ fn treatment_pdf_keeps_the_first_page_prose_and_reassembles_printed_wraps() {
         ]
     );
     assert_eq!(doc.paragraphs[3].scene_number.as_deref(), Some("1"));
+}
+
+#[test]
+fn production_pdf_removes_changing_headers_and_keeps_numbered_camera_setups() {
+    let cover = &[
+        (245.0, 250.0, "HARBOR WATCH"),
+        (264.0, 285.0, "Written by"),
+        (272.0, 309.0, "A. Writer"),
+    ];
+    let opening = &[
+        (116.0, 34.0, "HARBOR WATCH - TEASER - 4/2/05 - BLUE 1."),
+        (266.0, 91.0, "TEASER"),
+        (54.0, 140.0, "6A"),
+        (95.0, 140.0, "EXT. HARBOR - NIGHT"),
+        (554.0, 140.0, "6A"),
+        (
+            95.0,
+            710.0,
+            "Mara follows the trail past the rocks and toward",
+        ),
+    ];
+    let revised = &[
+        (95.0, 34.0, "HARBOR WATCH - ACT ONE - 4/11/05 - PINK-2 2A."),
+        (54.0, 64.0, "6A CONTINUED: (2) 6A"),
+        (95.0, 91.0, "the buoy that marks the harbor entrance."),
+        (54.0, 128.0, "7A"),
+        (95.0, 128.0, "THE BELL IN THE TOWER"),
+        (554.0, 128.0, "7A"),
+        (95.0, 155.0, "Ringing in the dark."),
+        (54.0, 183.0, "7T2"),
+        (95.0, 183.0, "RESUME TOWER"),
+        (54.0, 210.0, "8"),
+        (95.0, 210.0, "SCENE DELETED."),
+    ];
+    let ending = &[
+        (173.0, 34.0, "HARBOR WATCH - ACT TWO - 4/15/05 - GREEN 3."),
+        (95.0, 95.0, "Mara shuts the door."),
+    ];
+    let pdf = positioned_pdf(&[cover, opening, revised, ending]);
+    let mut wrapped = None;
+    let (doc, _) = read_with_updates(&pdf, |event| {
+        if let PdfImportEvent::ScreenplayPage {
+            index: 2, elements, ..
+        } = event
+        {
+            wrapped = elements
+                .iter()
+                .find(|element| element.continued_from_previous_page)
+                .map(|element| element.text.clone());
+        }
+        true
+    })
+    .unwrap();
+    assert_eq!(
+        wrapped.as_deref(),
+        Some(
+            "Mara follows the trail past the rocks and toward the buoy that marks the harbor entrance."
+        )
+    );
+    let headings = doc
+        .paragraphs
+        .iter()
+        .filter(|p| p.kind == Element::SceneHeading)
+        .map(|p| {
+            (
+                p.scene_number.as_deref().unwrap_or(""),
+                p.text.as_str(),
+                p.omitted,
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        headings,
+        [
+            ("6A", "EXT. HARBOR - NIGHT", false),
+            ("7A", "THE BELL IN THE TOWER", false),
+            ("7T2", "RESUME TOWER", false),
+            ("8", "OMITTED", true),
+        ]
+    );
+    assert!(
+        doc.paragraphs
+            .iter()
+            .all(|p| !p.text.contains("HARBOR WATCH") && !p.text.contains("CONTINUED"))
+    );
+}
+
+fn positioned_pdf(pages: &[&[(f32, f32, &str)]]) -> Vec<u8> {
+    use pdf_writer::{Content, Finish, Name, Pdf, Rect, Ref, Str};
+
+    let mut pdf = Pdf::new();
+    let root = Ref::new(1);
+    let tree = Ref::new(2);
+    let font = Ref::new(3);
+    let page_ids = (4..4 + 2 * pages.len() as i32).step_by(2);
+    pdf.catalog(root).pages(tree);
+    pdf.pages(tree)
+        .kids(page_ids.clone().map(Ref::new))
+        .count(pages.len() as i32);
+    pdf.type1_font(font).base_font(Name(b"Courier"));
+    for (id, &lines) in page_ids.zip(pages) {
+        let stream = Ref::new(id + 1);
+        let mut page = pdf.page(Ref::new(id));
+        page.parent(tree)
+            .media_box(Rect::new(0.0, 0.0, 612.0, 792.0))
+            .contents(stream);
+        page.resources().fonts().pair(Name(b"F1"), font);
+        page.finish();
+        let mut content = Content::new();
+        for &(x, y, text) in lines {
+            content
+                .begin_text()
+                .set_font(Name(b"F1"), 12.0)
+                .set_text_matrix([1.0, 0.0, 0.0, 1.0, x, 792.0 - y])
+                .show(Str(text.as_bytes()))
+                .end_text();
+        }
+        pdf.stream(stream, &content.finish());
+    }
+    pdf.finish()
 }
 
 #[test]

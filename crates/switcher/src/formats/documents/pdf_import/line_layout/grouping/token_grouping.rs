@@ -3,7 +3,7 @@ use super::dual_dialogue::{DualDialogueLayout, token_end};
 use super::line_fragment::build_line_fragments;
 use super::margin_noise::is_margin_noise_token;
 use crate::pdf_import::screenplay::{
-    is_scene_heading, is_scene_number_token, normalized_scene_number_token,
+    is_mirrored_scene_text, is_scene_heading, is_scene_number_token, normalized_scene_number_token,
 };
 
 pub(in crate::pdf_import) fn group_tokens_into_lines(
@@ -49,13 +49,14 @@ pub(in crate::pdf_import) fn group_tokens_into_lines(
             && last.x >= 420.0
             && last.x - token_end(before) >= 21.0
             && is_scene_number_token(&last.text)
-            && is_scene_heading(
-                &line_tokens[..line_tokens.len() - 1]
-                    .iter()
-                    .map(|token| token.text.trim())
-                    .collect::<Vec<_>>()
-                    .join(" "),
-            ) {
+            && (is_mirrored_margin_label(&line_tokens[..line_tokens.len() - 1], last)
+                || is_scene_heading(
+                    &line_tokens[..line_tokens.len() - 1]
+                        .iter()
+                        .map(|token| token.text.trim())
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                )) {
             line_tokens.pop()
         } else {
             let mut previous_end = None;
@@ -85,4 +86,29 @@ pub(in crate::pdf_import) fn group_tokens_into_lines(
         lines.extend(build_line_fragments(actual_y, clusters, page_height));
     }
     lines
+}
+
+fn is_mirrored_margin_label(tokens: &[TextToken], right: &TextToken) -> bool {
+    if right.x < 465.0 || tokens.first().is_none_or(|left| left.x > 105.0) {
+        return false;
+    }
+    let Some(boundary) = tokens.windows(2).position(|pair| {
+        (80.0..=200.0).contains(&pair[1].x) && pair[1].x - token_end(&pair[0]) >= 12.0
+    }) else {
+        return false;
+    };
+    let (left, content) = tokens.split_at(boundary + 1);
+    let left = left
+        .iter()
+        .map(|token| token.text.trim())
+        .collect::<String>();
+    let label = normalized_scene_number_token(&left);
+    label.is_some()
+        && label == normalized_scene_number_token(&right.text)
+        && content
+            .iter()
+            .any(|token| is_mirrored_scene_text(&token.text))
+        && !content
+            .iter()
+            .any(|token| token.text.chars().any(char::is_lowercase))
 }

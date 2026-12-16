@@ -1,5 +1,27 @@
 use super::text_utils::is_all_caps;
 
+const SCENE_TIMES: &[&str] = &[
+    "LATER THAT NIGHT",
+    "LATER THAT DAY",
+    "THE NEXT MORNING",
+    "THE NEXT DAY",
+    "MOMENTS LATER",
+    "EARLY MORNING",
+    "SAME TIME",
+    "CONTINUOUS",
+    "AFTERNOON",
+    "MORNING",
+    "EVENING",
+    "NIGHT",
+    "LATER",
+    "DAWN",
+    "DUSK",
+    "SUNRISE",
+    "SUNSET",
+    "SAME",
+    "DAY",
+];
+
 pub(in crate::pdf_import) fn parse_scene_heading(
     text: &str,
 ) -> Option<(Option<String>, String, bool)> {
@@ -25,9 +47,13 @@ pub(in crate::pdf_import) fn parse_scene_heading(
     );
     let heading_text = normalize_scene_heading_text(heading_text);
     let heading_upper = heading_text.to_uppercase();
+    let numbered = leading_num.is_some() || label_num.is_some() || trailing_num.is_some();
+    let mirrored = leading_num.is_some() && leading_num == trailing_num;
 
     // Check for OMITTED scenes: e.g. "12 OMITTED 12", "OMITTED", "SCENE 12 OMITTED"
-    if heading_upper == "OMITTED"
+    let deletion = heading_upper.trim_end_matches('.');
+    if (numbered && matches!(deletion, "SCENE DELETED" | "DELETED SCENE" | "DELETED"))
+        || heading_upper == "OMITTED"
         || heading_upper == "SCENE OMITTED"
         || heading_upper.starts_with("OMITTED ")
         || heading_upper.ends_with(" OMITTED")
@@ -43,20 +69,98 @@ pub(in crate::pdf_import) fn parse_scene_heading(
     }
 
     let prefixed = has_scene_heading_prefix(&heading_upper);
-    let numbered = leading_num.is_some() || label_num.is_some() || trailing_num.is_some();
     if (is_all_caps(&heading_text) && prefixed)
         || (prefixed
             && has_interior_exterior_prefix(&heading_upper)
-            && heading_text.contains(" - "))
+            && [" - ", " – ", " — "]
+                .iter()
+                .any(|dash| heading_text.contains(dash)))
         || (numbered
             && (is_numbered_location_line(&heading_text)
+                || is_numbered_visual_heading(&heading_upper) && is_all_caps(&heading_text)
                 || super::line_classification::is_shot(&heading_text)))
+        || mirrored && is_mirrored_scene_text(&heading_text)
     {
         let num = leading_num.or(label_num).or(trailing_num);
         return Some((num, heading_text, false));
     }
 
     None
+}
+
+/// Isolated matching numbers in both gutters identify a numbered heading even
+/// when the wording is a camera instruction or a location without an INT./EXT. prefix.
+pub(in crate::pdf_import) fn is_mirrored_scene_text(text: &str) -> bool {
+    is_all_caps(text)
+}
+
+fn is_numbered_visual_heading(upper: &str) -> bool {
+    [
+        "RESUME",
+        "BACK TO",
+        "BACK IN",
+        "VISION",
+        "MEMORY FLASH",
+        "FLASHBACK",
+        "FLASH BACK",
+        "FLASH -",
+        "INTERCUT",
+        "INTERCUTTING",
+        "NEW ANGLE",
+        "ANGLE FROM",
+        "ANGLE THROUGH",
+        "TIGHT ON",
+        "CLOSER ON",
+        "WIDER TO",
+    ]
+    .iter()
+    .any(|prefix| {
+        upper
+            .strip_prefix(prefix)
+            .is_some_and(|rest| rest.starts_with([' ', ':', '.', '-', '–', '—']))
+    })
+}
+
+/// Split an outline row when a printed location and time are followed by prose.
+/// Time qualifiers and dates enclosed in parentheses stay with the heading.
+pub(in crate::pdf_import) fn split_inline_location(text: &str) -> Option<(&str, &str)> {
+    let upper = text.to_ascii_uppercase();
+    let location = upper.strip_prefix("RESUME ").unwrap_or(&upper);
+    if !has_interior_exterior_prefix(location) {
+        return None;
+    }
+    text.char_indices().find_map(|(index, delimiter)| {
+        if !matches!(delimiter, '.' | ':' | '-' | '–' | '—') {
+            return None;
+        }
+        let heading = text[..index].trim_end();
+        let after = &text[index + delimiter.len_utf8()..];
+        let action = after.trim_start();
+        if !after.starts_with(char::is_whitespace)
+            || action.starts_with(['(', '[', '-', '–', '—'])
+            || !action.chars().any(char::is_alphabetic)
+        {
+            return None;
+        }
+        let time = upper[..heading.len()].trim_end();
+        let time = if time.ends_with(')')
+            && let Some((before, _)) = time.rsplit_once('(')
+        {
+            before.trim_end()
+        } else {
+            time
+        };
+        let timed = SCENE_TIMES.iter().any(|qualifier| {
+            time.strip_suffix(qualifier)
+                .is_some_and(|before| before.trim_end().ends_with(['-', '–', '—', '=']))
+        });
+        let more_timing = SCENE_TIMES.iter().any(|qualifier| {
+            action.strip_prefix(qualifier).is_some_and(|rest| {
+                rest.is_empty() || rest.trim_start().starts_with(['-', '–', '—', '.', ':'])
+            })
+        });
+        (timed && !more_timing).then_some((heading, action))
+    })
 }
 
 /// Repair scene-heading separators that OCR commonly drops or confuses with an equals sign.
@@ -97,27 +201,7 @@ fn normalize_scene_heading_text(text: &str) -> String {
     let mut normalized = normalized.trim().to_owned();
     let upper = normalized.to_ascii_uppercase();
     if !has_separator {
-        for suffix in [
-            "LATER THAT NIGHT",
-            "LATER THAT DAY",
-            "THE NEXT MORNING",
-            "THE NEXT DAY",
-            "MOMENTS LATER",
-            "EARLY MORNING",
-            "SAME TIME",
-            "CONTINUOUS",
-            "AFTERNOON",
-            "MORNING",
-            "EVENING",
-            "NIGHT",
-            "LATER",
-            "DAWN",
-            "DUSK",
-            "SUNRISE",
-            "SUNSET",
-            "SAME",
-            "DAY",
-        ] {
+        for &suffix in SCENE_TIMES {
             if upper.ends_with(suffix) {
                 let split = normalized.len() - suffix.len();
                 if split > 0 && normalized[..split].ends_with(char::is_whitespace) {
@@ -248,10 +332,12 @@ pub(in crate::pdf_import) fn normalized_scene_number_token(text: &str) -> Option
         let digits = component.trim_start_matches(|c: char| c.is_ascii_alphabetic());
         let prefix_len = component.len() - digits.len();
         let suffix = digits.trim_start_matches(|c: char| c.is_ascii_digit());
+        let suffix_letters = suffix.trim_end_matches(|c: char| c.is_ascii_digit());
         prefix_len <= 1
-            && suffix.len() <= 2
             && suffix.len() < digits.len()
-            && suffix.bytes().all(|c| c.is_ascii_alphabetic())
+            && suffix_letters.len() <= 2
+            && suffix.len() - suffix_letters.len() <= 3
+            && suffix_letters.bytes().all(|c| c.is_ascii_alphabetic())
     });
     valid.then(|| clean.to_ascii_uppercase())
 }
