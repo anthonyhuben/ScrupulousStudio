@@ -2,7 +2,8 @@ use super::super::model::LineFragment;
 use scrupulous_studio_doc::{Document, TitleField};
 
 pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mut Document) {
-    let normalized_lines = lines
+    let (cover_lines, cover_date) = isolate_centered_cover(lines);
+    let normalized_lines = cover_lines
         .iter()
         .map(|line| {
             let mut normalized = line.clone();
@@ -27,7 +28,7 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
     let mut footer_author_section = false;
     let mut in_source_section = false;
     let mut pending_secondary_credit: Option<(String, bool)> = None;
-    let mut draft_date = String::new();
+    let mut draft_date = cover_date.unwrap_or_default();
     let mut revision_date = None;
     let mut in_contact_section = false;
 
@@ -324,6 +325,46 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
     doc.include_title_page = true;
 }
 
+/// Production covers often put staff credits and revision logs in side columns.
+/// Use the centered block only when those columns and a centered writing credit
+/// provide independent evidence of that layout.
+fn isolate_centered_cover(lines: &[LineFragment]) -> (Vec<LineFragment>, Option<String>) {
+    let has_side_credits = lines.iter().any(|line| {
+        let text = line.text.trim().to_ascii_lowercase();
+        line.min_x < 150.0
+            && (text.starts_with("executive producer")
+                || text.starts_with("production company")
+                || text.starts_with("director:"))
+    });
+    let has_center_credit = lines.iter().any(|line| {
+        (190.0..=400.0).contains(&line.min_x)
+            && (180.0..=570.0).contains(&line.y)
+            && split_writer_credit(&line.text).is_some()
+    });
+    if !has_side_credits || !has_center_credit {
+        return (lines.to_vec(), None);
+    }
+    let date = lines.iter().enumerate().find_map(|(index, line)| {
+        let upper = line.text.to_ascii_uppercase();
+        (upper.contains("SHOOTING SCRIPT") || upper.contains("FINAL DRAFT"))
+            .then(|| {
+                find_date_in_str(&line.text).or_else(|| {
+                    lines
+                        .get(index + 1)
+                        .filter(|next| (0.0..=24.0).contains(&(next.y - line.y)))
+                        .and_then(|next| find_date_in_str(&next.text))
+                })
+            })
+            .flatten()
+    });
+    let center = lines
+        .iter()
+        .filter(|line| (190.0..=400.0).contains(&line.min_x) && (100.0..=580.0).contains(&line.y))
+        .cloned()
+        .collect();
+    (center, date)
+}
+
 pub(in crate::pdf_import) fn has_title_page_credit(lines: &[LineFragment]) -> bool {
     (0..lines.len()).any(|index| {
         writer_credit_at(lines, index)
@@ -362,6 +403,10 @@ fn split_writer_credit(text: &str) -> Option<(&str, &str)> {
     let lower = text.to_ascii_lowercase();
     for label in [
         "written and created by",
+        "created and written by",
+        "created & written by",
+        "written & created by",
+        "created & co-written by",
         "written by",
         "created by",
         "teleplay by",
@@ -1014,6 +1059,28 @@ pub(in crate::pdf_import) fn find_date_in_str(s: &str) -> Option<String> {
     }
     // Match Month Year and Month Day, Year as complete tokens, preserving their case.
     let words = s.split_whitespace().collect::<Vec<_>>();
+    // Day-first dates are common on shooting covers, including ordinal days.
+    for triple in words.windows(3) {
+        let day = triple[0]
+            .trim_matches(|c: char| !c.is_ascii_alphanumeric())
+            .to_ascii_lowercase();
+        let digits = ["st", "nd", "rd", "th"]
+            .iter()
+            .find_map(|suffix| day.strip_suffix(suffix))
+            .unwrap_or(&day);
+        if digits
+            .parse::<u8>()
+            .is_ok_and(|day| (1..=31).contains(&day))
+            && is_month_name_line(triple[1].trim_end_matches(','))
+            && triple[2].trim_end_matches(['.', ',']).len() == 4
+            && triple[2]
+                .trim_end_matches(['.', ','])
+                .bytes()
+                .all(|c| c.is_ascii_digit())
+        {
+            return Some(triple.join(" "));
+        }
+    }
     let is_year = |word: &str| {
         let digits = word.trim_end_matches(['.', ',', ')']);
         digits.len() == 4 && digits.bytes().all(|byte| byte.is_ascii_digit())

@@ -25,7 +25,8 @@ pub(super) fn find_body_start(page_lines: &[Vec<LineFragment>], doc: &mut Docume
             .iter()
             .any(|line| is_shot(&line.text) || is_transition(&line.text, line.min_x));
         let title_page_credit = idx == 0 && has_title_page_credit(lines);
-        let has_script_start = has_scene_heading || (has_shot_or_transition && !title_page_credit);
+        let has_script_start = has_scene_heading
+            || (!title_page_credit && (has_shot_or_transition || has_dialogue_opening(lines)));
         if has_script_start {
             start_page_idx = idx;
             found_script_start = true;
@@ -57,6 +58,25 @@ pub(super) fn find_body_start(page_lines: &[Vec<LineFragment>], doc: &mut Docume
     }
     refine_title_from_running_headers(page_lines, start_page_idx, doc);
     start_page_idx
+}
+
+/// Some scripts open on dialogue or an unnumbered visual before the first slugline.
+/// Require repeated cue/speech geometry so a centered cover credit cannot start the body.
+fn has_dialogue_opening(lines: &[LineFragment]) -> bool {
+    let pairs = lines
+        .windows(2)
+        .filter(|pair| {
+            let (cue, speech) = (&pair[0], &pair[1]);
+            (180.0..=400.0).contains(&cue.min_x)
+                && is_character_cue_line(&cue.text)
+                && (120.0..=270.0).contains(&speech.min_x)
+                && (35.0..=130.0).contains(&(cue.min_x - speech.min_x))
+                && (0.0..=30.0).contains(&(speech.y - cue.y))
+                && speech.y > cue.y
+                && speech.text.chars().filter(|c| c.is_lowercase()).count() >= 3
+        })
+        .count();
+    pairs >= 2
 }
 
 fn is_company_masthead_cover(lines: &[LineFragment]) -> bool {
@@ -341,6 +361,32 @@ mod tests {
             style: TextStyle::default(),
             text: text.into(),
         }
+    }
+
+    #[test]
+    fn keeps_dialogue_before_the_first_conventional_slugline() {
+        let placed = |y, x, text: &str| LineFragment {
+            min_x: x,
+            ..line(y, text)
+        };
+        let pages = vec![
+            vec![
+                line(200.0, "SAMPLE SERIES"),
+                line(240.0, "Written by"),
+                line(260.0, "A Writer"),
+            ],
+            vec![
+                placed(80.0, 90.0, "A phone rings in the dark."),
+                placed(104.0, 252.0, "VOICE"),
+                placed(116.0, 180.0, "Please leave a message."),
+                placed(140.0, 252.0, "CALLER"),
+                placed(152.0, 180.0, "Are you there?"),
+            ],
+            vec![line(100.0, "INT. ROOM - DAY")],
+        ];
+        let mut doc = Document::default();
+        assert_eq!(find_body_start(&pages, &mut doc), 1);
+        assert_eq!(doc.title_page.title, "SAMPLE SERIES");
     }
 
     #[test]

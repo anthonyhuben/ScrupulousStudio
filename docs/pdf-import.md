@@ -11,6 +11,14 @@ paint operations and page coordinates. The importer rebuilds those roles from te
 font/style evidence, page flow and title metadata, then the Fountain exporter writes explicit
 Fountain markers so the reconstructed elements stay recognizable.
 
+The importer also recognizes openings that begin with a black or white screen,
+or with repeated cue and speech pairs before the first conventional slugline.
+It preserves camera treatments such as slow motion as shots and joins wrapped
+scene revision notes to their headings. On covers with clearly separated staff
+columns, it uses the centered writing credits for the title fields and retains
+the shooting-script date when available. Page-margin filtering checks for
+metadata labels before removing lines containing dates or revision words.
+
 | PDF evidence | Fountain result | What can be lost or need review |
 | --- | --- | --- |
 | Text position and spacing | Paragraph kinds and screenplay order | Unusual columns, page crops and malformed positioning can change classification or reading order. |

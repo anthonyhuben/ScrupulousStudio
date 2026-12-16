@@ -267,6 +267,16 @@ fn has_interior_exterior_prefix(upper: &str) -> bool {
 }
 
 pub(in crate::pdf_import) fn has_scene_heading_prefix(upper: &str) -> bool {
+    // A black or white screen can be the opening location in an unnumbered script.
+    // Keep this narrow so ordinary descriptions of darkness remain action.
+    if upper == "BLACK SCREEN"
+        || upper == "WHITE SCREEN"
+        || ["BLACK.", "WHITE.", "BLACK SCREEN.", "WHITE SCREEN."]
+            .iter()
+            .any(|prefix| upper.starts_with(prefix))
+    {
+        return true;
+    }
     const SEQUENCE_PREFIXES: &[&str] = &[
         "MONTAGE:",
         "MONTAGE -",

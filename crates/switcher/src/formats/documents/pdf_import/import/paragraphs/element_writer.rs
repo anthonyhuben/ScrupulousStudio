@@ -15,6 +15,23 @@ pub(super) fn write_classified_paragraph(
     last_character_cue: &mut Option<String>,
     row_idx: usize,
 ) -> Result<()> {
+    // Revision notes and time qualifiers can wrap onto the next printed row.
+    // Preserve them in the heading when the previous row left a parenthesis open.
+    if let Some(last) = doc.paragraphs.last_mut()
+        && last.kind == Element::SceneHeading
+        && is_single_spaced
+        && same_column
+        && last.text.chars().filter(|c| *c == '(').count()
+            > last.text.chars().filter(|c| *c == ')').count()
+        && matches!(
+            &classified,
+            ClassifiedLine::Action(_) | ClassifiedLine::Parenthetical(_)
+        )
+    {
+        line.append_to(last, &line.text);
+        return Ok(());
+    }
+
     if let Some(last_paragraph) = doc.paragraphs.last_mut()
         && last_paragraph.kind == Element::SceneHeading
         && is_single_spaced

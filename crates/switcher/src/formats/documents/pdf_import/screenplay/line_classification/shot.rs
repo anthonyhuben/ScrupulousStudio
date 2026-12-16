@@ -49,7 +49,21 @@ pub(in crate::pdf_import) fn is_shot(text: &str) -> bool {
         "BACK ON",
         "FROM ABOVE",
     ];
+    // Visual inserts are often written as a subject followed by a camera treatment.
+    let visual_suffix = all_caps
+        && trimmed.len() <= 120
+        && [
+            " - SLOW MOTION",
+            " - NORMAL SPEED",
+            " - EXTREME CLOSE-UP",
+            " - CLOSE-UP",
+            " - LONG SHOT",
+            " - WIDE SHOT",
+        ]
+        .iter()
+        .any(|suffix| upper.ends_with(suffix));
     explicit_prefix
+        || visual_suffix
         || (trimmed.len() <= 80
             && SHOT_PREFIXES
                 .iter()
@@ -97,6 +111,9 @@ fn has_explicit_shot_prefix(text: &str, upper: &str) -> bool {
         "ON THE SCREEN",
         "BACK ON",
         "FROM ABOVE",
+        "SUBLIMINAL FLASH",
+        "FLASH FRAME",
+        "FLASH CUT",
         "INSERT SHOT",
         "INSERT SHOTS",
         "BACK TO SCENE",

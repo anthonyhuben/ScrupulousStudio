@@ -460,6 +460,21 @@ mod tests {
     }
 
     #[test]
+    fn wrapped_scene_revision_stays_in_the_heading() {
+        let pages = vec![vec![
+            line(120.0, 130.0, "INT. STATION - NIGHT (NEW"),
+            line(132.0, 130.0, "SHOT)"),
+            line(156.0, 130.0, "The lights flicker."),
+        ]];
+        let mut doc = Document::default();
+        doc.paragraphs.clear();
+        import_body_pages(&mut doc, &pages, 0).unwrap();
+        assert_eq!(doc.paragraphs[0].kind, Element::SceneHeading);
+        assert_eq!(doc.paragraphs[0].text, "INT. STATION - NIGHT (NEW SHOT)");
+        assert_eq!(doc.paragraphs[1].kind, Element::Action);
+    }
+
+    #[test]
     fn a_period_after_a_cue_extension_does_not_absorb_dialogue() {
         let pages = vec![vec![
             line(636.9, 296.8, "PATTY (cont'd)."),

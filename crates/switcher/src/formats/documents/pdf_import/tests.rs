@@ -1,6 +1,87 @@
 use super::*;
 
 #[test]
+fn centered_cover_credits_ignore_staff_columns_and_legal_notices() {
+    let placed = |x, y, text: &str| LineFragment {
+        min_x: x,
+        y,
+        text: text.into(),
+        style: TextStyle::default(),
+        style_ranges: Vec::new(),
+    };
+    let lines = vec![
+        placed(73.0, 70.0, "Executive Producers:"),
+        placed(73.0, 85.0, "A Producer 04/03/01 BLUE"),
+        placed(460.0, 95.0, "REVISED:"),
+        placed(267.0, 220.0, "SAMPLE SERIES"),
+        placed(260.0, 250.0, "\"A Pilot\""),
+        placed(296.0, 360.0, "Story by"),
+        placed(275.0, 390.0, "First Writer"),
+        placed(285.0, 470.0, "Teleplay by"),
+        placed(275.0, 500.0, "Second Writer"),
+        placed(72.0, 627.0, "Production Company: FINAL SHOOTING SCRIPT"),
+        placed(72.0, 641.0, "Company MARCH 5, 2002"),
+        placed(72.0, 680.0, "Copyright. All rights reserved."),
+    ];
+    let mut doc = Document::default();
+    extract_title_page(&lines, &mut doc);
+    assert_eq!(doc.title_page.title, "SAMPLE SERIES\n\"A Pilot\"");
+    assert_eq!(doc.title_page.credit, "Teleplay by");
+    assert_eq!(doc.title_page.author, "Second Writer");
+    assert_eq!(doc.title_page.source, "Story by\nFirst Writer");
+    assert_eq!(doc.title_page.draft_date, "March 5, 2002");
+    assert!(doc.title_page.contact.is_empty());
+}
+
+#[test]
+fn cover_credit_and_day_first_dates_are_recognized() {
+    let lines = [
+        ("SAMPLE SERIES", 200.0),
+        ("Created & Written by", 250.0),
+        ("A Writer", 275.0),
+        ("22nd August 2022", 320.0),
+    ]
+    .map(|(text, y)| LineFragment {
+        min_x: 250.0,
+        y,
+        text: text.into(),
+        style: TextStyle::default(),
+        style_ranges: Vec::new(),
+    });
+    let mut doc = Document::default();
+    extract_title_page(&lines, &mut doc);
+    assert_eq!(doc.title_page.credit, "Created & Written by");
+    assert_eq!(doc.title_page.author, "A Writer");
+    assert_eq!(doc.title_page.draft_date, "22nd August 2022");
+}
+
+#[test]
+fn visual_openings_and_camera_treatments_are_structural() {
+    let (number, heading, _) = parse_scene_heading("1 BLACK. VOICEMAIL.").unwrap();
+    assert_eq!(number.as_deref(), Some("1"));
+    assert_eq!(heading, "BLACK. VOICEMAIL.");
+    assert!(is_shot("PERSON - SLOW MOTION"));
+    assert!(is_shot("SUBLIMINAL FLASH - LOOKING UP"));
+    assert!(!is_shot("He walks in slow motion."));
+    assert!(!is_scene_heading("The room goes black."));
+}
+
+#[test]
+fn page_margins_preserve_dialogue_with_dates_and_numbers() {
+    for text in [
+        "I saw her in March.",
+        "We leave at 3",
+        "The draft is on my desk.",
+        "He revised the plan yesterday.",
+    ] {
+        assert!(!is_page_header_or_noise(text, 180.0), "{text}");
+    }
+    for text in ["BLUE REVISED 12.", "PAGE 12", "03/05/02", "MARCH 5, 2002"] {
+        assert!(is_page_header_or_noise(text, 180.0), "{text}");
+    }
+}
+
+#[test]
 fn markdown_links_are_clickable_in_exported_pdf() {
     let doc = crate::markdown::read("Open [the guide](https://example.test/guide).").unwrap();
     let pdf = crate::pdf::write(&doc).unwrap();
@@ -1304,4 +1385,3 @@ fn graphics_paths_apply_underline_to_only_the_text_they_cover() {
     assert_eq!(styles[10], bold_italic);
     assert_eq!(styles[11..], [combined; 3]);
 }
-

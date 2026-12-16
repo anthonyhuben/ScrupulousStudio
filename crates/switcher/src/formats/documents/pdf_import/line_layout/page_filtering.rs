@@ -221,7 +221,18 @@ pub(in crate::pdf_import) fn is_page_header_or_noise(text: &str, min_x: f32) -> 
     }
     if let Some(&last) = tokens.last() {
         let clean_last = last.trim_matches('.');
-        if clean_last.chars().all(|c| c.is_ascii_digit()) && !clean_last.is_empty() {
+        if clean_last.chars().all(|c| c.is_ascii_digit())
+            && !clean_last.is_empty()
+            && (tokens.len() == 1
+                || tokens.len() <= 5
+                    && trimmed
+                        .chars()
+                        .all(|c| !c.is_alphabetic() || c.is_uppercase())
+                    && (tokens.first() == Some(&"PAGE")
+                        || trimmed.contains(" - ")
+                        || trimmed.contains("REVISED")
+                        || trimmed.contains("DRAFT")))
+        {
             return true;
         }
     }
@@ -289,13 +300,37 @@ pub(in crate::pdf_import) fn is_page_header_or_noise(text: &str, min_x: f32) -> 
         .any(|word| REVISION_WORDS.contains(&word.trim_matches([':', ',', '(', ')'])));
     let has_date_chars = upper.contains('/') || upper.contains('(') || upper.contains(')');
     let has_digits = upper.chars().any(|c| c.is_ascii_digit());
-    if contains_rev
-        || contains_month
-        || (has_date_chars && (has_digits || upper.contains("MM/") || upper.contains("YYYY")))
+    let short_label = tokens.len() <= 6
+        && !trimmed.ends_with(['!', '?'])
+        && trimmed
+            .chars()
+            .all(|c| !c.is_alphabetic() || c.is_uppercase());
+    let metadata_word = |token: &&str| {
+        let word = token.trim_matches(|c: char| !c.is_alphanumeric());
+        word.is_empty()
+            || word
+                .chars()
+                .all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '.'))
+            || MONTHS.contains(&word.to_ascii_uppercase().as_str())
+            || REVISION_WORDS.contains(&word.to_ascii_uppercase().as_str())
+            || matches!(
+                word.to_ascii_uppercase().as_str(),
+                "SCRIPT" | "PAGES" | "PAGE" | "DATE"
+            )
+    };
+    let date_label = tokens.len() <= 5
+        && has_digits
+        && (contains_month || has_date_chars)
+        && tokens.iter().all(metadata_word);
+    if (contains_rev && short_label && tokens.iter().all(metadata_word))
+        || date_label
+        || (short_label && has_date_chars && (upper.contains("MM/") || upper.contains("YYYY")))
     {
         return true;
     }
-    if upper.starts_with("PAGE ") || upper.starts_with("REV") {
+    if upper.starts_with("PAGE ") && short_label
+        || short_label && (upper.starts_with("REV. ") || upper.starts_with("REVISED "))
+    {
         return true;
     }
     false
