@@ -19,20 +19,21 @@ pub(super) fn build_line_fragments(
         let mut prev_token_end_x = 0.0f32;
 
         for (i, t) in cluster.iter().enumerate() {
-            let char_width = if t.char_width.is_finite() && t.char_width > 0.0 {
-                t.char_width
-            } else {
-                7.2
-            };
+            let char_width = t.character_width();
             if i > 0 {
                 let dx = t.x - prev_token_end_x;
                 // Add space if gap indicates word separation
                 // Embedded fonts often report an average cell width that is wider than
                 // the current glyph's advance. Keep the gap threshold low enough to
                 // preserve spaces between separately positioned title words.
-                if dx > (char_width * 0.3).max(3.0)
-                    && !line_str.ends_with(' ')
-                    && !t.text.starts_with(' ')
+                let gap = if t.geometry.is_some() && cluster[i - 1].geometry.is_some() {
+                    (char_width * 0.38).clamp(1.8, 3.6)
+                } else {
+                    (char_width * 0.3).max(3.0)
+                };
+                if dx > gap
+                    && !line_str.ends_with(char::is_whitespace)
+                    && !t.text.starts_with(char::is_whitespace)
                 {
                     line_str.push(' ');
                     // The synthesized space belongs to a styled run if both neighbors do.
@@ -55,7 +56,7 @@ pub(super) fn build_line_fragments(
                 );
             }
             offset += count;
-            prev_token_end_x = t.x + count as f32 * char_width;
+            prev_token_end_x = t.end_x();
         }
 
         let trimmed = line_str.trim();

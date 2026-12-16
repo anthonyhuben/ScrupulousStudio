@@ -1,5 +1,5 @@
 //! Text-show operators and their literal, hex, and TJ-array operands.
-use super::super::super::fonts::{PdfCMap, decode_pdf_hex, decode_pdf_literal};
+use super::super::super::fonts::{PdfCMap, decode_glyphs, hex_bytes, literal_bytes};
 use super::super::super::model::{FontInfo, TextGeometry, TextToken};
 use super::super::strings::{extract_literal_string, extract_trailing_ascii_words};
 use super::super::text_state::{advance_text_line, emit_token};
@@ -27,7 +27,7 @@ pub(super) fn try_handle_operator(
     let next = if data[i] == b'[' {
         extract_text_array(data, i, font, cmap, &state.graphics, &mut shown)
     } else {
-        let (text, next) = decode_string(data, i, font, cmap);
+        let (bytes, next) = string_bytes(data, i);
         let op = skip_space(data, next);
         if data.get(op) == Some(&b'"') {
             let operands = extract_trailing_ascii_words(data, i, 64);
@@ -40,7 +40,7 @@ pub(super) fn try_handle_operator(
                 state.graphics.character_spacing = character;
             }
         }
-        shown.push(&text, font, &state.graphics);
+        shown.push(&bytes, font, cmap, &state.graphics);
         next
     };
 
@@ -68,8 +68,8 @@ pub(super) fn try_handle_operator(
             || (nearly_horizontal && (0.10..=0.55).contains(&shear)),
         ..TextStyle::default()
     };
-    let char_count = shown.centers.len();
-    let average_width = shown.width_em / char_count.max(1) as f32;
+    let average_width = shown.width_em / shown.glyph_characters.max(1) as f32
+        * state.graphics.horizontal_scale.abs();
     let previous_count = tokens.len();
     emit_token(
         &shown.text,
@@ -93,6 +93,11 @@ pub(super) fn try_handle_operator(
                 .into_iter()
                 .map(|x| matrix[4] + matrix[0] * x)
                 .collect(),
+            right_edges: shown
+                .right_edges
+                .into_iter()
+                .map(|x| matrix[4] + matrix[0] * x)
+                .collect(),
         });
     }
     state.matrix[4] += state.matrix[0] * shown.offset;
@@ -104,36 +109,67 @@ pub(super) fn try_handle_operator(
 struct ShownText {
     text: String,
     centers: Vec<f32>,
+    right_edges: Vec<f32>,
     offset: f32,
     width_em: f32,
+    glyph_characters: usize,
+    pending_adjustment_em: f32,
 }
 
 impl ShownText {
-    fn push(&mut self, text: &str, font: Option<&FontInfo>, state: &GraphicsState) {
-        let fallback = font
-            .map(|font| font.average_char_width_em)
-            .filter(|width| width.is_finite() && *width > 0.0)
-            .unwrap_or(0.52);
-        for character in text.chars() {
-            let width_em = font
-                .and_then(|font| font.glyph_widths_em.get(&character))
-                .copied()
-                .unwrap_or(fallback);
-            let width = width_em * state.font_size;
-            let is_space = character == ' ';
-            if !character.is_control() || character.is_whitespace() {
-                self.text.push(if character.is_control() {
-                    ' '
-                } else {
-                    character
-                });
-                self.centers
-                    .push(self.offset + width * state.horizontal_scale * 0.5);
-                self.width_em += width_em;
+    fn push(
+        &mut self,
+        bytes: &[u8],
+        font: Option<&FontInfo>,
+        cmap: Option<&PdfCMap>,
+        state: &GraphicsState,
+    ) {
+        let em = state.font_size * state.horizontal_scale;
+        decode_glyphs(bytes, font, cmap, |code, word_space, text| {
+            let adjustment = std::mem::take(&mut self.pending_adjustment_em);
+            // Defer a TJ gap until the next glyph so an explicit encoded space
+            // is never duplicated and adjustments can cancel one another.
+            if adjustment >= 0.14
+                && self
+                    .text
+                    .chars()
+                    .next_back()
+                    .is_some_and(|c| !c.is_whitespace())
+                && text
+                    .chars()
+                    .next()
+                    .is_some_and(|c| !c.is_whitespace() && !c.is_control())
+            {
+                self.text.push(' ');
+                self.centers.push(self.offset - adjustment * em * 0.5);
+                self.right_edges.push(self.offset);
             }
-            let spacing = state.character_spacing + if is_space { state.word_spacing } else { 0.0 };
-            self.offset += (width + spacing) * state.horizontal_scale;
-        }
+            let width_em = font.map_or(0.52, |font| font.glyph_width(code));
+            let width = width_em * em;
+            let characters = text
+                .chars()
+                .filter(|character| !character.is_control() || character.is_whitespace());
+            let count = characters.clone().count();
+            if count != 0 {
+                let share = width / count as f32;
+                for (index, character) in characters.enumerate() {
+                    self.text.push(if character.is_control() {
+                        ' '
+                    } else {
+                        character
+                    });
+                    self.centers
+                        .push(self.offset + share * (index as f32 + 0.5));
+                    self.right_edges
+                        .push(self.offset + share * (index as f32 + 1.0));
+                }
+                self.width_em += width_em;
+                self.glyph_characters += count;
+            }
+            let spacing =
+                state.character_spacing + if word_space { state.word_spacing } else { 0.0 };
+            self.offset += width + spacing * state.horizontal_scale;
+        });
     }
 }
 
@@ -154,25 +190,16 @@ fn skip_space(data: &[u8], mut i: usize) -> usize {
     }
 }
 
-fn decode_string(
-    data: &[u8],
-    start: usize,
-    font: Option<&FontInfo>,
-    cmap: Option<&PdfCMap>,
-) -> (String, usize) {
+fn string_bytes(data: &[u8], start: usize) -> (Vec<u8>, usize) {
     if data[start] == b'(' {
         let (raw, next) = extract_literal_string(data, start);
-        return (decode_pdf_literal(&raw, font, cmap), next);
+        return (literal_bytes(&raw), next);
     }
     let mut i = start + 1;
-    let mut hex = Vec::new();
     while i < data.len() && data[i] != b'>' {
-        if !data[i].is_ascii_whitespace() {
-            hex.push(data[i]);
-        }
         i += 1;
     }
-    (decode_pdf_hex(&hex, font, cmap), (i + 1).min(data.len()))
+    (hex_bytes(&data[start + 1..i]), (i + 1).min(data.len()))
 }
 
 fn extract_text_array(
@@ -186,8 +213,8 @@ fn extract_text_array(
     let mut i = skip_space(data, start + 1);
     while i < data.len() && data[i] != b']' {
         if data[i] == b'(' || (data[i] == b'<' && !data[i..].starts_with(b"<<")) {
-            let (text, next) = decode_string(data, i, font, cmap);
-            shown.push(&text, font, state);
+            let (bytes, next) = string_bytes(data, i);
+            shown.push(&bytes, font, cmap, state);
             i = next;
         } else if matches!(data[i], b'-' | b'+' | b'.' | b'0'..=b'9') {
             let start = i;
@@ -198,14 +225,9 @@ fn extract_text_array(
                 && let Ok(shift) = number.parse::<f32>()
                 && shift.is_finite()
             {
-                let advance = -shift * state.font_size * state.horizontal_scale / 1000.0;
-                // Large negative kerning adjustments can encode a word space.
-                if shift <= -140.0 && !shown.text.ends_with(' ') && !shown.text.is_empty() {
-                    shown.text.push(' ');
-                    shown.centers.push(shown.offset + advance * 0.5);
-                    shown.width_em += font.map_or(0.52, |font| font.average_char_width_em);
-                }
-                shown.offset += advance;
+                let adjustment = -shift / 1000.0;
+                shown.pending_adjustment_em += adjustment;
+                shown.offset += adjustment * state.font_size * state.horizontal_scale;
             }
         } else {
             i += 1;

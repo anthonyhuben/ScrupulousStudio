@@ -522,6 +522,136 @@ fn one_byte_cmap_decodes_unicode_sequences() {
 }
 
 #[test]
+fn cmap_distinguishes_code_widths_and_expands_multicharacter_ranges() {
+    let cmap = parse_single_cmap(
+        b"2 begincodespacerange <01> <7F> <0000> <00FF> endcodespacerange
+          3 beginbfchar <01> <0041> <0001> <0042> <07> <D83DDE00> endbfchar
+          1 beginbfrange <05> <06> <006600660069> endbfrange",
+    );
+    assert_eq!(
+        decode_pdf_hex(b"010001050607", None, Some(&cmap)),
+        "ABffiffj😀"
+    );
+    assert_eq!(decode_pdf_hex(b"412", None, None), "A ");
+    assert_eq!(decode_pdf_hex(b"FEFFD83DDE00", None, None), "😀");
+    assert_eq!(
+        decode_pdf_literal(b"north\\\r\npoint", None, None),
+        "northpoint"
+    );
+}
+
+#[test]
+fn simple_font_differences_supply_unmapped_glyphs_and_encoded_widths() {
+    let objects = BTreeMap::from([(
+        1,
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Example
+            /FirstChar 1 /LastChar 3 /Widths [250 500 400]
+            /Encoding << /Differences [1 /i/Aacute/uni0153] >>
+            /ToUnicode 2 0 R >>"
+            .to_vec(),
+    )]);
+    let fonts = BTreeMap::from([(
+        "F1".into(),
+        build_font_object_info_map(&objects).remove(&1).unwrap(),
+    )]);
+    let cmaps = BTreeMap::from([(
+        2,
+        parse_single_cmap(
+            b"1 begincodespacerange <01> <03> endcodespacerange
+            1 beginbfchar <01> <0069> endbfchar",
+        ),
+    )]);
+    let stream = b"BT /F1 12 Tf 1 0 0 1 72 700 Tm <01> Tj <02> Tj <03> Tj ET";
+    let tokens = parse_content_stream(stream, &fonts, &cmaps, 792.0);
+    assert_eq!(
+        tokens
+            .iter()
+            .map(|token| token.text.as_str())
+            .collect::<Vec<_>>(),
+        ["i", "Á", "œ"]
+    );
+    assert!((tokens[1].x - 75.0).abs() < 0.01);
+    assert!((tokens[2].x - 81.0).abs() < 0.01);
+    assert_eq!(group_tokens_into_lines(tokens, 792.0)[0].text, "iÁœ");
+}
+
+#[test]
+fn cid_glyph_geometry_preserves_spacing_and_underline_for_a_ligature() {
+    let objects = BTreeMap::from([
+        (
+            1,
+            b"<< /Type /Font /Subtype /Type0 /Encoding /Identity-H
+            /DescendantFonts [2 0 R] /ToUnicode 3 0 R >>"
+                .to_vec(),
+        ),
+        (
+            2,
+            b"<< /Type /Font /Subtype /CIDFontType2
+            /DW 1000 /W [65 [500] 66 67 750] >>"
+                .to_vec(),
+        ),
+    ]);
+    let fonts = BTreeMap::from([(
+        "F1".into(),
+        build_font_object_info_map(&objects).remove(&1).unwrap(),
+    )]);
+    let cmaps = BTreeMap::from([(
+        3,
+        parse_single_cmap(
+            b"1 begincodespacerange <0041> <0044> endcodespacerange
+            3 beginbfchar <0041> <FB03> <0042> <00E9> <0044> <003F> endbfchar",
+        ),
+    )]);
+    let stream = b"72 699 m 76.8 699 l S
+        BT /F1 12 Tf 1 Tc 80 Tz 1 0 0 1 72 700 Tm <0041> Tj <0042> Tj <0044> Tj ET";
+    let tokens = parse_content_stream(stream, &fonts, &cmaps, 792.0);
+    assert!((tokens[1].x - 77.6).abs() < 0.01);
+    assert!((tokens[2].x - 85.6).abs() < 0.01);
+    assert!((tokens[2].end_x() - 95.2).abs() < 0.01);
+    let lines = group_tokens_into_lines(tokens, 792.0);
+    assert_eq!(lines[0].text, "ffié?");
+    assert_eq!(lines[0].style_ranges.len(), 1);
+    let range = lines[0].style_ranges[0];
+    assert_eq!(
+        (range.start, range.end, range.style.underline),
+        (0, 3, true)
+    );
+}
+
+#[test]
+fn standard_font_spacing_survives_a_font_change() {
+    let objects = BTreeMap::from([
+        (
+            1,
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /MacRomanEncoding >>".to_vec(),
+        ),
+        (2, b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>".to_vec()),
+    ]);
+    let mut by_object = build_font_object_info_map(&objects);
+    let fonts = BTreeMap::from([
+        ("F1".into(), by_object.remove(&1).unwrap()),
+        ("F2".into(), by_object.remove(&2).unwrap()),
+    ]);
+    let stream = b"BT /F1 12 Tf 1 0 0 1 72 700 Tm (little?) Tj
+        /F2 12 Tf 1 0 0 1 104 700 Tm (Continue.) Tj ET";
+    let tokens = parse_content_stream(stream, &fonts, &BTreeMap::new(), 792.0);
+    let lines = group_tokens_into_lines(tokens, 792.0);
+    assert_eq!(lines[0].text, "little? Continue.");
+    assert!(
+        lines[0]
+            .style_ranges
+            .iter()
+            .any(|range| range.start == 8 && range.style.bold)
+    );
+    assert!(
+        lines[0]
+            .style_ranges
+            .iter()
+            .any(|range| range.end == 7 && range.style.italic)
+    );
+}
+
+#[test]
 fn title_page_secondary_credits_do_not_become_authors() {
     let lines = [
         LineFragment {

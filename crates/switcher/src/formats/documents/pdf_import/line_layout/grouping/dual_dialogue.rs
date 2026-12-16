@@ -14,7 +14,7 @@ fn detect_dual_cue_split(tokens: &[TextToken]) -> Option<(usize, f32)> {
         .windows(2)
         .enumerate()
         .filter_map(|(index, pair)| {
-            let gap = pair[1].x - token_end(&pair[0]);
+            let gap = pair[1].x - pair[0].end_x();
             (pair[1].x >= 280.0 && gap > 35.0).then_some((index + 1, gap))
         })
         .max_by(|left, right| left.1.total_cmp(&right.1))?;
@@ -30,26 +30,6 @@ fn detect_dual_cue_split(tokens: &[TextToken]) -> Option<(usize, f32)> {
     Some((split, (min_x + right[0].x) / 2.0))
 }
 
-fn token_char_width(token: &TextToken) -> f32 {
-    if token.char_width.is_finite() && token.char_width > 0.0 {
-        token.char_width
-    } else {
-        7.2
-    }
-}
-
-pub(super) fn token_end(token: &TextToken) -> f32 {
-    let count = token.text.trim_end().chars().count();
-    let width = token_char_width(token);
-    token
-        .geometry
-        .as_ref()
-        .and_then(|geometry| geometry.centers.get(count.checked_sub(1)?))
-        .map_or(token.x + count as f32 * width, |center| {
-            center + width * 0.5
-        })
-}
-
 fn speech_split(tokens: &[TextToken], estimated_x: f32) -> usize {
     if tokens.first().is_none_or(|token| token.x >= estimated_x) {
         return 0;
@@ -61,11 +41,11 @@ fn speech_split(tokens: &[TextToken], estimated_x: f32) -> usize {
         .windows(2)
         .enumerate()
         .filter_map(|(index, pair)| {
-            let left_end = token_end(&pair[0]);
+            let left_end = pair[0].end_x();
             let right_start = pair[1].x;
             let gap = right_start - left_end;
             let distance = ((left_end + right_start) / 2.0 - estimated_x).abs();
-            let min_gap = 2.0 * token_char_width(&pair[0]).max(token_char_width(&pair[1]));
+            let min_gap = 2.0 * pair[0].character_width().max(pair[1].character_width());
             (distance <= GUTTER_SEARCH_POINTS && gap >= min_gap).then_some((
                 index + 1,
                 gap,

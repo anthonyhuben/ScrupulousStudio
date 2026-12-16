@@ -3,80 +3,57 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug, Default)]
 pub(in crate::pdf_import) struct PdfCMap {
-    mappings: BTreeMap<u32, String>,
+    mappings: BTreeMap<(usize, u32), String>,
     source_code_bytes: Vec<usize>,
+    code_spaces: Vec<(usize, u32, u32)>,
 }
 
 impl PdfCMap {
     #[cfg(test)]
     pub(in crate::pdf_import) fn get(&self, code: &u32) -> Option<&String> {
-        self.mappings.get(code)
+        self.source_code_bytes
+            .iter()
+            .find_map(|&width| self.mappings.get(&(width, *code)))
     }
 
     pub(in crate::pdf_import) fn is_empty(&self) -> bool {
         self.mappings.is_empty()
     }
 
-    pub(in crate::pdf_import) fn decode_bytes(&self, bytes: &[u8]) -> Option<String> {
-        if bytes.is_empty() {
-            return Some(String::new());
-        }
-
-        let default_width = [2];
-        let widths = if self.source_code_bytes.is_empty() {
-            &default_width[..]
+    pub(in crate::pdf_import) fn next_glyph(&self, bytes: &[u8]) -> (usize, u32, Option<&str>) {
+        let candidates = self
+            .source_code_bytes
+            .iter()
+            .filter_map(|&width| bytes.get(..width).map(|bytes| (width, glyph_code(bytes))));
+        // A declared code space determines the byte boundary even if that code
+        // has no Unicode mapping. Otherwise prefer the longest mapped code.
+        let matched = if self.code_spaces.is_empty() {
+            candidates
+                .clone()
+                .rev()
+                .find(|code| self.mappings.contains_key(code))
         } else {
-            &self.source_code_bytes
-        };
-        let mut output = String::new();
-        let mut offset = 0;
-
-        while offset < bytes.len() {
-            let mut decoded = false;
-            for width in widths.iter().rev().copied() {
-                let Some(code_bytes) = bytes.get(offset..offset.saturating_add(width)) else {
-                    continue;
-                };
-                let code = code_bytes
+            candidates.clone().find(|&(width, code)| {
+                self.code_spaces
                     .iter()
-                    .fold(0u32, |code, byte| (code << 8) | u32::from(*byte));
-                if let Some(character) = self.mappings.get(&code) {
-                    if !character.is_empty() && character.chars().all(char::is_whitespace) {
-                        // Some single-byte ToUnicode maps expand one space glyph into
-                        // several Unicode whitespace characters. Keep one visual space
-                        // so token positioning still reflects the single source glyph.
-                        output.push(' ');
-                    } else {
-                        output.push_str(character);
-                    }
-                    offset += width;
-                    decoded = true;
-                    break;
-                }
-            }
-            if decoded {
-                continue;
-            }
-
-            let fallback_width = widths
-                .iter()
-                .copied()
-                .filter(|width| offset + width <= bytes.len())
-                .max()
-                .unwrap_or(1);
-            if fallback_width == 2 && bytes[offset] == 0 && bytes[offset + 1] != 0 {
-                output.push(bytes[offset + 1] as char);
-            } else if fallback_width == 1 {
-                let character = super::glyph_decode::macroman_or_winansi(bytes[offset]);
-                if character != '\0' {
-                    output.push(character);
-                }
-            }
-            offset += fallback_width;
-        }
-
-        Some(output)
+                    .any(|&(size, start, end)| size == width && (start..=end).contains(&code))
+            })
+        };
+        let (width, code) = matched
+            .or_else(|| candidates.last())
+            .unwrap_or_else(|| (1, glyph_code(&bytes[..1])));
+        (
+            width,
+            code,
+            self.mappings.get(&(width, code)).map(String::as_str),
+        )
     }
+}
+
+fn glyph_code(bytes: &[u8]) -> u32 {
+    bytes
+        .iter()
+        .fold(0, |code, byte| (code << 8) | u32::from(*byte))
 }
 
 pub(in crate::pdf_import) fn parse_cmaps(
@@ -108,8 +85,11 @@ pub(in crate::pdf_import) fn parse_cmaps(
 pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
     let mut map = BTreeMap::new();
     let tokens = tokenize_cmap(data);
-    let mut source_code_bytes = parse_code_space_lengths(&tokens);
-    let mut inferred_code_bytes = None;
+    let code_spaces = parse_code_spaces(&tokens);
+    let mut source_code_bytes = code_spaces
+        .iter()
+        .map(|(width, _, _)| *width)
+        .collect::<BTreeSet<_>>();
     let mut i = 0;
     while i < tokens.len() {
         match tokens[i].as_str() {
@@ -123,9 +103,9 @@ pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
                             parse_cmap_string(target_token),
                         )
                     {
-                        inferred_code_bytes
-                            .get_or_insert_with(|| cmap_token_byte_len(source_token));
-                        map.insert(source, target);
+                        let width = cmap_token_byte_len(source_token);
+                        source_code_bytes.insert(width);
+                        map.insert((width, source), target);
                         i += 2;
                     } else {
                         i += 1;
@@ -151,7 +131,8 @@ pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
                         i += 1;
                         continue;
                     };
-                    inferred_code_bytes.get_or_insert_with(|| cmap_token_byte_len(source_token));
+                    let width = cmap_token_byte_len(source_token);
+                    source_code_bytes.insert(width);
                     i += 2;
 
                     if tokens.get(i).is_some_and(|token| token == "[") {
@@ -159,19 +140,23 @@ pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
                         let mut source = start;
                         while source <= end && i < tokens.len() && tokens[i] != "]" {
                             if let Some(target) = parse_cmap_string(&tokens[i]) {
-                                map.insert(source, target);
-                                source = source.saturating_add(1);
+                                map.insert((width, source), target);
                             }
+                            let Some(next) = source.checked_add(1) else {
+                                i += 1;
+                                break;
+                            };
+                            source = next;
                             i += 1;
                         }
                         if tokens.get(i).is_some_and(|token| token == "]") {
                             i += 1;
                         }
-                    } else if let Some(target_token) = tokens.get(i) {
-                        let source_count = end.saturating_sub(start).min(4096);
-                        for offset in 0..=source_count {
-                            if let Some(character) = increment_cmap_string(target_token, offset) {
-                                map.insert(start + offset, character);
+                    } else if let Some(target) = tokens.get(i).and_then(|token| cmap_utf16(token)) {
+                        for source in (start..=end).take(4096) {
+                            if let Some(character) = increment_cmap_string(&target, source - start)
+                            {
+                                map.insert((width, source), character);
                             }
                         }
                         i += 1;
@@ -185,20 +170,15 @@ pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
         i += 1;
     }
 
-    if source_code_bytes.is_empty() {
-        source_code_bytes.push(inferred_code_bytes.unwrap_or(2));
-    }
-    source_code_bytes.sort_unstable();
-    source_code_bytes.dedup();
-
     PdfCMap {
         mappings: map,
-        source_code_bytes,
+        source_code_bytes: source_code_bytes.into_iter().collect(),
+        code_spaces,
     }
 }
 
-fn parse_code_space_lengths(tokens: &[String]) -> Vec<usize> {
-    let mut lengths = Vec::new();
+fn parse_code_spaces(tokens: &[String]) -> Vec<(usize, u32, u32)> {
+    let mut spaces = Vec::new();
     let mut index = 0;
     while index < tokens.len() {
         if tokens[index] != "begincodespacerange" {
@@ -210,14 +190,18 @@ fn parse_code_space_lengths(tokens: &[String]) -> Vec<usize> {
             if let (Some(start), Some(end)) = (tokens.get(index), tokens.get(index + 1)) {
                 let start_len = cmap_token_byte_len(start);
                 let end_len = cmap_token_byte_len(end);
-                if start_len > 0 && start_len == end_len {
-                    lengths.push(start_len);
+                if start_len == end_len
+                    && let Some(start) = parse_cmap_code(start)
+                    && let Some(end) = parse_cmap_code(end)
+                    && start <= end
+                {
+                    spaces.push((start_len, start, end));
                 }
             }
             index += 2;
         }
     }
-    lengths
+    spaces
 }
 
 fn tokenize_cmap(data: &[u8]) -> Vec<String> {
@@ -274,6 +258,10 @@ fn parse_cmap_code(token: &str) -> Option<u32> {
 }
 
 fn parse_cmap_string(token: &str) -> Option<String> {
+    String::from_utf16(&cmap_utf16(token)?).ok()
+}
+
+fn cmap_utf16(token: &str) -> Option<Vec<u16>> {
     let hex = token.strip_prefix('<')?.strip_suffix('>')?;
     let hex = hex
         .chars()
@@ -287,24 +275,22 @@ fn parse_cmap_string(token: &str) -> Option<String> {
         let code = u16::from_str_radix(std::str::from_utf8(pair).ok()?, 16).ok()?;
         utf16.push(code);
     }
-    String::from_utf16(&utf16).ok()
+    Some(utf16)
 }
 
-fn increment_cmap_string(token: &str, offset: u32) -> Option<String> {
-    let hex = token.strip_prefix('<')?.strip_suffix('>')?;
-    let hex = hex
-        .chars()
-        .filter(|character| !character.is_ascii_whitespace())
-        .collect::<String>();
-    let target = u32::from_str_radix(&hex, 16).ok()?.checked_add(offset)?;
-    let padded = format!("{target:0width$X}", width = hex.len());
-    if padded.len() > hex.len() {
-        return None;
+fn increment_cmap_string(base: &[u16], mut offset: u32) -> Option<String> {
+    let mut utf16 = base.to_vec();
+    for unit in utf16.iter_mut().rev() {
+        if offset == 0 {
+            break;
+        }
+        let sum = u32::from(*unit) + offset;
+        *unit = sum as u16;
+        offset = sum >> 16;
     }
-    if !padded.len().is_multiple_of(4) {
-        return None;
-    }
-    parse_cmap_string(&format!("<{padded}>"))
+    (offset == 0)
+        .then(|| String::from_utf16(&utf16).ok())
+        .flatten()
 }
 
 fn cmap_token_byte_len(token: &str) -> usize {

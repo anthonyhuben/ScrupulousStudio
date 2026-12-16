@@ -2,8 +2,9 @@ use super::super::model::{FontInfo, SimpleEncoding};
 use super::super::pdf_structure::{
     decode_pdf_name, extract_dict_int, extract_ref_id, find_subsequence, get_resource_dict_bytes,
 };
-use super::glyph_decode::decode_simple_byte;
+use super::standard_widths;
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 pub(in crate::pdf_import) fn build_font_info_map(
     objects: &BTreeMap<u32, Vec<u8>>,
@@ -86,9 +87,7 @@ pub(in crate::pdf_import) fn build_font_object_info_map(
 ) -> BTreeMap<u32, FontInfo> {
     let mut font_info_by_id = BTreeMap::new();
     for (&font_id, body) in objects {
-        if find_subsequence(body, b"/Type /Font").is_none()
-            && find_subsequence(body, b"/Type/Font").is_none()
-        {
+        if font_name(body, b"/Type").as_deref() != Some("Font") {
             continue;
         }
 
@@ -134,46 +133,108 @@ pub(in crate::pdf_import) fn build_font_object_info_map(
         }
 
         let encoding = simple_encoding(body, objects);
+        let identity_encoding = font_name(body, b"/Encoding").as_deref() == Some("Identity-H");
+        let (glyph_widths_em, width_ranges_em) = if identity_encoding && descendant.is_some() {
+            cid_widths(font_body, objects)
+        } else {
+            let mut widths = glyph_widths(body, objects);
+            if widths.is_empty()
+                && let Some(name) = font_name(body, b"/BaseFont")
+            {
+                widths = standard_widths::widths(&name, encoding);
+            }
+            (widths, Vec::new())
+        };
+        let average_char_width_em = if identity_encoding && descendant.is_some() {
+            dict_number(font_body, b"/DW")
+                .and_then(width_em)
+                .unwrap_or(1.0)
+        } else {
+            descriptor
+                .and_then(|dict| dict_number(dict, b"/MissingWidth"))
+                .and_then(width_em)
+                .filter(|width| *width > 0.0)
+                .unwrap_or_else(|| average_char_width_for_font(body))
+        };
         font_info_by_id.insert(
             font_id,
             FontInfo {
                 cmap_id: extract_ref_id(body, b"/ToUnicode"),
                 encoding,
-                differences: parse_encoding_differences(body, objects),
+                differences: decode_encoding_differences(&parse_encoding_differences(
+                    body, objects,
+                )),
                 is_bold,
                 is_italic,
-                average_char_width_em: average_char_width_for_font(body),
-                glyph_widths_em: glyph_widths(body, objects, encoding),
+                average_char_width_em,
+                glyph_widths_em,
+                width_ranges_em,
+                identity_encoding,
             },
         );
     }
     font_info_by_id
 }
 
-fn glyph_widths(
-    font_body: &[u8],
-    objects: &BTreeMap<u32, Vec<u8>>,
-    encoding: Option<SimpleEncoding>,
-) -> BTreeMap<char, f32> {
+fn decode_encoding_differences(names: &BTreeMap<u8, String>) -> BTreeMap<u8, String> {
+    use lopdf::{Document, Encoding, Object, dictionary};
+
+    if names.is_empty() {
+        return BTreeMap::new();
+    }
+    let document = Document::new();
+    names
+        .iter()
+        .filter_map(|(&code, name)| {
+            if name == ".notdef" {
+                return Some((code, String::new()));
+            }
+            let name = name.split('.').next().unwrap_or(name);
+            if let Some(hex) = name.strip_prefix("uni")
+                && !hex.is_empty()
+                && hex.len().is_multiple_of(4)
+            {
+                let units = hex
+                    .as_bytes()
+                    .chunks_exact(4)
+                    .map(|part| u16::from_str_radix(std::str::from_utf8(part).ok()?, 16).ok())
+                    .collect::<Option<Vec<_>>>()?;
+                return String::from_utf16(&units).ok().map(|text| (code, text));
+            }
+            if let Some(hex) = name.strip_prefix('u')
+                && (4..=6).contains(&hex.len())
+                && let Ok(scalar) = u32::from_str_radix(hex, 16)
+            {
+                return char::from_u32(scalar).map(|character| (code, character.to_string()));
+            }
+            // Resolve other overrides even when one name is unknown. Use the
+            // library's glyph list one name at a time, without any font streams.
+            let differences = Object::Array(vec![
+                Object::Integer(0),
+                Object::Name(name.as_bytes().to_vec()),
+            ]);
+            let font = dictionary! {
+                "Type" => "Font",
+                "Encoding" => dictionary! { "Differences" => differences },
+            };
+            let Ok(Encoding::Differences(encoding)) = font.get_font_encoding(&document) else {
+                return None;
+            };
+            let scalar = u32::from(encoding.map.get(&0)?.utf16_code_unit());
+            char::from_u32(scalar).map(|character| (code, character.to_string()))
+        })
+        .collect()
+}
+
+fn glyph_widths(font_body: &[u8], objects: &BTreeMap<u32, Vec<u8>>) -> BTreeMap<u32, f32> {
     let mut widths = BTreeMap::new();
     let Some(first_char) = extract_dict_int(font_body, b"/FirstChar") else {
         return widths;
     };
-    let widths_data = if let Some(id) = extract_ref_id(font_body, b"/Widths") {
-        objects.get(&id).map(Vec::as_slice)
-    } else {
-        find_subsequence(font_body, b"/Widths").map(|position| &font_body[position + 7..])
-    };
-    let Some(data) = widths_data else {
+    let Some(data) = width_array(font_body, b"/Widths", objects) else {
         return widths;
     };
-    let Some(start) = data.iter().position(|byte| *byte == b'[') else {
-        return widths;
-    };
-    let Some(end) = data[start..].iter().position(|byte| *byte == b']') else {
-        return widths;
-    };
-    for (index, word) in String::from_utf8_lossy(&data[start + 1..start + end])
+    for (index, word) in String::from_utf8_lossy(data)
         .split_ascii_whitespace()
         .take(256)
         .enumerate()
@@ -184,14 +245,88 @@ fn glyph_widths(
         else {
             continue;
         };
-        if let Ok(width) = word.parse::<f32>()
-            && width.is_finite()
-            && width > 0.0
-        {
-            widths.insert(decode_simple_byte(code, encoding), width / 1000.0);
+        if let Some(width) = word.parse().ok().and_then(width_em) {
+            // Simple-font /Widths are indexed by encoded byte, independently of
+            // Differences and ToUnicode mappings.
+            widths.insert(u32::from(code), width);
         }
     }
     widths
+}
+
+fn width_em(width: f32) -> Option<f32> {
+    (width.is_finite() && width >= 0.0).then_some(width / 1000.0)
+}
+
+fn cid_widths(
+    font: &[u8],
+    objects: &BTreeMap<u32, Vec<u8>>,
+) -> (BTreeMap<u32, f32>, Vec<(Range<u32>, f32)>) {
+    let mut widths = BTreeMap::new();
+    let mut ranges = Vec::new();
+    let Some(data) = width_array(font, b"/W", objects) else {
+        return (widths, ranges);
+    };
+    let spaced = String::from_utf8_lossy(data)
+        .replace('[', " [ ")
+        .replace(']', " ] ");
+    let mut words = spaced.split_ascii_whitespace();
+    while let Some(start) = words.next().and_then(|word| word.parse::<u16>().ok()) {
+        match words.next() {
+            Some("[") => {
+                let mut code = u32::from(start);
+                for word in words.by_ref().take_while(|word| *word != "]") {
+                    if code <= u32::from(u16::MAX)
+                        && let Some(width) = word.parse().ok().and_then(width_em)
+                    {
+                        widths.insert(code, width);
+                    }
+                    code = code.saturating_add(1);
+                }
+            }
+            Some(end) => {
+                if let Ok(end) = end.parse::<u16>()
+                    && let Some(width) = words
+                        .next()
+                        .and_then(|word| word.parse().ok())
+                        .and_then(width_em)
+                    && start <= end
+                {
+                    ranges.push((u32::from(start)..u32::from(end) + 1, width));
+                }
+            }
+            None => break,
+        }
+    }
+    (widths, ranges)
+}
+
+fn width_array<'a>(
+    body: &'a [u8],
+    key: &[u8],
+    objects: &'a BTreeMap<u32, Vec<u8>>,
+) -> Option<&'a [u8]> {
+    let value = dictionary_value(body, key)?;
+    let data = if value.starts_with(b"[") {
+        value
+    } else {
+        objects.get(&extract_ref_id(value, b"")?)?
+    };
+    let start = data.iter().position(|byte| *byte == b'[')? + 1;
+    let mut depth = 1;
+    for (index, &byte) in data[start..].iter().enumerate() {
+        match byte {
+            b'[' => depth += 1,
+            b']' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(&data[start..start + index]);
+                }
+            }
+            _ => {}
+        }
+    }
+    None
 }
 
 fn simple_encoding(font_body: &[u8], objects: &BTreeMap<u32, Vec<u8>>) -> Option<SimpleEncoding> {
@@ -270,13 +405,25 @@ fn font_name(body: &[u8], key: &[u8]) -> Option<String> {
 }
 
 fn dict_number(body: &[u8], key: &[u8]) -> Option<f32> {
-    let start = find_subsequence(body, key)? + key.len();
-    let bytes = body[start..].trim_ascii_start();
+    let bytes = dictionary_value(body, key)?;
     let end = bytes
         .iter()
         .position(|byte| !matches!(byte, b'0'..=b'9' | b'.' | b'+' | b'-'))
         .unwrap_or(bytes.len());
     std::str::from_utf8(&bytes[..end]).ok()?.parse().ok()
+}
+
+fn dictionary_value<'a>(body: &'a [u8], key: &[u8]) -> Option<&'a [u8]> {
+    body.windows(key.len())
+        .enumerate()
+        .find_map(|(index, candidate)| {
+            let tail = &body[index + key.len()..];
+            (candidate == key
+                && tail.first().is_some_and(|byte| {
+                    byte.is_ascii_whitespace() || matches!(*byte, b'/' | b'<' | b'>' | b'[' | b'(')
+                }))
+            .then(|| tail.trim_ascii_start())
+        })
 }
 
 fn average_char_width_for_font(font_body: &[u8]) -> f32 {
@@ -317,7 +464,7 @@ pub(in crate::pdf_import) fn parse_encoding_differences(
         return diff_map;
     };
     let array_slice = &diff_data[start_bracket + 1..start_bracket + end_bracket];
-    let s = String::from_utf8_lossy(array_slice);
+    let s = String::from_utf8_lossy(array_slice).replace('/', " /");
 
     let mut current_code: Option<u8> = None;
     for tok in s.split_whitespace() {
@@ -326,7 +473,7 @@ pub(in crate::pdf_import) fn parse_encoding_differences(
         } else if let Some(glyph_name) = tok.strip_prefix('/')
             && let Some(code) = current_code
         {
-            diff_map.insert(code, glyph_name.to_string());
+            diff_map.insert(code, decode_pdf_name(glyph_name.as_bytes()));
             current_code = code.checked_add(1);
         }
     }

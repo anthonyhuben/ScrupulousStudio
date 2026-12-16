@@ -30,6 +30,12 @@ editable paragraphs, numbered beats, act breaks, and scene headings. When a
 printed outline places a location heading and prose on the same line, import
 can recover them as separate screenplay elements.
 
+The text layer uses encoded glyph widths to keep words and emphasis aligned
+across font changes, proportional spacing, and horizontal scaling. Import
+supports custom glyph names, mixed-width Unicode maps, and Identity-H CID font
+widths. Latin ligatures become editable letters while retaining the spacing
+and styling of the original glyph.
+
 | PDF evidence | Fountain result | What can be lost or need review |
 | --- | --- | --- |
 | Text position and spacing | Paragraph kinds and screenplay order | Unusual columns, page crops and malformed positioning can change classification or reading order. |

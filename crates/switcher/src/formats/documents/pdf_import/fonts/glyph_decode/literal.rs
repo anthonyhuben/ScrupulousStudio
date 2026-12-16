@@ -1,13 +1,4 @@
-use super::super::super::model::FontInfo;
-use super::super::cmap::PdfCMap;
-use super::glyph_names::adobe_glyph_to_unicode;
-use super::legacy_encoding::decode_simple_byte;
-
-pub(in crate::pdf_import) fn decode_pdf_literal(
-    raw: &[u8],
-    font: Option<&FontInfo>,
-    cmap: Option<&PdfCMap>,
-) -> String {
+pub(in crate::pdf_import) fn literal_bytes(raw: &[u8]) -> Vec<u8> {
     let mut bytes = Vec::new();
     let mut i = 0;
 
@@ -33,6 +24,12 @@ pub(in crate::pdf_import) fn decode_pdf_literal(
                 continue;
             } else {
                 match b {
+                    b'\r' => {
+                        if raw.get(i + 1) == Some(&b'\n') {
+                            i += 1;
+                        }
+                    }
+                    b'\n' => {}
                     b'n' => bytes.push(b'\n'),
                     b'r' => bytes.push(b'\r'),
                     b't' => bytes.push(b'\t'),
@@ -46,31 +43,13 @@ pub(in crate::pdf_import) fn decode_pdf_literal(
                 i += 1;
                 continue;
             }
+        } else if raw[i] == b'\r' {
+            bytes.push(b'\n');
+            i += if raw.get(i + 1) == Some(&b'\n') { 2 } else { 1 };
         } else {
             bytes.push(raw[i]);
             i += 1;
         }
     }
-
-    if let Some(out) = cmap.and_then(|cmap| cmap.decode_bytes(&bytes))
-        && !out.is_empty()
-    {
-        return out;
-    }
-
-    let mut out = String::new();
-    for &b in &bytes {
-        if let Some(fi) = font
-            && let Some(glyph_name) = fi.differences.get(&b)
-            && let Some(c) = adobe_glyph_to_unicode(glyph_name)
-        {
-            out.push_str(c);
-        } else {
-            let c = decode_simple_byte(b, font.and_then(|font| font.encoding));
-            if c != '\0' {
-                out.push(c);
-            }
-        }
-    }
-    out
+    bytes
 }

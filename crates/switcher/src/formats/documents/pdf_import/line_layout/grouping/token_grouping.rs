@@ -1,5 +1,5 @@
 use super::super::super::model::{LineFragment, TextToken};
-use super::dual_dialogue::{DualDialogueLayout, token_end};
+use super::dual_dialogue::DualDialogueLayout;
 use super::line_fragment::build_line_fragments;
 use super::margin_noise::is_margin_noise_token;
 use crate::pdf_import::screenplay::{
@@ -47,7 +47,7 @@ pub(in crate::pdf_import) fn group_tokens_into_lines(
         // label on the left. Keep it separate from the printed heading text.
         let scene_label = if let [.., before, last] = line_tokens.as_slice()
             && last.x >= 420.0
-            && last.x - token_end(before) >= 21.0
+            && last.x - before.end_x() >= 21.0
             && is_scene_number_token(&last.text)
             && (is_mirrored_margin_label(&line_tokens[..line_tokens.len() - 1], last)
                 || is_scene_heading(
@@ -70,7 +70,7 @@ pub(in crate::pdf_import) fn group_tokens_into_lines(
                         && normalized_scene_number_token(&token.text)
                             .is_some_and(|number| Some(&number) != left_label.as_ref()));
                 if keep {
-                    previous_end = Some(token_end(token));
+                    previous_end = Some(token.end_x());
                 }
                 keep
             });
@@ -93,7 +93,7 @@ fn is_mirrored_margin_label(tokens: &[TextToken], right: &TextToken) -> bool {
         return false;
     }
     let Some(boundary) = tokens.windows(2).position(|pair| {
-        (80.0..=200.0).contains(&pair[1].x) && pair[1].x - token_end(&pair[0]) >= 12.0
+        (80.0..=200.0).contains(&pair[1].x) && pair[1].x - pair[0].end_x() >= 12.0
     }) else {
         return false;
     };

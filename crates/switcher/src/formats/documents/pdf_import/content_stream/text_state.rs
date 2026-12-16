@@ -47,12 +47,18 @@ pub(super) fn emit_token(
         (page_height - matrix[5]).max(0.0)
     };
 
+    let horizontal_size = current_font_size.abs() * matrix[0].hypot(matrix[1]);
+    let width_scale = if horizontal_size > 0.0 {
+        horizontal_size
+    } else {
+        effective_font_size
+    };
     tokens.push(TextToken {
         geometry: None,
         underlines: Vec::new(),
         x,
         y,
-        char_width: effective_font_size * average_char_width_em,
+        char_width: width_scale * average_char_width_em,
         style,
         text: clean_text,
     });

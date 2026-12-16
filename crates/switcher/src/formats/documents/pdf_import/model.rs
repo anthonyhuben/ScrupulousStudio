@@ -13,12 +13,33 @@ pub(super) struct TextToken {
     pub(super) underlines: Vec<Range<usize>>,
 }
 
+impl TextToken {
+    pub(super) fn character_width(&self) -> f32 {
+        if self.char_width.is_finite() && self.char_width > 0.0 {
+            self.char_width
+        } else {
+            7.2
+        }
+    }
+
+    pub(super) fn end_x(&self) -> f32 {
+        let count = self.text.trim_end().chars().count();
+        self.geometry
+            .as_ref()
+            .and_then(|geometry| geometry.right_edges.get(count.checked_sub(1)?))
+            .copied()
+            .filter(|edge| edge.is_finite() && *edge >= self.x)
+            .unwrap_or_else(|| self.x + count as f32 * self.character_width())
+    }
+}
+
 #[derive(Clone, Debug)]
 pub(super) struct TextGeometry {
     pub(super) baseline: f32,
     pub(super) font_size: f32,
     pub(super) below_baseline: f32,
     pub(super) centers: Vec<f32>,
+    pub(super) right_edges: Vec<f32>,
 }
 
 #[derive(Clone, Debug)]
@@ -129,7 +150,29 @@ pub(super) struct FontInfo {
     pub(super) is_bold: bool,
     pub(super) is_italic: bool,
     pub(super) average_char_width_em: f32,
-    pub(super) glyph_widths_em: BTreeMap<char, f32>,
+    pub(super) glyph_widths_em: BTreeMap<u32, f32>,
+    pub(super) width_ranges_em: Vec<(Range<u32>, f32)>,
+    pub(super) identity_encoding: bool,
+}
+
+impl FontInfo {
+    pub(super) fn glyph_width(&self, code: u32) -> f32 {
+        self.glyph_widths_em
+            .get(&code)
+            .copied()
+            .or_else(|| {
+                self.width_ranges_em
+                    .iter()
+                    .find_map(|(range, width)| range.contains(&code).then_some(*width))
+            })
+            .unwrap_or_else(|| {
+                if self.average_char_width_em > 0.0 && self.average_char_width_em.is_finite() {
+                    self.average_char_width_em
+                } else {
+                    0.52
+                }
+            })
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
