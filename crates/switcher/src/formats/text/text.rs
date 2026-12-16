@@ -450,97 +450,212 @@ fn indent_first_line(text: &str, columns: usize) -> String {
 pub fn read_formatted(text: &str) -> Result<Document> {
     let mut doc = Document::default();
     doc.paragraphs.clear();
+    let text = extract_screenplay_front_matter(&mut doc, normalize_plain_text(text));
+    let text = join_split_scene_heading_lines(&text);
+    let columns = formatted_columns(&text);
+    let text = text.replace('\u{000c}', "\n=== PAGE BREAK ===\n");
+    let mut kind = Element::Action;
+    let mut lines: Vec<String> = Vec::new();
 
-    let mut current_kind = Element::Action;
-    let mut current_lines: Vec<String> = Vec::new();
-
-    let flush = |doc: &mut Document, kind: Element, lines: &mut Vec<String>| -> Result<()> {
+    fn flush(doc: &mut Document, kind: Element, lines: &mut Vec<String>) -> Result<()> {
         if lines.is_empty() {
             return Ok(());
         }
-        let text = lines.join(match kind {
-            Element::Action | Element::Dialogue => " ",
-            _ => "\n",
-        });
+        let text = lines.join(
+            if matches!(
+                kind,
+                Element::Action | Element::Dialogue | Element::Parenthetical
+            ) {
+                " "
+            } else {
+                "\n"
+            },
+        );
         lines.clear();
-        let trimmed = text.trim();
-        if trimmed.is_empty() {
+        if text.trim().is_empty() {
             return Ok(());
         }
-        let mut p = Paragraph::new(doc.allocate_id()?, kind, trimmed);
+        let (text, scene_number) = if kind == Element::SceneHeading {
+            split_formatted_scene_number(text.trim())
+        } else {
+            (text.trim().to_owned(), None)
+        };
+        let mut p = Paragraph::new(doc.allocate_id()?, kind, text);
         if kind == Element::SceneHeading {
             p.style.bold = true;
+            p.scene_number = scene_number;
         }
         doc.paragraphs.push(p);
         Ok(())
-    };
+    }
 
-    let text = extract_screenplay_front_matter(&mut doc, normalize_plain_text(text));
-    let text = join_split_scene_heading_lines(&text);
-    let indentation_offset = infer_formatted_indentation_offset(&text);
-    let text = text.replace('\u{000c}', "\n=== PAGE BREAK ===\n");
-    for raw_line in text.lines() {
-        if is_page_break_marker(raw_line.trim()) {
-            flush(&mut doc, current_kind, &mut current_lines)?;
-            current_kind = Element::Action;
+    let raw_lines = text.lines().collect::<Vec<_>>();
+    let mut in_speech = false;
+    let mut direction_depth = 0usize;
+    for (index, raw) in raw_lines.iter().enumerate() {
+        let content = raw.trim();
+        if content.is_empty() {
+            flush(&mut doc, kind, &mut lines)?;
+            kind = Element::Action;
+            in_speech = false;
+            direction_depth = 0;
+            continue;
+        }
+        if is_page_break_marker(content) {
+            flush(&mut doc, kind, &mut lines)?;
             let id = doc.allocate_id()?;
             doc.paragraphs
                 .push(Paragraph::new(id, Element::PageBreak, ""));
+            kind = Element::Action;
+            in_speech = false;
+            direction_depth = 0;
             continue;
         }
-        let trimmed = raw_line.trim_end();
-        if trimmed.is_empty() {
-            flush(&mut doc, current_kind, &mut current_lines)?;
-            current_kind = Element::Action;
-            continue;
-        }
-
-        // Count leading spaces
-        let leading_spaces = visual_indentation(raw_line).saturating_sub(indentation_offset);
-        let content = raw_line.trim();
-
-        // Classify kind by indentation column
-        // Indentation is the primary signal in formatted text; phrase patterns break ties
-        // for unindented scene headings and transitions copied from nonstandard templates.
-        let line_kind = if leading_spaces <= 2 && is_scene_heading(content) {
-            Element::SceneHeading
-        } else if is_screenplay_section_heading(content) {
-            Element::Centered
-        } else if leading_spaces >= 35 || is_transition(content) {
-            Element::Transition
-        } else if leading_spaces >= 13 && content.starts_with('(') {
+        let indent = visual_indentation(raw).saturating_sub(columns.margin);
+        let next = next_formatted_line(&raw_lines, index);
+        let line_kind = if direction_depth > 0 {
             Element::Parenthetical
-        } else if leading_spaces >= 18 {
-            Element::Character
-        } else if leading_spaces >= 7 {
-            Element::Dialogue
-        } else if is_scene_heading(content) {
+        } else if indent <= 3 && is_screenplay_scene_heading(content) {
             Element::SceneHeading
+        } else if is_screenplay_section_heading(content)
+            && (indent < columns.dialogue.saturating_sub(3) || indent > columns.dialogue + 3)
+        {
+            Element::Centered
+        } else if is_screenplay_transition(content)
+            && (indent <= 3 || indent >= columns.character + 6)
+        {
+            Element::Transition
+        } else if indent >= columns.character.saturating_sub(3)
+            && indent <= columns.character + 5
+            && (is_character_cue_candidate(content)
+                || is_explicit_character_cue(content)
+                || (is_all_caps(content) && content.chars().count() <= 50)
+                || (is_mixed_case_formatted_cue(content)
+                    && next.is_some_and(|(_, following, column)| {
+                        let column = column.saturating_sub(columns.margin);
+                        (column.abs_diff(columns.dialogue) <= 3
+                            || (following.starts_with('(')
+                                && column.abs_diff(columns.parenthetical) <= 3))
+                            && !is_screenplay_scene_heading(following)
+                    })))
+        {
+            Element::Character
+        } else if indent >= columns.dialogue.saturating_sub(3)
+            && content.starts_with('(')
+            && (in_speech || indent >= columns.parenthetical.saturating_sub(2))
+        {
+            Element::Parenthetical
+        } else if indent >= columns.dialogue.saturating_sub(3)
+            && indent < columns.character.saturating_sub(3)
+        {
+            Element::Dialogue
+        } else if indent >= columns.character + 8 {
+            Element::Transition
+        } else if indent <= 3
+            && in_speech
+            && is_character_cue_candidate(content)
+            && next.is_some_and(|(_, line, next_indent)| {
+                next_indent > columns.margin + 3 && !is_screenplay_scene_heading(line)
+            })
+        {
+            Element::Character
         } else {
             Element::Action
         };
 
-        if line_kind == current_kind
-            && !current_lines.is_empty()
-            && line_kind != Element::SceneHeading
-        {
-            current_lines.push(content.to_string());
+        // A new cue always starts a new paragraph, even when the source omits blank lines.
+        let separate = line_kind != kind
+            || (line_kind == Element::Parenthetical && direction_depth == 0)
+            || matches!(
+                line_kind,
+                Element::SceneHeading
+                    | Element::Character
+                    | Element::Transition
+                    | Element::Centered
+            );
+        if separate {
+            flush(&mut doc, kind, &mut lines)?;
+            kind = line_kind;
+        }
+        lines.push(content.to_owned());
+        if line_kind == Element::Parenthetical {
+            for character in content.chars() {
+                match character {
+                    '(' => direction_depth += 1,
+                    ')' => direction_depth = direction_depth.saturating_sub(1),
+                    _ => {}
+                }
+            }
         } else {
-            flush(&mut doc, current_kind, &mut current_lines)?;
-            current_kind = line_kind;
-            current_lines.push(content.to_string());
+            direction_depth = 0;
+        }
+        match line_kind {
+            Element::Character | Element::Parenthetical | Element::Dialogue => in_speech = true,
+            _ => in_speech = false,
         }
     }
-
-    flush(&mut doc, current_kind, &mut current_lines)?;
-
+    flush(&mut doc, kind, &mut lines)?;
     if doc.paragraphs.is_empty() {
         let id = doc.allocate_id()?;
         doc.paragraphs.push(Paragraph::new(id, Element::Action, ""));
     }
-
     classify_imported_screenplay(&mut doc);
     Ok(doc)
+}
+
+// Column position and a following speech line are also evidence for mixed-case cues.
+fn is_mixed_case_formatted_cue(text: &str) -> bool {
+    let name = text.split('(').next().unwrap_or(text).trim();
+    if name.is_empty() || name.chars().count() > 40 || is_all_caps(name) {
+        return false;
+    }
+    let words = name.split_whitespace().collect::<Vec<_>>();
+    (1..=4).contains(&words.len())
+        && words.iter().all(|word| {
+            matches!(*word, "and" | "of" | "the" | "&")
+                || word.chars().next().is_some_and(char::is_uppercase)
+                    && word
+                        .chars()
+                        .all(|c| c.is_alphabetic() || matches!(c, '\'' | '’' | '-' | '.'))
+        })
+}
+
+fn split_formatted_scene_number(text: &str) -> (String, Option<String>) {
+    // Printed scene numbers are separated from the slug by a column gap.
+    if let Some((heading, number)) = text.rsplit_once("  ") {
+        let number = number.trim().trim_matches('#');
+        if !number.is_empty()
+            && number.len() <= 8
+            && number.chars().any(|c| c.is_ascii_digit())
+            && number
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '-')
+        {
+            return (heading.trim_end().to_owned(), Some(number.to_owned()));
+        }
+    }
+    (text.to_owned(), None)
+}
+
+#[derive(Clone, Copy)]
+struct FormattedColumns {
+    margin: usize,
+    dialogue: usize,
+    parenthetical: usize,
+    character: usize,
+}
+
+fn next_formatted_line<'a>(lines: &[&'a str], index: usize) -> Option<(usize, &'a str, usize)> {
+    for (next_index, line) in lines.iter().enumerate().skip(index + 1).take(4) {
+        let content = line.trim();
+        if is_page_break_marker(content) || line.contains('\u{000c}') {
+            return None;
+        }
+        if !content.is_empty() {
+            return Some((next_index, content, visual_indentation(line)));
+        }
+    }
+    None
 }
 
 pub fn read_unformatted(text: &str) -> Result<Document> {
@@ -1068,13 +1183,28 @@ fn is_character_cue_candidate(text: &str) -> bool {
     if !is_all_caps(name) || name.is_empty() || name.ends_with(['!', '?', ',', ':', ';']) {
         return false;
     }
-    if name.contains(['.', ',', '!', '?']) {
-        let words = name.split_whitespace().collect::<Vec<_>>();
-        if words.is_empty()
-            || words
-                .iter()
-                .any(|word| word.len() > 4 || !(word.ends_with('.') || word.len() <= 2))
-        {
+    if name.contains([',', '!', '?', ';', ':']) {
+        return false;
+    }
+    if name.contains('.') {
+        let valid_periods = name.split_whitespace().all(|word| {
+            !word.contains('.')
+                || (word.ends_with('.')
+                    && (word.chars().filter(|c| c.is_alphabetic()).count() == 1
+                        || matches!(
+                            word,
+                            "MR."
+                                | "MRS."
+                                | "MS."
+                                | "DR."
+                                | "ST."
+                                | "JR."
+                                | "SR."
+                                | "PROF."
+                                | "REV."
+                        )))
+        });
+        if !valid_periods {
             return false;
         }
     }
@@ -1390,114 +1520,137 @@ fn center(text: &str, width: usize) -> String {
         .join("\n")
 }
 
-/// Returns whether the text has enough screenplay-like indentation to prefer the
-/// column-aware importer over plain-text classification.
+/// Returns whether repeated screenplay columns or a slugline and speech turn establish
+/// a formatted layout. Ordinary indented prose alone is insufficient evidence.
 pub fn looks_formatted(text: &str) -> bool {
-    let text = normalize_text_lines(text);
-    let mut indented = 0;
-    let mut cue_column = false;
-    for line in text.lines().filter(|line| !line.trim().is_empty()) {
-        let indent = visual_indentation(line);
-        if indent >= COL_DIALOGUE {
-            indented += 1;
-        }
-        if indent >= COL_CHARACTER {
-            cue_column = true;
-        }
-    }
-    cue_column && indented >= 2
+    let text = normalize_plain_text(text);
+    let (_, turns, scenes) = measure_formatted_columns(&text);
+    turns >= 2 || (turns >= 1 && scenes >= 1)
 }
 
-/// Some formatted scripts preserve the same screenplay columns after adding a fixed left margin.
-/// Infer that margin from centered character cues and the repeated action/dialogue columns.
-fn infer_formatted_indentation_offset(text: &str) -> usize {
+fn formatted_columns(text: &str) -> FormattedColumns {
+    measure_formatted_columns(text).0
+}
+
+fn measure_formatted_columns(text: &str) -> (FormattedColumns, usize, usize) {
+    use std::collections::BTreeMap;
+
+    fn mode(counts: &BTreeMap<usize, usize>) -> Option<usize> {
+        counts
+            .iter()
+            .max_by_key(|(column, count)| (**count, std::cmp::Reverse(**column)))
+            .map(|(column, _)| *column)
+    }
+
     let lines = text.lines().collect::<Vec<_>>();
-    let trimmed = lines.iter().map(|line| line.trim()).collect::<Vec<_>>();
-    let mut offsets = Vec::new();
-    for (index, line) in lines.iter().enumerate() {
-        let indent = visual_indentation(line);
-        if indent <= COL_CHARACTER || indent > COL_CHARACTER + 30 {
+    let mut scene_columns = BTreeMap::new();
+    let mut possible_turns = Vec::new();
+    for (index, raw) in lines.iter().enumerate() {
+        let line = raw.trim();
+        let column = visual_indentation(raw);
+        if is_screenplay_scene_heading(line) {
+            *scene_columns.entry(column).or_insert(0usize) += 1;
+        }
+        if !(is_character_cue_candidate(line)
+            || is_explicit_character_cue(line)
+            || is_mixed_case_formatted_cue(line))
+            || column < 17
+        {
             continue;
         }
-        if !is_character_cue_candidate(trimmed[index]) || !following_prose_line(&trimmed, index) {
+        let Some((following_index, following, next_column)) = next_formatted_line(&lines, index)
+        else {
+            continue;
+        };
+        if next_column >= column
+            || !(5..=18).contains(&(column - next_column))
+            || is_screenplay_scene_heading(following)
+            || is_screenplay_section_heading(following)
+            || is_screenplay_transition(following)
+        {
             continue;
         }
-        offsets.push(indent - COL_CHARACTER);
-    }
-    if offsets.len() < 5 {
-        return 0;
-    }
-
-    let mut best_offset = 0;
-    let mut best_votes = 0;
-    for candidate in &offsets {
-        let votes = offsets
-            .iter()
-            .filter(|offset| offset.abs_diff(*candidate) <= 2)
-            .count();
-        if votes > best_votes {
-            best_offset = *candidate;
-            best_votes = votes;
+        let mut speech_column = next_column;
+        let mut direction_column = None;
+        let mut speech_line = following;
+        let mut speech_index = following_index;
+        while speech_line.starts_with('(') {
+            direction_column.get_or_insert(speech_column);
+            let Some((next_index, next_line, next_indent)) =
+                next_formatted_line(&lines, speech_index)
+            else {
+                break;
+            };
+            speech_index = next_index;
+            speech_line = next_line;
+            speech_column = next_indent;
         }
-    }
-    if best_offset < 4 || best_votes < 5 || best_votes * 2 < offsets.len() {
-        return 0;
+        if speech_line.starts_with('(')
+            || is_screenplay_scene_heading(speech_line)
+            || is_screenplay_section_heading(speech_line)
+            || is_screenplay_transition(speech_line)
+        {
+            continue;
+        }
+        possible_turns.push((column, speech_column, direction_column));
     }
 
-    let anchor_count = |column: usize| {
-        lines
+    // Scene headings provide a reliable left margin. In excerpts without headings,
+    // repeated cue/speech pairs can establish the margin using standard cue spacing.
+    let scene_margin = mode(&scene_columns);
+    let mut margins = BTreeMap::new();
+    for (cue, _, _) in &possible_turns {
+        *margins
+            .entry(cue.saturating_sub(COL_CHARACTER))
+            .or_insert(0usize) += 1;
+    }
+    let supported_turns = |margin: usize| {
+        possible_turns
             .iter()
-            .filter(|line| {
-                !line.trim().is_empty() && visual_indentation(line).abs_diff(column) <= 2
+            .filter(|(cue, speech, _)| {
+                cue.checked_sub(margin)
+                    .is_some_and(|n| (17..=32).contains(&n))
+                    && speech
+                        .checked_sub(margin)
+                        .is_some_and(|n| (6..=19).contains(&n))
             })
             .count()
     };
-    let columns = [
-        best_offset + COL_ACTION,
-        best_offset + COL_DIALOGUE,
-        best_offset + COL_PARENTHETICAL,
-        best_offset + COL_CHARACTER,
-    ];
-    let anchors = columns.map(anchor_count);
-    if anchors[0] < 5 || anchors[1] < 5 || anchors[3] < 5 {
-        return 0;
-    }
-
-    let matched = lines
-        .iter()
-        .filter(|line| {
-            let indent = visual_indentation(line);
-            !line.trim().is_empty() && columns.iter().any(|column| indent.abs_diff(*column) <= 2)
-        })
-        .count();
-    let nonempty = lines.iter().filter(|line| !line.trim().is_empty()).count();
-    if matched * 2 < nonempty {
-        return 0;
-    }
-    best_offset
-}
-
-fn following_prose_line(lines: &[&str], cue_index: usize) -> bool {
-    let mut index = cue_index + 1;
-    while index < lines.len() && lines[index].is_empty() {
-        index += 1;
-    }
-    if lines
-        .get(index)
-        .is_some_and(|line| is_standalone_parenthetical(line))
-    {
-        index += 1;
-        while index < lines.len() && lines[index].is_empty() {
-            index += 1;
+    let inferred_margin = mode(&margins).unwrap_or(0);
+    let margin = match scene_margin {
+        Some(scene) if supported_turns(scene) >= supported_turns(inferred_margin) => scene,
+        _ => inferred_margin,
+    };
+    let mut cue_columns = BTreeMap::new();
+    let mut dialogue_columns = BTreeMap::new();
+    let mut direction_columns = BTreeMap::new();
+    let mut turns = 0;
+    for (cue, speech, direction) in possible_turns {
+        let cue = cue.saturating_sub(margin);
+        let speech = speech.saturating_sub(margin);
+        if !(17..=32).contains(&cue) || !(6..=19).contains(&speech) {
+            continue;
+        }
+        turns += 1;
+        *cue_columns.entry(cue).or_insert(0usize) += 1;
+        *dialogue_columns.entry(speech).or_insert(0usize) += 1;
+        if let Some(direction) = direction {
+            *direction_columns
+                .entry(direction.saturating_sub(margin))
+                .or_insert(0usize) += 1;
         }
     }
-    lines.get(index).is_some_and(|line| {
-        !line.is_empty()
-            && !is_all_caps(line)
-            && !is_screenplay_scene_heading(line)
-            && !is_screenplay_section_heading(line)
-            && !is_screenplay_transition(line)
-    })
+    let scenes = scene_columns.values().sum();
+    (
+        FormattedColumns {
+            margin,
+            character: mode(&cue_columns).unwrap_or(COL_CHARACTER),
+            dialogue: mode(&dialogue_columns).unwrap_or(COL_DIALOGUE),
+            parenthetical: mode(&direction_columns).unwrap_or(COL_PARENTHETICAL),
+        },
+        turns,
+        scenes,
+    )
 }
 
 fn normalize_text_lines(text: &str) -> String {
@@ -1906,22 +2059,144 @@ mod tests {
         }));
     }
 
+    fn kinds_and_text(doc: &Document) -> Vec<(Element, &str)> {
+        doc.paragraphs
+            .iter()
+            .map(|p| (p.kind, p.text.as_str()))
+            .collect()
+    }
+
     #[test]
-    fn south_park_style_title_page_and_shifted_columns_import_cleanly() {
+    fn short_shifted_layout_preserves_uppercase_speech_and_adjacent_cues() {
+        let source = format!(
+            "{m}INT. CONTROL ROOM - NIGHT    12\n\n{m}The lights go out.\n{c}DR. LANE\n{d}NO! WAIT!\n{c}MORGAN\n{p}(under their\n{p}breath)\n{d}I can see it.\n{m}A door opens.\n",
+            m = " ".repeat(15), c = " ".repeat(37),
+            d = " ".repeat(25), p = " ".repeat(30),
+        ).replace('\n', "\r\n");
+        assert!(looks_formatted(&source));
+        let doc = read_formatted(&source).unwrap();
+        assert_eq!(
+            kinds_and_text(&doc),
+            vec![
+                (Element::SceneHeading, "INT. CONTROL ROOM - NIGHT"),
+                (Element::Action, "The lights go out."),
+                (Element::Character, "DR. LANE"),
+                (Element::Dialogue, "NO! WAIT!"),
+                (Element::Character, "MORGAN"),
+                (Element::Parenthetical, "(under their breath)"),
+                (Element::Dialogue, "I can see it."),
+                (Element::Action, "A door opens."),
+            ]
+        );
+        assert_eq!(doc.paragraphs[0].scene_number.as_deref(), Some("12"));
+        let imported =
+            crate::decode(std::path::Path::new("sample.txt"), source.as_bytes()).unwrap();
+        assert_eq!(kinds_and_text(&imported), kinds_and_text(&doc));
+    }
+
+    #[test]
+    fn consecutive_directions_remain_separate() {
+        let source = format!(
+            "INT. HALL - DAY\n{c}ALEX\n{p}(quietly)\n{p}(to Jules)\n{d}Come in.\n",
+            c = " ".repeat(22),
+            p = " ".repeat(16),
+            d = " ".repeat(10),
+        );
+        let doc = read_formatted(&source).unwrap();
+        assert_eq!(
+            kinds_and_text(&doc),
+            vec![
+                (Element::SceneHeading, "INT. HALL - DAY"),
+                (Element::Character, "ALEX"),
+                (Element::Parenthetical, "(quietly)"),
+                (Element::Parenthetical, "(to Jules)"),
+                (Element::Dialogue, "Come in."),
+            ]
+        );
+    }
+
+    #[test]
+    fn mixed_case_cue_uses_following_column_as_evidence() {
+        let source = format!(
+            "INT. HALL - DAY\n\n{c}Dr. Lane (V.O.)\n{d}The door is open.\n",
+            c = " ".repeat(22),
+            d = " ".repeat(10),
+        );
+        assert!(looks_formatted(&source));
+        let doc = read_formatted(&source).unwrap();
+        assert_eq!(
+            kinds_and_text(&doc),
+            vec![
+                (Element::SceneHeading, "INT. HALL - DAY"),
+                (Element::Character, "Dr. Lane (V.O.)"),
+                (Element::Dialogue, "The door is open."),
+            ]
+        );
+    }
+
+    #[test]
+    fn formatted_excerpt_without_sluglines_infers_columns() {
+        let source = format!(
+            "{c}ALEX\n{d}The door is open.\n\n{c}JULES\n{p}(whispers)\n{d}RIGHT THIS WAY.\n",
+            c = " ".repeat(37),
+            d = " ".repeat(25),
+            p = " ".repeat(30),
+        );
+        assert!(looks_formatted(&source));
+        let doc = read_formatted(&source).unwrap();
+        assert_eq!(
+            kinds_and_text(&doc),
+            vec![
+                (Element::Character, "ALEX"),
+                (Element::Dialogue, "The door is open."),
+                (Element::Character, "JULES"),
+                (Element::Parenthetical, "(whispers)"),
+                (Element::Dialogue, "RIGHT THIS WAY."),
+            ]
+        );
+    }
+
+    #[test]
+    fn formatted_page_breaks_and_prose_are_distinguished() {
+        assert!(!looks_formatted(
+            "    An ordinary paragraph.\n    Another indented paragraph."
+        ));
+        let source = format!(
+            "INT. HALL - DAY\n\n{c}ALEX\n{d}Hello.\n\u{000c}\nEXT. HALL - DAY\n\n{m}A car stops.\n",
+            c = " ".repeat(22),
+            d = " ".repeat(10),
+            m = "",
+        );
+        let doc = read_formatted(&source).unwrap();
+        assert_eq!(
+            kinds_and_text(&doc),
+            vec![
+                (Element::SceneHeading, "INT. HALL - DAY"),
+                (Element::Character, "ALEX"),
+                (Element::Dialogue, "Hello."),
+                (Element::PageBreak, ""),
+                (Element::SceneHeading, "EXT. HALL - DAY"),
+                (Element::Action, "A car stops."),
+            ]
+        );
+    }
+
+    #[test]
+    fn shifted_columns_and_episode_title_page_import_cleanly() {
         let mut source = String::from(
-            "                                       \"SOUTH PARK\"\n\n\
+            "                                       \"THE COMEDY HOUR\"\n\n\
                                                    Episode 201\n\n\
-                       \"Terrance & Phillip in \"Not Without My Anus\"\n\n\
+                       \"A Visit to \"The Harbor\"\n\n\
                                         Written by\n\n\
-                               Trisha Nixon and Trey Parker\n\n\
+                               Morgan Reed and Avery Lane\n\n\
                INT. COURTHOUSE - DAY\n\n",
         );
         for (name, action, dialogue) in [
             ("NARRATOR", "The room is silent.", "The show begins."),
-            ("TERRANCE", "He waves to the crowd.", "Hello, everybody."),
-            ("PHILLIP", "He steps forward.", "We're back."),
-            ("STAN", "Stan looks around.", "What is happening?"),
-            ("KYLE", "Kyle turns to him.", "I have no idea."),
+            ("MORGAN", "He waves to the crowd.", "Hello, everybody."),
+            ("AVERY", "He steps forward.", "We're back."),
+            ("JULES", "Jules looks around.", "What is happening?"),
+            ("CASEY", "Casey turns to him.", "I have no idea."),
         ] {
             source.push_str(&format!("               {action}\n\n"));
             source.push_str(&format!("                                     {name}\n\n"));
@@ -1931,13 +2206,15 @@ mod tests {
 
         let imported = read_formatted(&source).unwrap();
         assert!(imported.include_title_page);
-        assert_eq!(
-            imported.title_page.title,
-            "Terrance & Phillip in \"Not Without My Anus\""
-        );
+        assert_eq!(imported.title_page.title, "A Visit to \"The Harbor\"");
         assert_eq!(imported.title_page.credit, "Written by");
-        assert_eq!(imported.title_page.author, "Trisha Nixon and Trey Parker");
-        assert!(imported.title_page.source.contains("Series: SOUTH PARK"));
+        assert_eq!(imported.title_page.author, "Morgan Reed and Avery Lane");
+        assert!(
+            imported
+                .title_page
+                .source
+                .contains("Series: THE COMEDY HOUR")
+        );
         assert!(imported.title_page.source.contains("Episode 201"));
         assert_eq!(
             imported
