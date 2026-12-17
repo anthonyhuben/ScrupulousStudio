@@ -1,4 +1,4 @@
-//! Built-in Dictionary and Thesaurus modal window powered by WordNet, Webster, Wiktionary, and NameNet.
+//! Built-in Dictionary and Thesaurus modal window powered by WordNet, Wiktionary, and NameNet.
 
 use crate::names::InsertTarget;
 use crate::*;
@@ -137,14 +137,6 @@ impl DictionaryThesaurus {
             ];
         } else {
             let mut suggestions = wn.suggest(q, 8);
-            for word in scrupulous_suggest::webster::suggest(q, 8) {
-                if !suggestions
-                    .iter()
-                    .any(|suggestion| suggestion.eq_ignore_ascii_case(&word))
-                {
-                    suggestions.push(word);
-                }
-            }
             suggestions.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
             suggestions.truncate(8);
             self.suggestions = suggestions;
@@ -301,7 +293,7 @@ impl ScriptApp {
                 ui.horizontal(|ui| {
                     ui.heading("Dictionary & Thesaurus");
                     ui.label(
-                        RichText::new("·  WordNet · Webster’s 1913 · Wiktionary · Names")
+                        RichText::new("·  WordNet · Wiktionary · Names")
                             .small()
                             .weak(),
                     );
@@ -550,13 +542,6 @@ impl ScriptApp {
                             sources.push(format!("{} WordNet sense(s)", res.senses.len()));
                         }
                         if res
-                            .webster
-                            .as_ref()
-                            .is_some_and(|entry| !entry.entries.is_empty())
-                        {
-                            sources.push("Webster 1913".to_string());
-                        }
-                        if res
                             .wiktionary
                             .as_ref()
                             .is_some_and(|entry| !entry.definitions.is_empty())
@@ -715,7 +700,7 @@ fn render_lookup_result(
             .wiktionary
             .as_ref()
             .is_some_and(|entry| !entry.definitions.is_empty());
-        if res.senses.is_empty() && !has_wiktionary_definitions && res.webster.is_none() {
+        if res.senses.is_empty() && !has_wiktionary_definitions {
             if tab == DictionaryTab::Dictionary {
                 ui.label(
                     RichText::new("No dictionary definitions found for this entry.")
@@ -842,29 +827,6 @@ fn render_lookup_result(
                     );
                 }
             }
-
-            if let Some(entry) = &res.webster
-                && !entry.entries.is_empty()
-            {
-                ui.add_space(6.0);
-                ui.label(
-                    RichText::new("Webster’s Revised Unabridged Dictionary (1913)")
-                        .small()
-                        .weak(),
-                );
-                for (index, definition) in entry.entries.iter().enumerate() {
-                    if index > 0 {
-                        ui.add_space(8.0);
-                    }
-                    render_webster_entry(ui, definition, text_scale);
-                }
-                ui.hyperlink_to(
-                    RichText::new("Public-domain source and data notes")
-                        .small()
-                        .weak(),
-                    "https://github.com/ahacop/websters-dict-1913-stardict",
-                );
-            }
         }
     }
 
@@ -974,245 +936,6 @@ fn render_sense_card(
                 }
             }
         });
-    }
-}
-
-struct WebsterHeader<'a> {
-    part_of_speech: &'static str,
-    pronunciation: Option<&'a str>,
-    metadata: &'a str,
-    notes: &'a str,
-    body: &'a str,
-}
-
-fn parse_webster_header(text: &str) -> Option<WebsterHeader<'_>> {
-    let search_end = text.find('[').unwrap_or(text.len());
-    let searchable = text.get(..search_end)?;
-    const PARTS_OF_SPEECH: &[(&str, &str)] = &[
-        ("v. t.", "verb"),
-        ("v. i.", "verb"),
-        ("adj.", "adjective"),
-        ("adv.", "adverb"),
-        ("prep.", "preposition"),
-        ("conj.", "conjunction"),
-        ("pron.", "pronoun"),
-        ("interj.", "interjection"),
-        ("aux.", "auxiliary verb"),
-        ("art.", "article"),
-        ("part.", "particle"),
-        ("a.", "adjective"),
-        ("n.", "noun"),
-        ("v.", "verb"),
-    ];
-
-    for (abbreviation, label) in PARTS_OF_SPEECH {
-        let marker = format!(", {abbreviation}");
-        let Some(marker_start) = searchable.find(&marker) else {
-            continue;
-        };
-        let pos_end = marker_start + marker.len();
-        let pronunciation = searchable
-            .find('/')
-            .and_then(|start| searchable.get(start + 1..))
-            .and_then(|rest| rest.find('/').and_then(|end| rest.get(..end)));
-        let remainder = text.get(pos_end..)?;
-        let bracket_start = remainder.find('[').unwrap_or(remainder.len());
-        let metadata = remainder.get(..bracket_start)?.trim();
-        if bracket_start == remainder.len() {
-            return Some(WebsterHeader {
-                part_of_speech: label,
-                pronunciation,
-                metadata: "",
-                notes: "",
-                body: remainder.trim(),
-            });
-        }
-
-        let mut notes_end = bracket_start;
-        loop {
-            let Some(open) = remainder.get(notes_end..)?.find('[') else {
-                break;
-            };
-            let open = notes_end + open;
-            let mut depth = 0usize;
-            let mut close = None;
-            for (offset, character) in remainder.get(open..)?.char_indices() {
-                match character {
-                    '[' => depth += 1,
-                    ']' => {
-                        depth = depth.saturating_sub(1);
-                        if depth == 0 {
-                            close = Some(open + offset + character.len_utf8());
-                            break;
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            let Some(close) = close else {
-                break;
-            };
-            notes_end = close;
-            let after_notes = remainder.get(notes_end..)?.trim_start();
-            let consumed_spaces = remainder
-                .get(notes_end..)?
-                .len()
-                .saturating_sub(after_notes.len());
-            notes_end += consumed_spaces;
-            if !after_notes.starts_with('[') {
-                break;
-            }
-        }
-
-        let notes = remainder.get(bracket_start..notes_end)?.trim();
-        let body = remainder.get(notes_end..)?.trim();
-        return Some(WebsterHeader {
-            part_of_speech: label,
-            pronunciation,
-            metadata,
-            notes,
-            body,
-        });
-    }
-    None
-}
-
-fn numbered_webster_sense(text: &str) -> Option<(usize, &str)> {
-    let text = text.trim_start();
-    let dot = text.find('.')?;
-    let number = text.get(..dot)?.parse::<usize>().ok()?;
-    let definition = text.get(dot + 1..)?.trim_start();
-    Some((number, definition))
-}
-
-pub(crate) fn webster_quick_definition(entry: &str) -> Option<&str> {
-    for paragraph in entry
-        .split('\n')
-        .map(str::trim)
-        .filter(|line| !line.is_empty())
-    {
-        if let Some(header) = parse_webster_header(paragraph)
-            && !header.body.is_empty()
-        {
-            return Some(header.body);
-        }
-        if let Some((_, definition)) = numbered_webster_sense(paragraph)
-            && !definition.is_empty()
-        {
-            return Some(definition);
-        }
-        return Some(paragraph);
-    }
-    None
-}
-
-fn render_webster_entry(ui: &mut egui::Ui, entry: &str, text_scale: f32) {
-    let mut rendered_header = false;
-    for paragraph in entry
-        .split("\n\n")
-        .map(str::trim)
-        .filter(|text| !text.is_empty())
-    {
-        if let Some(header) = parse_webster_header(paragraph) {
-            if rendered_header {
-                ui.add_space(6.0);
-            }
-            rendered_header = true;
-            ui.horizontal_wrapped(|ui| {
-                ui.label(
-                    RichText::new(header.part_of_speech)
-                        .strong()
-                        .color(Color32::from_rgb(90, 150, 190))
-                        .size(14.0 * text_scale),
-                );
-                if let Some(pronunciation) = header.pronunciation {
-                    ui.label(
-                        RichText::new(format!("/{pronunciation}/"))
-                            .italics()
-                            .weak()
-                            .size(13.0 * text_scale),
-                    );
-                }
-                if !header.metadata.is_empty() {
-                    ui.label(
-                        RichText::new(header.metadata)
-                            .small()
-                            .weak()
-                            .size(12.0 * text_scale),
-                    );
-                }
-            });
-            if !header.notes.is_empty() {
-                ui.add(
-                    egui::Label::new(RichText::new(header.notes).weak().size(12.0 * text_scale))
-                        .wrap(),
-                );
-            }
-            if !header.body.is_empty() {
-                render_webster_paragraph(ui, header.body, Some(1), text_scale);
-            }
-        } else if let Some((number, definition)) = numbered_webster_sense(paragraph) {
-            render_webster_paragraph(ui, definition, Some(number), text_scale);
-        } else {
-            render_webster_paragraph(ui, paragraph, None, text_scale);
-        }
-    }
-}
-
-fn render_webster_paragraph(ui: &mut egui::Ui, text: &str, number: Option<usize>, text_scale: f32) {
-    if let Some(number) = number {
-        ui.horizontal_top(|ui| {
-            ui.label(
-                RichText::new(format!("{number}."))
-                    .strong()
-                    .size(13.0 * text_scale),
-            );
-            ui.add(egui::Label::new(RichText::new(text).size(13.5 * text_scale)).wrap());
-        });
-        return;
-    }
-
-    if let Some((label, remainder)) = ["Syn:", "Usage:", "Note:"]
-        .iter()
-        .find_map(|label| text.strip_prefix(label).map(|rest| (*label, rest.trim())))
-    {
-        ui.horizontal_top(|ui| {
-            ui.add_space(14.0);
-            ui.label(RichText::new(label).small().strong().weak());
-            ui.add(
-                egui::Label::new(RichText::new(remainder).weak().size(12.5 * text_scale)).wrap(),
-            );
-        });
-    } else if let Some(term_end) = text.find('}')
-        && text.starts_with('{')
-    {
-        ui.horizontal_top(|ui| {
-            ui.add_space(14.0);
-            ui.label(
-                RichText::new(text.get(..=term_end).unwrap_or(text))
-                    .strong()
-                    .size(12.5 * text_scale),
-            );
-            if let Some(remainder) = text.get(term_end + 1..).map(str::trim)
-                && !remainder.is_empty()
-            {
-                ui.add(egui::Label::new(RichText::new(remainder).size(12.5 * text_scale)).wrap());
-            }
-        });
-    } else if let Some((quotation, attribution)) = text.rsplit_once(" —")
-        && !quotation.is_empty()
-        && !attribution.is_empty()
-        && attribution.chars().count() <= 30
-    {
-        ui.horizontal_top(|ui| {
-            ui.add_space(16.0);
-            ui.add(
-                egui::Label::new(RichText::new(text).italics().weak().size(12.5 * text_scale))
-                    .wrap(),
-            );
-        });
-    } else {
-        ui.add(egui::Label::new(RichText::new(text).size(13.5 * text_scale)).wrap());
     }
 }
 

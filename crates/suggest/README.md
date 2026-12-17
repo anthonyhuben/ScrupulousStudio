@@ -29,6 +29,6 @@ cargo build --locked -p scrupulous-suggest
 cargo test --locked -p scrupulous-suggest
 ```
 
-Run the dictionary maintenance scripts from `crates/suggest` so their relative asset paths resolve to the crate. Rebuilding the Wiktionary and Webster dictionary shards requires the `brotli` command-line tool. Cargo compresses the character names and spelling text shards at build time. Spelling records store a shared prefix and suffix before zlib compression.
+Run the dictionary maintenance scripts from `crates/suggest` so their relative asset paths resolve to the crate. Rebuilding the Wiktionary dictionary shards requires the `brotli` command-line tool. Cargo compresses the character names and spelling text shards at build time. Spelling records store a shared prefix and suffix before zlib compression.
 
 The code is dual-licensed under MIT and Apache-2.0. [Bundled data licenses and rule attribution](ATTRIBUTION.md)
