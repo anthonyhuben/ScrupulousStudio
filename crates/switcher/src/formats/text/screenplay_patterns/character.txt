@@ -305,6 +305,216 @@ people
 voices
 both voices
 all voices
+voice on the radio
+voice on the phone
+voice from the hall
+voice from outside
+voice from the doorway
+voice on the intercom
+voice over the phone
+voice over the radio
+voice over speaker
+voice on speakerphone
+voice on the loudspeaker
+voice through the door
+voice in the crowd
+voice from the crowd
+distant voice
+unseen voice
+unidentified voice
+muffled voice
+voice in hallway
+voice on intercom
+automated operator
+recorded announcement
+announcement voice
+public address announcer
+radio announcer
+television announcer
+news reader
+news presenter
+newsreader on radio
+reporter on television
+reporter on radio
+radio reporter
+television host
+interviewer
+interviewee
+podcaster
+commentator
+man on phone
+woman on phone
+man on radio
+woman on radio
+man in doorway
+woman in doorway
+man in hall
+woman in hall
+man in crowd
+woman in crowd
+man at desk
+woman at desk
+man behind counter
+woman behind counter
+man at counter
+woman at counter
+man in car
+woman in car
+man in back
+woman in back
+young man at desk
+young woman at desk
+older man at desk
+older woman at desk
+first officer
+second officer
+first guard
+second guard
+first student
+second student
+first voice
+second voice
+third voice
+first man
+second man
+first woman
+second woman
+first child
+second child
+first driver
+second driver
+other officer
+other guard
+other student
+other driver
+lead singer
+singer
+musician
+pianist
+band member
+bandleader
+choir
+usherette
+librarian
+archivist
+curator
+caretaker
+property manager
+landlord
+landlady
+landowner
+salesperson
+bank teller
+bank manager
+bank customer
+travel agent
+travel clerk
+parking attendant
+parking officer
+parking attendant at booth
+concession worker
+concession attendant
+librarian at desk
+library assistant
+school librarian
+substitute
+student teacher
+teacher's aide
+teaching assistant
+school nurse
+school custodian
+school coach
+student council president
+college student
+graduate student
+undergraduate
+schoolgirl
+schoolboy
+teenage boy
+teenage girl
+teenage student
+young child
+small boy
+small girl
+elderly parent
+older sibling
+younger sibling
+stepmother
+stepfather
+stepbrother
+stepsister
+son
+daughter
+grandson
+granddaughter
+relative
+family member
+family
+friend on phone
+neighbor on phone
+roommate in hall
+building manager
+building attendant
+store owner
+shop owner
+restaurant owner
+restaurant manager
+restaurant server
+hotel manager
+hotel receptionist
+hotel guest
+hotel porter
+bellhop
+room attendant
+front desk clerk
+night clerk
+night manager
+bus passenger
+train passenger
+car passenger
+cab passenger
+train driver
+train operator
+station attendant
+station manager
+platform announcer
+airport attendant
+airport worker
+flight crew
+ship crew
+crew
+crew chief
+ground crew
+control room operator
+control operator
+lab worker
+lab assistant at desk
+research scientist
+medical assistant
+emergency nurse
+nurse at desk
+hospital receptionist
+hospital staff
+medical staff
+hospital patient
+paramedic on radio
+dispatcher on radio
+officer on radio
+police radio
+security guard at door
+security staff
+building guard
+night watchman
+watchman
+watchwoman
+court officer
+court official
+court clerk
+court officer at door
+jury foreperson
+jury member
+judge's clerk
+legal assistant
 
 [cue_exclusions]
 yes
@@ -342,3 +552,55 @@ super
 the
 a
 an
+
+[cue_extensions]
+V.O.
+VO
+V.O
+VOICE OVER
+VOICE-OVER
+VOICEOVER
+O.S.
+OS
+O.S
+OFF SCREEN
+OFF-SCREEN
+OFFSCREEN
+O.C.
+OC
+O.C
+OFF CAMERA
+OFF-CAMERA
+OFFCAMERA
+O.F.
+OF
+OFF
+CONT'D
+CONTD
+CONT.
+CONT
+CONTINUED
+CONTINUING
+CONTINUES
+ON RADIO
+ON THE RADIO
+OVER RADIO
+OVER THE RADIO
+ON PHONE
+ON THE PHONE
+OVER THE PHONE
+ON SPEAKER
+ON SPEAKERPHONE
+THROUGH THE DOOR
+FROM OUTSIDE
+FROM OFFSCREEN
+FROM OFF-SCREEN
+FILTERED
+DISTANT
+DISTORTED
+ON INTERCOM
+OVER INTERCOM
+ON THE INTERCOM
+IN UNISON
+TOGETHER
+SIMULTANEOUSLY

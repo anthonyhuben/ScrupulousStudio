@@ -6,7 +6,7 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 
 - Remove enclosing screenplay code fences and structural Markdown heading, list and bold markers.
 - Recover labels such as `Slugline:`, `Camera direction:`, `Speaker:`, `Speech:` and `Delivery direction:`, including labels on separate lines.
-- Split inline turns such as `Alice (whispering): “Wait here.”`, `Bob — I will.` and `Dialogue (Alice): Hello.` into character, parenthetical and dialogue elements.
+- Split inline turns such as `Officer (whispering): “Wait here.”`, `Driver — I will.` and `Dialogue (Officer): Hello.` into character, parenthetical and dialogue elements.
 - Recover scene headings such as `Interior - Lab - Night`, `INT HOUSE - DAY` and numbered scene headings.
 - Correct recognizable scene headings, camera directions, transitions and parentheticals assigned the wrong label.
 - Infer speaker cues and dialogue from nearby speech, including sentence-case names, voice-over extensions and dialogue that starts with ordinary prose.
@@ -18,7 +18,7 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 The detector includes a separate UTF-8 text file for each element in
 [`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
 The files cover action, character cues, dialogue, parentheticals, scene headings,
-shots and transitions. The lists contain over 2,000 entries. Each line contains one generic phrase. Lines beginning
+shots and transitions. The lists contain over 3,500 entries. Each line contains one generic phrase. Lines beginning
 with `#` are comments. Bracketed section names identify how the detector uses
 the phrases. For example, action has separate subject, opening and verb lists.
 
@@ -27,6 +27,10 @@ the changes. Keep character entries to generic roles. Speaker identities are
 inferred from the current document. Dialogue wording is evidence near a cue,
 and action wording helps prevent descriptive sentences from becoming dialogue.
 Scene heading time entries also support recovery of nonstandard slugs.
+Character cue extensions support combinations such as `(V.O.) (CONT'D)`.
+Shot fragments such as `BACK ON THE CLOCK` require compact uppercase formatting.
+Relative time headings such as `THE NEXT MORNING` are recognized in uppercase.
+Parenthetical reaction phrases are kept in a separate section from delivery cues.
 
 ## Line confidence
 

@@ -79,3 +79,106 @@ END MONTAGE
 END OF MONTAGE
 END DREAM
 END SEQUENCE
+time cut
+time cut to black
+time cut to the next scene
+time jump
+time jump to black
+fade in from black
+fade in from white
+fade in slowly
+fade out slowly
+fade to the next scene
+fade to black slowly
+fade to white slowly
+fade to black and hold
+fade to black on
+cut to the next scene
+cut to the same scene
+cut to the present
+cut to the past
+cut back to
+cut back to the
+cut back to black
+cut straight to
+cut directly to
+hard cut to the next scene
+smash cut to the next scene
+match cut to the next scene
+match on action to
+dissolve to the next scene
+dissolve to the same scene
+dissolve to black and hold
+slow fade to black
+slow fade to white
+slow fade out
+slow fade in
+quick fade to black
+quick fade out
+quick fade in
+cross fade to
+crossfade to
+crossfade
+fade in on black
+fade out on black
+fade up to
+fade to the end credits
+cut to credits
+fade to opening titles
+end of teaser
+end teaser
+end of act
+end scene
+time cut to the next
+time jump to the next scene
+cut back
+cut back to the scene
+cut back to the present
+cut back to the past
+cut to the present day
+cut to the next shot
+cut to the previous scene
+cut to the previous shot
+cut to the following scene
+cut to the same time
+cut to black screen
+cut to a black screen
+cut to a white screen
+cut to opening titles
+cut to end credits
+match cut to the next shot
+match cut to the previous scene
+match dissolve to black
+match dissolve to white
+dissolve to the present
+dissolve to the previous scene
+dissolve to the next shot
+dissolve through to
+long dissolve to black
+long dissolve to white
+short dissolve to black
+cross dissolve to black
+cross dissolve to white
+crossfade to black
+crossfade to white
+fade in to
+fade out to
+fade in from black on
+fade out to the next scene
+fade to black, then
+fade to white, then
+fade to closing titles
+fade to main titles
+fade out on white
+wipe to the next scene
+wipe to the present
+iris in from black
+iris out to black
+flash cut to white
+flash cut to black
+end of scene
+end of episode
+end of flashback
+end flashback, back to
+end of opening titles
+end of closing credits

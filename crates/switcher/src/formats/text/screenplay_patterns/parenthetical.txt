@@ -255,3 +255,169 @@ without looking up
 without turning around
 without missing a beat
 without hesitation
+on phone
+on the line with
+on the phone to
+on the radio to
+on the radio with
+into radio
+into the phone, to
+into the radio, to
+into a phone
+into the receiver
+into his phone, to
+into her phone, to
+into their phone, to
+to the other
+to the other person
+to a student
+to the student
+to the teacher
+to the doctor
+to the nurse
+to the room, softly
+to the room, louder
+to each other, softly
+to no one
+to no one in particular
+then to
+then to the
+then to him
+then to her
+then to them
+then softly
+then quietly
+then, softly
+then, quietly
+softly to
+softly in
+quietly to
+quietly in
+whispering to
+whispers to
+sighs, then
+sighs then
+laughs, then
+laughing, then
+hesitates, then
+pauses, then
+a beat, then
+a beat, to
+a pause, then
+a pause, to
+beat then
+beat, softly
+still in
+still in a whisper
+still softly
+still quietly
+turning to
+turning to him
+turning to her
+turning to them
+turning back to
+turning away
+without looking at
+without turning to
+in a matter-of-fact voice
+in a voice barely audible
+in a voice that trails off
+in a breathless voice
+in a weary voice
+in a doubtful voice
+in a matter of fact tone
+in a gentle tone
+in a sharp tone
+in a puzzled tone
+in a matter-of-fact tone
+in a lower voice
+in an even voice
+in a quieter voice
+in a louder voice
+in a whisper, to
+in a whisper, then
+in a rush, then
+in an undertone
+in a low whisper
+in a strained tone
+in a small voice
+in a distant voice
+in a tired voice
+in a shaky whisper
+in a dry tone
+with a nervous laugh
+with a quiet laugh
+with a sigh of relief
+with a weary sigh
+with a forced smile
+with a note of surprise
+with a note of uncertainty
+with a shake of the head
+with a nod
+with a pause
+with a long pause
+with a brief pause
+with a little laugh
+with a breath
+with a deep breath
+with a sharp breath
+with a quiet sigh
+with a dry laugh
+with a wry smile
+with a shrug
+with a smile, to
+after a moment, softly
+after a beat, quietly
+after a pause, then
+after a long pause
+after a short pause
+after taking a breath
+before answering
+before continuing
+before speaking
+before replying
+under their breath, to
+under his breath, then
+under her breath, then
+turning back to him
+turning back to her
+turning back to them
+turning toward the door
+turning to the room
+looking up
+looking down
+looking away
+looking back
+looking at the screen
+looking toward the door
+looking at the others
+still looking at
+still facing
+still whispering
+still sighing
+without looking at him
+without looking at her
+without looking at them
+without looking away
+without turning
+
+[reaction_prefixes]
+off their looks
+off her look
+off his look
+off the look
+off a look
+off that look
+off their reaction
+off her reaction
+off his reaction
+off the reaction
+off their reactions
+off the exchange
+off their silence
+off her silence
+off his silence
+off their expressions
+off his expression
+off her expression
+off their look

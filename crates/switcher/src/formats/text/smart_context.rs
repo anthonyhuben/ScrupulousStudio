@@ -104,10 +104,33 @@ mod wording {
 
 pub(crate) fn scene_prefix(text: &str) -> bool {
     wording::scene_prefix(text)
+        || (uppercase(text) && wording::exact("standalone_scene_times", text))
 }
 
 pub(crate) fn scene_times() -> impl Iterator<Item = &'static str> {
     wording::entries("scene_times")
+}
+
+/// Check one or more parenthesized cue extensions, including combined cues.
+pub(crate) fn valid_cue_extensions(mut suffix: &str) -> bool {
+    let mut count = 0;
+    while !suffix.trim().is_empty() && count < 4 {
+        let Some(rest) = suffix.trim().strip_prefix('(') else {
+            return false;
+        };
+        let Some((extension, remaining)) = rest.split_once(')') else {
+            return false;
+        };
+        if !extension.split(',').all(|part| {
+            let part = part.trim();
+            !part.is_empty() && wording::exact("cue_extensions", part)
+        }) {
+            return false;
+        }
+        count += 1;
+        suffix = remaining;
+    }
+    count > 0 && suffix.trim().is_empty()
 }
 
 /// Exact transition phrases from the editable wording list.
@@ -154,6 +177,15 @@ pub(crate) fn is_shot(text: &str, in_screenplay: bool) -> bool {
     }
     if wording::starts("shot_prefixes", text) {
         return text.chars().count() <= 60 || !text.contains(['.', '!', '?']);
+    }
+    if in_screenplay
+        && uppercase(text)
+        && text.split_whitespace().count() <= 8
+        && !text.contains([',', '.', '!', '?', ';'])
+        && !words(text).iter().skip(2).any(|word| action_verb(word))
+        && wording::starts("shot_fragments", text)
+    {
+        return true;
     }
     if (upper.starts_with("BACK TO ") || upper.starts_with("INSERT "))
         && uppercase(text)
@@ -262,7 +294,7 @@ pub(crate) fn delivery_direction(text: &str) -> bool {
     if text.ends_with(['.', '!', '?', ':']) {
         return false;
     }
-    wording::starts("delivery_prefixes", text)
+    wording::starts("delivery_prefixes", text) || wording::starts("reaction_prefixes", text)
 }
 
 fn cue_shape(text: &str) -> bool {
@@ -430,6 +462,11 @@ mod tests {
             "CLOSE ON THE SCREEN",
             "ON THE FLOOR",
             "Close on the screen",
+            "ANGLE THEIR POV",
+            "BACK ON THE CLOCK",
+            "ON DAWN",
+            "ANOTHER ANGLE: THE DOOR",
+            "WIDER: THE ROOM",
         ] {
             assert!(is_shot(shot, true), "{shot}");
         }
@@ -437,6 +474,8 @@ mod tests {
             "Angle on the door as it swings open.",
             "On the floor, a bag lies open.",
             "She turns toward the door.",
+            "On the floor lies a bag.",
+            "Back on the phone, she waits.",
         ] {
             assert!(!is_shot(action, true), "{action}");
         }
@@ -444,6 +483,42 @@ mod tests {
         assert!(scene_prefix("EXT/INT. VEHICLE - NIGHT"));
         assert!(scene_prefix("EXT HALL - DAY"));
         assert!(!scene_prefix("The interior of the room."));
+        assert!(scene_prefix("THE NEXT MORNING"));
+        assert!(!scene_prefix("The next morning"));
+    }
+
+    #[test]
+    fn cue_extensions_and_reaction_directions_use_generic_wording() {
+        assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
+        assert!(valid_cue_extensions("(O.S., CONT’D)"));
+        assert!(valid_cue_extensions("(ON THE RADIO)"));
+        assert!(!valid_cue_extensions("(quietly)"));
+        assert!(super::super::title_case_name("Officer (V.O.) (CONT'D)"));
+        assert!(delivery_direction("off their looks"));
+    }
+
+    #[test]
+    fn relative_slugs_and_radio_cues_import_in_text_and_fountain() {
+        let source = "INT. ROOM - DAY\n\nOfficer (ON THE RADIO)\nI can hear you.\n\nTHE NEXT MORNING\n\nBACK ON THE CLOCK";
+        for doc in [
+            crate::text::read_unformatted(source).unwrap(),
+            crate::fountain::read(source).unwrap(),
+        ] {
+            assert!(doc.paragraphs.iter().any(|p| {
+                p.kind == Element::Character
+                    && p.text.eq_ignore_ascii_case("Officer (ON THE RADIO)")
+            }));
+            assert!(
+                doc.paragraphs
+                    .iter()
+                    .any(|p| { p.kind == Element::SceneHeading && p.text == "THE NEXT MORNING" })
+            );
+            assert!(
+                doc.paragraphs
+                    .iter()
+                    .any(|p| { p.kind == Element::Shot && p.text == "BACK ON THE CLOCK" })
+            );
+        }
     }
 
     #[test]

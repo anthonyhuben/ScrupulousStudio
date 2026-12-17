@@ -237,3 +237,241 @@ ON SCREEN:
 TITLE OVER BLACK
 SUPERIMPOSED:
 GRAPHIC:
+angle their pov
+angle his pov
+angle her pov
+angle pov
+angle behind
+angle in
+angle over the
+angle under
+angle between
+angle with
+angle past
+angle around
+angle across the
+angle down on
+angle up at
+angle from behind
+angle from the
+angle from a
+angle behind the
+angle through the
+angle under the
+angle the other
+angle two
+angle three
+angle on their faces
+angle on his face
+angle on her face
+angle on the clock
+angle on the hallway
+angle on the stairs
+angle on the desk
+angle on the ceiling
+angle on the mirror
+angle on the glass
+angle on the doorway
+angle on the empty room
+close up the
+close on clock
+close on monitor
+close on their hands
+close on his hands
+close on her hands
+close on his eyes
+close on her eyes
+close on their eyes
+close on his face
+close on her face
+close on their faces
+close on the doorway
+close on the photograph
+close on the page
+close on the dial
+close on the switch
+close on the handle
+close on the lock
+close on the reflection
+close up of
+close-up of
+closeup of
+close on interior of
+reverse angle of
+reverse angle to
+reverse on the
+pov from the
+pov over the
+pov through the
+pov of the
+p.o.v. from
+angle on their reaction
+angle on the reflection
+angle on the silhouette
+angle on the empty hallway
+angle on the empty chair
+angle on the rear view
+angle on the rearview mirror
+angle on the dashboard
+angle on the passenger seat
+angle on the stairwell
+angle on the exit
+angle on the entrance
+angle on the landing
+angle on the balcony
+angle on the photograph
+angle on the envelope
+angle on the page
+angle on the dial
+angle on the handle
+angle on the lock
+angle on the switch
+angle at eye level
+angle from above
+angle from below
+angle from behind the
+angle from the doorway
+angle from the hallway
+angle from the window
+angle from the street
+angle from the stairs
+angle through the window
+angle through the glass
+angle through the doorway
+angle across the room
+angle behind the door
+angle behind the desk
+angle in their direction
+angle over the shoulder
+angle over his shoulder
+angle over her shoulder
+angle over their shoulders
+close on the reflection in
+close on the edge of
+close on the back of
+close on the surface of
+close on the face of
+close on the open door
+close on the closed door
+close on the lit screen
+close on the phone screen
+close on the clock face
+close on the window latch
+close on the desk lamp
+close on the speaker
+close on the listener
+extreme close-up of
+tight close-up on
+tight close up on
+medium close-up on
+medium close-up of
+medium shot of the
+medium shot on the
+wide shot of the
+wide shot on the
+tracking shot through
+tracking shot along
+tracking shot past
+tracking shot behind
+pan across the room
+pan across the hallway
+pan across the screen
+tilt down to
+tilt up to
+push in on the
+pull back from
+pull back from the
+camera pans across the
+camera tilts down to
+camera tilts up to
+camera follows as
+camera moves past
+camera moves through
+camera moves across
+camera moves closer to
+camera pulls back from
+another angle:
+a new angle:
+reverse angle:
+wider angle:
+wide shot:
+wider shot:
+medium shot:
+medium close-up:
+medium close up:
+mid shot:
+two shot:
+two-shot:
+three shot:
+over the shoulder:
+over-the-shoulder:
+extreme close-up:
+extreme close up:
+close-up:
+close up:
+closeup:
+low angle:
+high angle:
+new angle:
+reverse:
+wider:
+wide:
+tight on:
+insert shot:
+cutaway:
+tracking shot:
+moving shot:
+aerial shot:
+pan to:
+tilt to:
+push in:
+pull back:
+dolly in:
+dolly out:
+camera:
+camera pans:
+camera tilts:
+camera moves:
+camera follows:
+whip pan:
+zoom in:
+zoom out:
+
+[shot_fragments]
+back on the
+back on a
+back on his
+back on her
+back on their
+back at the
+back inside
+back outside
+back to our
+back to his
+back to her
+back to their
+back to this
+back to that
+on dawn
+on the clock
+on the screen
+on the monitor
+on the phone
+on the window
+on the door
+on the table
+on the floor
+on his face
+on her face
+on their faces
+on his eyes
+on her eyes
+on their eyes
+on his hands
+on her hands
+on their hands
+on the empty
+on the last
+on the first
+on the word
+on a close up

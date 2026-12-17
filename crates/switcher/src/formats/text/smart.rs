@@ -40,20 +40,20 @@ pub(crate) fn has_labeled_structure(lines: &[&str]) -> bool {
 
 fn title_case_name(text: &str) -> bool {
     let text = text.trim();
-    if text.is_empty() || text.chars().count() > 42 || text.contains([':', '!', '?', ',']) {
+    if text.is_empty() || text.chars().count() > 42 {
         return false;
     }
-    let name = if let Some((name, suffix)) = text.split_once(" (") {
-        if !matches!(
-            suffix.to_ascii_uppercase().as_str(),
-            "V.O.)" | "O.S.)" | "O.C.)" | "CONT'D)" | "CONT’D)"
-        ) {
+    let name = if let Some((name, _)) = text.split_once(" (") {
+        if !context::valid_cue_extensions(&text[name.len()..]) {
             return false;
         }
         name
     } else {
         text
     };
+    if name.contains([':', '!', '?', ',']) {
+        return false;
+    }
     let words: Vec<_> = name.split_whitespace().collect();
     if !(1..=3).contains(&words.len())
         || matches!(
