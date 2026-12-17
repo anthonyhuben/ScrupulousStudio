@@ -478,13 +478,23 @@ The CLI also connects Claude and ChatGPT to saved screenplay drafts through MCP.
 ```sh
 cargo run -p scrupulous-studio-cli -- import-debug formats
 cargo run -p scrupulous-studio-cli -- import-debug probe incoming.dat
-cargo run -p scrupulous-studio-cli -- import-debug probe --mode content --as FinalDraft --as Fountain incoming.dat
-cargo run -p scrupulous-studio-cli -- import-debug probe --mode adaptive incoming.dat
+cargo run -p scrupulous-studio-cli -- import-debug probe --mode all --details --as FinalDraft --as Fountain incoming.dat
+cargo run -p scrupulous-studio-cli -- import-debug probe --fail-on-error incoming/*.fountain
 ```
 
-The probe emits JSON with the ordered adapter attempts, the adapter that successfully imported the file, document counts, and any parse errors. Path mode follows ordinary filename-based opening. Content mode ignores the filename, and adaptive mode uses Studio’s adaptive import. A `content_matches` entry means the import path found a format cue. Check `imported` for the result and `attempts` for any parser errors. Plain-text fallback can succeed with no content matches. ZIP reports include the entry count and up to 20 part names.
+The probe emits JSON with ordered adapter attempts, parser errors, the adapter that produced the editable document, and document counts. Path mode follows filename-based opening. Content mode ignores the filename, and adaptive mode records Studio’s adaptive import stages and the text-format signals it evaluates. Use `--mode all` to run all three on the same bytes. The path result appears in `automatic`, and the content and adaptive results appear in `alternate_modes`. PDF and scan probes can run OCR for each requested route.
 
-Use `--as` to try an adapter independently of automatic routing and its fallbacks. Repeat it to compare several adapters. The `formats` command lists adapter names and their associated extensions. The probe accepts multiple files and `-` for stdin. Read and import failures appear per file in the JSON, and the command exits successfully if it produces the report. PDF and scan probes can run OCR. Use `diagnose-imports` for detailed FDX issues and PDF extraction quality.
+Check `attempts` and `warnings` for rejected adapters and fallback imports. `parsed_adapter` records a parser that returned a document even if a later step failed. `failure_stage` identifies where the probe stopped, and `finalization` records any later element reclassifications and redundant `CUT TO:` removals. ZIP reports include the entry count and up to 20 part names. `--details` adds the first 20 paragraph types and positions, title-field and feature counts, known conversion limits, and source-specific findings for Fountain, Highland, FDX, and PDF when those adapters run. PDF findings include text extraction coverage, image presence, and source application hints.
+
+Use `--as` to try a concrete adapter independently of automatic routing and its fallbacks. Repeat it to compare several adapters. `formats` lists adapter names and extensions. The probe accepts multiple files and `-` for stdin. `--fail-on-error` exits nonzero after printing the JSON if a file could not be read or any requested import failed. A recovered fallback counts as a successful import.
+
+```sh
+cargo run -p scrupulous-studio-cli -- import-debug compare original.fdx exported.fountain
+cargo run -p scrupulous-studio-cli -- import-debug compare --after-as FormattedText --include-text exported.txt exported.txt
+cargo run -p scrupulous-studio-cli -- import-debug compare --fail-on-diff expected.fountain actual.fountain
+```
+
+`compare` imports each file and aligns paragraphs by visible text, so one inserted paragraph need not shift every later match. It reports changes to editable text and formatting, element types, scene numbers, synopses, dual dialogue, omitted flags, subtitle timings, and title-page fields. Reports include counts and at most 100 paragraph changes with one-based positions. `--include-text` adds short previews of changed paragraphs. For large inputs that exceed the alignment budget, `alignment_limited` indicates that the comparison aligned the matching beginning and end and paired the remaining paragraphs by position. `--fail-on-diff` exits nonzero after printing the report when compared fields differ. Import failures also emit a report with the error for each side and exit nonzero.
 
 ```sh
 cargo run -p scrupulous-studio-cli -- import-debug fdx draft.fdx

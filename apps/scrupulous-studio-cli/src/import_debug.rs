@@ -1,19 +1,27 @@
+mod compare;
+
 use crate::{bounded_read, bounded_read_from, format_token, print_json, write_fdx_export};
+use scrupulous_studio_doc::{Document, DocumentKind, Element, TitleField};
 use scrupulous_switcher::{
-    ImportFormat, MAX_PDF_IMPORT_BYTES, extension,
-    fdx::diagnostics::{FdxInspection, inspect_import},
+    AdaptiveImportStage, ImportFormat, MAX_PDF_IMPORT_BYTES, extension,
+    fdx::diagnostics::{FdxImportInspection, FdxInspection, inspect_import},
+    fountain::{FountainImportReport, detect_import},
     highland::diagnostics as highland,
     import_probe::{
-        ImportAdapter, ImportAttempt, ImportBasis, ImportProbeMode, OtherImportAdapter, probe,
+        AdaptiveTextSignals, ImportAdapter, ImportAttempt, ImportBasis, ImportFailureStage,
+        ImportFinalization, ImportProbeMode, OtherImportAdapter, probe,
     },
+    import_report::{conversion_limits, conversion_limits_with_pdf_diagnostics},
     is_supported_input_extension, max_input_bytes,
+    pdf_import::{PdfExtractionDiagnostics, extraction_diagnostics},
 };
 use serde::Serialize;
 use std::{collections::BTreeMap, error::Error, io, path::Path};
 
 const HELP: &str = "Usage:
   scrupulous-studio-cli import-debug formats
-  scrupulous-studio-cli import-debug probe [--mode path|content|adaptive] [--as ADAPTER]... INPUT...
+  scrupulous-studio-cli import-debug probe [--mode path|content|adaptive|all] [--as ADAPTER]... [--details] [--fail-on-error] INPUT...
+  scrupulous-studio-cli import-debug compare [--mode path|content|adaptive] [--before-as ADAPTER] [--after-as ADAPTER] [--include-text] [--fail-on-diff] BEFORE AFTER
   scrupulous-studio-cli import-debug fdx INPUT...
   scrupulous-studio-cli import-debug fdx-compare BEFORE AFTER
   scrupulous-studio-cli import-debug fdx-roundtrip INPUT [--native-intermediate] [--recalculate-fdx-scenes]
@@ -21,8 +29,11 @@ const HELP: &str = "Usage:
   scrupulous-studio-cli import-debug highland-compare BEFORE AFTER
 
 Reports JSON. Path mode opens by filename, content mode ignores the filename, and adaptive
-mode uses Studio's adaptive import. Use - for stdin. Repeat --as to test individual adapters
-without cross-format fallback. Use formats to list adapter names. Use fdx to inspect native
+mode uses Studio's adaptive import. Use --mode all to run the three routes on the same bytes.
+Use - for stdin. Repeat --as to test individual adapters without cross-format fallback.
+Use --details for format evidence and a paragraph sample. Use --fail-on-error to fail after
+writing the probe report if an import or read failed. Use compare to inspect the editable
+results of two imports. Use formats to list adapter names. Use fdx to inspect native
 FDX XML and import issues, fdx-compare to compare documents, and fdx-roundtrip to test both
 revision conversions in memory. The return export uses native FDX.
 Use highland to inspect the selected TextBundle source, and highland-compare to compare
@@ -104,23 +115,110 @@ fn parse_adapter(value: &str, formats: &[FormatEntry]) -> Result<ImportAdapter, 
 struct ImportOutcome {
     imported: bool,
     selected_adapter: Option<ImportAdapter>,
+    parsed_adapter: Option<ImportAdapter>,
+    failure_stage: Option<ImportFailureStage>,
     content_matches: Vec<ImportAdapter>,
     attempts: Vec<ImportAttempt>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    adaptive_stages: Vec<AdaptiveImportStage>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    adaptive_text_signals: Option<AdaptiveTextSignals>,
+    finalization: Option<ImportFinalization>,
+    warnings: Vec<&'static str>,
     document: Option<DocumentSummary>,
     error: Option<String>,
 }
 
 #[derive(Serialize)]
 struct DocumentSummary {
-    kind: scrupulous_studio_doc::DocumentKind,
+    kind: DocumentKind,
     paragraphs: usize,
     words: usize,
     scenes: usize,
     subtitle_cues: usize,
     element_counts: BTreeMap<&'static str, usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    details: Option<DocumentDetails>,
 }
 
-fn outcome(path: &Path, bytes: &[u8], mode: ImportProbeMode) -> ImportOutcome {
+#[derive(Serialize)]
+struct DocumentDetails {
+    title_fields: Vec<TitleField>,
+    includes_title_page: bool,
+    numbered_scene_headings: usize,
+    dual_dialogue_cues: usize,
+    styled_text_ranges: usize,
+    notes: usize,
+    revisions: usize,
+    paragraph_sample: Vec<ParagraphSummary>,
+}
+
+#[derive(Serialize)]
+struct ParagraphSummary {
+    index: usize,
+    id: scrupulous_studio_doc::Id,
+    kind: Element,
+    characters: usize,
+}
+
+fn describe_document(document: &Document, details: bool) -> DocumentSummary {
+    let mut element_counts = BTreeMap::new();
+    for paragraph in &document.paragraphs {
+        *element_counts.entry(paragraph.kind.label()).or_default() += 1;
+    }
+    let paragraphs = &document.paragraphs;
+    DocumentSummary {
+        kind: document.kind,
+        paragraphs: paragraphs.len(),
+        words: document.word_count(),
+        scenes: document.scenes().len(),
+        subtitle_cues: paragraphs
+            .iter()
+            .filter(|p| p.subtitle_timing.is_some())
+            .count(),
+        element_counts,
+        details: details.then(|| DocumentDetails {
+            title_fields: TitleField::ALL
+                .into_iter()
+                .filter(|&field| !document.title_page.text(field).trim().is_empty())
+                .collect(),
+            includes_title_page: document.include_title_page,
+            numbered_scene_headings: paragraphs
+                .iter()
+                .filter(|p| p.kind == Element::SceneHeading && p.scene_number.is_some())
+                .count(),
+            dual_dialogue_cues: paragraphs
+                .iter()
+                .filter(|p| p.kind == Element::Character && p.dual)
+                .count(),
+            styled_text_ranges: paragraphs.iter().map(|p| p.style_ranges.len()).sum(),
+            notes: document.notes.len(),
+            revisions: document.revisions.len(),
+            paragraph_sample: paragraphs
+                .iter()
+                .take(20)
+                .enumerate()
+                .map(|(index, p)| ParagraphSummary {
+                    index: index + 1,
+                    id: p.id,
+                    kind: p.kind,
+                    characters: p.text.chars().count(),
+                })
+                .collect(),
+        }),
+    }
+}
+
+fn outcome(path: &Path, bytes: &[u8], mode: ImportProbeMode, details: bool) -> ImportOutcome {
+    inspect_outcome(path, bytes, mode, details).0
+}
+
+fn inspect_outcome(
+    path: &Path,
+    bytes: &[u8],
+    mode: ImportProbeMode,
+    details: bool,
+) -> (ImportOutcome, Option<Document>) {
     let probe = probe(path, bytes, mode);
     let mut content_matches = Vec::new();
     for attempt in &probe.attempts {
@@ -129,46 +227,41 @@ fn outcome(path: &Path, bytes: &[u8], mode: ImportProbeMode) -> ImportOutcome {
         }
     }
     let (document, error) = match probe.result {
-        Ok(document) => {
-            let mut element_counts = BTreeMap::new();
-            for paragraph in &document.paragraphs {
-                *element_counts.entry(paragraph.kind.label()).or_default() += 1;
-            }
-            (
-                Some(DocumentSummary {
-                    kind: document.kind,
-                    paragraphs: document.paragraphs.len(),
-                    words: document.word_count(),
-                    scenes: document.scenes().len(),
-                    subtitle_cues: document
-                        .paragraphs
-                        .iter()
-                        .filter(|paragraph| paragraph.subtitle_timing.is_some())
-                        .count(),
-                    element_counts,
-                }),
-                None,
-            )
-        }
+        Ok(document) => (Some(document), None),
         Err(error) => (None, Some(error.to_string())),
     };
-    let selected_adapter = if document.is_some() {
-        probe
+    let summary = document.as_ref().map(|doc| describe_document(doc, details));
+    let mut warnings = Vec::new();
+    if let Some(summary) = &summary {
+        if probe
             .attempts
-            .iter()
-            .rfind(|attempt| attempt.error.is_none())
-            .map(|attempt| attempt.adapter)
-    } else {
-        None
-    };
-    ImportOutcome {
+            .last()
+            .is_some_and(|attempt| attempt.basis == ImportBasis::Fallback)
+        {
+            warnings.push("imported_via_fallback");
+        }
+        if probe.attempts.iter().any(|attempt| attempt.error.is_some()) {
+            warnings.push("adapter_rejected_input_before_success");
+        }
+        if summary.kind == DocumentKind::Screenplay && summary.words == 0 {
+            warnings.push("no_screenplay_body_words");
+        }
+    }
+    let report = ImportOutcome {
         imported: document.is_some(),
-        selected_adapter,
+        selected_adapter: probe.parsed_adapter.filter(|_| document.is_some()),
+        parsed_adapter: probe.parsed_adapter,
+        failure_stage: probe.failure_stage,
         content_matches,
         attempts: probe.attempts,
-        document,
+        adaptive_stages: probe.adaptive_stages,
+        adaptive_text_signals: probe.adaptive_text_signals,
+        finalization: probe.finalization,
+        warnings,
+        document: summary,
         error,
-    }
+    };
+    (report, document)
 }
 
 #[derive(Serialize)]
@@ -176,6 +269,97 @@ struct ExplicitOutcome {
     requested_adapter: ImportAdapter,
     #[serde(flatten)]
     outcome: ImportOutcome,
+}
+
+#[derive(Serialize)]
+struct ModeOutcome {
+    mode: ImportProbeMode,
+    #[serde(flatten)]
+    outcome: ImportOutcome,
+}
+
+#[derive(Serialize)]
+#[serde(tag = "kind", content = "report", rename_all = "snake_case")]
+enum SourceInspection {
+    FinalDraft(FdxImportInspection),
+    Fountain(FountainImportReport),
+    Highland(highland::HighlandInspection),
+    Pdf {
+        page_count: Option<usize>,
+        status: &'static str,
+        extraction: PdfExtractionDiagnostics,
+    },
+}
+
+#[derive(Serialize)]
+struct AdapterDetails {
+    adapter: ImportAdapter,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    source_inspection: Option<SourceInspection>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    inspection_error: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    conversion_limits: Vec<String>,
+}
+
+fn adapter_details(adapter: ImportAdapter, path: &Path, bytes: &[u8]) -> Option<AdapterDetails> {
+    let ImportAdapter::Format(format) = adapter else {
+        return None;
+    };
+    let (inspection, limits) = match format {
+        ImportFormat::FinalDraft => (
+            inspect_import(bytes)
+                .map(SourceInspection::FinalDraft)
+                .map(Some),
+            Vec::new(),
+        ),
+        ImportFormat::Highland => (
+            highland::inspect(bytes)
+                .map(SourceInspection::Highland)
+                .map(Some),
+            Vec::new(),
+        ),
+        ImportFormat::Fountain if bytes.len() <= scrupulous_studio_doc::MAX_FILE_BYTES => (
+            Ok(Some(SourceInspection::Fountain(detect_import(
+                &scrupulous_switcher::decode_text(bytes),
+            )))),
+            conversion_limits(format, path, bytes),
+        ),
+        ImportFormat::Fountain => return None,
+        ImportFormat::Pdf => match extraction_diagnostics(bytes) {
+            Some((page_count, extraction)) => {
+                let limits = conversion_limits_with_pdf_diagnostics(
+                    format,
+                    path,
+                    bytes,
+                    Some((page_count, &extraction)),
+                );
+                let status = extraction.status(page_count);
+                (
+                    Ok(Some(SourceInspection::Pdf {
+                        page_count,
+                        status,
+                        extraction,
+                    })),
+                    limits,
+                )
+            }
+            None => (Ok(None), conversion_limits(format, path, bytes)),
+        },
+        _ => (Ok(None), conversion_limits(format, path, bytes)),
+    };
+    let (source_inspection, inspection_error) = match inspection {
+        Ok(inspection) => (inspection, None),
+        Err(error) => (None, Some(error.to_string())),
+    };
+    (source_inspection.is_some() || inspection_error.is_some() || !limits.is_empty()).then_some(
+        AdapterDetails {
+            adapter,
+            source_inspection,
+            inspection_error,
+            conversion_limits: limits,
+        },
+    )
 }
 
 #[derive(Serialize)]
@@ -188,7 +372,24 @@ struct FileReport<'a> {
     read_error: Option<String>,
     zip: Option<ZipSummary>,
     automatic: Option<ImportOutcome>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    alternate_modes: Vec<ModeOutcome>,
     explicit: Vec<ExplicitOutcome>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    adapter_details: Vec<AdapterDetails>,
+}
+
+impl FileReport<'_> {
+    fn outcomes(&self) -> impl Iterator<Item = &ImportOutcome> {
+        self.automatic
+            .iter()
+            .chain(self.alternate_modes.iter().map(|entry| &entry.outcome))
+            .chain(self.explicit.iter().map(|entry| &entry.outcome))
+    }
+
+    fn failed(&self) -> bool {
+        self.read_error.is_some() || self.outcomes().any(|outcome| !outcome.imported)
+    }
 }
 
 #[derive(Serialize)]
@@ -227,15 +428,18 @@ fn read_input(path: &Path, limit: usize) -> Result<Vec<u8>, Box<dyn Error>> {
 fn file_report<'a>(
     input: &'a str,
     mode: ImportProbeMode,
+    alternate_modes: &[ImportProbeMode],
     adapters: &[ImportAdapter],
+    details: bool,
 ) -> FileReport<'a> {
     let path = Path::new(input);
     let extension = extension(path);
-    let limit = if mode == ImportProbeMode::Path && adapters.is_empty() {
-        max_input_bytes(path)
-    } else {
-        MAX_PDF_IMPORT_BYTES
-    };
+    let limit =
+        if mode == ImportProbeMode::Path && adapters.is_empty() && alternate_modes.is_empty() {
+            max_input_bytes(path)
+        } else {
+            MAX_PDF_IMPORT_BYTES
+        };
     let mut report = FileReport {
         path: input,
         supported_extension: is_supported_input_extension(&extension),
@@ -245,20 +449,44 @@ fn file_report<'a>(
         read_error: None,
         zip: None,
         automatic: None,
+        alternate_modes: Vec::new(),
         explicit: Vec::new(),
+        adapter_details: Vec::new(),
     };
     match read_input(path, limit) {
         Ok(bytes) => {
             report.source_bytes = Some(bytes.len() as u64);
             report.zip = zip_summary(&bytes);
-            report.automatic = Some(outcome(path, &bytes, mode));
+            report.automatic = Some(outcome(path, &bytes, mode, details));
+            report.alternate_modes = alternate_modes
+                .iter()
+                .copied()
+                .map(|mode| ModeOutcome {
+                    mode,
+                    outcome: outcome(path, &bytes, mode, details),
+                })
+                .collect();
             report.explicit = adapters
                 .iter()
                 .map(|&adapter| ExplicitOutcome {
                     requested_adapter: adapter,
-                    outcome: outcome(path, &bytes, ImportProbeMode::Explicit(adapter)),
+                    outcome: outcome(path, &bytes, ImportProbeMode::Explicit(adapter), details),
                 })
                 .collect();
+            if details {
+                let mut seen = Vec::new();
+                report.adapter_details = report
+                    .outcomes()
+                    .flat_map(|outcome| &outcome.attempts)
+                    .filter_map(|attempt| {
+                        if seen.contains(&attempt.adapter) {
+                            return None;
+                        }
+                        seen.push(attempt.adapter);
+                        adapter_details(attempt.adapter, path, &bytes)
+                    })
+                    .collect();
+            }
         }
         Err(error) => {
             report.source_bytes = (input != "-")
@@ -271,26 +499,36 @@ fn file_report<'a>(
     report
 }
 
+fn parse_mode(mode: &str) -> Result<ImportProbeMode, Box<dyn Error>> {
+    match mode {
+        "path" => Ok(ImportProbeMode::Path),
+        "content" => Ok(ImportProbeMode::Content),
+        "adaptive" => Ok(ImportProbeMode::Adaptive),
+        _ => Err(format!("Unknown import mode '{mode}'").into()),
+    }
+}
+
 fn run_probe(args: &[String]) -> Result<(), Box<dyn Error>> {
     if matches!(args, [help] if help == "--help" || help == "-h") {
         println!("{HELP}");
         return Ok(());
     }
     let formats = formats();
-    let mut mode = ImportProbeMode::Path;
+    let mut mode = "path";
+    let mut details = false;
+    let mut fail_on_error = false;
     let mut adapters = Vec::new();
     let mut paths = Vec::new();
     let mut args = args.iter().map(String::as_str);
     while let Some(arg) = args.next() {
         match arg {
             "--mode" => {
-                mode = match args.next() {
-                    Some("path") => ImportProbeMode::Path,
-                    Some("content") => ImportProbeMode::Content,
-                    Some("adaptive") => ImportProbeMode::Adaptive,
-                    _ => return Err("--mode requires path, content, or adaptive".into()),
-                };
+                mode = args
+                    .next()
+                    .ok_or("--mode requires path, content, adaptive, or all")?
             }
+            "--details" => details = true,
+            "--fail-on-error" => fail_on_error = true,
             "--as" => {
                 let adapter = parse_adapter(
                     args.next().ok_or("--as requires an adapter name")?,
@@ -319,14 +557,27 @@ fn run_probe(args: &[String]) -> Result<(), Box<dyn Error>> {
     }
     #[derive(Serialize)]
     struct Report<'a> {
-        mode: ImportProbeMode,
+        mode: &'a str,
         files: Vec<FileReport<'a>>,
     }
-    let files = paths
+    let (primary, alternate_modes): (_, &[_]) = if mode == "all" {
+        (
+            ImportProbeMode::Path,
+            &[ImportProbeMode::Content, ImportProbeMode::Adaptive],
+        )
+    } else {
+        (parse_mode(mode)?, &[])
+    };
+    let files: Vec<_> = paths
         .into_iter()
-        .map(|path| file_report(path, mode, &adapters))
+        .map(|path| file_report(path, primary, alternate_modes, &adapters, details))
         .collect();
-    print_json(&Report { mode, files })
+    let failed = files.iter().filter(|file| file.failed()).count();
+    print_json(&Report { mode, files })?;
+    if fail_on_error && failed > 0 {
+        return Err(format!("Read or import failed for {failed} input(s)").into());
+    }
+    Ok(())
 }
 
 fn inspect_files<T: Serialize>(
@@ -444,6 +695,7 @@ pub(super) fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         [help] if matches!(help.as_str(), "help" | "--help" | "-h") => println!("{HELP}"),
         [command] if command == "formats" => print_json(&formats())?,
         [command, rest @ ..] if command == "probe" => run_probe(rest)?,
+        [command, rest @ ..] if command == "compare" => compare::run(rest)?,
         [command, paths @ ..] if command == "fdx" && !paths.is_empty() => {
             inspect_files(paths, inspect_import)?
         }

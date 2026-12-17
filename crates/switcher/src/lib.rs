@@ -1242,7 +1242,8 @@ pub fn is_supported_input_extension(extension: &str) -> bool {
         .any(|supported| supported.eq_ignore_ascii_case(extension))
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum AdaptiveImportStage {
     CheckingSignatures,
     CheckingDocumentText,
@@ -2275,13 +2276,25 @@ fn finish_import(document: Document, bytes: &[u8]) -> Result<Document> {
 }
 
 fn finish_import_selected(
+    document: Document,
+    bytes: &[u8],
+    selected: Option<ImportAdapter>,
+) -> Result<Document> {
+    finish_import_traced(document, bytes, selected, None)
+}
+
+fn finish_import_traced(
     mut document: Document,
     bytes: &[u8],
     selected: Option<ImportAdapter>,
+    mut trace: Option<&mut import_probe::ImportFinalization>,
 ) -> Result<Document> {
     let native = bytes.starts_with(&[0x1f, 0x8b]);
     if !native && document.highland_source.is_none() {
         scrupulous_studio_doc::emphasis::mark_imported_document(&mut document);
+        if let Some(record) = &mut trace {
+            record.ran_emphasis_recovery = true;
+        }
     }
     // These readers have already assigned screenplay types from native syntax.
     if !native
@@ -2299,12 +2312,27 @@ fn finish_import_selected(
         && !bytes.starts_with(b"%PDF")
         && !bytes.starts_with(b"\x89PNG\r\n\x1a\n")
     {
+        let before = trace
+            .as_ref()
+            .map(|_| document.paragraphs.iter().map(|p| p.kind).collect());
         text::classify_imported_screenplay(&mut document);
+        if let Some((record, before)) = trace.as_mut().zip(before) {
+            record.ran_screenplay_classification = true;
+            record.record_classification(before, &document);
+        }
     }
     // Native opens must restore the saved editing state exactly.
     if !native {
         typography::normalize_imported_ellipses(&mut document)?;
+        let before = document.paragraphs.len();
         omit_cuts_before_scene_headings(&mut document);
+        if let Some(record) = &mut trace {
+            record.ran_ellipsis_normalization = true;
+            record.removed_redundant_cuts = before - document.paragraphs.len();
+        }
+    }
+    if let Some(record) = trace {
+        record.validation_started = true;
     }
     document.validate()?;
     Ok(document)
@@ -2835,6 +2863,15 @@ where
         return Err(Error::Invalid("Adaptive import cancelled".into()));
     }
     let timed_text_like = subtitle::looks_like(&source);
+    if let Some(signals) = &mut trace.adaptive_text_signals {
+        **signals = Some(import_probe::AdaptiveTextSignals {
+            markdown: markdown_like,
+            fountain: fountain_like,
+            formatted_screenplay: formatted_text,
+            avid_script: avid_text,
+            timed_text: timed_text_like,
+        });
+    }
     if timed_text_like {
         if !observe(AdaptiveImportStage::ImportingDetectedFormat) {
             return Err(Error::Invalid("Adaptive import cancelled".into()));

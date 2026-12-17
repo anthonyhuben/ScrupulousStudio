@@ -12,7 +12,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const HELP: &str = "Scrupulous CLI 0.4\n\nUsage:\n  scrupulous-studio-cli sample OUTPUT.{scrupulous,scrupule,fountain,fdx,abw,fadein,trelby,markdown,pdf,html,dita,tex,typ,adoc,rtf,epub,fb2,xml}\n  scrupulous-studio-cli new OUTPUT.{fdx,fadein,trelby,scrupulous}\n  scrupulous-studio-cli project-sample OUTPUT.scrupulous-project\n  scrupulous-studio-cli project-inspect INPUT.scrupulous-project\n  scrupulous-studio-cli schedule INPUT OUTPUT.csv\n  scrupulous-studio-cli breakdown INPUT OUTPUT.csv\n  scrupulous-studio-cli convert INPUT OUTPUT [--from FORMAT] [--to FORMAT] [--recalculate-fdx-scenes]\n  scrupulous-studio-cli convert -i INPUT -o OUTPUT [--from FORMAT] [--to FORMAT]\n  scrupulous-studio-cli pdf-to-fountain INPUT_DIR OUTPUT_DIR\n  scrupulous-studio-cli export-animated INPUT OUTPUT_DIR [--wpm N] [--base-pause SECONDS] [--theme auto|light|dark] [--lang BCP47] [--srt]\n  scrupulous-studio-cli diagnose-imports INPUT...\n  scrupulous-studio-cli import-debug formats\n  scrupulous-studio-cli import-debug probe [--mode path|content|adaptive] [--as ADAPTER]... INPUT...\n  scrupulous-studio-cli import-debug fdx INPUT...\n  scrupulous-studio-cli import-debug fdx-compare BEFORE AFTER\n  scrupulous-studio-cli import-debug fdx-roundtrip INPUT [--native-intermediate] [--recalculate-fdx-scenes]\n  scrupulous-studio-cli import-debug highland INPUT...\n  scrupulous-studio-cli import-debug highland-compare BEFORE AFTER\n  scrupulous-studio-cli pdf-debug INPUT.pdf OUTPUT.jsonl [--page N | --pages N[,N-M]...] [--focused-pages]\n  scrupulous-studio-cli pdf-import-debugging INPUT.pdf OUTPUT.jsonl [--page N | --pages N[,N-M]...] [--focused-pages]\n  scrupulous-studio-cli pdf-import-debugging analyze DEBUG.jsonl [--page N | --pages N[,N-M]...] [--stage STAGE] [--format markdown|json|text]\n  scrupulous-studio-cli pdf-import-debugging compare BEFORE.jsonl AFTER.jsonl [--page N | --pages N[,N-M]...] [--stage STAGE] [--format markdown|json|text]\n  scrupulous-studio-cli pdf-import-debugging extract-images DEBUG.jsonl OUTPUT_DIR [--page N | --pages N[,N-M]...] [--ocr-only]\n  scrupulous-studio-cli inspect INPUT\n  scrupulous-studio-cli mcp --help\n  scrupulous-studio-cli screenplay schema\n  scrupulous-studio-cli screenplay write OUTPUT.scrupulous [INPUT|-] [--format auto|fountain|scruple|json]\n  scrupulous-studio-cli screenplay inspect INPUT.scrupulous [--format json|fountain|scruple]\n  scrupulous-studio-cli screenplay outline INPUT.scrupulous [--format json|text]\n  scrupulous-studio-cli screenplay scene INPUT.scrupulous SCENE_HEADING_ID [--format json|fountain|scruple]\n  scrupulous-studio-cli screenplay append INPUT.scrupulous OUTPUT.scrupulous [DRAFT|-] [--format auto|fountain|scruple|json]\n  scrupulous-studio-cli screenplay story-plan INPUT.scrupulous\n  scrupulous-studio-cli screenplay story-plan-schema\n  scrupulous-studio-cli screenplay apply-story-plan INPUT.scrupulous OUTPUT.scrupulous PLAN.json|-\n  scrupulous-studio-cli screenplay plan INPUT.scrupulous SCENE_HEADING_ID\n  scrupulous-studio-cli screenplay plan-schema\n  scrupulous-studio-cli screenplay apply-plan INPUT.scrupulous OUTPUT.scrupulous PLAN.json|-\n  scrupulous-studio-cli text INPUT\n  scrupulous-studio-cli layout INPUT\n  scrupulous-studio-cli validate INPUT\n  scrupulous-studio-cli commands\n  scrupulous-studio-cli run INPUT OUTPUT COMMANDS.jsonl\n  scrupulous-studio-cli run INPUT OUTPUT -  (read commands from stdin)\n\nFor convert, use - as INPUT or OUTPUT for stdin/stdout. --to FORMAT is required for stdout; --from FORMAT is optional when stdin content can be detected. Format names or extensions are accepted (for example fdx, final-draft-11, final-draft-12, final-draft-13, final-draft-12-native, final-draft-13-native, abw, fountain, simplified-fountain, scruple, srt, vtt, ass, ssa, pdf, png, cbz, zip-webp, zip-png, zip-jpeg, zip-svg, osf, scheduling, markdown, tex, typst, adoc, docx, plain-text, dita). PNG output writes one file per document page; CBZ output packages lossy WebP page images at quality 90; zip-webp, zip-png, zip-jpeg and zip-svg create ZIPs with one image per page (up to 999 pages).\n\ndiagnose-imports accepts one or more files (shell globs work) and writes per-file sizes and limits, metadata, structured FDX import issues, PDF text/image extraction coverage, decoded-text quality, screenplay element counts, quality warnings, likely PDF importer issues with suggested source files, and aggregate totals as JSON. FDX conversion portability warnings are written to stderr.\n\npdf-to-fountain imports every top-level PDF in INPUT_DIR and writes a same-named .fountain file in OUTPUT_DIR. If the cover title is missing or does not match the filename, it uses the filename title. It continues after failures, reports each result, and exits with an error if any file could not be converted. Desktop builds also use pdftoppm, when installed, to OCR pages whose text is drawn as vector outlines.\n\npdf-debug imports the full PDF for screenplay context. When --page or --pages is supplied, the JSONL retains detailed page evidence only for those one-based pages (ranges are inclusive). Add --focused-pages to stop after the last requested page and save a partial bundle without waiting for OCR on the rest of a long scan.\nUse pdf-import-debugging analyze to inspect a saved bundle, compare to diff two imports, or extract-images to write selected source/OCR rasters. analyze supports --stage, --include-images, and --include-xml; compare supports --changes-only and --fail-on-diff.\n\nCommands are JSON objects, e.g. {\"command\":\"insert\",\"after\":null,\"kind\":\"SceneHeading\",\"text\":\"INT. LAB - DAY\"}.\nPositions use Unicode scalar offsets. See docs/commands.md.\n\nThe screenplay commands accept Fountain, Scruple, or structured JSON drafts. Use `screenplay schema` for the JSON shape; `screenplay write` reads stdin when INPUT is omitted or `-`. `screenplay inspect` emits ordered paragraphs with stable IDs as JSON, Fountain text with `--format fountain`, or labeled Scruple text with `--format scruple`. See docs/ai-authoring.md.";
+const HELP: &str = "Scrupulous CLI 0.4\n\nUsage:\n  scrupulous-studio-cli sample OUTPUT.{scrupulous,scrupule,fountain,fdx,abw,fadein,trelby,markdown,pdf,html,dita,tex,typ,adoc,rtf,epub,fb2,xml}\n  scrupulous-studio-cli new OUTPUT.{fdx,fadein,trelby,scrupulous}\n  scrupulous-studio-cli project-sample OUTPUT.scrupulous-project\n  scrupulous-studio-cli project-inspect INPUT.scrupulous-project\n  scrupulous-studio-cli schedule INPUT OUTPUT.csv\n  scrupulous-studio-cli breakdown INPUT OUTPUT.csv\n  scrupulous-studio-cli convert INPUT OUTPUT [--from FORMAT] [--to FORMAT] [--recalculate-fdx-scenes]\n  scrupulous-studio-cli convert -i INPUT -o OUTPUT [--from FORMAT] [--to FORMAT]\n  scrupulous-studio-cli pdf-to-fountain INPUT_DIR OUTPUT_DIR\n  scrupulous-studio-cli export-animated INPUT OUTPUT_DIR [--wpm N] [--base-pause SECONDS] [--theme auto|light|dark] [--lang BCP47] [--srt]\n  scrupulous-studio-cli diagnose-imports INPUT...\n  scrupulous-studio-cli import-debug formats\n  scrupulous-studio-cli import-debug probe [--mode path|content|adaptive|all] [--as ADAPTER]... [--details] [--fail-on-error] INPUT...\n  scrupulous-studio-cli import-debug compare [--mode path|content|adaptive] [--before-as ADAPTER] [--after-as ADAPTER] [--include-text] [--fail-on-diff] BEFORE AFTER\n  scrupulous-studio-cli import-debug fdx INPUT...\n  scrupulous-studio-cli import-debug fdx-compare BEFORE AFTER\n  scrupulous-studio-cli import-debug fdx-roundtrip INPUT [--native-intermediate] [--recalculate-fdx-scenes]\n  scrupulous-studio-cli import-debug highland INPUT...\n  scrupulous-studio-cli import-debug highland-compare BEFORE AFTER\n  scrupulous-studio-cli pdf-debug INPUT.pdf OUTPUT.jsonl [--page N | --pages N[,N-M]...] [--focused-pages]\n  scrupulous-studio-cli pdf-import-debugging INPUT.pdf OUTPUT.jsonl [--page N | --pages N[,N-M]...] [--focused-pages]\n  scrupulous-studio-cli pdf-import-debugging analyze DEBUG.jsonl [--page N | --pages N[,N-M]...] [--stage STAGE] [--format markdown|json|text]\n  scrupulous-studio-cli pdf-import-debugging compare BEFORE.jsonl AFTER.jsonl [--page N | --pages N[,N-M]...] [--stage STAGE] [--format markdown|json|text]\n  scrupulous-studio-cli pdf-import-debugging extract-images DEBUG.jsonl OUTPUT_DIR [--page N | --pages N[,N-M]...] [--ocr-only]\n  scrupulous-studio-cli inspect INPUT\n  scrupulous-studio-cli mcp --help\n  scrupulous-studio-cli screenplay schema\n  scrupulous-studio-cli screenplay write OUTPUT.scrupulous [INPUT|-] [--format auto|fountain|scruple|json]\n  scrupulous-studio-cli screenplay inspect INPUT.scrupulous [--format json|fountain|scruple]\n  scrupulous-studio-cli screenplay outline INPUT.scrupulous [--format json|text]\n  scrupulous-studio-cli screenplay scene INPUT.scrupulous SCENE_HEADING_ID [--format json|fountain|scruple]\n  scrupulous-studio-cli screenplay append INPUT.scrupulous OUTPUT.scrupulous [DRAFT|-] [--format auto|fountain|scruple|json]\n  scrupulous-studio-cli screenplay story-plan INPUT.scrupulous\n  scrupulous-studio-cli screenplay story-plan-schema\n  scrupulous-studio-cli screenplay apply-story-plan INPUT.scrupulous OUTPUT.scrupulous PLAN.json|-\n  scrupulous-studio-cli screenplay plan INPUT.scrupulous SCENE_HEADING_ID\n  scrupulous-studio-cli screenplay plan-schema\n  scrupulous-studio-cli screenplay apply-plan INPUT.scrupulous OUTPUT.scrupulous PLAN.json|-\n  scrupulous-studio-cli text INPUT\n  scrupulous-studio-cli layout INPUT\n  scrupulous-studio-cli validate INPUT\n  scrupulous-studio-cli commands\n  scrupulous-studio-cli run INPUT OUTPUT COMMANDS.jsonl\n  scrupulous-studio-cli run INPUT OUTPUT -  (read commands from stdin)\n\nFor convert, use - as INPUT or OUTPUT for stdin/stdout. --to FORMAT is required for stdout; --from FORMAT is optional when stdin content can be detected. Format names or extensions are accepted (for example fdx, final-draft-11, final-draft-12, final-draft-13, final-draft-12-native, final-draft-13-native, abw, fountain, simplified-fountain, scruple, srt, vtt, ass, ssa, pdf, png, cbz, zip-webp, zip-png, zip-jpeg, zip-svg, osf, scheduling, markdown, tex, typst, adoc, docx, plain-text, dita). PNG output writes one file per document page; CBZ output packages lossy WebP page images at quality 90; zip-webp, zip-png, zip-jpeg and zip-svg create ZIPs with one image per page (up to 999 pages).\n\ndiagnose-imports accepts one or more files (shell globs work) and writes per-file sizes and limits, metadata, structured FDX import issues, PDF text/image extraction coverage, decoded-text quality, screenplay element counts, quality warnings, likely PDF importer issues with suggested source files, and aggregate totals as JSON. FDX conversion portability warnings are written to stderr.\n\npdf-to-fountain imports every top-level PDF in INPUT_DIR and writes a same-named .fountain file in OUTPUT_DIR. If the cover title is missing or does not match the filename, it uses the filename title. It continues after failures, reports each result, and exits with an error if any file could not be converted. Desktop builds also use pdftoppm, when installed, to OCR pages whose text is drawn as vector outlines.\n\npdf-debug imports the full PDF for screenplay context. When --page or --pages is supplied, the JSONL retains detailed page evidence only for those one-based pages (ranges are inclusive). Add --focused-pages to stop after the last requested page and save a partial bundle without waiting for OCR on the rest of a long scan.\nUse pdf-import-debugging analyze to inspect a saved bundle, compare to diff two imports, or extract-images to write selected source/OCR rasters. analyze supports --stage, --include-images, and --include-xml; compare supports --changes-only and --fail-on-diff.\n\nCommands are JSON objects, e.g. {\"command\":\"insert\",\"after\":null,\"kind\":\"SceneHeading\",\"text\":\"INT. LAB - DAY\"}.\nPositions use Unicode scalar offsets. See docs/commands.md.\n\nThe screenplay commands accept Fountain, Scruple, or structured JSON drafts. Use `screenplay schema` for the JSON shape; `screenplay write` reads stdin when INPUT is omitted or `-`. `screenplay inspect` emits ordered paragraphs with stable IDs as JSON, Fountain text with `--format fountain`, or labeled Scruple text with `--format scruple`. See docs/ai-authoring.md.";
 const SCREENPLAY_HELP: &str = "Scrupulous AI screenplay tools\n\nUsage:\n  scrupulous-studio-cli screenplay schema\n  scrupulous-studio-cli screenplay write OUTPUT.scrupulous [INPUT|-] [--format auto|fountain|scruple|json]\n  scrupulous-studio-cli screenplay inspect INPUT.scrupulous [--format json|fountain|scruple]\n  scrupulous-studio-cli screenplay outline INPUT.scrupulous [--format json|text]\n  scrupulous-studio-cli screenplay scene INPUT.scrupulous SCENE_HEADING_ID [--format json|fountain|scruple]\n  scrupulous-studio-cli screenplay append INPUT.scrupulous OUTPUT.scrupulous [DRAFT|-] [--format auto|fountain|scruple|json]\n  scrupulous-studio-cli screenplay story-plan INPUT.scrupulous\n  scrupulous-studio-cli screenplay story-plan-schema\n  scrupulous-studio-cli screenplay apply-story-plan INPUT.scrupulous OUTPUT.scrupulous PLAN.json|-\n  scrupulous-studio-cli screenplay plan INPUT.scrupulous SCENE_HEADING_ID\n  scrupulous-studio-cli screenplay plan-schema\n  scrupulous-studio-cli screenplay apply-plan INPUT.scrupulous OUTPUT.scrupulous PLAN.json|-\n\nStory-plan returns the screenplay outline and requires all eight Story Embryo plot points. Apply-story-plan validates and stores them on the screenplay. Complete it before scene planning. Plan then returns scene context and a strict response template; apply-plan stores the scene beats. See docs/ai-authoring.md.\n";
 
 fn arg(args: &[String], i: usize) -> Result<&str, Box<dyn std::error::Error>> {
@@ -970,6 +970,30 @@ fn debug_line_signature(line: &scrupulous_switcher::pdf_debug::PdfDebugEvidenceL
 }
 
 fn sequence_diff(before: &[String], after: &[String]) -> Vec<serde_json::Value> {
+    sequence_alignment(before, after)
+        .0
+        .into_iter()
+        .filter_map(|edit| match edit {
+            SequenceEdit::Match(..) => None,
+            SequenceEdit::Remove(index) => {
+                Some(serde_json::json!({"change": "removed", "text": before[index]}))
+            }
+            SequenceEdit::Add(index) => {
+                Some(serde_json::json!({"change": "added", "text": after[index]}))
+            }
+        })
+        .collect()
+}
+
+enum SequenceEdit {
+    Match(usize, usize),
+    Remove(usize),
+    Add(usize),
+}
+
+/// Returns ordered edits and whether only the common ends could be aligned within the LCS budget.
+fn sequence_alignment<T: Eq>(before: &[T], after: &[T]) -> (Vec<SequenceEdit>, bool) {
+    use SequenceEdit::*;
     const MAX_LCS_CELLS: usize = 4_000_000;
     let cells = before
         .len()
@@ -987,16 +1011,15 @@ fn sequence_diff(before: &[String], after: &[String]) -> Vec<serde_json::Value> 
         {
             suffix += 1;
         }
-        let mut changes = before[prefix..before.len() - suffix]
-            .iter()
-            .map(|text| serde_json::json!({"change": "removed", "text": text}))
-            .collect::<Vec<_>>();
-        changes.extend(
-            after[prefix..after.len() - suffix]
-                .iter()
-                .map(|text| serde_json::json!({"change": "added", "text": text})),
-        );
-        return changes;
+        let changes = (0..prefix)
+            .map(|index| Match(index, index))
+            .chain((prefix..before.len() - suffix).map(Remove))
+            .chain((prefix..after.len() - suffix).map(Add))
+            .chain((0..suffix).map(|offset| {
+                Match(before.len() - suffix + offset, after.len() - suffix + offset)
+            }))
+            .collect();
+        return (changes, prefix + suffix < before.len().min(after.len()));
     }
     let mut lcs = vec![vec![0usize; after.len() + 1]; before.len() + 1];
     for i in (0..before.len()).rev() {
@@ -1012,17 +1035,18 @@ fn sequence_diff(before: &[String], after: &[String]) -> Vec<serde_json::Value> 
     let (mut i, mut j) = (0, 0);
     while i < before.len() || j < after.len() {
         if i < before.len() && j < after.len() && before[i] == after[j] {
+            changes.push(Match(i, j));
             i += 1;
             j += 1;
         } else if i < before.len() && (j == after.len() || lcs[i + 1][j] >= lcs[i][j + 1]) {
-            changes.push(serde_json::json!({"change": "removed", "text": before[i]}));
+            changes.push(Remove(i));
             i += 1;
         } else if j < after.len() {
-            changes.push(serde_json::json!({"change": "added", "text": after[j]}));
+            changes.push(Add(j));
             j += 1;
         }
     }
-    changes
+    (changes, false)
 }
 
 fn render_pdf_comparison(
