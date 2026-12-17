@@ -1338,7 +1338,7 @@ fn cache_pdf_title_image(ctx: &egui::Context, state: &mut PdfExportWindow) {
     if state.title_image_key == Some(key) {
         return;
     }
-    let png = crate::open_peeps::title_image_png(source, 2048).ok();
+    let png = crate::title_page::title_image_png(source, 2048).ok();
     state.title_image = png
         .and_then(|png| image::load_from_memory(&png).ok())
         .map(|decoded| {

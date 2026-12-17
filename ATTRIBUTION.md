@@ -2,7 +2,6 @@
 
 | Asset | Author / origin | License |
 |---|---|---|
-| `assets/open-peeps/**/*.svg` | Open Peeps illustrations by Pablo Stanley. [Official source](https://www.openpeeps.com/) | CC0 1.0 Universal; the library is dedicated to the public domain. |
 | `assets/fonts/Scrupulous-Screenplay-*.otc` | Scrupulous Screenplay by Anthony Huben, derived from Courier Prime by the Courier Prime Project Authors. [Source and design notes](../ScrupulousFonts/docs/Scrupulous-Screenplay/README.md) | SIL OFL 1.1. [License](assets/fonts/OFL-Scrupulous.txt) |
 | `assets/fonts/Scrupulous-Screenplay-Sans-*.otc` | Scrupulous Screenplay Sans adapts Courier Prime Sans by Alan Dague-Greene for John August and Quote-Unquote Apps. [Source and design notes](../ScrupulousFonts/docs/Scrupulous-Screenplay-Sans/README.md) | SIL OFL 1.1. [License](assets/fonts/OFL-Scrupulous.txt) |
 | `assets/fonts/Scrupulous-Novel-*.otc` | Scrupulous Novel builds on Libron by Nico Verbruggen, with Newsreader and Crimson Pro credits. Novel Sans also adapts Courier Prime Sans outlines. [Source and design notes](../ScrupulousFonts/README.md) | SIL OFL 1.1. [License](assets/fonts/OFL-Scrupulous.txt) |

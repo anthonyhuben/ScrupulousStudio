@@ -102,7 +102,6 @@ impl ScriptApp {
         for (label, icon, x) in [
             ("Print", Icon::Print, 0.023),
             ("Insert Image", Icon::Image, 0.101),
-            ("Open Peeps", Icon::ElementCharacter, 0.145),
         ] {
             let rect = Rect::from_center_size(
                 Pos2::new(bar.left() + bar.width() * x, bar.center().y),
@@ -129,10 +128,7 @@ impl ScriptApp {
                 match label {
                     "Print" => self.file_action = Some(FileAction::PrintTitlePage),
                     "Insert Image" => self.file_action = Some(FileAction::InsertTitleImage),
-                    _ => {
-                        self.open_peeps_picker = true;
-                        self.open_peeps_selection = None;
-                    }
+                    _ => {}
                 }
             }
             if label == "Insert Image" {
@@ -356,236 +352,8 @@ impl ScriptApp {
         }
         ui.painter()
             .hline(bar.x_range(), bar.bottom() - 0.5, Stroke::new(0.6, p.line));
-        if self.open_peeps_picker {
-            self.open_peeps_picker_window(ui.ctx());
-        }
     }
 
-    fn open_peeps_picker_window(&mut self, ctx: &egui::Context) {
-        const CARD_WIDTH: f32 = 126.0;
-        const CARD_HEIGHT: f32 = 138.0;
-        const WINDOW_CHROME_HEIGHT: f32 = 190.0;
-        let content_rect = ctx.content_rect();
-        let max_window_size = Vec2::new(
-            (content_rect.width() - 24.0).max(1.0),
-            (content_rect.height() - 24.0).max(1.0),
-        );
-        let gallery_max_height = (max_window_size.y - WINDOW_CHROME_HEIGHT).max(1.0);
-        let mut open = self.open_peeps_picker;
-        let mut insert_index = None;
-        egui::Window::new("Open Peeps")
-            .open(&mut open)
-            .resizable(true)
-            .collapsible(false)
-            .max_size(max_window_size)
-            .constrain_to(content_rect)
-            .default_width(790.0)
-            .default_height(640.0)
-            .show(ctx, |ui| {
-                ui.label("Select a hand-drawn illustration to add to the title page.");
-                ui.horizontal(|ui| {
-                    ui.label("Filter");
-                    ui.add_sized(
-                        [220.0, 24.0],
-                        egui::TextEdit::singleline(&mut self.open_peeps_search)
-                            .hint_text("Try sitting, glasses, or peep-92"),
-                    );
-                    ui.selectable_value(&mut self.open_peeps_kind, 0, "All");
-                    ui.selectable_value(&mut self.open_peeps_kind, 1, "People");
-                    ui.selectable_value(&mut self.open_peeps_kind, 2, "Parts");
-                });
-
-                let query = self.open_peeps_search.trim().to_lowercase();
-                let visible: Vec<usize> = open_peeps::ASSETS
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, asset)| match self.open_peeps_kind {
-                        1 => asset.kind == open_peeps::OpenPeepKind::People,
-                        2 => asset.kind == open_peeps::OpenPeepKind::Parts,
-                        _ => true,
-                    })
-                    .filter(|(_, asset)| query.is_empty() || asset.search.contains(&query))
-                    .map(|(index, _)| index)
-                    .collect();
-                ui.label(format!("{} illustrations", visible.len()));
-
-                let columns = ((ui.available_width() / CARD_WIDTH).floor() as usize).clamp(1, 8);
-                let rows = visible.len().div_ceil(columns);
-                egui::ScrollArea::vertical()
-                    .id_salt("open-peeps-gallery")
-                    .max_height(gallery_max_height)
-                    .auto_shrink([false, false])
-                    .show_rows(ui, CARD_HEIGHT, rows, |ui, visible_rows| {
-                        for row in visible_rows {
-                            ui.horizontal(|ui| {
-                                for visible_index in
-                                    row * columns..((row + 1) * columns).min(visible.len())
-                                {
-                                    let index = visible[visible_index];
-                                    let asset = &open_peeps::ASSETS[index];
-                                    let selected = self.open_peeps_selection == Some(index);
-                                    let response = ui.allocate_response(
-                                        Vec2::new(CARD_WIDTH - 6.0, CARD_HEIGHT - 8.0),
-                                        Sense::click(),
-                                    );
-                                    response.widget_info(|| {
-                                        egui::WidgetInfo::labeled(
-                                            egui::Role::Button,
-                                            true,
-                                            format!("{} · {}", asset.name, asset.category),
-                                        )
-                                    });
-                                    let visuals = ui.visuals();
-                                    let fill = if selected {
-                                        visuals.selection.bg_fill
-                                    } else if response.hovered() {
-                                        visuals.widgets.hovered.bg_fill
-                                    } else {
-                                        visuals.widgets.inactive.bg_fill
-                                    };
-                                    let stroke = if selected {
-                                        visuals.selection.stroke
-                                    } else {
-                                        visuals.widgets.noninteractive.bg_stroke
-                                    };
-                                    ui.painter().rect_filled(response.rect, 5.0, fill);
-                                    ui.painter().rect_stroke(
-                                        response.rect,
-                                        5.0,
-                                        stroke,
-                                        StrokeKind::Inside,
-                                    );
-
-                                    if let Some(texture) =
-                                        self.open_peeps_preview_texture(ctx, index)
-                                    {
-                                        let available =
-                                            Vec2::new(response.rect.width() - 12.0, 86.0);
-                                        let image_size = texture.resolution_vec2();
-                                        let scale = (available.x / image_size.x)
-                                            .min(available.y / image_size.y);
-                                        let image_size = image_size * scale;
-                                        let image_rect = Rect::from_center_size(
-                                            Pos2::new(
-                                                response.rect.center().x,
-                                                response.rect.top() + 47.0,
-                                            ),
-                                            image_size,
-                                        );
-                                        ui.painter().image(
-                                            texture.id(),
-                                            image_rect,
-                                            Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
-                                            Color32::WHITE,
-                                        );
-                                    } else {
-                                        ui.painter().text(
-                                            Pos2::new(
-                                                response.rect.center().x,
-                                                response.rect.top() + 47.0,
-                                            ),
-                                            Align2::CENTER_CENTER,
-                                            "Preview unavailable",
-                                            egui::FontId::proportional(10.0),
-                                            visuals.weak_text_color(),
-                                        );
-                                    }
-                                    let clipped_painter =
-                                        ui.painter().with_clip_rect(response.rect.shrink(4.0));
-                                    clipped_painter.text(
-                                        Pos2::new(
-                                            response.rect.center().x,
-                                            response.rect.top() + 94.0,
-                                        ),
-                                        Align2::CENTER_TOP,
-                                        asset.name,
-                                        egui::FontId::proportional(11.0),
-                                        visuals.text_color(),
-                                    );
-                                    clipped_painter.text(
-                                        Pos2::new(
-                                            response.rect.center().x,
-                                            response.rect.top() + 111.0,
-                                        ),
-                                        Align2::CENTER_TOP,
-                                        asset.category,
-                                        egui::FontId::proportional(9.0),
-                                        visuals.weak_text_color(),
-                                    );
-                                    let clicked = response.clicked();
-                                    response.on_hover_text(format!(
-                                        "{}\n{}",
-                                        asset.name, asset.category
-                                    ));
-                                    if clicked {
-                                        self.open_peeps_selection = Some(index);
-                                    }
-                                }
-                            });
-                        }
-                    });
-
-                if visible.is_empty() {
-                    ui.label("No illustrations match that filter.");
-                }
-                ui.separator();
-                ui.horizontal(|ui| {
-                    if let Some(index) = self.open_peeps_selection {
-                        if let Some(asset) = open_peeps::ASSETS.get(index) {
-                            ui.label(format!("Selected: {} · {}", asset.name, asset.category));
-                        }
-                    } else {
-                        ui.label("Select an illustration, then insert it into the title page.");
-                    }
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let insert = ui.add_enabled(
-                            self.open_peeps_selection.is_some(),
-                            egui::Button::new("Insert into title page"),
-                        );
-                        if insert.clicked() {
-                            insert_index = self.open_peeps_selection;
-                        }
-                    });
-                });
-            });
-
-        if let Some(index) = insert_index
-            && let Some(asset) = open_peeps::ASSETS.get(index)
-        {
-            match self.insert_title_svg(asset.svg.to_owned()) {
-                Ok(()) => {
-                    self.status = format!("Inserted Open Peeps: {}", asset.name);
-                    open = false;
-                }
-                Err(error) => self.error = Some(error),
-            }
-        }
-        self.open_peeps_picker = open;
-    }
-
-    fn open_peeps_preview_texture(
-        &mut self,
-        ctx: &egui::Context,
-        index: usize,
-    ) -> Option<egui::TextureHandle> {
-        if let Some(texture) = self.open_peeps_preview_cache.get(&index) {
-            return Some(texture.clone());
-        }
-        let asset = open_peeps::ASSETS.get(index)?;
-        let png = scrupulous_switcher::svg::render_svg_to_png(asset.svg.as_bytes(), 112).ok()?;
-        let decoded = image::load_from_memory(&png).ok()?.into_rgba8();
-        let image = egui::ColorImage::from_rgba_unmultiplied(
-            [decoded.width() as usize, decoded.height() as usize],
-            decoded.as_raw(),
-        );
-        let texture = ctx.load_texture(
-            format!("open-peeps-preview-{index}"),
-            image,
-            egui::TextureOptions::LINEAR,
-        );
-        self.open_peeps_preview_cache.insert(index, texture.clone());
-        Some(texture)
-    }
     pub(crate) fn title_page(&mut self, ui: &mut egui::Ui) {
         let p = self.palette();
         ui.visuals_mut().weak_text_color = Some(p.paper_muted);
@@ -619,7 +387,7 @@ impl ScriptApp {
                 .as_ref()
                 .is_none_or(|(cached, _)| *cached != hash)
             {
-                match open_peeps::title_image_png(image, 2048).and_then(|png| decode_image(&png)) {
+                match title_image_png(image, 2048).and_then(|png| decode_image(&png)) {
                     Ok(pixels) => {
                         self.title_image_cache = Some((
                             hash,
@@ -966,6 +734,17 @@ impl ScriptApp {
         Ok(())
     }
 }
+pub(crate) fn title_image_png(image: &TitleImage, max_dimension: u32) -> Result<Vec<u8>, String> {
+    if let Some(svg) = &image.svg {
+        return scrupulous_switcher::svg::render_svg_to_png(svg.as_bytes(), max_dimension)
+            .map_err(|error| error.to_string());
+    }
+    if image.png.is_empty() {
+        return Err("The title-page image does not contain PNG or SVG data".into());
+    }
+    Ok(image.png.clone())
+}
+
 fn decode_image(bytes: &[u8]) -> Result<egui::ColorImage, String> {
     let mut reader =
         image::ImageReader::with_format(std::io::Cursor::new(bytes), image::ImageFormat::Png);

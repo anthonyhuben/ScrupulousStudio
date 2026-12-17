@@ -25,7 +25,6 @@ mod menu;
 mod more_continues;
 mod names;
 pub use names::known_character_name;
-mod open_peeps;
 mod writer_preferences;
 pub use menu::{FormatAction, MenuAction, MenuState, MenuToggle};
 mod editor_state;
@@ -682,11 +681,6 @@ pub struct ScriptApp {
     pub title_field: scrupulous_studio_doc::TitleField,
     pub(crate) title_return_view: View,
     pub(crate) title_image_cache: Option<(u64, egui::TextureHandle)>,
-    pub(crate) open_peeps_picker: bool,
-    pub(crate) open_peeps_search: String,
-    pub(crate) open_peeps_kind: usize,
-    pub(crate) open_peeps_selection: Option<usize>,
-    pub(crate) open_peeps_preview_cache: std::collections::HashMap<usize, egui::TextureHandle>,
     pub about_dialog: bool,
     about_section: usize,
     pub batch_watermark_open: bool,
@@ -982,11 +976,6 @@ impl ScriptApp {
             title_field: scrupulous_studio_doc::TitleField::Title,
             title_return_view: View::Pages,
             title_image_cache: None,
-            open_peeps_picker: false,
-            open_peeps_search: String::new(),
-            open_peeps_kind: 0,
-            open_peeps_selection: None,
-            open_peeps_preview_cache: Default::default(),
             about_dialog: false,
             about_section: 0,
             batch_watermark_open: false,
