@@ -449,6 +449,8 @@ impl ScriptApp {
                                     );
                                 }
                             }
+                            self.control_rects
+                                .insert(format!("Storage Bin {} Drag Handle", bin.id), handle_rect);
                             let handle = handle.on_hover_cursor(CursorIcon::Grab);
                             if handle.drag_started_by(egui::PointerButton::Primary) {
                                 self.start_storage_bin_drag(
@@ -562,7 +564,7 @@ impl ScriptApp {
                                     )
                                     .on_hover_cursor(CursorIcon::PointingHand);
                                 self.control_rects
-                                    .insert(format!("Storage Bin {} Card", bin.id), body.rect);
+                                    .insert(format!("Storage Bin {} Preview", bin.id), body.rect);
                                 if body.drag_started_by(egui::PointerButton::Primary) {
                                     self.start_storage_bin_drag(
                                         ui.ctx(),

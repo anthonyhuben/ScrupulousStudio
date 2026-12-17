@@ -767,7 +767,9 @@ pub fn recover_source(source: &str) -> Recovery {
             && !camera_direction(line)
             && !transition(line)
         {
-            replacement = Some(("contextual_dialogue", dialogue_lines(line)));
+            // Remove Markdown list and heading markers while preserving
+            // emphasis in the spoken text.
+            replacement = Some(("contextual_dialogue", dialogue_lines(strip_decoration(raw))));
             pending_speech = false;
         } else if let Some(scene) = repaired_scene(line) {
             pending_speech = false;

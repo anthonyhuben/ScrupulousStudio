@@ -166,10 +166,11 @@ fn exercise_storage_bins(view: View) {
     let first = app.control_rects[&format!("Storage Bin {copy} Card")];
     let second = app.control_rects[&format!("Storage Bin {cut} Card")];
     assert!(app.control_rects["Storage Bins Shelf"].contains_rect(second));
+    let handle = app.control_rects[&format!("Storage Bin {cut} Drag Handle")].center();
     drag(
         &mut app,
         &ctx,
-        second.center(),
+        handle,
         first.center_top() + egui::vec2(0.0, 1.0),
         Modifiers::NONE,
         1.0,
@@ -177,7 +178,7 @@ fn exercise_storage_bins(view: View) {
     assert_eq!(app.session.document.storage_bins[0].id, cut);
 
     frame(&mut app, &ctx, vec![], Modifiers::NONE, 1.1);
-    let card = app.control_rects[&format!("Storage Bin {cut} Card")].center();
+    let card = app.control_rects[&format!("Storage Bin {cut} Preview")].center();
     click(&mut app, &ctx, card, 1.3);
     click(&mut app, &ctx, card, 1.4);
     frame(
@@ -207,7 +208,7 @@ fn exercise_storage_bins(view: View) {
         1.6,
     );
     let output = frame(&mut app, &ctx, vec![], Modifiers::NONE, 1.7);
-    let card = app.control_rects[&format!("Storage Bin {cut} Card")].center();
+    let card = app.control_rects[&format!("Storage Bin {cut} Drag Handle")].center();
     let destination = text_pos(&output, "Next beat.", 5);
     drag(&mut app, &ctx, card, destination, Modifiers::NONE, 1.8);
     assert_eq!(
@@ -287,7 +288,8 @@ fn storage_bin_preview_follows_drag_then_flies_to_the_new_card() {
 
     let settled = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.93);
     assert!(app.storage_bin_motion.is_none());
-    assert!(preview_pos(&settled, "Café").distance(resting) < 25.0);
+    let body = app.control_rects[&format!("Storage Bin {bin} Preview")];
+    assert!(body.contains(preview_pos(&settled, "Café")));
 }
 
 #[test]
@@ -305,7 +307,7 @@ fn storage_bin_cards_animate_when_reordered_and_returned_to_the_script() {
         let first = app.session.document.storage_bins[0].id;
         let second = app.session.document.storage_bins[1].id;
         frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.30);
-        let card = app.control_rects[&format!("Storage Bin {second} Card")].center();
+        let card = app.control_rects[&format!("Storage Bin {second} Drag Handle")].center();
         let before = app.control_rects[&format!("Storage Bin {first} Card")].center_top()
             + egui::vec2(0.0, 1.0);
         frame(
@@ -341,7 +343,7 @@ fn storage_bin_cards_animate_when_reordered_and_returned_to_the_script() {
 
         let settled = frame(&mut app, &ctx, vec![], Modifiers::NONE, 0.8);
         assert!(app.storage_bin_motion.is_none());
-        let card = app.control_rects[&format!("Storage Bin {second} Card")].center();
+        let card = app.control_rects[&format!("Storage Bin {second} Drag Handle")].center();
         let insert_at = text_pos(&settled, "Next beat.", 5);
         frame(
             &mut app,

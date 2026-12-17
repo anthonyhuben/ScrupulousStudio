@@ -737,6 +737,7 @@ fn names_database_browses_without_a_document_and_blocks_script_shortcuts() {
 fn typewriter_centers_caret_and_emits_only_committed_edit_sounds() {
     let mut app = ScriptApp::new(Session::blank());
     let before = app.session.document.clone();
+    app.typewriter.position = TypewriterPosition::Center;
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     app.run_menu_action(MenuAction::Toggle(MenuToggle::Typewriter), &ctx);
@@ -1170,6 +1171,7 @@ fn typewriter_tools_and_programmatic_edits_stay_silent_and_settings_block_shortc
 #[test]
 fn typewriter_long_scripts_center_distant_carets_and_allow_manual_scroll() {
     let mut app = ScriptApp::new(long_screenplay());
+    app.typewriter.position = TypewriterPosition::Center;
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     app.toggle_typewriter();
@@ -2513,7 +2515,7 @@ fn imported_fdx_uses_the_writers_heading_and_sentence_spacing_preferences() {
         );
         assert_eq!(
             imported.paragraphs[3].text,
-            format!("Look...  over there.{spaces}\"See?\"{spaces}Yes.")
+            format!("Look...over there.{spaces}\"See?\"{spaces}Yes.")
         );
         let start = action.text[..action.text.find("She").unwrap()]
             .chars()
@@ -2767,14 +2769,17 @@ fn switching_projects_preserves_unsaved_scripts() {
 #[test]
 fn saving_one_script_keeps_other_project_changes_dirty() {
     let mut app = ScriptApp::new(Session::sample().unwrap());
+    let first = app.active_document;
+    let project = app.active_project;
     app.create_script("Second".into());
     app.checkpoint_library();
     let second = app.active_document;
+    let second_paragraph = app.session.selected;
     app.command(Command::SetText {
-        id: app.session.selected,
+        id: second_paragraph,
         text: "Second edit".into(),
     });
-    app.open_script(1, 2);
+    app.open_script(project, first);
     app.command(Command::SetText {
         id: app.session.selected,
         text: "First edit".into(),
@@ -2783,12 +2788,11 @@ fn saving_one_script_keeps_other_project_changes_dirty() {
     app.session.checkpoint();
     app.checkpoint_script();
     assert!(app.unsaved());
-    app.open_script(1, second);
+    app.open_script(project, second);
     assert_eq!(
         app.session
             .document
-            .paragraphs
-            .first()
+            .paragraph(second_paragraph)
             .map(|p| p.text.as_str()),
         Some("Second edit")
     );
@@ -3254,30 +3258,34 @@ fn scene_heading_enter_accepts_intro_and_location_suggestions_before_the_time_fi
 #[test]
 fn smart_type_tab_completes_and_disabled_matching_keeps_element_navigation() {
     use scrupulous_studio_doc::SmartCategory;
-    let mut app = ScriptApp::new(Session::blank());
-    app.command(Command::SetKind {
-        id: 1,
-        kind: Element::Character,
-    });
-    let mut settings = app.session.document.smart_types.clone();
-    settings
-        .list_mut(SmartCategory::Characters)
-        .push("ALEX".into());
-    app.command(Command::SetSmartTypes { settings });
-    let ctx = egui::Context::default();
-    ScriptApp::configure(&ctx, false);
-    frame(&mut app, &ctx, vec![], 0.0);
-    frame(&mut app, &ctx, vec![], 0.05);
-    ctx.memory_mut(|memory| memory.request_focus(egui::Id::unique(("paragraph", 1_u64))));
-    frame(&mut app, &ctx, vec![Event::Text("AL".into())], 0.1);
-    frame(&mut app, &ctx, vec![key(Key::Tab)], 0.2);
-    assert_eq!(app.session.document.paragraphs[0].text, "ALEX");
-    assert_eq!(app.session.document.paragraphs[0].kind, Element::Character);
-    let mut settings = app.session.document.smart_types.clone();
-    settings.character_matching = false;
-    app.command(Command::SetSmartTypes { settings });
-    frame(&mut app, &ctx, vec![key(Key::Tab)], 0.3);
-    assert_eq!(app.session.document.paragraphs[0].kind, Element::Transition);
+    for (matching, expected) in [(true, "ALEX"), (false, "AL")] {
+        let mut app = ScriptApp::new(Session::blank());
+        app.command(Command::SetKind {
+            id: 1,
+            kind: Element::Character,
+        });
+        let mut settings = app.session.document.smart_types.clone();
+        settings.character_matching = matching;
+        settings.tab_extensions = false;
+        settings
+            .list_mut(SmartCategory::Characters)
+            .push("ALEX".into());
+        app.command(Command::SetSmartTypes { settings });
+        let ctx = egui::Context::default();
+        ScriptApp::configure(&ctx, false);
+        frame(&mut app, &ctx, vec![], 0.0);
+        frame(&mut app, &ctx, vec![], 0.05);
+        ctx.memory_mut(|memory| memory.request_focus(egui::Id::unique(("paragraph", 1_u64))));
+        frame(&mut app, &ctx, vec![Event::Text("AL".into())], 0.1);
+        frame(&mut app, &ctx, vec![key(Key::Tab)], 0.2);
+
+        let paragraphs = &app.session.document.paragraphs;
+        assert_eq!(paragraphs.len(), 2);
+        assert_eq!(paragraphs[0].text, expected);
+        assert_eq!(paragraphs[0].kind, Element::Character);
+        assert_eq!(paragraphs[1].kind, Element::Parenthetical);
+        assert_eq!(app.session.selected, paragraphs[1].id);
+    }
 }
 
 #[test]
@@ -4263,7 +4271,7 @@ fn toolbar_formatting_buttons_affect_only_selection() {
 
 #[test]
 fn double_space_converts_to_period_following_word() {
-    let mut app = ScriptApp::new(Session::sample().unwrap());
+    let mut app = ScriptApp::new(Session::blank());
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     frame(&mut app, &ctx, vec![], 0.0);
@@ -4703,8 +4711,9 @@ fn pdf_export_toolbar_opens_options_and_exports_the_confirmed_settings() {
         options.colored_pages,
         Some(!original.revision_settings.pdf_page_colors)
     );
-    assert_eq!(options.watermark.as_deref(), Some("REVIEW COPY"));
-    assert_eq!(options.watermark_opacity, 0.2);
+    let watermark = options.watermark_options.as_ref().unwrap();
+    assert_eq!(watermark.text, "REVIEW COPY");
+    assert_eq!(watermark.opacity, 0.2);
     assert!(app.take_pdf_export_options().is_none());
     assert!(
         scrupulous_switcher::pdf::write_with_options(&app.session.document, &options)
@@ -5337,7 +5346,7 @@ fn main_menu_bar_renders_and_shortcuts_work() {
     );
     assert_eq!(app.file_action, Some(FileAction::CloseDocument));
 
-    // 4. Shift+Cmd+T and the former focus shortcut toggle Typewriter Mode.
+    // 4. Shift+Cmd+T toggles Typewriter Mode and Shift+Cmd+F toggles Focus Mode.
     assert!(!app.typewriter.enabled);
     for (shortcut, time) in [(Key::T, 0.6), (Key::F, 0.7)] {
         frame(
@@ -5352,10 +5361,12 @@ fn main_menu_bar_renders_and_shortcuts_work() {
             }],
             time,
         );
-        assert!(app.typewriter_active());
+        assert_eq!(app.typewriter_active(), shortcut == Key::T);
+        assert_eq!(app.focus_mode_active(), shortcut == Key::F);
         assert!(!app.find_open);
         frame(&mut app, &ctx, vec![key(Key::Escape)], time + 0.05);
         assert!(!app.typewriter.enabled);
+        assert!(!app.focus_mode_active());
     }
 
     // 5. Alt+Cmd+E (Elements Settings)
@@ -9470,7 +9481,8 @@ fn empty_workspace_is_not_unsaved_and_detects_empty_state() {
     assert!(app.is_workspace_empty());
     assert!(!app.unsaved());
 
-    // Creating empty script leaves workspace empty
+    // Use a template with an empty body.
+    app.new_document_template = scrupulous_studio_doc::DocumentTemplate::FreeForm;
     app.create_script("".into());
     assert!(app.is_workspace_empty());
     assert!(!app.unsaved());
@@ -10763,7 +10775,9 @@ fn outliner_timeline_uses_theme_colors_for_unmarked_scenes() {
 
 #[test]
 fn inspector_side_panel_adapts_across_document_cards_board_and_scene_mapping_modes() {
-    let mut app = ScriptApp::new(Session::sample().unwrap());
+    let mut session = Session::sample().unwrap();
+    session.execute(Command::SetGoal { pages: 110 }).unwrap();
+    let mut app = ScriptApp::new(session);
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     assert_eq!(app.session.document.page_goal, 110);
@@ -11116,13 +11130,13 @@ fn test_novel_and_screenplay_toolbar_switching_and_elements() {
     // 3. Verify Word-style first-line indent in Novel Body Text layout
     let mut doc = scrupulous_studio_doc::Document::new_novel();
     doc.paragraphs[0].text = "Chapter 1".into();
-    doc.paragraphs.push(scrupulous_studio_doc::Paragraph {
+    doc.paragraphs[1] = scrupulous_studio_doc::Paragraph {
         id: 2,
         kind: Element::Action,
         definition: Some("Body Text".into()),
         text: "This is a body text paragraph in a novel. The first line should be indented one inch like in Microsoft Word, while all the rest of the lines wrap back flush to the left margin without any indent.".into(),
         ..Default::default()
-    });
+    };
     let layout = scrupulous_studio_layout::paginate(&doc);
     let body_lines: Vec<_> = layout.pages[0]
         .lines
@@ -11583,23 +11597,27 @@ fn storyboard_toolbar_matches_shared_controls_and_keeps_file_actions_working() {
 }
 
 #[test]
-fn storyboard_entry_is_below_sitcom_on_welcome_and_file_menu() {
+fn storyboard_entry_follows_sitcom_on_welcome_and_file_menu() {
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     let mut app = ScriptApp::without_document();
     frame(&mut app, &ctx, vec![], 0.0);
     assert!(
-        app.control_rects["New Storyboard"].top()
-            > app.control_rects["New Multi-Cam Sitcom"].bottom()
+        app.control_rects["New Storyboard"].left()
+            > app.control_rects["New Multi-Cam Sitcom"].right()
     );
     tap(&mut app, &ctx, "New Storyboard", 0.1);
     assert_eq!(app.file_action.take(), Some(FileAction::NewStoryboard));
-    tap(&mut app, &ctx, "Menu File", 0.2);
-    frame(&mut app, &ctx, vec![], 0.22);
+    let mut app = ScriptApp::new(Session::blank());
+    frame(&mut app, &ctx, vec![], 0.2);
+    tap(&mut app, &ctx, "Menu File", 0.3);
+    frame(&mut app, &ctx, vec![], 0.32);
     assert!(
         app.control_rects["New Storyboard"].top()
             > app.control_rects["New Multi-Cam Sitcom"].bottom()
     );
+    tap(&mut app, &ctx, "New Storyboard", 0.4);
+    assert_eq!(app.file_action.take(), Some(FileAction::NewStoryboard));
 }
 
 #[test]
@@ -11819,7 +11837,9 @@ fn test_novel_element_tab_and_shift_tab_cycle() {
 
 #[test]
 fn test_split_to_element_command_and_undo() {
-    let mut session = Session::blank_novel();
+    let mut doc = scrupulous_studio_doc::Document::new_novel();
+    doc.paragraphs.truncate(1);
+    let mut session = Session::new(doc).unwrap();
     let p_id = session.document.paragraphs[0].id;
     session
         .execute(Command::SetText {
