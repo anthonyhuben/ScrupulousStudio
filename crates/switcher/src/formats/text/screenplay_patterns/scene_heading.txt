@@ -166,6 +166,45 @@ LATER - SAME DAY
 LATER - SAME NIGHT
 DAY - A LITTLE LATER
 NIGHT - A LITTLE LATER
+BEFORE DAYBREAK
+BEFORE SUNUP
+BEFORE SUNSET
+BEFORE FIRST LIGHT
+JUST BEFORE MIDNIGHT
+JUST AFTER MIDNIGHT
+NEAR DAWN
+NEAR DUSK
+NEAR SUNSET
+NEAR MIDNIGHT
+FADING DAYLIGHT
+LAST OF DAYLIGHT
+AFTER DARK
+AFTER MIDNIGHT
+WEE HOURS
+SMALL HOURS
+SAME MOMENT
+AT THE SAME MOMENT
+CONTINUED ACTION
+EARLIER IN THE DAY
+EARLIER IN THE EVENING
+LATER IN THE MORNING
+LATER IN THE AFTERNOON
+LATER IN THE EVENING
+LATER IN THE NIGHT
+A FEW BEATS LATER
+A FEW HOURS EARLIER
+A FEW DAYS EARLIER
+DAYS EARLIER
+WEEKS EARLIER
+MONTHS EARLIER
+YEARS EARLIER
+A MINUTE EARLIER
+AN HOUR EARLIER
+A WEEK EARLIER
+A MONTH EARLIER
+A YEAR EARLIER
+THAT AFTERNOON
+THE FOLLOWING WEEK
 
 [standalone_scene_times]
 THE NEXT DAY
@@ -238,6 +277,39 @@ A FEW MOMENTS EARLIER
 A FEW MINUTES EARLIER
 A SHORT WHILE LATER
 BACK IN THE PRESENT
+THE SAME WEEK
+THE SAME MONTH
+THE SAME YEAR
+THE FOLLOWING MONTH
+THE FOLLOWING YEAR
+THE PREVIOUS MONTH
+THE PREVIOUS YEAR
+EARLIER THAT AFTERNOON
+EARLIER THAT WEEK
+EARLIER THAT MONTH
+EARLIER THAT YEAR
+A FEW HOURS BEFORE
+A FEW DAYS BEFORE
+A FEW WEEKS BEFORE
+A FEW MONTHS BEFORE
+A FEW YEARS BEFORE
+A FEW WEEKS EARLIER
+A FEW MONTHS EARLIER
+A FEW YEARS EARLIER
+TWO DAYS LATER
+THREE DAYS LATER
+SEVERAL DAYS LATER
+A FORTNIGHT LATER
+TWO WEEKS LATER
+THREE WEEKS LATER
+SEVERAL WEEKS LATER
+TWO MONTHS LATER
+THREE MONTHS LATER
+SEVERAL MONTHS LATER
+TWO YEARS LATER
+THREE YEARS LATER
+SEVERAL YEARS LATER
+MANY YEARS LATER
 
 [scene_locations]
 hall
@@ -644,3 +716,308 @@ community center
 community hall
 meeting hall
 recreation room
+above the stairwell
+administration building
+administration office
+admissions counter
+admissions office
+air traffic control tower
+airfield hangar
+airline check-in
+airport baggage claim
+airport drop-off
+airport shuttle
+ambulance bay
+amphitheater
+animal shelter
+apartment building entrance
+apartment building roof
+apartment fire escape
+arcade
+archive room
+archive shelves
+arena concourse
+arena entrance
+arena floor
+arrival hall
+assembly hall
+atrium
+attic landing
+audition room
+auditorium balcony
+auditorium entrance
+back office
+backstage entrance
+baggage carousel
+baggage claim
+baggage office
+bank lobby
+bank teller window
+banquet hall
+barbershop
+bike path
+boardwalk
+boat cabin
+boat house
+boathouse
+boiler house
+booking office
+book return
+bowling alley
+box office
+building reception
+bus depot
+bus lane
+bus station entrance
+cafe terrace
+cafeteria counter
+campus entrance
+campus radio station
+campus security office
+car rental counter
+carriage entrance
+cash office
+checkout line
+checkout counter
+city library
+coat check
+college hall
+college office
+community center gym
+community kitchen
+computer lab
+concession stand
+concourse
+construction office
+control center
+control desk
+corner store
+corporate lobby
+courier office
+court clerk's office
+courthouse steps
+covered walkway
+customer service desk
+daycare
+delivery area
+departure gate
+departure hall
+department office
+dining car
+dispatch office
+dispatch room
+dormitory entrance
+dormitory lounge
+dressing room corridor
+drive-through window
+elevator car
+elevator landing
+elevator shaft
+emergency call center
+equipment room
+examination room
+exhibition hall
+exterior walkway
+faculty lounge
+faculty office
+farmhouse kitchen
+ferry deck
+ferry terminal
+field office
+film archive
+film lab
+fire station bay
+flower shop
+food court
+front office
+garage bay
+garage office
+garden shed
+gatehouse
+green room
+gym office
+gymnasium entrance
+harbor office
+head office
+help desk
+hospital admissions
+hospital garden
+hospital pharmacy
+hospital ward
+hostel lobby
+hotel banquet room
+hotel pool
+hotel restaurant
+house entryway
+indoor pool
+information booth
+information counter
+information desk
+inspection bay
+interior courtyard
+interview booth
+jazz club
+junction
+kitchen doorway
+laboratory entrance
+laboratory storeroom
+lake dock
+landing strip
+laundromat
+laundry counter
+lecture theater
+library circulation desk
+library reference desk
+library storeroom
+loading dock gate
+lobby stairwell
+lookout point
+luggage room
+mail sorting room
+main entrance
+main hall
+main office
+main staircase
+maintenance bay
+maintenance closet
+maintenance office
+maintenance room
+marina office
+market entrance
+mechanical room
+media room
+medical records office
+meeting lobby
+motel reception
+multipurpose room
+museum atrium
+museum lobby
+museum storeroom
+music practice room
+news studio
+newspaper office
+night bus
+nurses' station
+observation booth
+observation deck
+office basement
+office building entrance
+office wing
+outdoor cafe
+outdoor pool
+park shelter
+parking booth
+parking level
+parking ramp
+passageway
+patient intake
+pedestrian tunnel
+pharmacy counter
+phone booth
+photo lab
+picnic area
+platform steps
+police records office
+pool deck
+pool office
+postal sorting room
+post office lobby
+press box
+press room
+print shop
+public concourse
+public library
+rail platform
+rail yard
+radio booth
+radio control room
+radio newsroom
+railway booking office
+reception counter
+reception hall
+reference room
+registration area
+registration desk
+repair shop
+research lab
+rest stop
+riverside path
+roof access
+school entrance hall
+school gymnasium
+school health office
+school reception
+screening room
+sea wall
+security booth
+security checkpoint
+security control room
+security gate
+security office
+seminar hall
+server room
+service corridor
+service driveway
+service elevator
+service hatch
+service lift
+service stairwell
+shop floor
+side corridor
+side landing
+side street
+soundstage
+soundstage entrance
+sports center
+stage door
+stage wings
+staircase landing
+station forecourt
+station office
+station walkway
+stockroom
+storage bay
+studio booth
+studio corridor
+studio lot
+studio lobby
+studio office
+subway car
+subway entrance
+subway mezzanine
+subway tunnel
+supply room
+switchboard room
+taxi stand
+teacher's office
+teachers lounge
+terminal entrance
+theater balcony
+theater dressing room
+theatre box office
+ticket hall
+toll booth
+train depot
+train yard
+tram stop
+transit center
+turnstiles
+underpass
+university library
+university office
+utility corridor
+utility stairway
+video booth
+visitor center
+visitor entrance
+visitor parking
+waiting area
+walk-in cooler
+ward desk
+warehouse office
+warehouse stairwell
+washroom
+waterfront
+workbench
+workroom
+yard entrance

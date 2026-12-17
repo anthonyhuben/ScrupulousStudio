@@ -18,14 +18,17 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 The detector includes a separate UTF-8 text file for each element in
 [`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
 The files cover action, character cues, dialogue, parentheticals, scene headings,
-shots and transitions. The lists contain over 7,000 entries. Each line contains one generic phrase. Lines beginning
-with `#` are comments. Bracketed section names identify how the detector uses
+shots and transitions. The separate `section.txt` list holds act breaks, teasers
+and other section markers. The lists contain over 9,000 entries. Each line
+contains one generic phrase. Lines beginning with `#` are comments.
+Bracketed section names identify how the detector uses
 the phrases. For example, action has separate subject, opening and verb lists.
 
 Edit the appropriate file to add wording and rebuild the application to include
 the changes. Keep character entries to generic roles. Speaker identities are
-inferred from the current document. Dialogue wording is evidence near a cue,
-and action wording helps prevent descriptive sentences from becoming dialogue.
+inferred from the current document. Dialogue wording is evidence near a cue.
+The short reply list also covers standalone replies without punctuation.
+Action wording helps prevent descriptive sentences from becoming dialogue.
 Scene heading time entries also support recovery of nonstandard slugs.
 Character cue extensions support combinations such as `(V.O.) (CONT'D)`.
 Shot fragments such as `BACK ON THE CLOCK` require compact uppercase formatting.
@@ -41,7 +44,7 @@ directions also support sentence case.
 An uppercase location and time without an interior/exterior prefix can be
 recovered as a scene heading when another slug or a speaker turn corroborates
 the screenplay context. The importer preserves the location and time as written.
-Section endings are recognized as section markers.
+Section markers such as `ACT TWO` and `END OF TEASER` import as centered text.
 
 ## Line confidence
 

@@ -1,0 +1,312 @@
+# Generic section markers for screenplay import.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+end of teaser
+end teaser
+end of act
+end scene
+end of scene
+end of episode
+end of flashback
+end of opening titles
+end of closing credits
+end of the scene
+end of the sequence
+end of the flashback
+end of the dream
+end of the montage
+end of the teaser
+end of the episode
+end of the act
+end of cold open
+end cold open
+end of the cold open
+end of prologue
+end prologue
+end of the prologue
+end of epilogue
+end epilogue
+end of the epilogue
+end of opening sequence
+end of closing sequence
+end of the opening sequence
+end of the closing sequence
+end of title sequence
+end title sequence
+end of the title sequence
+end of intercut
+end intercut
+end of montage sequence
+end of dream sequence
+end of flashback sequence
+end of flashforward
+end flashforward
+end of preview
+end of part one
+end of part two
+end of part three
+act break
+begin cold open
+begin episode
+begin prologue
+begin teaser
+cold open
+commercial break
+curtain down
+curtain up
+end commercial break
+end pilot
+end of pilot
+end of the pilot
+end of programme
+end of program
+end of the program
+end of the show
+end of show
+end of tag
+end of the tag
+end tag
+episode end
+epilogue
+final act
+final curtain
+fin
+intermission
+intermission ends
+opening teaser
+prologue
+resume after break
+start of cold open
+start of episode
+start of teaser
+tag
+tag scene
+teaser
+the end
+the final act
+end final act
+end of final act
+end of the final act
+end of intermission
+act 1
+end act 1
+end of act 1
+act one
+end act one
+end of act one
+act i
+end act i
+end of act i
+begin act 1
+act 1 ends
+end of part 1
+part 1
+start of act 1
+beginning of act 1
+begin act one
+act one ends
+part one
+start of act one
+beginning of act one
+act 2
+end act 2
+end of act 2
+act two
+end act two
+end of act two
+act ii
+end act ii
+end of act ii
+begin act 2
+act 2 ends
+end of part 2
+part 2
+start of act 2
+beginning of act 2
+begin act two
+act two ends
+part two
+start of act two
+beginning of act two
+act 3
+end act 3
+end of act 3
+act three
+end act three
+end of act three
+act iii
+end act iii
+end of act iii
+begin act 3
+act 3 ends
+end of part 3
+part 3
+start of act 3
+beginning of act 3
+begin act three
+act three ends
+part three
+start of act three
+beginning of act three
+act 4
+end act 4
+end of act 4
+act four
+end act four
+end of act four
+act iv
+end act iv
+end of act iv
+begin act 4
+act 4 ends
+end of part 4
+part 4
+start of act 4
+beginning of act 4
+begin act four
+act four ends
+end of part four
+part four
+start of act four
+beginning of act four
+act 5
+end act 5
+end of act 5
+act five
+end act five
+end of act five
+act v
+end act v
+end of act v
+begin act 5
+act 5 ends
+end of part 5
+part 5
+start of act 5
+beginning of act 5
+begin act five
+act five ends
+end of part five
+part five
+start of act five
+beginning of act five
+act 6
+end act 6
+end of act 6
+act six
+end act six
+end of act six
+act vi
+end act vi
+end of act vi
+begin act 6
+act 6 ends
+end of part 6
+part 6
+begin act six
+act six ends
+end of part six
+part six
+act 7
+end act 7
+end of act 7
+act seven
+end act seven
+end of act seven
+act vii
+end act vii
+end of act vii
+begin act 7
+act 7 ends
+end of part 7
+part 7
+begin act seven
+act seven ends
+end of part seven
+part seven
+act 8
+end act 8
+end of act 8
+act eight
+end act eight
+end of act eight
+act viii
+end act viii
+end of act viii
+begin act 8
+act 8 ends
+end of part 8
+part 8
+begin act eight
+act eight ends
+end of part eight
+part eight
+act 9
+end act 9
+end of act 9
+act nine
+end act nine
+end of act nine
+act ix
+end act ix
+end of act ix
+begin act 9
+act 9 ends
+end of part 9
+part 9
+begin act nine
+act nine ends
+end of part nine
+part nine
+act 10
+end act 10
+end of act 10
+act ten
+end act ten
+end of act ten
+act x
+end act x
+end of act x
+begin act 10
+act 10 ends
+end of part 10
+part 10
+begin act ten
+act ten ends
+end of part ten
+part ten
+act 11
+end act 11
+end of act 11
+act eleven
+end act eleven
+end of act eleven
+act xi
+end act xi
+end of act xi
+begin act 11
+act 11 ends
+end of part 11
+part 11
+begin act eleven
+act eleven ends
+end of part eleven
+part eleven
+act 12
+end act 12
+end of act 12
+act twelve
+end act twelve
+end of act twelve
+act xii
+end act xii
+end of act xii
+begin act 12
+act 12 ends
+end of part 12
+part 12
+begin act twelve
+act twelve ends
+end of part twelve
+part twelve

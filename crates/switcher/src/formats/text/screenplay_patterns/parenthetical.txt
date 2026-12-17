@@ -652,3 +652,267 @@ to the person on the phone
 half to themselves
 mostly to herself
 mostly to himself
+after the laughter dies down
+after an uncomfortable silence
+after another breath
+after an awkward hesitation
+breath catching on the word
+breathing hard between words
+almost without a sound
+almost too quietly to hear
+almost singing the words
+barely moving her lips
+barely moving his lips
+barely moving their lips
+blinking back tears
+choking back a laugh
+catching her breath
+catching his breath
+catching their breath
+choosing each word
+emphasizing the last word
+falling into a whisper
+fighting back a laugh
+forcing the words out
+half singing
+hardly above a murmur
+hesitating over the word
+in a brisk, clipped tone
+in a conspiratorial whisper
+in a clipped whisper
+in a faltering voice
+in a formal tone
+in a half laugh
+in a hush
+in a lightly teasing tone
+in a measured tone
+in a monotone
+in a much lower voice
+in a mutter
+in a neutral tone
+in a pressed whisper
+in a quick aside
+in a questioning tone
+in a small, uncertain voice
+in a thin voice
+in a tight voice
+in a voice that barely carries
+in a voice that falters
+in a voice that rises at the end
+in a voice that wavers
+in measured bursts
+into the hand microphone
+into the open phone line
+into the receiver again
+into the room's intercom
+into the speaker grille
+lowering her voice to a whisper
+lowering his voice to a whisper
+lowering their voice to a whisper
+lowering the tone
+mouthing the words
+muttering the last words
+nearly inaudible
+over the paging system
+raising the pitch
+reading from the display
+reading from the envelope
+reading from the note
+reading from the page
+reading from the screen
+reading under her breath
+reading under his breath
+reading under their breath
+repeating the last word
+saying each word separately
+speaking just above a whisper
+speaking toward the door
+spluttering the words out
+stressing the first word
+stressing the word
+through a closed door
+through a laugh
+through a receiver
+through the headset
+to the caller on the line
+to the group at the table
+to the listening room
+to the speaker at the door
+tripping over the words
+with a breathless laugh
+with a careful pause
+with a catch on the word
+with a dry chuckle
+with a little intake of breath
+with a low chuckle
+with a note of disbelief
+with a note of impatience
+with a strained laugh
+with a thin smile
+with a wary glance
+with clipped precision
+with deliberate emphasis
+with disbelief in her voice
+with disbelief in his voice
+with disbelief in their voice
+with growing certainty
+with increasing urgency
+with no pause between words
+with the last word drawn out
+without quite finishing
+without waiting for an answer
+words coming out in a rush
+
+[delivery_fragments]
+amused
+apologetic
+a little breathless
+a little embarrassed
+a little too loudly
+a small laugh
+a whisper
+an aside
+anxious
+ashamed
+barely a whisper
+bitter
+brightly
+calm
+calm anger
+carefully
+cold
+confusion
+cutting her off
+cutting him off
+cutting in
+cutting them off
+deadpan
+disappointed
+disbelief
+dry
+dry amusement
+dryly amused
+embarrassed
+exasperated
+faintly amused
+fast
+firm
+flustered
+frowning
+gentle
+growing quieter
+half whisper
+half whispered
+hopeful
+impatient
+in tears
+indignant
+interrupting herself
+interrupting himself
+interrupting themselves
+irritated
+loud whisper
+louder
+loudly
+low
+low, serious
+mildly amused
+more gently
+more to himself
+muttering to herself
+muttering to himself
+nervous
+nodding
+nodding to herself
+not angry
+not convinced
+offhand
+out of breath
+over her
+over him
+over them
+playing it off
+quieter
+quieter voice
+reading
+reading again
+reading further
+reading off screen
+reads
+reads off screen
+reads very quickly
+reassuring
+relieved
+resentful
+returning
+rueful
+sarcastic
+sarcastically
+serious
+serious again
+shaking her head
+shaking his head
+shaking their head
+sigh
+sighs, then
+slow
+slow and clear
+smiling
+smiling calmly
+smiling softly
+smiling to herself
+smiling to himself
+soft
+soft, whispered
+softer
+speaking over her
+speaking over him
+speaking over them
+stage whisper
+startled
+stiffly
+strained
+struggling for words
+suddenly, quietly
+surprised
+talking fast
+teary
+tender
+tentative
+then, amused
+then, apologetic
+then, coughing
+then, deadpan
+then, hesitant
+then, incredulous
+then, laughing
+then, more firmly
+then, nodding
+then, reading
+then, signaling
+then, smiling
+then, to herself
+then, to himself
+then, whispering
+through her teeth
+through his teeth
+through their teeth
+tighter
+tired
+too bright
+trailing off
+trying not to smile
+under breath
+uneasy
+unimpressed
+unsteady
+voice dropping
+voice shaking
+warily
+weary
+with affected surprise
+with guarded optimism
+with mock concern
+with quiet urgency
+with urgency
+wryly amused

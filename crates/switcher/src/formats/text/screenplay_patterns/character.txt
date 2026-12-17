@@ -720,6 +720,211 @@ warehouse clerk
 ward orderly
 window attendant
 work study student
+accompanist
+admissions assistant
+after-school supervisor
+airline representative
+animal control officer
+announcer on the monitor
+announcer on the radio
+arcade attendant
+arena usher
+assistant principal's secretary
+audition reader
+backstage coordinator
+baggage clerk
+baggage handler
+banquet captain
+banquet server
+barback
+bicycle courier
+booth operator
+broadcast engineer
+building receptionist
+building surveyor
+bus monitor
+cafe cashier
+call center agent
+car park attendant
+caretaker's assistant
+cash office clerk
+casting assistant
+cafeteria cashier
+cafeteria cook
+cafeteria worker
+chamber clerk
+check-in clerk
+checkroom attendant
+checkout assistant
+circulation clerk
+circulation librarian
+cleaning supervisor
+club receptionist
+club secretary
+club steward
+coast guard dispatcher
+coffee cart vendor
+college administrator
+college tutor
+community liaison
+company receptionist
+computer lab monitor
+concessions attendant
+concierge assistant
+conference attendant
+console operator
+control booth operator
+court interpreter
+custodial worker
+customer in line
+dance instructor
+day shift nurse
+daycare worker
+dining hall attendant
+dining room manager
+dormitory supervisor
+dressing room attendant
+driving instructor
+duty manager
+duty officer
+elevator operator
+emergency call handler
+equipment technician
+event attendant
+exam invigilator
+executive assistant
+exhibit guide
+exhibition attendant
+film clerk
+film projectionist
+floor supervisor
+flight instructor
+flower seller
+food stand vendor
+freight clerk
+front office manager
+garage mechanic
+garage supervisor
+gate clerk
+grounds worker
+gym attendant
+gym receptionist
+harbor clerk
+home health aide
+hospital admission clerk
+hospital intake clerk
+hospital porter
+hotel bellhop
+hotel housekeeper
+house manager
+information desk clerk
+intake assistant
+intake nurse
+interview panelist
+interviewer on the phone
+it technician
+lab demonstrator
+late passenger
+librarian's aide
+lighting technician
+live announcer
+loading supervisor
+luggage attendant
+mail sorter
+maintenance technician
+market trader
+medical records clerk
+mess hall attendant
+museum assistant
+museum curator
+music instructor
+news correspondent
+news photographer
+newspaper vendor
+night desk clerk
+night porter
+night shift nurse
+office custodian
+office temp
+on-air announcer
+operator on the line
+order window clerk
+parking lot cashier
+part-time employee
+patient's visitor
+pay station attendant
+phone receptionist
+photo lab technician
+pool attendant
+pool manager
+post office clerk
+press assistant
+press photographer
+print shop assistant
+property clerk
+rail dispatcher
+railway booking clerk
+recorded operator
+rehearsal pianist
+repair desk technician
+research librarian
+resident assistant
+restaurant cashier
+runner at the door
+school caretaker
+school receptionist
+school security officer
+screening attendant
+security desk clerk
+security monitor
+service desk agent
+service station clerk
+shop floor supervisor
+society reporter
+sound booth operator
+sound engineer
+sports announcer
+stage door attendant
+stagehand on headset
+stationmaster
+street cleaner
+student aide
+student assistant
+student worker
+studio engineer
+studio operator
+subway attendant
+subway conductor
+supply clerk
+supply room attendant
+switchboard attendant
+taxi dispatcher
+technical director
+telephone interviewer
+theater attendant
+theatre usher
+ticket collector
+ticket counter clerk
+ticket taker
+tour leader
+traffic controller
+train attendant
+transport clerk
+unseen caller
+usher at the aisle
+vehicle inspector
+visitor at the desk
+visitor in the hall
+voice actor
+voice in the corridor
+voice in the stairwell
+voice through the wall
+waiting customer
+ward receptionist
+watch attendant
+window cleaner
+workshop instructor
+yard supervisor
 
 [cue_exclusions]
 yes
@@ -823,6 +1028,39 @@ ON PA SYSTEM
 FROM THE HALLWAY
 FROM THE OTHER ROOM
 FROM THE NEXT ROOM
+CONT'D.
+CONTD.
+CONTINUED VOICE
+V/O
+V/O.
+O/S
+O/S.
+O/C
+O/C.
+O.S.C.
+OFF THE PHONE
+ON HEADSET
+ON MIC
+ON THE MIC
+ON THE MICROPHONE
+ON MONITOR
+FROM MONITOR
+FROM RECORDING
+ON TAPE
+ON THE TAPE
+ON VOICEMAIL
+ON THE VOICEMAIL
+PRE-RECORDED
+PRERECORDED
+PRE-LAP
+PRELAP
+THROUGH THE WALL
+THROUGH THE SPEAKERS
+OVER THE LOUDSPEAKER
+ON THE LOUDSPEAKER
+FROM THE SPEAKER
+FROM DOWNSTAIRS
+FROM THE STAIRWELL
 
 [role_modifiers]
 first
@@ -881,6 +1119,25 @@ civilian
 office
 front desk
 front office
+acting
+backstage
+desk duty
+evening shift
+field
+full-time
+head
+lead
+live
+lobby
+newly hired
+night shift
+offstage
+on-air
+part-time
+stand-in
+temporary
+visiting
+weekend
 
 [role_qualifiers]
 at desk
@@ -936,3 +1193,53 @@ at the bottom of the stairs
 in the control room
 over the intercom
 on the speakerphone
+at the admission desk
+at the back of the room
+at the booth
+at the console
+at the control panel
+at the end of the corridor
+at the far end of the hall
+at the gate
+at the loading dock
+at the microphone
+at the opposite window
+at the other desk
+at the other end
+at the other end of the line
+at the podium
+at the reception window
+at the registration table
+at the sound board
+at the switchboard
+behind the booth
+behind the glass
+behind the microphone
+by the elevator
+by the rail
+by the stairwell
+from the booth
+from the corridor
+from the control room
+from the front seat
+from the office
+from the opposite desk
+from the platform
+from upstairs
+in the back row
+in the booth
+in the corridor
+in the front row
+in the next room
+in the stairwell
+on the elevator
+on the headset
+on the monitor
+on the other line
+on the recording
+on the screen
+over the headset
+over the monitor
+over the speakers
+through the glass
+through the speaker

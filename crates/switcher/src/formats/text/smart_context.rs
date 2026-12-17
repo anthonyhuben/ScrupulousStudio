@@ -33,6 +33,7 @@ mod wording {
                 include_str!("screenplay_patterns/dialogue.txt"),
                 include_str!("screenplay_patterns/parenthetical.txt"),
                 include_str!("screenplay_patterns/scene_heading.txt"),
+                include_str!("screenplay_patterns/section.txt"),
                 include_str!("screenplay_patterns/shot.txt"),
                 include_str!("screenplay_patterns/transition.txt"),
             ];
@@ -179,7 +180,18 @@ pub(crate) fn transition_wording(text: &str) -> bool {
 }
 
 pub(crate) fn section_marker(text: &str) -> bool {
-    wording::exact("section_markers", text.trim().trim_end_matches([':', '.']))
+    let text = text
+        .trim()
+        .trim_matches(['*', '_', '-', '=', '~', '.', '•', ':']);
+    wording::exact("section_markers", text)
+        || (uppercase(text)
+            && [": ", " - ", " – ", " — "].iter().any(|separator| {
+                text.split_once(separator).is_some_and(|(heading, title)| {
+                    heading.trim().starts_with("ACT ")
+                        && !title.trim().is_empty()
+                        && wording::exact("section_markers", heading)
+                })
+            }))
 }
 
 fn plain(text: &str) -> String {
@@ -220,6 +232,9 @@ pub(crate) fn is_shot(text: &str, in_screenplay: bool) -> bool {
         return text.chars().count() <= 60 || !text.contains(['.', '!', '?']);
     }
     if in_screenplay && !text.ends_with(['.', '!', '?']) {
+        if uppercase(text) && wording::exact("shot_standalone", text.trim_end_matches(':')) {
+            return true;
+        }
         let technical = [
             "establishing shot",
             "medium close",
@@ -361,7 +376,8 @@ pub(crate) fn speech_evidence(text: &str) -> bool {
 }
 
 pub(crate) fn dialogue_wording(text: &str) -> bool {
-    wording::starts("dialogue_openings", text)
+    short_dialogue_reply(text)
+        || wording::starts("dialogue_openings", text)
         || [
             "dialogue_questions",
             "dialogue_responses",
@@ -369,6 +385,13 @@ pub(crate) fn dialogue_wording(text: &str) -> bool {
         ]
         .iter()
         .any(|section| wording::phrase_start(section, text))
+}
+
+pub(crate) fn short_dialogue_reply(text: &str) -> bool {
+    wording::exact(
+        "dialogue_short_replies",
+        text.trim_end().trim_end_matches(['.', '!', '?', '…']),
+    )
 }
 
 pub(crate) fn delivery_direction(text: &str) -> bool {
@@ -388,6 +411,7 @@ pub(crate) fn delivery_direction(text: &str) -> bool {
     wording::starts("delivery_prefixes", text)
         || wording::starts("reaction_prefixes", text)
         || wording::phrase_start("delivery_variants", text)
+        || wording::exact("delivery_fragments", text)
 }
 
 fn cue_shape(text: &str) -> bool {
@@ -399,12 +423,16 @@ fn cue_shape(text: &str) -> bool {
         || is_screenplay_transition(text)
         || is_shot(text, true)
         || is_act_or_end_marker(text)
+        || short_dialogue_reply(text)
         || delivery_direction(text)
         || narrative_action(text)
     {
         return false;
     }
     let base = text.split(" (").next().unwrap_or(text);
+    if role_cue(base) {
+        return true;
+    }
     let first = base
         .split_whitespace()
         .next()
@@ -413,7 +441,7 @@ fn cue_shape(text: &str) -> bool {
     if wording::exact("cue_exclusions", &first) {
         return false;
     }
-    is_character_cue_candidate(text) || super::title_case_name(text) || role_cue(base)
+    is_character_cue_candidate(text) || super::title_case_name(text)
 }
 
 fn role_cue(text: &str) -> bool {
@@ -509,7 +537,8 @@ pub(crate) fn cue_mask(lines: &[&str], has_scene: bool) -> Vec<bool> {
         let repeated = occurrences.get(&cue_key(line)).copied().unwrap_or(0) > 1;
         if has_scene
             || repeated
-            || ((uppercase(line) || role_cue(line)) && is_plausible_dialogue(next_line))
+            || ((uppercase(line) || role_cue(line))
+                && (is_plausible_dialogue(next_line) || short_dialogue_reply(next_line)))
         {
             result[index] = true;
         }
@@ -620,6 +649,29 @@ mod tests {
         assert!(transition_wording("FADE OUT TO BLACK."));
         assert!(section_marker("END OF EPISODE."));
         assert!(!is_screenplay_transition("END OF EPISODE."));
+    }
+
+    #[test]
+    fn unformatted_import_recovers_act_markers_and_short_cues() {
+        let source = "INT. EXAM ROOM - NIGHT\n\nACT II: THE CALL\n\nNight shift nurse\n\
+                      loud whisper\nGOOD QUESTION\n\nWIDER\n\nEND OF ACT II\n\nFADE TO BLACK.";
+        let doc = crate::text::read_unformatted(source).unwrap();
+        let elements: Vec<_> = doc.paragraphs.iter().map(|p| p.kind).collect();
+        assert_eq!(
+            elements,
+            [
+                Element::SceneHeading,
+                Element::Centered,
+                Element::Character,
+                Element::Parenthetical,
+                Element::Dialogue,
+                Element::Shot,
+                Element::Centered,
+                Element::Transition,
+            ],
+            "recovered text: {}",
+            crate::screenplay_recovery::recover_source(source).text
+        );
     }
 
     #[test]

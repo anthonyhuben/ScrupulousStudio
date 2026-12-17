@@ -173,6 +173,69 @@ iris out to black
 flash cut to white
 flash cut to black
 end flashback, back to
+white out
+whiteout
+white-out
+dissolves to
+smash to
+smash cut
+flash back to
+flash forward to
+flashforward to
+crosscut to
+cross-cut to
+cross cut to
+crosscut with
+cross-cut with
+flash dissolve to
+soft cut to
+invisible cut to
+graphic match to
+match frame to
+dip to black
+dip to white
+dip to color
+fade up on black
+fade down
+fade down on
+fade into
+fade through to
+fade through white
+fade through gray
+fade through grey
+dissolve through white
+dissolve through
+dissolve from
+dissolve up from
+match fade to
+whip cut to
+whip pan transition to
+swish cut to
+swish pan transition to
+overlap dissolve to
+overlap to
+superimposition dissolves to
+slow wipe to
+horizontal wipe to
+vertical wipe to
+diagonal wipe to
+reverse wipe to
+slide transition to
+iris wipe to
+iris to black
+iris to white
+sound bridge to
+audio bridge to
+audio dissolve to
+pre-lap into
+prelap into
+l-cut to
+l cut to
+j-cut to
+j cut to
+fade audio out
+fade audio in
+cut audio to silence
 
 [transition_variants]
 fade in slowly from black
@@ -272,49 +335,113 @@ intercut the two locations
 intercut with the previous scene
 intercut between the two scenes
 fade to black, then cut to the next scene
-
-[section_markers]
-end of teaser
-end teaser
-end of act
-end scene
-end of scene
-end of episode
-end of flashback
-end of opening titles
-end of closing credits
-end of the scene
-end of the sequence
-end of the flashback
-end of the dream
-end of the montage
-end of the teaser
-end of the episode
-end of the act
-end of cold open
-end cold open
-end of the cold open
-end of prologue
-end prologue
-end of the prologue
-end of epilogue
-end epilogue
-end of the epilogue
-end of opening sequence
-end of closing sequence
-end of the opening sequence
-end of the closing sequence
-end of title sequence
-end title sequence
-end of the title sequence
-end of intercut
-end intercut
-end of montage sequence
-end of dream sequence
-end of flashback sequence
-end of flashforward
-end flashforward
-end of preview
-end of part one
-end of part two
-end of part three
+smash to black
+smash to white
+smash back to the scene
+smash cut back to the present
+hard cut back to the scene
+hard cut to credits
+hard cut to the present
+hard cut on the sound
+hard cut on the beat
+cut before the reply
+cut on the sound
+cut on the first word
+cut on the last word
+cut in mid-sentence
+cut mid-sentence
+cut before the answer
+cut to empty frame
+cut to a blank screen
+cut to the credits
+cut to the main titles
+cut to the title card
+cut to the closing titles
+cut to the next image
+cut to a new scene
+cut on the match
+match cut on the motion
+match cut on the gesture
+match cut on the sound
+match cut back to the present
+match dissolve through black
+dissolve out on the last frame
+dissolve up from black
+dissolve up from white
+dissolve back to the original scene
+dissolve backward in time
+dissolve forward in time
+dissolve to the next location
+dissolve to opening titles
+dissolve to closing titles
+dissolve to the end credits
+cross-dissolve back to present
+cross-dissolve to the next shot
+cross-dissolve to the previous scene
+cross fade into the next scene
+fade through to black
+fade through to white
+fade out on the motion
+fade out on the sound
+fade to black on the sound
+fade to black on the last word
+fade to black as the sound continues
+fade to black, sound continues
+fade to black, then silence
+fade to black, then titles
+fade to white, then cut
+fade in as the sound fades
+fade in on a new scene
+fade in over the sound
+fade up into the scene
+fade up into the next scene
+fade down on the last image
+fade from black to the next scene
+fade from white to the next scene
+fade out, then cut to black
+fade out, hold on black
+fade out and hold on black
+fade in after black
+wipe from left to right
+wipe from right to left
+wipe from top to bottom
+wipe from bottom to top
+wipe down to the next scene
+wipe up to the next scene
+wipe across to the next shot
+swish pan to the next scene
+whip pan to the next scene
+flash to the previous scene
+flash to the following scene
+flash forward to the next scene
+flash back to the opening scene
+flashback to the previous scene
+time jump to the following scene
+time jump to the next day
+time cut to the following scene
+time cut to the next day
+jump cut to the following scene
+jump cut to the next shot
+intercut with the other end of the call
+intercut between both ends of the call
+intercut between both speakers
+intercut between phone lines
+intercut between locations
+intercut throughout the call
+intercut as needed
+return to the original scene
+return to the previous location
+return to the first location
+back to the original scene
+back to the present time
+back to live action
+end flashback, back to the present
+end flashforward, back to the present
+end dream, cut back to the scene
+hold on black, then fade in
+hold on white, then cut
+hold over black
+audio continues over black
+sound continues over black
+music carries over the cut
+sound carries over the cut

@@ -527,6 +527,172 @@ dolly past the window
 dolly around the table
 zoom in from the doorway
 zoom out from the screen
+close-on
+close-on:
+close-on -
+close up on:
+cutaway of
+cutaway shot of
+cutaway shot on
+cut-away shot
+cut-away to
+close-up insert
+close-up detail
+insert close-up
+insert close up
+insert detail
+detail shot of
+detail shot on
+medium full shot
+medium long shot
+medium-long shot
+medium-wide two-shot
+medium wide two shot
+tight group shot
+wide group shot
+wider master shot
+wide master shot
+extreme wide angle
+extreme overhead shot
+overhead establishing shot
+top shot of
+top shot on
+top-down shot
+top down shot
+bottom-up shot
+high-angle view
+high angle view
+low-angle view
+low angle view
+low angle tracking shot
+high angle tracking shot
+canted angle
+canted shot
+dutch tilt
+dutch-angle shot
+dutch angle shot
+side-on shot
+head-on shot
+ground-level shot
+ground level shot
+knee-level shot
+waist-level shot
+shoulder-level shot
+eye-level reverse
+full-length shot
+full length shot
+waist-up shot
+waist up shot
+above-the-shoulder shot
+high over-the-shoulder
+low over-the-shoulder
+back-to-back two-shot
+foreground insert
+foreground detail
+mirror shot
+reflection shot
+rear projection shot
+rear-window shot
+through-the-window shot
+follow shot
+following shot
+travelling shot
+traveling shot
+lateral tracking shot
+side tracking shot
+forward tracking shot
+reverse tracking shot
+tilting shot
+slow-motion insert
+slow motion insert
+time-lapse shot
+timelapse shot
+time lapse shot
+static wide shot
+static close-up
+locked camera
+locked-off camera
+hand-held camera
+handheld camera
+body-mounted camera
+dashboard camera
+overhead camera
+in-camera zoom
+short zoom in
+slow zoom out
+fast zoom out
+snap zoom
+snap pan
+swish pan
+whip-pan
+whip tilt
+boom down to
+boom up to
+crane down to
+crane up to
+pedestal up to
+pedestal down to
+orbit camera around
+truck left to
+truck right to
+approach in tracking shot
+camera cranes down
+camera cranes up
+camera circles around
+camera dips below
+camera drifts along
+camera glides over
+camera jibs up
+camera pans past
+camera pivots toward
+camera pulls up
+camera settles behind
+camera swings to
+camera tilts along
+camera tilts back up
+camera tracks backward
+camera trucks left
+camera trucks right
+camera whips across
+camera winds through
+camera zooms in
+camera zooms out
+dolly back through
+dolly sideways past
+dolly zoom
+drift the camera
+focus racks from
+focus racks to
+follow focus on
+overhead:
+undercrank:
+overcrank:
+slo-mo:
+freeze on:
+hold frame:
+from the camera:
+POV of the monitor:
+camera POV:
+driver's-eye view
+passenger's-eye view
+surveillance camera view
+viewfinder image
+monitor insert
+on-screen graphic:
+onscreen graphic:
+screen caption:
+lower third:
+lower-third:
+graphic overlay:
+map insert:
+handwritten insert:
+sign insert:
+screen text:
+continuity insert:
+caption over:
+superimposed caption:
+text over black:
+text over picture:
 
 [shot_fragments]
 back on the
@@ -664,6 +830,26 @@ detail of the page
 detail of the display
 low angle on the stairs
 high angle on the landing
+framed by the doorway
+framed by the window
+framed through the glass
+framed through the opening
+framed against the sky
+backlit profile shot
+reverse over-the-shoulder
+profile two shot
+profile two-shot
+side profile shot
+behind the foreground object
+beyond the foreground doorframe
+frame within a frame
+view from the passenger seat
+view from the back seat
+view through the doorway
+view through the window
+view through the windshield
+view in the side mirror
+view in the rearview mirror
 
 [shot_movement]
 camera pans left
@@ -718,3 +904,45 @@ rack focus from the window to the room
 focus shifts from foreground to background
 focus shifts from background to foreground
 focus pulls from the screen to the doorway
+frame shifts to
+frame settles on
+frame opens up to
+hold camera on
+hold the angle on
+hold for a beat on
+tilt to reveal
+pan to reveal
+track to reveal
+zoom through to
+focus travels from
+shift focus to
+focus from foreground to background
+focus from background to foreground
+
+[shot_standalone]
+wider
+tighter
+reverse shot
+master shot
+full shot
+medium shot
+long shot
+wide frame
+loose frame
+tight frame
+overhead angle
+cutaway
+cutaways
+detail insert
+reaction insert
+reaction shot
+POV insert
+camera reverse
+static camera
+locked frame
+side profile
+profile angle
+insert shot
+clock insert
+split diopter
+split screen insert

@@ -524,7 +524,7 @@ pub fn read_formatted(text: &str) -> Result<Document> {
             Element::Parenthetical
         } else if indent <= 3 && is_screenplay_scene_heading(content) {
             Element::SceneHeading
-        } else if is_screenplay_section_heading(content)
+        } else if is_act_or_end_marker(content)
             && (indent < columns.dialogue.saturating_sub(3) || indent > columns.dialogue + 3)
         {
             Element::Centered
@@ -920,7 +920,7 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
             dialogue_run = false;
             continue;
         }
-        if is_screenplay_section_heading(line) {
+        if is_act_or_end_marker(line) {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::Centered, line)?;
             awaiting_dialogue = false;
@@ -987,7 +987,7 @@ fn join_split_scene_heading_lines(text: &str) -> String {
             && let Some(next) = lines.get(index + 1).map(|line| line.trim())
             && !next.is_empty()
             && is_all_caps(next)
-            && !is_screenplay_section_heading(next)
+            && !is_act_or_end_marker(next)
         {
             joined.push(format!("{current} {next}"));
             index += 2;
@@ -1210,8 +1210,9 @@ fn is_character_cue_candidate(text: &str) -> bool {
     if text.is_empty()
         || text.chars().count() > 42
         || is_screenplay_scene_heading(text)
-        || is_screenplay_section_heading(text)
+        || is_act_or_end_marker(text)
         || is_pronoun_speech_line(text)
+        || smart::context::short_dialogue_reply(text)
         || smart::context::narrative_action(text)
     {
         return false;
@@ -1441,53 +1442,7 @@ pub(crate) fn is_screenplay_shot(text: &str) -> bool {
 }
 
 pub(crate) fn is_act_or_end_marker(text: &str) -> bool {
-    let normalized = text
-        .trim()
-        .to_uppercase()
-        .trim_matches(['*', '_', '-', '=', '~', '.', '•'])
-        .trim()
-        .to_owned();
     smart::context::section_marker(text)
-        || matches!(
-            normalized.as_str(),
-            "ACT ONE"
-                | "ACT TWO"
-                | "ACT THREE"
-                | "ACT FOUR"
-                | "ACT FIVE"
-                | "ACT I"
-                | "ACT II"
-                | "ACT III"
-                | "ACT IV"
-                | "ACT V"
-                | "END OF ACT ONE"
-                | "END OF ACT TWO"
-                | "END OF ACT THREE"
-                | "END OF ACT FOUR"
-                | "END OF ACT FIVE"
-                | "END OF EPISODE"
-                | "END OF PILOT"
-                | "END OF TEASER"
-                | "COLD OPEN"
-                | "END COLD OPEN"
-                | "PROLOGUE"
-                | "EPILOGUE"
-                | "THE END"
-                | "FIN"
-                | "INTERMISSION"
-        )
-        || (normalized.starts_with("ACT ") && normalized.len() <= 20)
-}
-
-fn is_screenplay_section_heading(text: &str) -> bool {
-    is_act_or_end_marker(text)
-        || matches!(
-            text.trim()
-                .to_uppercase()
-                .trim_matches(['*', '_', '-', '=', '~', '.', '•'])
-                .trim(),
-            "TEASER" | "TAG" | "END TAG" | "END OF TAG"
-        )
 }
 
 fn is_standalone_parenthetical(text: &str) -> bool {
@@ -1640,7 +1595,7 @@ fn measure_formatted_columns(text: &str) -> (FormattedColumns, usize, usize) {
         if next_column >= column
             || !(5..=18).contains(&(column - next_column))
             || is_screenplay_scene_heading(following)
-            || is_screenplay_section_heading(following)
+            || is_act_or_end_marker(following)
             || is_screenplay_transition(following)
         {
             continue;
@@ -1662,7 +1617,7 @@ fn measure_formatted_columns(text: &str) -> (FormattedColumns, usize, usize) {
         }
         if speech_line.starts_with('(')
             || is_screenplay_scene_heading(speech_line)
-            || is_screenplay_section_heading(speech_line)
+            || is_act_or_end_marker(speech_line)
             || is_screenplay_transition(speech_line)
         {
             continue;
@@ -1755,7 +1710,7 @@ fn extract_screenplay_front_matter(doc: &mut Document, text: String) -> String {
         .collect::<Vec<_>>();
     let Some(marker_position) = nonempty.iter().position(|index| {
         let line = lines[*index].trim();
-        is_screenplay_scene_heading(line) || is_screenplay_section_heading(line)
+        is_screenplay_scene_heading(line) || is_act_or_end_marker(line)
     }) else {
         return text;
     };
@@ -1785,7 +1740,7 @@ fn extract_screenplay_front_matter(doc: &mut Document, text: String) -> String {
                 && !is_front_matter_label(&line)
                 && screenplay_credit(&line).is_none()
                 && !is_screenplay_scene_heading(&line)
-                && !is_screenplay_section_heading(&line)
+                && !is_act_or_end_marker(&line)
                 && line
                     .chars()
                     .filter(|character| character.is_alphabetic())
@@ -1862,7 +1817,7 @@ fn extract_screenplay_front_matter(doc: &mut Document, text: String) -> String {
                 && !is_front_matter_date(lines[next_index])
                 && screenplay_credit(lines[next_index]).is_none()
                 && !is_front_matter_label(lines[next_index])
-                && !is_screenplay_section_heading(lines[next_index])
+                && !is_act_or_end_marker(lines[next_index])
             {
                 author = lines[next_index].trim().to_owned();
                 removed.insert(next_index);
@@ -1872,7 +1827,7 @@ fn extract_screenplay_front_matter(doc: &mut Document, text: String) -> String {
                 && screenplay_credit(lines[next_index]).is_none()
                 && !is_front_matter_date(lines[next_index])
                 && !is_front_matter_label(lines[next_index])
-                && !is_screenplay_section_heading(lines[next_index])
+                && !is_act_or_end_marker(lines[next_index])
                 && (lines[next_index].contains('&') || lines[next_index].trim().starts_with("and "))
             {
                 author.push(' ');

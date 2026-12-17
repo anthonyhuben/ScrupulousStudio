@@ -1231,6 +1231,116 @@ for once
 after all
 any minute now
 one way or another
+I got
+I told
+I heard
+I wanted
+I wasn't
+I haven't
+I wouldn't
+I get
+I like
+I still
+I realize
+I figured
+I noticed
+I assume
+I bet
+I forgot
+you got
+you told
+you heard
+you wanted
+you weren't
+you haven't
+you wouldn't
+you realize
+you figured
+you noticed
+you assume
+you forgot
+we got
+we heard
+we wanted
+we weren't
+we haven't
+we wouldn't
+we still
+we figured
+we noticed
+we forgot
+actually, I
+actually, you
+honestly, I
+honestly, we
+seriously, you
+frankly, I
+frankly, we
+apparently, I
+apparently, you
+apparently, we
+so, what's
+so, how
+so, you're
+so, we've
+so, if you
+so, let me
+but, listen
+but I wasn't
+but I haven't
+but I wouldn't
+but I still
+but we're not
+but we didn't
+but you're right
+and you said
+and you thought
+and you never
+and I guess
+and I suppose
+and it turns out
+yeah, you
+yeah, it's
+yeah, I'm
+yeah, that
+yeah, and
+yeah, we
+well, aren't you
+well, haven't you
+well, why
+well, how
+well, wouldn't
+well, I'll
+oh, would you
+oh, don't
+oh, my goodness
+oh, what a
+oh, that's too
+oh, that's why
+hey, listen
+hey, did you
+hey, you okay
+hey, just a second
+by any chance
+between you and me
+as it happens
+to make a long story short
+speaking of which
+if it helps
+if I'm being honest
+if you know what I mean
+if that's any help
+if you want the truth
+don't take this personally
+before I forget
+before you ask
+for the record
+come to think
+just so you know
+just between us
+now that you mention it
+the short answer is
+the long answer is
 
 [dialogue_questions]
 what do I mean
@@ -1489,6 +1599,77 @@ do you mind if
 did you just say
 did you ever think
 could you explain
+what are
+what do
+what did
+what does
+what am
+what can
+what were
+what have
+what would
+what could
+where are
+where did
+where do
+where should
+where can
+where have
+where were
+when did
+when does
+when can
+when could
+when would
+when should
+when were
+how did
+how do
+how could
+how is
+how was
+how will
+how should
+who are
+who did
+who does
+who has
+who had
+who can
+why do
+why didn't
+why does
+why are
+why were
+why would
+why couldn't
+why wasn't
+could I
+can I
+did I
+do I
+should I
+are we there yet
+haven't we met before
+what took you so long
+what's keeping you
+what's on your mind
+have you got a minute
+got a minute
+got a second
+what's this all about
+does that make sense
+is that really necessary
+you expecting someone
+you waiting for someone
+still there
+tell me, why
+any idea when
+any idea why
+how so
+come again
+say again
+say what now
 
 [dialogue_responses]
 I don't know about that
@@ -2187,3 +2368,315 @@ don't get any ideas
 don't tell me you
 don't let me stop you
 don't mind me
+tell me straight
+tell me everything
+tell me from the beginning
+tell me where to start
+tell me who to ask
+tell me what to say
+tell me what you heard
+tell me what you're thinking
+tell me what you're doing
+give me an answer
+give me a break
+give me a little room
+give me another chance
+give me the short version
+give it another try
+give this a try
+take it slow
+take all the time you need
+take my word for it
+give my regards
+carry on
+call me back
+call when you can
+come through here
+come this way
+come and sit down
+come back later
+come back tomorrow
+stay a minute
+stay on the line
+keep it down
+keep going
+keep a seat for me
+leave the door open
+leave the light on
+leave a message
+make room
+make yourself comfortable
+make yourself at home
+mind the step
+mind if I ask
+bear with me
+hear me out
+speak up
+speak a little louder
+slow down a little
+lower your voice
+don't be a stranger
+don't go anywhere
+don't leave yet
+don't hang up
+don't rush
+don't change the subject
+don't give up
+don't start without me
+let me have a look
+let me try again
+let me say one thing
+let me call you back
+let me finish this
+let's go over it again
+let's give it a try
+let's get back to it
+let's get on with it
+let's leave it there
+let's talk it through
+let's keep it simple
+let's hear what happened
+let's wait a bit
+please come through
+please hold the line
+please have a look
+please let me know
+please make room
+please speak up
+please step inside
+
+[dialogue_short_replies]
+absolutely
+absolutely not
+all good
+all right then
+already did
+any day now
+any news
+any time
+are we good
+as always
+at last
+back in a minute
+been there
+both of us
+brilliant
+can hardly wait
+can't wait
+can't be helped
+can't be sure
+catch you later
+check again
+close enough
+come again
+coming right up
+could do
+couldn't hurt
+depends who asks
+didn't think so
+don't bother
+don't worry
+done and done
+either way
+end of story
+every single time
+exactly right
+excuse me
+fair point
+fine by me
+first I've heard
+for now
+forget about it
+from the top
+glad you asked
+go ahead
+go figure
+good call
+good for you
+good for them
+good going
+good question
+good to hear
+good to know
+got no idea
+got your message
+gotcha
+guess again
+half right
+hang in there
+happy to help
+have it your way
+hear you loud and clear
+here it is
+here you go
+how kind
+how nice
+I bet
+I hear you
+if we must
+in a minute
+in a second
+in no time
+in that case
+is that so
+just asking
+just checking
+just kidding
+just looking
+just saying
+just this once
+just wondering
+last I heard
+leave it to me
+leave it there
+like I said
+long time no see
+look who's here
+loud and clear
+lucky me
+lucky us
+lucky you
+made it
+me again
+might be
+might as well
+my mistake
+my pleasure
+my turn
+need a hand
+no big deal
+no clue
+no comment
+no harm done
+no hurry
+no offense taken
+no rush
+no such thing
+no time like the present
+no worries
+none taken
+not a chance
+not a problem
+not a word
+not again
+not even close
+not for me
+not for now
+not going anywhere
+not just yet
+not my choice
+not my problem
+not now
+not so fast
+nothing doing
+nothing else
+nothing much
+nothing new
+nothing to add
+nothing to report
+of course not
+okay then
+on second thought
+only if you want
+only joking
+out of the question
+pardon me
+please do
+please go on
+point taken
+poor thing
+pretty close
+pretty much
+ready when you are
+right away
+right behind you
+right here
+right on time
+right this way
+same as always
+same here
+same to you
+say no more
+see for yourself
+see what I mean
+see you around
+see you in a bit
+see you in a minute
+see you soon
+seems fair
+seems like it
+seriously now
+short version
+should be fine
+should have known
+so much for that
+so that's that
+sorry about that
+sorry I'm late
+sorry to hear it
+sounds good
+sounds perfect
+speak of the devil
+still listening
+still waiting
+sure thing
+suit yourself
+take care
+tell you later
+thanks anyway
+thanks for listening
+thanks for waiting
+thanks for your help
+thanks very much
+that's better
+that's fine
+that's good news
+that's more like it
+that's new
+that's the idea
+that's the spirit
+there it is
+there we are
+there you go
+this ought to do
+too bad
+too easy
+too soon
+try again
+understood
+up to you
+very funny
+very kind of you
+very well
+wait and see
+want some
+way ahead of you
+well done
+well said
+well spotted
+whatever works
+what a day
+what a mess
+what a pity
+what a relief
+what difference does it make
+what's next
+who says
+why bother
+works for me
+worth a try
+wouldn't dream of it
+wouldn't hurt
+you first
+you got it
+you know me
+you made it
+you read my mind
+you said it
+you tell me
+your call
+your choice
+your turn
+you're all set
+you're too kind
+you're welcome

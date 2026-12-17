@@ -4,6 +4,7 @@
 //! document formats retain their own explicit element types and text annotations.
 
 use crate::text;
+use crate::text::smart::context::{delivery_direction, short_dialogue_reply};
 use regex::Regex;
 use serde::Serialize;
 use std::{borrow::Cow, collections::BTreeSet, sync::OnceLock};
@@ -180,6 +181,8 @@ fn speaker_name(name: &str) -> bool {
     if name.is_empty()
         || name.chars().count() > 42
         || name.contains([':', '：', '!', '?', ',', ';', '"', '“', '”'])
+        || text::is_act_or_end_marker(name)
+        || short_dialogue_reply(name)
     {
         return false;
     }
@@ -251,6 +254,9 @@ fn speaker_name(name: &str) -> bool {
 }
 
 fn inline_speaker(line: &str) -> Option<(&str, Option<&str>, &str)> {
+    if text::is_act_or_end_marker(line) {
+        return None;
+    }
     let (index, separator) = [":", "：", " — ", " – ", " | "]
         .iter()
         .filter_map(|separator| line.find(separator).map(|index| (index, *separator)))
@@ -371,7 +377,10 @@ fn cue_followed_by_speech(lines: &[String], index: usize) -> bool {
         .map(|s| s.trim())
         .filter(|s| !s.is_empty());
     let mut next = following.next();
-    if next.is_some_and(|s| s.starts_with('(') && s.ends_with(')')) {
+    for _ in 0..2 {
+        if !next.is_some_and(delivery_direction) {
+            break;
+        }
         next = following.next();
     }
     next.is_some_and(|s| {
@@ -379,9 +388,11 @@ fn cue_followed_by_speech(lines: &[String], index: usize) -> bool {
             || (!strong_scene(s)
                 && !camera_direction(s)
                 && !transition(s)
+                && !text::is_act_or_end_marker(s)
                 && label_parts(s).is_none()
                 && inline_speaker(s).is_none()
                 && (text::is_plausible_dialogue(s)
+                    || short_dialogue_reply(s)
                     || (s.chars().count() <= 500 && s.ends_with(['.', '!', '?', '”', '"']))))
     })
 }
@@ -656,7 +667,12 @@ pub fn recover_source(source: &str) -> Recovery {
             continue;
         }
         let line = cleaned_line.trim();
-        if pending_speech && (strong_scene(line) || camera_direction(line) || transition(line)) {
+        if pending_speech
+            && (strong_scene(line)
+                || camera_direction(line)
+                || transition(line)
+                || text::is_act_or_end_marker(line))
+        {
             pending_speech = false;
         }
         if let Some((kind, "")) = label_parts(line) {
@@ -761,6 +777,14 @@ pub fn recover_source(source: &str) -> Recovery {
         } else if pending_speech && !line.is_empty() && line.starts_with('(') && line.ends_with(')')
         {
             replacement = Some(("contextual_parenthetical", format!("Parenthetical: {line}")));
+        } else if pending_speech
+            && delivery_direction(line)
+            && cue_followed_by_speech(&cleaned, offset)
+        {
+            replacement = Some((
+                "contextual_parenthetical",
+                format!("Parenthetical: ({line})"),
+            ));
         } else if pending_speech
             && !line.is_empty()
             && !strong_scene(line)
