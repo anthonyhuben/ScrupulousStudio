@@ -181,6 +181,9 @@ struct WordStyle {
     italic: Option<bool>,
     underline: Option<bool>,
     strike: Option<bool>,
+    highlight: Option<bool>,
+    num_id: Option<String>,
+    num_level: Option<u8>,
     left: Option<u32>,
     right: Option<u32>,
     first_indent: Option<i32>,
@@ -196,6 +199,8 @@ struct NumberLevel {
     format: String,
     text: String,
     suffix: String,
+    restart: Option<u8>,
+    legal: bool,
 }
 
 type WordNumbering = BTreeMap<String, BTreeMap<u8, NumberLevel>>;
@@ -272,6 +277,11 @@ fn parse_number_level(level: &XmlNode) -> NumberLevel {
             .and_then(|n| n.attr("val"))
             .unwrap_or("")
             .to_owned(),
+        restart: level
+            .child("lvlRestart")
+            .and_then(|n| n.attr("val"))
+            .and_then(|v| v.parse().ok()),
+        legal: level.child("isLgl").is_some_and(on),
         suffix: level
             .child("suff")
             .and_then(|n| n.attr("val"))
@@ -282,6 +292,20 @@ fn parse_number_level(level: &XmlNode) -> NumberLevel {
 
 fn format_number(value: u32, format: &str) -> String {
     match format {
+        "decimalZero" => format!("{value:02}"),
+        "ordinal" => {
+            let suffix = if (11..=13).contains(&(value % 100)) {
+                "th"
+            } else {
+                match value % 10 {
+                    1 => "st",
+                    2 => "nd",
+                    3 => "rd",
+                    _ => "th",
+                }
+            };
+            format!("{value}{suffix}")
+        }
         "lowerLetter" | "upperLetter" => {
             let mut value = value.max(1);
             let mut chars = Vec::new();
@@ -331,30 +355,39 @@ fn format_number(value: u32, format: &str) -> String {
 }
 
 fn numbering_prefix(
-    ppr: Option<&XmlNode>,
+    style: &WordStyle,
     numbering: &WordNumbering,
     counters: &mut NumberingCounters,
 ) -> Option<String> {
-    let number_props = ppr?.child("numPr")?;
-    let num_id = number_props.child("numId")?.attr("val")?;
+    let num_id = style.num_id.as_deref()?;
     if num_id == "0" {
         return None;
     }
-    let level = number_props
-        .child("ilvl")
-        .and_then(|node| node.attr("val"))
-        .and_then(|value| value.parse::<u8>().ok())
-        .unwrap_or(0);
+    let level = style.num_level.unwrap_or(0);
     let levels = numbering.get(num_id)?;
     let definition = levels.get(&level)?;
     if definition.text.is_empty() {
         return None;
     }
-    counters.retain(|(active_num, active_level), _| active_num != num_id || *active_level <= level);
-    let current = counters
-        .entry((num_id.to_owned(), level))
-        .or_insert(definition.start.saturating_sub(1));
-    *current = current.saturating_add(1);
+    counters.retain(|(active_num, active_level), _| {
+        if active_num != num_id || *active_level <= level {
+            return true;
+        }
+        let restart = levels.get(active_level).and_then(|item| item.restart);
+        // Zero explicitly means never restart. Otherwise the value is a
+        // one-based level, with the preceding level as the default.
+        let trigger = restart.unwrap_or(*active_level);
+        trigger == 0 || level >= trigger
+    });
+    match counters.entry((num_id.to_owned(), level)) {
+        std::collections::btree_map::Entry::Occupied(mut entry) => {
+            let next = entry.get().saturating_add(1);
+            entry.insert(next);
+        }
+        std::collections::btree_map::Entry::Vacant(entry) => {
+            entry.insert(definition.start);
+        }
+    };
     let mut rendered = String::new();
     let chars: Vec<char> = definition.text.chars().collect();
     let mut index = 0;
@@ -383,7 +416,10 @@ fn numbering_prefix(
                     .get(&referenced_level)
                     .map(|item| item.format.as_str())
                     .unwrap_or("decimal");
-                rendered.push_str(&format_number(value, format));
+                rendered.push_str(&format_number(
+                    value,
+                    if definition.legal { "decimal" } else { format },
+                ));
                 index = end;
                 continue;
             }
@@ -420,53 +456,90 @@ fn read_flags(properties: Option<&XmlNode>, style: &mut WordStyle) {
                 *slot = Some(on(node));
             }
         }
+        if let Some(highlight) = props.child("highlight") {
+            style.highlight = Some(on(highlight));
+        }
     }
 }
 
 fn read_style_indent(properties: Option<&XmlNode>, style: &mut WordStyle) {
     if let Some(ppr) = properties {
+        if let Some(num) = ppr.child("numPr") {
+            if let Some(id) = num.child("numId").and_then(|n| n.attr("val")) {
+                style.num_id = Some(id.to_owned());
+            }
+            if let Some(level) = num
+                .child("ilvl")
+                .and_then(|n| n.attr("val"))
+                .and_then(|v| v.parse().ok())
+            {
+                style.num_level = Some(level);
+            }
+        }
         if let Some(ind) = ppr.child("ind") {
-            style.left = ind
+            if let Some(value) = ind
                 .attr("left")
                 .or_else(|| ind.attr("start"))
-                .and_then(|v| v.parse().ok());
-            style.right = ind
+                .and_then(|v| v.parse().ok())
+            {
+                style.left = Some(value);
+            }
+            if let Some(value) = ind
                 .attr("right")
                 .or_else(|| ind.attr("end"))
-                .and_then(|v| v.parse().ok());
-            style.first_indent = ind
+                .and_then(|v| v.parse().ok())
+            {
+                style.right = Some(value);
+            }
+            if let Some(value) = ind
                 .attr("firstLine")
-                .and_then(|value| value.parse::<i32>().ok())
+                .and_then(|v| v.parse::<i32>().ok())
                 .or_else(|| {
                     ind.attr("hanging")
-                        .and_then(|value| value.parse::<i32>().ok())
-                        .map(|value| -value)
-                });
+                        .and_then(|v| v.parse::<i32>().ok())
+                        .map(i32::saturating_neg)
+                })
+            {
+                style.first_indent = Some(value);
+            }
         }
         if let Some(spacing) = ppr.child("spacing") {
-            style.space_before = spacing.attr("before").and_then(|value| value.parse().ok());
-            if let Some(line) = spacing
-                .attr("line")
-                .and_then(|value| value.parse::<u32>().ok())
+            if let Some(before) = spacing.attr("before").and_then(|v| v.parse().ok()) {
+                style.space_before = Some(before);
+            }
+            if let Some(line) = spacing.attr("line").and_then(|v| v.parse::<u32>().ok())
                 && spacing.attr("lineRule").is_none_or(|rule| rule == "auto")
             {
-                style.spacing_hundredths =
-                    Some(((line.saturating_mul(100) + 120) / 240).min(u16::MAX as u32) as u16);
+                style.spacing_hundredths = Some(
+                    ((line.saturating_mul(100).saturating_add(120)) / 240).min(u16::MAX as u32)
+                        as u16,
+                );
             }
         }
         if let Some(page_break) = ppr.child("pageBreakBefore") {
             style.starts_new_page = Some(on(page_break));
         }
-        style.align = ppr
-            .child("jc")
-            .and_then(|node| node.attr("val"))
-            .map(str::to_owned);
+        if let Some(align) = ppr.child("jc").and_then(|n| n.attr("val")) {
+            style.align = Some(align.to_owned());
+        }
     }
 }
 
 fn parse_styles(root: Option<&XmlNode>) -> BTreeMap<String, WordStyle> {
     let mut styles = BTreeMap::new();
     let Some(root) = root else { return styles };
+    if let Some(defaults) = root.child("docDefaults") {
+        let mut style = WordStyle::default();
+        read_flags(
+            defaults.child("rPrDefault").and_then(|n| n.child("rPr")),
+            &mut style,
+        );
+        read_style_indent(
+            defaults.child("pPrDefault").and_then(|n| n.child("pPr")),
+            &mut style,
+        );
+        styles.insert("\0defaults".into(), style);
+    }
     for node in root.children_named("style") {
         let Some(id) = node.attr("styleId") else {
             continue;
@@ -502,7 +575,7 @@ fn merged_style(styles: &BTreeMap<String, WordStyle>, id: &str) -> WordStyle {
         chain.push(style);
         next = &style.based_on;
     }
-    let mut result = WordStyle::default();
+    let mut result = styles.get("\0defaults").cloned().unwrap_or_default();
     for style in chain.into_iter().rev() {
         if !style.name.is_empty() {
             result.name.clone_from(&style.name);
@@ -518,6 +591,15 @@ fn merged_style(styles: &BTreeMap<String, WordStyle>, id: &str) -> WordStyle {
         }
         if style.strike.is_some() {
             result.strike = style.strike;
+        }
+        if style.highlight.is_some() {
+            result.highlight = style.highlight;
+        }
+        if style.num_id.is_some() {
+            result.num_id.clone_from(&style.num_id);
+        }
+        if style.num_level.is_some() {
+            result.num_level = style.num_level;
         }
         if style.left.is_some() {
             result.left = style.left;
@@ -609,6 +691,7 @@ struct RunFlags {
     italic: bool,
     underline: bool,
     strike: bool,
+    highlight: bool,
 }
 
 fn run_flags(
@@ -624,6 +707,7 @@ fn run_flags(
             result.italic = style.italic.unwrap_or(result.italic);
             result.underline = style.underline.unwrap_or(result.underline);
             result.strike = style.strike.unwrap_or(result.strike);
+            result.highlight = style.highlight.unwrap_or(result.highlight);
         }
         for (name, slot) in [
             ("b", &mut result.bold),
@@ -635,8 +719,30 @@ fn run_flags(
                 *slot = on(flag);
             }
         }
+        if let Some(highlight) = rpr.child("highlight") {
+            result.highlight = on(highlight);
+        }
     }
     result
+}
+
+#[derive(Clone, Debug)]
+struct ImportedRevision {
+    start: usize,
+    end: usize,
+    author: String,
+    date: String,
+    deleted: bool,
+}
+
+fn revision_mark(node: &XmlNode, start: usize, end: usize, deleted: bool) -> ImportedRevision {
+    ImportedRevision {
+        start,
+        end,
+        deleted,
+        author: node.attr("author").unwrap_or("Word revision").to_owned(),
+        date: node.attr("date").unwrap_or("").to_owned(),
+    }
 }
 
 fn collect_run_text(
@@ -646,14 +752,19 @@ fn collect_run_text(
     text: &mut String,
     ranges: &mut Vec<TextStyleRange>,
     offset: &mut usize,
-    page_break_after: &mut bool,
+    revisions: &mut Vec<ImportedRevision>,
 ) {
+    if matches!(node.name.as_str(), "del" | "moveFrom") {
+        revisions.push(revision_mark(node, *offset, *offset, true));
+        return;
+    }
     if matches!(
         node.name.as_str(),
-        "del" | "moveFrom" | "instrText" | "fldChar"
+        "instrText" | "fldChar" | "txbxContent" | "pPr" | "rPr"
     ) {
         return;
     }
+    let start = *offset;
     let current = if node.name == "r" {
         run_flags(node, flags, styles)
     } else {
@@ -664,7 +775,7 @@ fn collect_run_text(
         italic: current.italic,
         underline: current.underline,
         strikethrough: current.strike,
-        highlight: false,
+        highlight: current.highlight,
     };
     let append =
         |text: &mut String, ranges: &mut Vec<TextStyleRange>, offset: &mut usize, value: &str| {
@@ -692,39 +803,28 @@ fn collect_run_text(
                         append(text, ranges, offset, &code.to_string());
                     }
                 }
-                "br" if child.attr("type") == Some("page") => *page_break_after = true,
+                "br" if child.attr("type") == Some("page") => {
+                    append(text, ranges, offset, "\u{000c}")
+                }
                 "br" | "cr" => append(text, ranges, offset, "\n"),
                 "lastRenderedPageBreak" => {}
-                "fldChar" | "instrText" | "del" | "moveFrom" => {}
+                "fldChar" | "instrText" => {}
                 "AlternateContent" => {
                     let branch = child
                         .children_named("Choice")
                         .next()
                         .or_else(|| child.children_named("Fallback").next());
                     if let Some(branch) = branch {
-                        collect_run_text(
-                            branch,
-                            current,
-                            styles,
-                            text,
-                            ranges,
-                            offset,
-                            page_break_after,
-                        );
+                        collect_run_text(branch, current, styles, text, ranges, offset, revisions);
                     }
                 }
-                _ => collect_run_text(
-                    child,
-                    current,
-                    styles,
-                    text,
-                    ranges,
-                    offset,
-                    page_break_after,
-                ),
+                _ => collect_run_text(child, current, styles, text, ranges, offset, revisions),
             },
             _ => {}
         }
+    }
+    if matches!(node.name.as_str(), "ins" | "moveTo") && start < *offset {
+        revisions.push(revision_mark(node, start, *offset, false));
     }
 }
 
@@ -735,6 +835,10 @@ struct ImportedParagraph {
     alignment: TitleAlignment,
     page_break_before: bool,
     page_break_after: bool,
+    annotations: Vec<(String, String)>,
+    style_name: String,
+    explicit_kind: bool,
+    revisions: Vec<ImportedRevision>,
 }
 
 #[derive(Clone, Debug)]
@@ -744,17 +848,76 @@ enum Block {
 }
 
 fn into_blocks(item: ImportedParagraph) -> Vec<Block> {
-    if item.paragraph.text.is_empty() {
-        return (item.page_break_before || item.page_break_after)
-            .then_some(Block::Break)
-            .into_iter()
-            .collect();
+    let mut blocks = Vec::new();
+    if item.paragraph.text.is_empty()
+        && (!item.annotations.is_empty() || !item.revisions.is_empty())
+    {
+        if item.page_break_before {
+            blocks.push(Block::Break);
+        }
+        blocks.push(Block::Paragraph(item.clone()));
+        if item.page_break_after {
+            blocks.push(Block::Break);
+        }
+        return blocks;
     }
-    let mut blocks = Vec::with_capacity(3);
     if item.page_break_before {
         blocks.push(Block::Break);
     }
-    blocks.push(Block::Paragraph(item.clone()));
+    // A Word page break can occur between runs in the same paragraph. Keep its
+    // position and clip formatting using Unicode scalar offsets.
+    let mut offset = 0;
+    for (index, part) in item.paragraph.text.split('\u{000c}').enumerate() {
+        if index > 0 {
+            blocks.push(Block::Break);
+            offset += 1;
+        }
+        let trimmed = part.trim();
+        let leading = part[..part.len() - part.trim_start().len()].chars().count();
+        let start = offset + leading;
+        let end = start + trimmed.chars().count();
+        if !trimmed.is_empty() {
+            let mut paragraph = item.paragraph.clone();
+            paragraph.text = trimmed.to_owned();
+            paragraph.style_ranges = paragraph
+                .style_ranges
+                .into_iter()
+                .filter_map(|range| range.clipped(start..end, 0))
+                .collect();
+            let mut segment = item.clone();
+            segment.paragraph = paragraph;
+            segment.page_break_before = false;
+            segment.page_break_after = false;
+            segment.revisions = item
+                .revisions
+                .iter()
+                .filter_map(|revision| {
+                    if revision.deleted {
+                        (revision.start >= start && revision.start <= end).then(|| {
+                            ImportedRevision {
+                                start: revision.start - start,
+                                end: revision.start - start,
+                                ..revision.clone()
+                            }
+                        })
+                    } else {
+                        let from = revision.start.max(start);
+                        let to = revision.end.min(end);
+                        (from < to).then(|| ImportedRevision {
+                            start: from - start,
+                            end: to - start,
+                            ..revision.clone()
+                        })
+                    }
+                })
+                .collect();
+            if index > 0 {
+                segment.annotations.clear();
+            }
+            blocks.push(Block::Paragraph(segment));
+        }
+        offset += part.chars().count();
+    }
     if item.page_break_after {
         blocks.push(Block::Break);
     }
@@ -808,6 +971,29 @@ fn style_element(style_name: &str, text: &str) -> Option<Element> {
     }
 }
 
+// Custom paragraph styles often inherit a named screenplay style. Consult the
+// entire chain before falling back to geometry and text.
+fn inherited_element(
+    styles: &BTreeMap<String, WordStyle>,
+    id: &str,
+    text: &str,
+) -> Option<Element> {
+    let mut current = id;
+    let mut seen = std::collections::BTreeSet::new();
+    while !current.is_empty() && seen.len() < MAX_XML_DEPTH && seen.insert(current.to_owned()) {
+        let Some(style) = styles.get(current) else {
+            return style_element(current, text);
+        };
+        if let Some(kind) =
+            style_element(&style.name, text).or_else(|| style_element(current, text))
+        {
+            return Some(kind);
+        }
+        current = &style.based_on;
+    }
+    None
+}
+
 fn classify(
     text: &str,
     style_name: &str,
@@ -854,6 +1040,31 @@ fn classify(
     (Element::Action, true)
 }
 
+fn paragraph_annotations(node: &XmlNode, annotations: &mut Vec<(String, String)>) {
+    for child in &node.children {
+        let XmlChild::Element(element) = child else {
+            continue;
+        };
+        let kind = match element.name.as_str() {
+            "commentRangeStart" | "commentReference" => Some("comment"),
+            "footnoteReference" => Some("footnote"),
+            "endnoteReference" => Some("endnote"),
+            "del" | "moveFrom" | "txbxContent" | "pPr" | "rPr" => continue,
+            _ => None,
+        };
+        if let Some(kind) = kind {
+            if let Some(id) = element.attr("id") {
+                let key = (kind.to_owned(), id.to_owned());
+                if !annotations.contains(&key) {
+                    annotations.push(key);
+                }
+            }
+        } else {
+            paragraph_annotations(element, annotations);
+        }
+    }
+}
+
 fn parse_paragraph(
     node: &XmlNode,
     styles: &BTreeMap<String, WordStyle>,
@@ -878,7 +1089,7 @@ fn parse_paragraph(
         read_flags(ppr.child("rPr"), &mut base);
     }
     let format_override = paragraph_format_override(&base, page_width_twips, page_margins);
-    let list_prefix = numbering_prefix(ppr, numbering, numbering_counters);
+    let list_prefix = numbering_prefix(&base, numbering, numbering_counters);
     // Word stores paragraph indents relative to section margins, while the classifier uses
     // distances from the physical page edge; add margins before interpreting the geometry.
     base.left = Some(base.left.unwrap_or(0).saturating_add(page_margins.0));
@@ -886,8 +1097,9 @@ fn parse_paragraph(
     let mut text = String::new();
     let mut run_styles = Vec::new();
     let mut offset = 0;
+    let mut revisions = Vec::new();
     let page_break_before = base.starts_new_page.unwrap_or(false);
-    let mut page_break_after = ppr.and_then(|p| p.child("sectPr")).is_some_and(|section| {
+    let page_break_after = ppr.and_then(|p| p.child("sectPr")).is_some_and(|section| {
         section
             .child("type")
             .and_then(|kind| kind.attr("val"))
@@ -903,12 +1115,13 @@ fn parse_paragraph(
                         italic: base.italic.unwrap_or(false),
                         underline: base.underline.unwrap_or(false),
                         strike: base.strike.unwrap_or(false),
+                        highlight: base.highlight.unwrap_or(false),
                     },
                     styles,
                     &mut text,
                     &mut run_styles,
                     &mut offset,
-                    &mut page_break_after,
+                    &mut revisions,
                 );
             }
         }
@@ -916,32 +1129,76 @@ fn parse_paragraph(
     if let Some(prefix) = list_prefix {
         text.insert_str(0, &prefix);
         let shift = prefix.chars().count();
+        for revision in &mut revisions {
+            revision.start += shift;
+            revision.end += shift;
+        }
         for range in &mut run_styles {
             range.start += shift;
             range.end += shift;
         }
     }
-    let start = text[..text.len() - text.trim_start().len()].chars().count();
-    let text = text.trim();
+    let trim_space = |ch: char| ch.is_whitespace() && ch != '\u{000c}';
+    let trimmed_start = text.trim_start_matches(trim_space);
+    let start = text[..text.len() - trimmed_start.len()].chars().count();
+    let text = trimmed_start.trim_end_matches(trim_space);
     if text.is_empty() {
-        return Ok(
-            (page_break_before || page_break_after).then_some(ImportedParagraph {
-                paragraph: Paragraph::default(),
-                centered: false,
-                alignment: TitleAlignment::Left,
-                page_break_before,
-                page_break_after,
-            }),
-        );
+        let mut annotations = Vec::new();
+        paragraph_annotations(node, &mut annotations);
+        for revision in &mut revisions {
+            revision.start = 0;
+            revision.end = 0;
+        }
+        return Ok((page_break_before
+            || page_break_after
+            || !annotations.is_empty()
+            || !revisions.is_empty())
+        .then_some(ImportedParagraph {
+            paragraph: Paragraph::default(),
+            centered: false,
+            alignment: TitleAlignment::Left,
+            page_break_before,
+            page_break_after,
+            annotations,
+            style_name: base.name.clone(),
+            explicit_kind: false,
+            revisions,
+        }));
     }
     let left = base.left.unwrap_or(0);
     let right = base.right.unwrap_or(0);
     let align = base.align.as_deref().unwrap_or("");
-    let (kind, uncertain) = classify(text, &base.name, left, right, align, previous);
+    let semantic_kind = inherited_element(styles, direct_style_id, text)
+        .or_else(|| style_element(&base.name, text));
+    let (kind, uncertain) = semantic_kind
+        .map(|kind| (kind, false))
+        .unwrap_or_else(|| classify(text, &base.name, left, right, align, previous));
     if uncertain {
         diagnostics.ambiguous_paragraphs += 1;
     }
     let source_range = start..start + text.chars().count();
+    let revisions = revisions
+        .into_iter()
+        .filter_map(|revision| {
+            if revision.deleted {
+                (revision.start >= source_range.start && revision.start <= source_range.end).then(
+                    || ImportedRevision {
+                        start: revision.start - source_range.start,
+                        end: revision.start - source_range.start,
+                        ..revision
+                    },
+                )
+            } else {
+                let from = revision.start.max(source_range.start);
+                let to = revision.end.min(source_range.end);
+                (from < to).then(|| ImportedRevision {
+                    start: from - source_range.start,
+                    end: to - source_range.start,
+                    ..revision
+                })
+            }
+        })
+        .collect();
     let mut ranges = run_styles
         .into_iter()
         .filter_map(|range| range.clipped(source_range.clone(), 0))
@@ -952,7 +1209,7 @@ fn parse_paragraph(
             italic: base.italic.unwrap_or(false),
             underline: base.underline.unwrap_or(false),
             strikethrough: base.strike.unwrap_or(false),
-            highlight: false,
+            highlight: base.highlight.unwrap_or(false),
         },
         |range| range.style,
     );
@@ -967,8 +1224,14 @@ fn parse_paragraph(
     paragraph.style = style;
     paragraph.style_ranges = ranges;
     paragraph.format_override = format_override;
+    let mut annotations = Vec::new();
+    paragraph_annotations(node, &mut annotations);
     Ok(Some(ImportedParagraph {
         paragraph,
+        annotations,
+        style_name: base.name,
+        explicit_kind: semantic_kind.is_some(),
+        revisions,
         centered: align == "center",
         alignment: match align {
             "center" => TitleAlignment::Center,
@@ -993,8 +1256,11 @@ fn parse_cell(
 ) -> Result<Vec<ImportedParagraph>> {
     let mut result = Vec::new();
     for child in &cell.children {
-        if let XmlChild::Element(node) = child {
-            if node.name == "p" {
+        let XmlChild::Element(node) = child else {
+            continue;
+        };
+        match node.name.as_str() {
+            "p" => {
                 if let Some(item) = parse_paragraph(
                     node,
                     styles,
@@ -1017,6 +1283,68 @@ fn parse_cell(
                     *previous = None;
                 }
             }
+            "tbl" => {
+                // Nested tables are read in row order within their containing cell.
+                for row in node.children_named("tr") {
+                    for nested in row.children_named("tc") {
+                        result.extend(parse_cell(
+                            nested,
+                            styles,
+                            numbering,
+                            numbering_counters,
+                            diagnostics,
+                            previous,
+                            page_margins,
+                            page_width_twips,
+                        )?);
+                    }
+                }
+            }
+            "sdt" => {
+                if let Some(content) = node.child("sdtContent") {
+                    result.extend(parse_cell(
+                        content,
+                        styles,
+                        numbering,
+                        numbering_counters,
+                        diagnostics,
+                        previous,
+                        page_margins,
+                        page_width_twips,
+                    )?);
+                }
+            }
+            "customXml" | "ins" | "moveTo" | "sdtContent" => {
+                result.extend(parse_cell(
+                    node,
+                    styles,
+                    numbering,
+                    numbering_counters,
+                    diagnostics,
+                    previous,
+                    page_margins,
+                    page_width_twips,
+                )?);
+            }
+            "AlternateContent" => {
+                if let Some(branch) = node
+                    .children_named("Choice")
+                    .next()
+                    .or_else(|| node.child("Fallback"))
+                {
+                    result.extend(parse_cell(
+                        branch,
+                        styles,
+                        numbering,
+                        numbering_counters,
+                        diagnostics,
+                        previous,
+                        page_margins,
+                        page_width_twips,
+                    )?);
+                }
+            }
+            _ => {}
         }
     }
     Ok(result)
@@ -1089,6 +1417,30 @@ fn parse_table(
     }
 }
 
+// Text boxes live inside drawing runs but contain independent paragraphs. Import
+// them once at the anchor position, keeping their text out of the host run.
+fn text_boxes<'a>(node: &'a XmlNode, boxes: &mut Vec<&'a XmlNode>) {
+    for child in &node.children {
+        let XmlChild::Element(element) = child else {
+            continue;
+        };
+        match element.name.as_str() {
+            "txbxContent" => boxes.push(element),
+            "del" | "moveFrom" => {}
+            "AlternateContent" => {
+                if let Some(branch) = element
+                    .children_named("Choice")
+                    .next()
+                    .or_else(|| element.child("Fallback"))
+                {
+                    text_boxes(branch, boxes);
+                }
+            }
+            _ => text_boxes(element, boxes),
+        }
+    }
+}
+
 fn collect_body_blocks(
     container: &XmlNode,
     styles: &BTreeMap<String, WordStyle>,
@@ -1136,6 +1488,23 @@ fn collect_body_blocks(
                 } else {
                     *previous = None;
                 }
+                let mut boxes = Vec::new();
+                text_boxes(node, &mut boxes);
+                for content in boxes {
+                    *previous = None;
+                    collect_body_blocks(
+                        content,
+                        styles,
+                        numbering,
+                        numbering_counters,
+                        diagnostics,
+                        previous,
+                        blocks,
+                        page_margins,
+                        page_width_twips,
+                    )?;
+                    *previous = None;
+                }
             }
             "tbl" => {
                 blocks.extend(parse_table(
@@ -1149,7 +1518,41 @@ fn collect_body_blocks(
                 )?);
                 *previous = None;
             }
-            _ => collect_body_blocks(
+            "sdt" => {
+                if let Some(content) = node.child("sdtContent") {
+                    collect_body_blocks(
+                        content,
+                        styles,
+                        numbering,
+                        numbering_counters,
+                        diagnostics,
+                        previous,
+                        blocks,
+                        page_margins,
+                        page_width_twips,
+                    )?;
+                }
+            }
+            "AlternateContent" => {
+                if let Some(branch) = node
+                    .children_named("Choice")
+                    .next()
+                    .or_else(|| node.child("Fallback"))
+                {
+                    collect_body_blocks(
+                        branch,
+                        styles,
+                        numbering,
+                        numbering_counters,
+                        diagnostics,
+                        previous,
+                        blocks,
+                        page_margins,
+                        page_width_twips,
+                    )?;
+                }
+            }
+            "customXml" | "ins" | "moveTo" | "sdtContent" => collect_body_blocks(
                 node,
                 styles,
                 numbering,
@@ -1160,6 +1563,7 @@ fn collect_body_blocks(
                 page_margins,
                 page_width_twips,
             )?,
+            _ => {}
         }
     }
     Ok(())
@@ -1616,6 +2020,285 @@ fn apply_header_footer(
     }
 }
 
+type AnnotationTexts = BTreeMap<(String, String), String>;
+
+fn annotation_text(node: &XmlNode, output: &mut String) {
+    match node.name.as_str() {
+        "del" | "moveFrom" | "pPr" | "rPr" | "instrText" => return,
+        "t" => {
+            output.push_str(&descendant_text(node));
+            return;
+        }
+        "tab" => {
+            output.push('\t');
+            return;
+        }
+        "br" | "cr" => {
+            output.push('\n');
+            return;
+        }
+        _ => {}
+    }
+    for child in &node.children {
+        if let XmlChild::Element(element) = child {
+            annotation_text(element, output);
+        }
+    }
+    if node.name == "p" && !output.ends_with('\n') {
+        output.push('\n');
+    }
+}
+
+// Notes and comments are separate package parts. Only follow internal
+// relationships, and leave the main story usable if an optional part is bad.
+fn read_annotations(
+    relationships: Option<&XmlNode>,
+    document_part: &str,
+    parts: &BTreeMap<String, Vec<u8>>,
+    diagnostics: &mut DocxReadDiagnostics,
+) -> AnnotationTexts {
+    let mut result = AnnotationTexts::new();
+    let Some(relationships) = relationships else {
+        return result;
+    };
+    for (suffix, kind) in [
+        ("/comments", "comment"),
+        ("/footnotes", "footnote"),
+        ("/endnotes", "endnote"),
+    ] {
+        let Some(target) = relationship_target(relationships, suffix) else {
+            continue;
+        };
+        let root = normalize_part(document_part, &target)
+            .and_then(|path| parts.get(&path.to_ascii_lowercase()))
+            .and_then(|bytes| parse_xml(&crate::decode_text(bytes)).ok());
+        let Some(root) = root else {
+            diagnostics
+                .warnings
+                .push(format!("The linked Word {kind} part could not be read."));
+            continue;
+        };
+        for item in root.children_named(kind) {
+            if item.attr("type").is_some_and(|value| value != "normal") {
+                continue;
+            }
+            let Some(id) = item.attr("id") else { continue };
+            let mut text = String::new();
+            annotation_text(item, &mut text);
+            let text = text.trim();
+            if text.is_empty() {
+                continue;
+            }
+            let label = if kind == "comment" {
+                item.attr("author")
+                    .filter(|author| !author.is_empty())
+                    .map(|author| format!("Comment by {author}"))
+                    .unwrap_or_else(|| "Comment".into())
+            } else {
+                format!(
+                    "{} {id}",
+                    if kind == "footnote" {
+                        "Footnote"
+                    } else {
+                        "Endnote"
+                    }
+                )
+            };
+            result.insert((kind.to_owned(), id.to_owned()), format!("{label}: {text}"));
+        }
+    }
+    result
+}
+
+fn heading_level(name: &str) -> Option<u8> {
+    let compact: String = name
+        .chars()
+        .filter(|c| !c.is_whitespace() && *c != '_' && *c != '-')
+        .flat_map(char::to_lowercase)
+        .collect();
+    compact
+        .strip_prefix("heading")?
+        .parse::<u8>()
+        .ok()
+        .filter(|level| (1..=9).contains(level))
+}
+
+// Only select a prose workspace when the source supplies strong evidence.
+// Ordinary screenplay documents often use generic Word headings as well.
+fn source_kind(blocks: &[Block]) -> scrupulous_studio_doc::DocumentKind {
+    use scrupulous_studio_doc::DocumentKind;
+    let mut novel = false;
+    let mut academic = false;
+    let mut screenplay = false;
+    for block in blocks {
+        let Block::Paragraph(item) = block else {
+            continue;
+        };
+        let name = item
+            .style_name
+            .to_ascii_lowercase()
+            .replace(['_', '-'], " ");
+        let text = item.paragraph.text.trim().to_ascii_lowercase();
+        novel |= name.contains("chapter title")
+            || name.contains("part heading")
+            || (heading_level(&name).is_some()
+                && (text.starts_with("chapter ") || text.starts_with("part ")));
+        academic |= name.contains("works cited entry")
+            || name.contains("works cited heading")
+            || name.contains("paper title")
+            || name.contains("bibliography entry");
+        screenplay |= matches!(
+            item.paragraph.kind,
+            Element::Character | Element::Dialogue | Element::Parenthetical
+        ) || super::is_scene_heading(&item.paragraph.text);
+    }
+    if screenplay {
+        DocumentKind::Screenplay
+    } else if academic {
+        DocumentKind::AcademicWriting
+    } else if novel {
+        DocumentKind::Novel
+    } else {
+        DocumentKind::Screenplay
+    }
+}
+
+fn apply_prose_style(item: &mut ImportedParagraph, doc: &Document) {
+    let name = item.style_name.trim();
+    let lower = name.to_ascii_lowercase().replace(['_', '-'], " ");
+    let heading = heading_level(name);
+    let definition = doc
+        .element_definitions
+        .iter()
+        .find(|definition| definition.name.eq_ignore_ascii_case(&lower))
+        .map(|definition| definition.name.clone())
+        .or_else(|| {
+            if doc.kind.is_novel() {
+                if heading.is_some() || lower.contains("chapter title") {
+                    Some("Chapter Title".into())
+                } else if lower.contains("chapter subtitle") {
+                    Some("Chapter Subtitle".into())
+                } else {
+                    Some("Body Text".into())
+                }
+            } else if heading.is_some() {
+                Some("Body Text".into())
+            } else {
+                Some("Body Text".into())
+            }
+        });
+    if let Some(name) = definition {
+        if let Some(definition) = doc.element_definitions.iter().find(|d| d.name == name) {
+            item.paragraph.kind = definition.kind();
+        }
+        item.paragraph.definition = Some(name);
+    }
+    item.paragraph.markup_heading_level = heading;
+}
+
+fn clear_default_headers(doc: &mut Document) {
+    doc.header_footer = scrupulous_studio_doc::HeaderFooterSettings {
+        header: String::new(),
+        footer: String::new(),
+        show_header: false,
+        show_footer: false,
+        ..Default::default()
+    };
+}
+
+fn finish_document(
+    doc: &mut Document,
+    mut blocks: Vec<Block>,
+    annotations: &AnnotationTexts,
+    diagnostics: &mut DocxReadDiagnostics,
+) -> Result<()> {
+    doc.kind = source_kind(&blocks);
+    if doc.kind.is_novel() {
+        doc.element_definitions = scrupulous_studio_doc::novel_elements();
+    } else if doc.kind.is_academic_writing() {
+        doc.element_definitions = scrupulous_studio_doc::academic_elements();
+    }
+    if doc.kind.is_long_form() {
+        for block in &mut blocks {
+            if let Block::Paragraph(item) = block {
+                apply_prose_style(item, doc);
+            }
+        }
+    } else if let Some(prefix) = title_page_prefix(&blocks) {
+        doc.title_page = scrupulous_studio_doc::TitlePage::default();
+        import_title_page(doc, &blocks, prefix.paragraph_count);
+        blocks.drain(..prefix.blocks_consumed);
+    }
+    let mut explicit = std::collections::BTreeSet::new();
+    let mut revision_ids = BTreeMap::new();
+    for block in blocks {
+        match block {
+            Block::Break => {
+                if !doc.paragraphs.is_empty()
+                    && doc
+                        .paragraphs
+                        .last()
+                        .is_some_and(|p| p.kind != Element::PageBreak)
+                {
+                    let id = doc.allocate_id()?;
+                    doc.paragraphs
+                        .push(Paragraph::new(id, Element::PageBreak, ""));
+                }
+            }
+            Block::Paragraph(mut imported) => {
+                imported.paragraph.id = doc.allocate_id()?;
+                let paragraph_id = imported.paragraph.id;
+                for revision in imported.revisions {
+                    let key = (revision.author.clone(), revision.date.clone());
+                    let id = if let Some(id) = revision_ids.get(&key) {
+                        *id
+                    } else {
+                        let id = doc.allocate_id()?;
+                        doc.revisions.push(scrupulous_studio_doc::Revision {
+                            id,
+                            name: revision.author,
+                            date: revision.date,
+                            ..Default::default()
+                        });
+                        revision_ids.insert(key, id);
+                        id
+                    };
+                    imported
+                        .paragraph
+                        .mark_range(revision.start, revision.end, Some(id));
+                    // Imported changes remain visible while new edits stay untracked.
+                    doc.active_revision.get_or_insert(id);
+                    doc.revision_settings.display = scrupulous_studio_doc::RevisionDisplay::All;
+                }
+                if imported.explicit_kind {
+                    explicit.insert(paragraph_id);
+                }
+                for key in imported.annotations {
+                    if let Some(text) = annotations.get(&key) {
+                        let id = doc.allocate_id()?;
+                        doc.notes.push(scrupulous_studio_doc::Note {
+                            id,
+                            paragraph: paragraph_id,
+                            text: text.clone(),
+                            resolved: false,
+                        });
+                    }
+                }
+                doc.paragraphs.push(imported.paragraph);
+            }
+        }
+    }
+    if diagnostics.ambiguous_paragraphs > 0 && !doc.kind.is_long_form() {
+        diagnostics.warnings.push(format!("{} paragraph(s) had no recognized screenplay style and were classified using alignment, indents, text patterns, or sequence.", diagnostics.ambiguous_paragraphs));
+    }
+    if doc.paragraphs.is_empty() {
+        let id = doc.allocate_id()?;
+        doc.paragraphs.push(Paragraph::new(id, Element::Action, ""));
+    }
+    crate::text::classify_imported_screenplay_preserving(doc, &explicit);
+    Ok(())
+}
+
 pub fn read(bytes: &[u8]) -> Result<Document> {
     Ok(read_with_diagnostics(bytes)?.document)
 }
@@ -1705,6 +2388,12 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
         .child("body")
         .ok_or_else(|| invalid("missing document body"))?;
     report_unmapped_content(body, &mut diagnostics);
+    let annotations = read_annotations(
+        document_relationships.as_ref(),
+        &doc_part,
+        &parts,
+        &mut diagnostics,
+    );
     let mut blocks = Vec::new();
     let mut previous = None;
     let margins = page_margins(body);
@@ -1723,6 +2412,7 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
     )?;
     let mut doc = Document::default();
     doc.paragraphs.clear();
+    clear_default_headers(&mut doc);
     apply_page_size(&mut doc, body);
     apply_header_footer(
         &mut doc,
@@ -1731,39 +2421,7 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
         &doc_part,
         &parts,
     );
-    if let Some(prefix) = title_page_prefix(&blocks) {
-        doc.title_page = scrupulous_studio_doc::TitlePage::default();
-        import_title_page(&mut doc, &blocks, prefix.paragraph_count);
-        blocks.drain(..prefix.blocks_consumed);
-    }
-    for block in blocks {
-        match block {
-            Block::Break => {
-                if !doc.paragraphs.is_empty()
-                    && doc
-                        .paragraphs
-                        .last()
-                        .is_some_and(|p| p.kind != Element::PageBreak)
-                {
-                    let id = doc.allocate_id()?;
-                    doc.paragraphs
-                        .push(Paragraph::new(id, Element::PageBreak, ""));
-                }
-            }
-            Block::Paragraph(mut imported) => {
-                imported.paragraph.id = doc.allocate_id()?;
-                doc.paragraphs.push(imported.paragraph);
-            }
-        }
-    }
-    if diagnostics.ambiguous_paragraphs > 0 {
-        diagnostics.warnings.push(format!("{} paragraph(s) had no recognized screenplay style and were classified using alignment, indents, text patterns, or sequence.", diagnostics.ambiguous_paragraphs));
-    }
-    if doc.paragraphs.is_empty() {
-        let id = doc.allocate_id()?;
-        doc.paragraphs.push(Paragraph::new(id, Element::Action, ""));
-    }
-    crate::text::classify_imported_screenplay(&mut doc);
+    finish_document(&mut doc, blocks, &annotations, &mut diagnostics)?;
     doc.validate()?;
     Ok(DocxReadResult {
         document: doc,
@@ -1798,27 +2456,12 @@ pub fn parse_docx_xml(xml: &str) -> Result<Document> {
     )?;
     let mut doc = Document::default();
     doc.paragraphs.clear();
+    clear_default_headers(&mut doc);
     apply_page_size(&mut doc, body);
-    for block in blocks {
-        match block {
-            Block::Break => {
-                if !doc.paragraphs.is_empty() {
-                    let id = doc.allocate_id()?;
-                    doc.paragraphs
-                        .push(Paragraph::new(id, Element::PageBreak, ""));
-                }
-            }
-            Block::Paragraph(mut item) => {
-                item.paragraph.id = doc.allocate_id()?;
-                doc.paragraphs.push(item.paragraph);
-            }
-        }
-    }
-    if doc.paragraphs.is_empty() {
-        let id = doc.allocate_id()?;
-        doc.paragraphs.push(Paragraph::new(id, Element::Action, ""));
-    }
-    crate::text::classify_imported_screenplay(&mut doc);
+    finish_document(&mut doc, blocks, &AnnotationTexts::new(), &mut diagnostics)?;
     doc.validate()?;
     Ok(doc)
 }
+
+#[cfg(test)]
+mod tests;

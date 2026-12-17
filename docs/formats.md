@@ -28,7 +28,7 @@
 | `.rst` | Yes | Import and export | reStructuredText headings, fields, lists, literal blocks, admonitions and paragraph-level emphasis. Sphinx directives, roles, substitutions, includes and external references are not executed or resolved; tables and complex inline markup are flattened. |
 | `.epub` | Yes | Export | Reflowable ebook; Screenplays use screenplay styling, while Novels preserve chapter/part headings, a table of contents, prose styles and the optional title page |
 | `.fb2` | Yes | Export | FictionBook 2 XML; imports book metadata, authors, language, chapter titles, prose, poetry, epigraphs, block quotes and paragraph styles; exports title metadata, chapters, prose structure and paragraph styles. Embedded images, footnotes, tables and mixed inline styles are not retained. |
-| `.docx` | Yes | Export | Screenplays use Courier screenplay layout; Novels use manuscript typography, Word heading levels, paragraph indents, element spacing and optional title-page fields |
+| `.docx` | Yes | Export | Screenplay styles and dual dialogue, prose headings, mixed text formatting, lists, page breaks, comments, notes and revision marks. Screenplays export in Courier; novels export with manuscript typography and Word headings. |
 | `.odt` | Yes | Export | Screenplays use screenplay paragraph styles; Novels use named paragraph styles, serif typography, first-line indents, heading/page-break structure and optional title page |
 | `.rtf` | Yes | Export | Screenplays retain screenplay layout; Novels use serif manuscript layout and named chapter/part styles; Scrivener export splits on chapter and part headings |
 | `.pdf` | Yes | Export | Printable pages, optional title page, embedded Scrupulous Screenplay for screenplays and Scrupulous Novel for novels, selectable text, revision styles/marks/headers, optional colored paper and revised-page filtering. The separate image-based export offers the same page, title-page, revision-color, filtering, notes, and watermark controls, then embeds each rendered page as a raster image with no selectable page text |
@@ -36,6 +36,16 @@
 | `.cbz` | Yes | Export | Imports JPG, PNG and WebP archive pages in natural filename order through the PDF OCR, preview and review pipeline; exports rendered document pages as lossy WebP images at quality 90 |
 | `.zip` | No | Export | Exports up to 999 rendered pages as WebP, PNG, JPG or vector SVG, named `<script name>_001.ext` in page order. The script name comes from the source filename, then the title-page title, or `Untitled` |
 | `.svg` | No | Import into or export from an active Storyboard Shot Panel | Editable paths, fills, strokes, opacity and stacking order. SVG text is converted to outlines when fonts are available; images are omitted and complex paints are simplified with an import warning. |
+
+### DOCX import
+
+The importer resolves Word styles and list definitions through package relationships. It reads content controls, nested tables and text boxes in reading order. Two-column screenplay dialogue tables retain dual dialogue when recognizable. Other tables become paragraphs in row order.
+
+Comments, footnotes and endnotes become paragraph notes. Insertions become revision ranges and deletions become revision marks at their original positions. Deleted text is omitted from the visible document. Imported revision marks are visible with revision recording turned off.
+
+Explicit chapter or academic styles can select the corresponding long-form workspace. Screenplay styles take precedence when the document contains screenplay structure. Ordinary Word documents use the screenplay importer’s text and layout heuristics.
+
+Images, embedded objects and the original table layout are not retained. External relationships are never fetched. Import diagnostics report unsupported embedded objects and unreadable optional annotation parts.
 
 Export menus switch to Novel-compatible formats when the active document is a Novel. Screenplay-specific formats such as Fountain, Final Draft, production scheduling and vendor screenplay formats remain available only for Screenplays. Both modes can export to PDF, PNG, CBZ, page-image ZIP, EPUB, FB2, DOCX, ODT, RTF, text, HTML, DITA, Markdown, LaTeX, AsciiDoc, Org-mode and reStructuredText using their own paragraph structure and typography. Screenplay SVG ZIP export outlines text into vector paths; CBZ and ZIP WebP exports use lossy WebP pages at quality 90.
 
