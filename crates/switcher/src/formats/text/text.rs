@@ -1192,6 +1192,7 @@ fn is_character_cue_candidate(text: &str) -> bool {
         || text.chars().count() > 42
         || is_screenplay_scene_heading(text)
         || is_screenplay_section_heading(text)
+        || is_pronoun_speech_line(text)
     {
         return false;
     }
@@ -1256,19 +1257,90 @@ fn is_character_cue_candidate(text: &str) -> bool {
     (1..=4).contains(&words)
 }
 
+/// First- and second-person openings are useful speech evidence near a cue.
+/// Match complete words and contractions so names like "Ivy" and "Wes" stay distinct.
+fn is_pronoun_led_dialogue(text: &str) -> bool {
+    let Some(first) = text.trim().split_whitespace().next() else {
+        return false;
+    };
+    let first = first
+        .trim_end_matches([',', '.', '!', '?', '…', '—', '–'])
+        .to_lowercase()
+        .replace(['’', '‘', 'ʼ'], "'");
+    matches!(
+        first.as_str(),
+        "i" | "we"
+            | "you"
+            | "i'm"
+            | "i've"
+            | "i'll"
+            | "i'd"
+            | "i'd've"
+            | "we're"
+            | "we've"
+            | "we'll"
+            | "we'd"
+            | "we'd've"
+            | "you're"
+            | "you've"
+            | "you'll"
+            | "you'd"
+            | "you'd've"
+    )
+}
+
+/// Avoid treating all-caps speech as a character name. Bare names such as
+/// YOU and cues with voice-over extensions remain eligible as character cues.
+pub(crate) fn is_pronoun_speech_line(text: &str) -> bool {
+    let text = text.trim();
+    let pronoun_opening = is_pronoun_led_dialogue(text)
+        || has_pronoun_after_intro(&text.to_lowercase().replace(['’', '‘', 'ʼ'], "'"));
+    pronoun_opening
+        && (text.contains(char::is_whitespace) || text.contains(['\'', '’', '‘', 'ʼ']))
+        && !(text.contains(" (") && text.ends_with(')'))
+}
+
+fn has_pronoun_after_intro(text: &str) -> bool {
+    [
+        "maybe ",
+        "perhaps ",
+        "but ",
+        "and ",
+        "so ",
+        "because ",
+        "if ",
+        "when ",
+        "well, ",
+        "look, ",
+        "listen, ",
+        "honestly, ",
+        "actually, ",
+        "the truth is, ",
+    ]
+    .iter()
+    .any(|intro| {
+        text.strip_prefix(intro)
+            .is_some_and(is_pronoun_led_dialogue)
+    })
+}
+
 pub(crate) fn is_plausible_dialogue(text: &str) -> bool {
     let trimmed = text.trim();
-    if trimmed.is_empty() || trimmed.chars().count() > 700 || is_all_caps(trimmed) {
+    let lower = trimmed.to_lowercase().replace(['’', '‘', 'ʼ'], "'");
+    let pronoun_opening = is_pronoun_led_dialogue(trimmed) || has_pronoun_after_intro(&lower);
+    if trimmed.is_empty()
+        || trimmed.chars().count() > 700
+        || (is_all_caps(trimmed) && !pronoun_opening)
+    {
         return false;
     }
-    let lower = trimmed.to_lowercase();
     let starts_as_speech = [
-        "i", "we", "you", "yes", "no", "well", "what", "why", "how", "where", "who", "when",
-        "please", "don't", "cannot", "can't", "let's", "look", "listen", "hey", "hi", "hello",
+        "yes", "no", "well", "what", "why", "how", "where", "who", "when", "please", "don't",
+        "cannot", "can't", "let's", "look", "listen", "hey", "hi", "hello",
     ]
     .iter()
     .any(|word| starts_with_word(&lower, word));
-    starts_as_speech || trimmed.contains(['?', '!', '“', '”', '"'])
+    pronoun_opening || starts_as_speech || trimmed.contains(['?', '!', '“', '”', '"'])
 }
 
 fn starts_with_word(text: &str, word: &str) -> bool {
@@ -2101,6 +2173,71 @@ mod tests {
             .iter()
             .map(|p| (p.kind, p.text.as_str()))
             .collect()
+    }
+
+    #[test]
+    fn pronouns_and_contractions_are_dialogue_evidence() {
+        for line in [
+            "I can see it.",
+            "We should leave.",
+            "You know the way.",
+            "I'm here.",
+            "I’m here.",
+            "I‘m here.",
+            "Iʼm here.",
+            "You're right.",
+            "You’re right.",
+            "We’re ready.",
+            "I’ve got it.",
+            "We’ll go.",
+            "You’d better hurry.",
+            "I'M HERE.",
+            "WE'RE READY.",
+            "YOU’RE RIGHT.",
+            "Maybe I'm wrong.",
+            "The truth is, you’re right.",
+        ] {
+            assert!(is_plausible_dialogue(line), "{line}");
+        }
+        for line in [
+            "Ivy waits.",
+            "Wes turns.",
+            "Young trees sway.",
+            "I/E. CAR - DAY",
+        ] {
+            assert!(!is_pronoun_led_dialogue(line), "{line}");
+        }
+        assert!(!is_pronoun_speech_line("YOU"));
+        assert!(!is_pronoun_speech_line("YOU (V.O.)"));
+        assert!(!is_character_cue_candidate("I’M HERE"));
+        assert!(!crate::fountain::cue("WE'RE READY"));
+    }
+
+    #[test]
+    fn pronoun_lines_require_speaker_context() {
+        let source = "INT. ROOM - DAY\n\nYou see the door.\n\nALICE\nI’M HERE.\n\nBOB\nWE’RE READY.\n\nYou see the lights flicker.";
+        for doc in [
+            read_unformatted(source).unwrap(),
+            crate::fountain::read(source).unwrap(),
+        ] {
+            let elements = kinds_and_text(&doc);
+            assert!(
+                elements.contains(&(Element::Action, "You see the door.")),
+                "{elements:?}"
+            );
+            assert!(
+                elements.contains(&(Element::Dialogue, "I’M HERE.")),
+                "{elements:?}"
+            );
+            assert!(
+                elements.contains(&(Element::Dialogue, "WE’RE READY.")),
+                "{elements:?}"
+            );
+            assert!(
+                elements.contains(&(Element::Action, "You see the lights flicker.")),
+                "{elements:?}"
+            );
+        }
     }
 
     #[test]

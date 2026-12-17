@@ -281,6 +281,7 @@ pub(crate) fn cue(mut name: &str) -> bool {
         name = name[..open].trim_end();
     }
     !crate::text::is_act_or_end_marker(name)
+        && !crate::text::is_pronoun_speech_line(name)
         && !name.contains(['(', ')'])
         && name.chars().any(char::is_uppercase)
         && !name.chars().any(char::is_lowercase)
