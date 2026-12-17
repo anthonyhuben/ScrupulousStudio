@@ -43,7 +43,7 @@ pub(in crate::pdf_import) fn decode_glyphs(
             (1, u32::from(first), None)
         };
         let mut buffer = [0; 4];
-        let text = if let Some(mapped) = mapped {
+        let text = if let Some(mapped) = mapped.as_deref() {
             if !mapped.is_empty() && mapped.chars().all(char::is_whitespace) {
                 " "
             } else {

@@ -5,6 +5,7 @@ use super::super::fonts::{
 };
 use super::super::line_layout::group_tokens_into_lines;
 use super::super::model::{LineFragment, TextToken};
+use super::super::ocr::ScannedPage;
 use super::super::pdf_structure::{
     collect_pages, extract_page_content_streams, extract_page_media_box_dimensions,
     extract_page_rotation, extract_page_view_box, extract_stream, find_subsequence,
@@ -14,6 +15,7 @@ use super::super::pdf_structure::{
 use super::super::progress::{ImportProgress, PdfImportEvent, PdfImportStage};
 use super::super::screenplay::{is_scene_heading, is_shot, is_transition};
 use super::super::source::PdfSourceProfile;
+use super::super::text_quality::fragment_only_lines;
 use crate::Result;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -163,7 +165,7 @@ pub(super) fn extract_pdf_pages(
                             progress,
                         )?
                     } else {
-                        super::super::ocr::ScannedPage::default()
+                        ScannedPage::default()
                     }
                 } else {
                     super::super::ocr::recognize_scanned_images_with_progress(
@@ -174,30 +176,9 @@ pub(super) fn extract_pdf_pages(
                         progress,
                     )?
                 };
-                if !ocr_lines.lines.is_empty() {
-                    progress.stage(PdfImportStage::RefiningText)?;
-                    progress.text(
-                        &ocr_lines.lines,
-                        None,
-                        ocr_lines.lines.len(),
-                        ocr_lines.lines.len(),
-                        false,
-                    )?;
-                    if ocr_lines.rotation != 0 {
-                        let (width, height) = if matches!(page_rotation.rem_euclid(360), 90 | 270) {
-                            (page_height, page_width)
-                        } else {
-                            (page_width, page_height)
-                        };
-                        rotate_lines_for_view(&mut page_lines, ocr_lines.rotation, width, height);
-                    }
-                    if page_lines.is_empty() {
-                        page_lines = ocr_lines.lines;
-                    } else {
-                        merge_ocr_lines(&mut page_lines, ocr_lines.lines);
-                    }
-                    used_ocr = true;
-                }
+                used_ocr = select_ocr_text(
+                    &mut page_lines, ocr_lines, (view_width, view_height), progress,
+                )?;
             }
             #[cfg(not(target_arch = "wasm32"))]
             if run_ocr
@@ -221,30 +202,9 @@ pub(super) fn extract_pdf_pages(
                             view_height,
                             progress,
                         )?;
-                        if !recognized.lines.is_empty() {
-                            progress.stage(PdfImportStage::RefiningText)?;
-                            progress.text(
-                                &recognized.lines,
-                                None,
-                                recognized.lines.len(),
-                                recognized.lines.len(),
-                                false,
-                            )?;
-                            if recognized.rotation != 0 {
-                                rotate_lines_for_view(
-                                    &mut page_lines,
-                                    recognized.rotation,
-                                    view_width,
-                                    view_height,
-                                );
-                            }
-                            if page_lines.is_empty() {
-                                page_lines = recognized.lines;
-                            } else {
-                                merge_ocr_lines(&mut page_lines, recognized.lines);
-                            }
-                            used_ocr = true;
-                        }
+                        used_ocr = select_ocr_text(
+                            &mut page_lines, recognized, (view_width, view_height), progress,
+                        )?;
                     }
                 }
             }
@@ -513,6 +473,36 @@ fn page_needs_ocr(lines: &[LineFragment], alphanumeric_threshold: usize) -> bool
         || (visible >= 80 && alphanumeric.saturating_mul(100) < visible.saturating_mul(35))
 }
 
+fn select_ocr_text(
+    native: &mut Vec<LineFragment>,
+    recognized: ScannedPage,
+    page_size: (f32, f32),
+    progress: &mut ImportProgress<'_>,
+) -> Result<bool> {
+    let ScannedPage { lines, rotation, .. } = recognized;
+    if lines.is_empty() {
+        return Ok(false);
+    }
+    progress.stage(PdfImportStage::RefiningText)?;
+    progress.text(&lines, None, lines.len(), lines.len(), false)?;
+    // Small decorative images often return only single marks. Preserve clean native
+    // cover text without mixing in a page of fragments from supplemental OCR.
+    if !page_needs_ocr(native, 0)
+        && fragment_only_lines(lines.iter().map(|line| line.text.as_str()))
+    {
+        return Ok(false);
+    }
+    if native.is_empty() {
+        *native = lines;
+    } else {
+        if rotation != 0 {
+            rotate_lines_for_view(native, rotation, page_size.0, page_size.1);
+        }
+        merge_ocr_lines(native, lines);
+    }
+    Ok(true)
+}
+
 fn merge_ocr_lines(native: &mut Vec<LineFragment>, recognized: Vec<LineFragment>) {
     let native_page_text = native
         .iter()
@@ -684,5 +674,23 @@ mod tests {
         merge_ocr_lines(&mut native, vec![line("Hello.", 100.0)]);
         assert_eq!(native.len(), 2);
         assert!(native.iter().all(|line| line.text == "Hello."));
+    }
+
+    #[test]
+    fn fragmented_supplemental_ocr_does_not_pollute_native_cover_text() -> Result<()> {
+        let fragments = || ScannedPage {
+            lines: (0..8).map(|index| {
+                line(if index == 3 { "ABC D" } else { "I" }, 100.0 + index as f32 * 12.0)
+            }).collect(),
+            ..Default::default()
+        };
+        let mut progress = ImportProgress::default();
+        let mut native = vec![line("SAMPLE COVER", 100.0)];
+        assert!(!select_ocr_text(&mut native, fragments(), (612.0, 792.0), &mut progress)?);
+        assert_eq!(native.len(), 1);
+        native.clear();
+        assert!(select_ocr_text(&mut native, fragments(), (612.0, 792.0), &mut progress)?);
+        assert_eq!(native.len(), 8);
+        Ok(())
     }
 }

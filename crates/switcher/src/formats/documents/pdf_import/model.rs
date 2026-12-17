@@ -149,6 +149,7 @@ pub(super) struct FontInfo {
     pub(super) differences: BTreeMap<u8, String>,
     pub(super) is_bold: bool,
     pub(super) is_italic: bool,
+    pub(super) ocr_text_layer: bool,
     pub(super) average_char_width_em: f32,
     pub(super) glyph_widths_em: BTreeMap<u32, f32>,
     pub(super) width_ranges_em: Vec<(Range<u32>, f32)>,

@@ -44,7 +44,15 @@ pub(in crate::pdf_import) fn extract_title_page(lines: &[LineFragment], doc: &mu
         if line.y > 580.0
             && (is_legal_notice_line(&line.text)
                 || legal_footer.is_some_and(|(y, x): (f32, f32)| {
-                    (0.0..=19.0).contains(&(line.y - y)) && (line.min_x - x).abs() <= 12.0
+                    (0.0..=19.0).contains(&(line.y - y))
+                        && ((line.min_x - x).abs() <= 12.0
+                            || ((190.0..=400.0).contains(&line.min_x)
+                                && line.text.trim_end().ends_with('.')
+                                && line.text.split_whitespace().nth(1).is_none()
+                                && lines.get(line_index + 1).is_some_and(|next| {
+                                    (0.0..=24.0).contains(&(next.y - line.y))
+                                        && is_legal_notice_line(&next.text)
+                                })))
                 }))
         {
             legal_footer = Some((line.y, line.min_x));
@@ -472,6 +480,7 @@ fn split_writer_credit(text: &str) -> Option<(&str, &str)> {
             "written by",
             "created by",
             "teleplay by",
+            "a screenplay by",
             "screenplay by",
             "original story by",
             "story pitch by",
@@ -873,6 +882,10 @@ fn is_legal_notice_line(text: &str) -> bool {
     lowercase.starts_with('©')
         || lowercase.starts_with("(c)")
         || trimmed.starts_with('|')
+        || (["this material", "this script", "this screenplay", "this document"]
+            .iter()
+            .any(|prefix| lowercase.starts_with(prefix))
+            && lowercase.contains("is the property of"))
         || lowercase.contains("prior written consent")
         || lowercase.contains("may be performed, reproduced")
         || lowercase.contains("all rights reserved")

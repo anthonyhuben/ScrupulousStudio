@@ -1,4 +1,5 @@
 mod compare;
+mod pdf;
 
 use crate::{bounded_read, bounded_read_from, format_token, print_json, write_fdx_export};
 use scrupulous_studio_doc::{Document, DocumentKind, Element, TitleField};
@@ -22,6 +23,7 @@ const HELP: &str = "Usage:
   scrupulous-studio-cli import-debug formats
   scrupulous-studio-cli import-debug probe [--mode path|content|adaptive|all] [--as ADAPTER]... [--details] [--fail-on-error] INPUT...
   scrupulous-studio-cli import-debug compare [--mode path|content|adaptive] [--before-as ADAPTER] [--after-as ADAPTER] [--include-text] [--fail-on-diff] BEFORE AFTER
+  scrupulous-studio-cli import-debug pdf-audit [--anonymous] [--issues-only] [--fail-on-error] INPUT...
   scrupulous-studio-cli import-debug fdx INPUT...
   scrupulous-studio-cli import-debug fdx-compare BEFORE AFTER
   scrupulous-studio-cli import-debug fdx-roundtrip INPUT [--native-intermediate] [--recalculate-fdx-scenes]
@@ -32,7 +34,9 @@ Reports JSON. Path mode opens by filename, content mode ignores the filename, an
 mode uses Studio's adaptive import. Use --mode all to run the three routes on the same bytes.
 Use - for stdin. Repeat --as to test individual adapters without cross-format fallback.
 Use --details for format evidence and a paragraph sample. Use --fail-on-error to fail after
-writing the probe report if an import or read failed. Use compare to inspect the editable
+writing the probe report if an import or read failed. Use pdf-audit to inspect the per-page
+extraction, OCR, layout, and assembly of a batch without recording page text or images.
+Use compare to inspect the editable
 results of two imports. Use formats to list adapter names. Use fdx to inspect native
 FDX XML and import issues, fdx-compare to compare documents, and fdx-roundtrip to test both
 revision conversions in memory. The return export uses native FDX.
@@ -696,6 +700,7 @@ pub(super) fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         [command] if command == "formats" => print_json(&formats())?,
         [command, rest @ ..] if command == "probe" => run_probe(rest)?,
         [command, rest @ ..] if command == "compare" => compare::run(rest)?,
+        [command, rest @ ..] if command == "pdf-audit" => pdf::run(rest)?,
         [command, paths @ ..] if command == "fdx" && !paths.is_empty() => {
             inspect_files(paths, inspect_import)?
         }

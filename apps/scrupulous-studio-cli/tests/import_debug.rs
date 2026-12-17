@@ -103,3 +103,58 @@ fn compare_aligns_an_insertion_and_detects_inline_markup() -> Result<(), Box<dyn
     assert_eq!(identical["comparison"]["changed"], false);
     Ok(())
 }
+
+#[test]
+fn pdf_audit_reports_page_counts_and_failures_without_source_names() -> Result<(), Box<dyn Error>> {
+    let directory = tempfile::tempdir()?;
+    let script = directory.path().join("private-filename.pdf");
+    let malformed = directory.path().join("private-malformed.pdf");
+    let content = "BT /F1 12 Tf 1 0 0 1 108 711 Tm (INT. LAB - NIGHT) Tj \
+        1 0 0 1 108 685 Tm (A private line remains in the source.) Tj ET\n";
+    let pdf = format!(
+        "%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n\
+        2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n\
+        3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] \
+        /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >> endobj\n\
+        4 0 obj << /Length {} >> stream\n{content}endstream\nendobj\n\
+        5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj\n%%EOF\n",
+        content.len()
+    );
+    std::fs::write(&script, pdf)?;
+    std::fs::write(&malformed, b"%PDF-1.4\n%%EOF\n")?;
+    let output = Command::new(env!("CARGO_BIN_EXE_scrupulous-studio-cli"))
+        .args([
+            "import-debug",
+            "pdf-audit",
+            "--anonymous",
+            "--fail-on-error",
+        ])
+        .args([&script, &malformed])
+        .output()?;
+    assert!(!output.status.success());
+    let json = std::str::from_utf8(&output.stdout)?;
+    assert!(!json.contains("private-"));
+    assert!(!json.contains("A private line"));
+    let report: Value = serde_json::from_str(json)?;
+    assert_eq!(report["files_imported"], 1);
+    assert_eq!(report["files_failed"], 1);
+    let file = &report["files"][0];
+    assert_eq!(file["input_index"], 1);
+    assert_eq!(file["source_page_count"], 1);
+    assert_eq!(file["screenplay_body_start_page"], 1);
+    assert_eq!(file["pages"][0]["native_text"]["lines"], 2);
+    assert_eq!(file["pages"][0]["output_elements"]["Scene Heading"], 1);
+    assert!(report["files"][1]["import_error"].is_string());
+
+    let probe = Command::new(env!("CARGO_BIN_EXE_scrupulous-studio-cli"))
+        .args(["import-debug", "probe"])
+        .arg(&malformed)
+        .output()?;
+    let report: Value = serde_json::from_slice(&probe.stdout)?;
+    let attempts = report["files"][0]["automatic"]["attempts"]
+        .as_array()
+        .ok_or("No PDF import attempts in probe output")?;
+    assert_eq!(attempts.len(), 1);
+    assert_eq!(attempts[0]["adapter"], "Pdf");
+    Ok(())
+}

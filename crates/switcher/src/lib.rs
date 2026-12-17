@@ -2516,6 +2516,9 @@ fn decode_document(path: &Path, bytes: &[u8], trace: &mut ImportTrace<'_>) -> Re
     }
 
     let doc = match ext.as_str() {
+        "pdf" if pdf_header_offset(bytes).is_some() => {
+            trace.attempt(Extension, ImportFormat::Pdf, pdf_import::read(bytes))?
+        }
         "pdf" => trace
             .attempt(Extension, ImportFormat::Pdf, pdf_import::read(bytes))
             .or_else(|_| sniff_document_traced(bytes, Some(path), trace))?,
@@ -4143,6 +4146,7 @@ fn read_selected_format(
         ImportFormat::RichText => {
             recover(rtf::read_bytes(bytes))
         }
+        ImportFormat::Pdf if pdf_header_offset(bytes).is_some() => pdf_import::read(bytes),
         ImportFormat::Pdf => recover(pdf_import::read(bytes)),
         ImportFormat::Png => png_import::read(bytes),
         ImportFormat::Cbz => cbz_import::read(bytes),

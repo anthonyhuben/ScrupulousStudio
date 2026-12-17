@@ -497,6 +497,12 @@ cargo run -p scrupulous-studio-cli -- import-debug compare --fail-on-diff expect
 `compare` imports each file and aligns paragraphs by visible text, so one inserted paragraph need not shift every later match. It reports changes to editable text and formatting, element types, scene numbers, synopses, dual dialogue, omitted flags, subtitle timings, and title-page fields. Reports include counts and at most 100 paragraph changes with one-based positions. `--include-text` adds short previews of changed paragraphs. For large inputs that exceed the alignment budget, `alignment_limited` indicates that the comparison aligned the matching beginning and end and paired the remaining paragraphs by position. `--fail-on-diff` exits nonzero after printing the report when compared fields differ. Import failures also emit a report with the error for each side and exit nonzero.
 
 ```sh
+cargo run -p scrupulous-studio-cli -- import-debug pdf-audit --anonymous --issues-only incoming/*.pdf
+```
+
+`pdf-audit` runs the live PDF importer once per input and reports native text, OCR results, lines selected for layout, and assembled element counts by source page. Findings identify pages with missing or suspicious text, unsuccessful OCR, or a discrepancy between layout and assembly. A finding can describe an expected condition, such as an image cover or a blank page. `--issues-only` keeps the complete totals and shows only pages with findings. `--anonymous` identifies inputs by argument order and omits paths. The audit stores no screenplay text, title values, or images. Use `--fail-on-error` for batch runs that should return a nonzero exit after writing the report if a file cannot be read or imported. Use `pdf-debug` when you need the original page evidence and text.
+
+```sh
 cargo run -p scrupulous-studio-cli -- import-debug fdx draft.fdx
 cargo run -p scrupulous-studio-cli -- convert draft.fdx final-draft-12.fdx --to final-draft-12-native
 cargo run -p scrupulous-studio-cli -- import-debug fdx-compare draft.fdx final-draft-12.fdx

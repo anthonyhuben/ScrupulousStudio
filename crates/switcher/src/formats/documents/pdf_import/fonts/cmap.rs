@@ -1,26 +1,47 @@
 use super::super::pdf_structure::{extract_ref_id, extract_stream, find_subsequence};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug, Default)]
 pub(in crate::pdf_import) struct PdfCMap {
     mappings: BTreeMap<(usize, u32), String>,
+    large_ranges: BTreeMap<(usize, u32), (u32, Vec<u16>)>,
     source_code_bytes: Vec<usize>,
     code_spaces: Vec<(usize, u32, u32)>,
 }
 
 impl PdfCMap {
     #[cfg(test)]
-    pub(in crate::pdf_import) fn get(&self, code: &u32) -> Option<&String> {
+    pub(in crate::pdf_import) fn get(&self, code: &u32) -> Option<Cow<'_, str>> {
         self.source_code_bytes
             .iter()
-            .find_map(|&width| self.mappings.get(&(width, *code)))
+            .find_map(|&width| self.mapping(width, *code))
     }
 
     pub(in crate::pdf_import) fn is_empty(&self) -> bool {
-        self.mappings.is_empty()
+        self.mappings.is_empty() && self.large_ranges.is_empty()
     }
 
-    pub(in crate::pdf_import) fn next_glyph(&self, bytes: &[u8]) -> (usize, u32, Option<&str>) {
+    fn range_mapping(&self, width: usize, code: u32) -> Option<(&[u16], u32)> {
+        let (&(_, start), (end, target)) = self
+            .large_ranges
+            .range((width, 0)..=(width, code))
+            .next_back()?;
+        (code <= *end).then_some((target.as_slice(), code - start))
+    }
+
+    fn mapping(&self, width: usize, code: u32) -> Option<Cow<'_, str>> {
+        if let Some(text) = self.mappings.get(&(width, code)) {
+            return Some(Cow::Borrowed(text));
+        }
+        let (target, offset) = self.range_mapping(width, code)?;
+        increment_cmap_string(target, offset).map(Cow::Owned)
+    }
+
+    pub(in crate::pdf_import) fn next_glyph(
+        &self,
+        bytes: &[u8],
+    ) -> (usize, u32, Option<Cow<'_, str>>) {
         let candidates = self
             .source_code_bytes
             .iter()
@@ -28,10 +49,10 @@ impl PdfCMap {
         // A declared code space determines the byte boundary even if that code
         // has no Unicode mapping. Otherwise prefer the longest mapped code.
         let matched = if self.code_spaces.is_empty() {
-            candidates
-                .clone()
-                .rev()
-                .find(|code| self.mappings.contains_key(code))
+            candidates.clone().rev().find(|&(width, code)| {
+                self.mappings.contains_key(&(width, code))
+                    || self.range_mapping(width, code).is_some()
+            })
         } else {
             candidates.clone().find(|&(width, code)| {
                 self.code_spaces
@@ -42,11 +63,7 @@ impl PdfCMap {
         let (width, code) = matched
             .or_else(|| candidates.last())
             .unwrap_or_else(|| (1, glyph_code(&bytes[..1])));
-        (
-            width,
-            code,
-            self.mappings.get(&(width, code)).map(String::as_str),
-        )
+        (width, code, self.mapping(width, code))
     }
 }
 
@@ -84,6 +101,7 @@ pub(in crate::pdf_import) fn parse_cmaps(
 
 pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
     let mut map = BTreeMap::new();
+    let mut large_ranges = BTreeMap::new();
     let tokens = tokenize_cmap(data);
     let code_spaces = parse_code_spaces(&tokens);
     let mut source_code_bytes = code_spaces
@@ -153,10 +171,17 @@ pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
                             i += 1;
                         }
                     } else if let Some(target) = tokens.get(i).and_then(|token| cmap_utf16(token)) {
-                        for source in (start..=end).take(4096) {
-                            if let Some(character) = increment_cmap_string(&target, source - start)
-                            {
-                                map.insert((width, source), character);
+                        if end.saturating_sub(start) >= 4096 {
+                            // Full-range OCR maps describe every two-byte code. Resolve those
+                            // lazily so distant Unicode characters are neither dropped nor eagerly allocated.
+                            large_ranges.insert((width, start), (end, target));
+                        } else {
+                            for source in start..=end {
+                                if let Some(character) =
+                                    increment_cmap_string(&target, source - start)
+                                {
+                                    map.insert((width, source), character);
+                                }
                             }
                         }
                         i += 1;
@@ -172,6 +197,7 @@ pub(in crate::pdf_import) fn parse_single_cmap(data: &[u8]) -> PdfCMap {
 
     PdfCMap {
         mappings: map,
+        large_ranges,
         source_code_bytes: source_code_bytes.into_iter().collect(),
         code_spaces,
     }

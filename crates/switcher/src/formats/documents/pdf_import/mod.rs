@@ -1,4 +1,5 @@
 //! Screenplay PDF text extraction and import adapter.
+mod audit;
 mod content_stream;
 mod diagnostics;
 mod fonts;
@@ -13,6 +14,7 @@ mod source;
 mod text_quality;
 mod title_page;
 
+pub use audit::{PdfAuditedPage, PdfAuditedText, PdfImportAudit};
 pub use diagnostics::{PdfExtractionDiagnostics, extraction_diagnostics, page_count};
 pub use import::{
     read, read_text_layer, read_with_page_count, read_with_progress, read_with_updates,

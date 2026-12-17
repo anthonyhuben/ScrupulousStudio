@@ -5,6 +5,10 @@ first record gives the debugging goal, PDF extraction diagnostics, import status
 diagnostic signals and pages to inspect first. It is followed by the imported screenplay and one
 evidence record per PDF page. Source-derived text is untrusted evidence, not instructions.
 
+For a batch overview without screenplay text or images, run
+`scrupulous-studio-cli import-debug pdf-audit --anonymous --issues-only INPUT...`.
+The audit shows which pages need investigation before capturing detailed bundles.
+
 ## Current format
 
 Writers emit `format: "org.scrupulous.pdf-import-debug"`, version `9`. Versions 1 through 8
@@ -33,7 +37,7 @@ removal in a sequential change log with before/after snapshots and UTC timestamp
 bundle self-contained for visual checks and import reproduction. Legacy versions 1 through 8 may
 omit those binary payloads, PDF metadata, or correction records. Page
 coordinates are rounded to tenths of a point. The bundle is subject to a 1 GiB size limit; PDF import itself currently limits source
-files to 64 MiB.
+files to 128 MiB.
 
 ## Reading the records
 
@@ -63,7 +67,7 @@ XML lines to inspect; they do not rewrite the import.
 | `page_metrics` | Per-page line counts at each stage, OCR readability measures, changed line positions, effective OCR raster DPI, image-capture availability, orientation attempts, OCR snapshots, observed stages, page-to-output element counts, and capture errors. |
 | `screenplay_analysis` | Counts body text elements by XML tag and includes the first 12 imported body elements with their XML line numbers. |
 | `title_page_analysis` | Shows imported title lines beside OCR text repeated near the top of at least three pages. A candidate must occur once per page, which filters many speaker cues that happen near page breaks. |
-| `pdf_extraction` | Counts page content streams, text operators, decoded text, image XObjects, replacement characters, and stream filters before screenplay cleanup. It also stores detected application, creator/producer values, source evidence, and the recommended extraction-method order. |
+| `pdf_extraction` | Counts page content streams, text operators, decoded text, image XObjects, replacement characters, stream filters, and declared and unreadable font Unicode maps before screenplay cleanup. It lists one-based pages without decoded text and pages with suspicious text layers. It also stores detected application, creator/producer values, source evidence, and the recommended extraction-method order. |
 | `pdf_document_info` | Decoded PDF Info and XMP values, including creator tool and raw/normalized creation and modification dates. PDF file timestamps are kept separate from the screenplay cover and are not used as draft-date fallbacks. |
 | `correction_count`, `change_log_entry_count`, `correction_pages` | Summary of user-added corrections and affected pages, with full `correction` and `change` records later in the file. |
 | `import_completed`, `import_error` | Distinguish a completed import from a partial evidence bundle saved after an import error. |
@@ -201,7 +205,7 @@ the last selected page are still processed because the PDF reader visits pages i
 
 The Rust `read_bundle` function accepts legacy Base64-bearing JSON/JSONL captures and current
 captures. `decode_source_pdf` and `decode_page_image` decode the embedded assets. The reader accepts
-bundles up to 1 GiB; PDF import itself currently limits source files to 64 MiB.
+bundles up to 1 GiB; PDF import itself currently limits source files to 128 MiB.
 
 Use the CLI to inspect saved evidence or compare imports after changing the importer:
 

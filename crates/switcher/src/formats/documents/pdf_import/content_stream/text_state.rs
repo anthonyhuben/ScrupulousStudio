@@ -1,15 +1,15 @@
 use super::super::model::TextToken;
 use scrupulous_studio_doc::TextStyle;
 
-pub(super) fn emit_token(
+pub(super) fn make_token(
     text: &str,
     matrix: [f32; 6],
     current_font_size: f32,
     page_height: f32,
     style: TextStyle,
     average_char_width_em: f32,
-    tokens: &mut Vec<TextToken>,
-) {
+    mapped_ocr_text: bool,
+) -> Option<TextToken> {
     let clean_text: String = text
         .chars()
         .filter_map(|character| {
@@ -21,7 +21,7 @@ pub(super) fn emit_token(
         })
         .collect();
     if clean_text.trim().is_empty() {
-        return;
+        return None;
     }
 
     let vertical_scale = matrix[2].hypot(matrix[3]);
@@ -33,11 +33,11 @@ pub(super) fn emit_token(
 
     // Diagonal text is commonly a watermark over the horizontal screenplay.
     let diagonal = matrix[1].abs() > matrix[0].abs() * 0.25;
-    if effective_font_size > 72.0
+    if (effective_font_size > 72.0 && !mapped_ocr_text)
         || (diagonal && effective_font_size >= 36.0)
         || clean_text.contains("The Walt Disney Co.")
     {
-        return;
+        return None;
     }
 
     let x = matrix[4];
@@ -53,7 +53,7 @@ pub(super) fn emit_token(
     } else {
         effective_font_size
     };
-    tokens.push(TextToken {
+    Some(TextToken {
         geometry: None,
         underlines: Vec::new(),
         x,
@@ -61,7 +61,7 @@ pub(super) fn emit_token(
         char_width: width_scale * average_char_width_em,
         style,
         text: clean_text,
-    });
+    })
 }
 
 pub(super) fn advance_text_line(line_matrix: &mut [f32; 6], matrix: &mut [f32; 6], leading: f32) {
@@ -79,35 +79,25 @@ pub(super) fn advance_text_line(line_matrix: &mut [f32; 6], matrix: &mut [f32; 6
 
 #[cfg(test)]
 mod tests {
-    use super::emit_token;
-    use crate::pdf_import::model::TextToken;
+    use super::make_token;
     use scrupulous_studio_doc::TextStyle;
 
     #[test]
     fn keeps_title_sized_text_and_filters_large_watermarks() {
-        let mut tokens = Vec::<TextToken>::new();
         let matrix = [1.0, 0.0, 0.0, 1.0, 72.0, 700.0];
-
-        emit_token(
-            "SCRIPT TITLE",
-            matrix,
-            36.0,
-            792.0,
-            TextStyle::default(),
-            0.6,
-            &mut tokens,
-        );
-        emit_token(
-            "WATERMARK",
-            matrix,
-            80.0,
-            792.0,
-            TextStyle::default(),
-            0.6,
-            &mut tokens,
-        );
-
-        assert_eq!(tokens.len(), 1);
-        assert_eq!(tokens[0].text, "SCRIPT TITLE");
+        let token = |size, mapped| {
+            make_token(
+                "COVER TEXT",
+                matrix,
+                size,
+                792.0,
+                TextStyle::default(),
+                0.6,
+                mapped,
+            )
+        };
+        assert!(token(36.0, false).is_some());
+        assert!(token(80.0, false).is_none());
+        assert!(token(80.0, true).is_some());
     }
 }

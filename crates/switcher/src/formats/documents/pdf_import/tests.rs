@@ -56,6 +56,24 @@ fn cover_credit_and_day_first_dates_are_recognized() {
 }
 
 #[test]
+fn cover_ownership_notice_keeps_nearby_contact_separate() {
+    let lines = [
+        (260.0, 220.0, "SAMPLE SCRIPT"),
+        (84.0, 630.0, "This material is the property of Example Company."),
+        (82.0, 645.0, "Authorized distribution in writing only."),
+        (90.0, 660.0, "Retain this notice with every reproduction."),
+        (255.0, 674.0, "Restricted."),
+        (129.0, 690.0, "© Example Company. All rights reserved."),
+        (84.0, 712.0, "writer@example.test"),
+    ].map(|(min_x, y, text)| LineFragment {
+        min_x, y, text: text.into(), style: Default::default(), style_ranges: Vec::new(),
+    });
+    let mut doc = Document::default();
+    extract_title_page(&lines, &mut doc);
+    assert_eq!(doc.title_page.contact, "writer@example.test");
+}
+
+#[test]
 fn shooting_cover_preserves_the_current_date_and_primary_writing_credit() {
     let lines = [
         (260.0, 210.0, "NORTH POINT"),
@@ -503,12 +521,29 @@ fn cmap_entries_are_parsed_without_line_breaks() {
           2 beginbfrange <0003> <0005> <0061> <0010> <0012> [<0044> <0045> <0046>] endbfrange",
     );
 
-    assert_eq!(cmap.get(&1).map(String::as_str), Some("A"));
-    assert_eq!(cmap.get(&2).map(String::as_str), Some("B"));
-    assert_eq!(cmap.get(&3).map(String::as_str), Some("a"));
-    assert_eq!(cmap.get(&5).map(String::as_str), Some("c"));
-    assert_eq!(cmap.get(&16).map(String::as_str), Some("D"));
-    assert_eq!(cmap.get(&18).map(String::as_str), Some("F"));
+    assert_eq!(cmap.get(&1).as_deref(), Some("A"));
+    assert_eq!(cmap.get(&2).as_deref(), Some("B"));
+    assert_eq!(cmap.get(&3).as_deref(), Some("a"));
+    assert_eq!(cmap.get(&5).as_deref(), Some("c"));
+    assert_eq!(cmap.get(&16).as_deref(), Some("D"));
+    assert_eq!(cmap.get(&18).as_deref(), Some("F"));
+}
+
+#[test]
+fn full_range_unicode_maps_keep_high_codes_in_searchable_covers() {
+    let objects = BTreeMap::from([(
+        1,
+        b"<< /BaseFont /GlyphLessFont /Encoding /Identity-H /Subtype /Type0 /ToUnicode 2 0 R /Type /Font >>".to_vec(),
+    )]);
+    let fonts = BTreeMap::from([("F1".into(), build_font_object_info_map(&objects).remove(&1).unwrap())]);
+    let cmaps = BTreeMap::from([(
+        2,
+        parse_single_cmap(b"1 begincodespacerange <0000> <FFFF> endcodespacerange
+            1 beginbfrange <0000> <FFFF> <0000> endbfrange"),
+    )]);
+    let tokens = parse_content_stream(b"BT /F1 92 Tf 3 Tr 1 0 0 1 100 400 Tm <00416F22> Tj ET", &fonts, &cmaps, 792.0);
+    assert_eq!(tokens.len(), 1);
+    assert_eq!(tokens[0].text, "A漢");
 }
 
 #[test]
@@ -580,8 +615,8 @@ fn cid_glyph_geometry_preserves_spacing_and_underline_for_a_ligature() {
     let objects = BTreeMap::from([
         (
             1,
-            b"<< /Type /Font /Subtype /Type0 /Encoding /Identity-H
-            /DescendantFonts [2 0 R] /ToUnicode 3 0 R >>"
+            b"<< /Subtype /Type0 /Encoding /Identity-H
+            /DescendantFonts [2 0 R] /ToUnicode 3 0 R /Type /Font >>"
                 .to_vec(),
         ),
         (

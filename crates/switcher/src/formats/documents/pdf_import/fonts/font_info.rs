@@ -103,6 +103,7 @@ pub(in crate::pdf_import) fn build_font_object_info_map(
             .and_then(|id| objects.get(&id).map(Vec::as_slice));
         let mut is_bold = false;
         let mut is_italic = false;
+        let mut ocr_text_layer = false;
         for name in [
             font_name(body, b"/BaseFont"),
             font_name(font_body, b"/BaseFont"),
@@ -113,6 +114,7 @@ pub(in crate::pdf_import) fn build_font_object_info_map(
         {
             let name = name.split_once('+').map_or(name.as_str(), |(_, name)| name);
             let name = name.to_ascii_lowercase();
+            ocr_text_layer |= name == "glyphlessfont";
             is_bold |= ["bold", "black", "heavy", "demi"]
                 .iter()
                 .any(|style| name.contains(style));
@@ -166,6 +168,7 @@ pub(in crate::pdf_import) fn build_font_object_info_map(
                 )),
                 is_bold,
                 is_italic,
+                ocr_text_layer,
                 average_char_width_em,
                 glyph_widths_em,
                 width_ranges_em,
@@ -392,8 +395,8 @@ fn parse_font_resource_refs(
 }
 
 fn font_name(body: &[u8], key: &[u8]) -> Option<String> {
-    let start = find_subsequence(body, key)? + key.len();
-    let name = body[start..].trim_ascii_start().strip_prefix(b"/")?;
+    // An earlier name such as /Type0 is a value of /Subtype, not the /Type key.
+    let name = dictionary_value(body, key)?.strip_prefix(b"/")?;
     let end = name
         .iter()
         .position(|byte| {

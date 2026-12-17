@@ -259,6 +259,27 @@ pub(super) fn chatgpt_summary(bundle: &PdfDebugBundle) -> PdfDebugJsonlSummaryRe
         });
 
     let mut diagnostic_signals = Vec::new();
+    if let Some(extraction) = &bundle.pdf_extraction {
+        let suspicious_pages = bundle.pages.iter().filter_map(|page| {
+            extraction.suspicious_text_layer_pages.contains(&page.page_number).then_some(page.page_number)
+        }).collect::<Vec<_>>();
+        if !suspicious_pages.is_empty() {
+            diagnostic_signals.push(PdfDebugSignal {
+                code: "suspect_native_text_layer".into(),
+                pages: suspicious_pages,
+                evidence: "The PDF text layer contains character patterns associated with damaged decoding.".into(),
+                suggestion: "Compare the selectable text against the original page and the final extracted text. Check the font Unicode map if the PDF text is already damaged before layout.".into(),
+            });
+        }
+        if extraction.unreadable_unicode_maps > 0 {
+            diagnostic_signals.push(PdfDebugSignal {
+                code: "unreadable_font_unicode_maps".into(),
+                pages: Vec::new(),
+                evidence: format!("{} of {} declared font Unicode maps could not be read.", extraction.unreadable_unicode_maps, extraction.declared_unicode_maps),
+                suggestion: "Compare affected glyphs with the rendered PDF and inspect the font's ToUnicode stream before changing screenplay classification.".into(),
+            });
+        }
+    }
     let unfinished_pages = bundle
         .pages
         .iter()

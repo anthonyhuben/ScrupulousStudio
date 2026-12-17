@@ -24,14 +24,20 @@ impl TextQuality {
 pub(super) fn assess_text(text: &str) -> TextQuality {
     let mut quality = TextQuality::default();
     let mut private_use_characters = 0usize;
+    let mut spacing_artifacts = 0usize;
     let total_characters = text.chars().count().max(1);
     for character in text.chars() {
         quality.hard_corruption |=
             character == '\u{fffd}' || (character.is_control() && !character.is_whitespace());
         private_use_characters += usize::from(is_private_use(character));
+        spacing_artifacts += usize::from(matches!(character, '\u{00ad}' | '\u{00af}'));
     }
     quality.hard_corruption |= private_use_characters >= 2
         && private_use_characters.saturating_mul(40) >= total_characters;
+    // A lost CID map can turn frequent letters and spaces into modifier marks.
+    // Isolated discretionary hyphens are ordinary in typeset text.
+    quality.hard_corruption |=
+        spacing_artifacts >= 8 && spacing_artifacts.saturating_mul(16) >= total_characters;
 
     let mojibake_markers = ["Ã", "Â", "â€", "ï»¿"]
         .iter()
@@ -53,6 +59,20 @@ pub(super) fn assess_text(text: &str) -> TextQuality {
         }
     }
     quality
+}
+
+pub(super) fn fragment_only_lines<'a>(lines: impl IntoIterator<Item = &'a str>) -> bool {
+    let mut short_lines = 0;
+    for line in lines {
+        if line
+            .split_whitespace()
+            .any(|word| word.chars().filter(|c| c.is_alphanumeric()).take(4).count() == 4)
+        {
+            return false;
+        }
+        short_lines += 1;
+    }
+    short_lines >= 6
 }
 
 fn is_private_use(character: char) -> bool {

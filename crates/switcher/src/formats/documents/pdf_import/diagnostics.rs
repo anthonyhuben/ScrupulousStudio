@@ -7,7 +7,7 @@ use super::pdf_structure::{
     extract_page_media_box_dimensions, extract_page_view_box, extract_stream_filter_names,
     index_objects, page_form_text_streams, page_has_image_xobjects, pdf_payload,
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Summary of the PDF text signals available to the importer. These counts help distinguish
 /// image-heavy PDFs from PDFs whose text exists but is not decoded by the current importer.
@@ -27,6 +27,13 @@ pub struct PdfExtractionDiagnostics {
     pub pages_with_decoded_text: usize,
     /// Pages with decoded text that matches strong signs of a broken ToUnicode/OCR layer.
     pub pages_with_suspicious_text_layers: usize,
+    /// One-based source positions for pages requiring closer inspection.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub suspicious_text_layer_pages: Vec<usize>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pages_without_decoded_text: Vec<usize>,
+    pub declared_unicode_maps: usize,
+    pub unreadable_unicode_maps: usize,
     pub pages_with_image_xobjects: usize,
     pub decoded_text_characters: usize,
     pub non_whitespace_characters: usize,
@@ -82,6 +89,10 @@ pub fn extraction_diagnostics(bytes: &[u8]) -> Option<(Option<usize>, PdfExtract
     let cmaps = parse_cmaps(&objects);
     let fallback_fonts = build_font_info_map(&objects);
     let font_info_by_id = build_font_object_info_map(&objects);
+    let unicode_maps: BTreeSet<_> = font_info_by_id
+        .values()
+        .filter_map(|font| font.cmap_id)
+        .collect();
     let mut diagnostics = PdfExtractionDiagnostics {
         creator: source.creator.clone(),
         creator_tool: source.creator_tool.clone(),
@@ -89,11 +100,17 @@ pub fn extraction_diagnostics(bytes: &[u8]) -> Option<(Option<usize>, PdfExtract
         detected_application: source.detected_application.clone(),
         recommended_method_order: source.method_order.clone(),
         source_detection_evidence: source.evidence.clone(),
+        declared_unicode_maps: unicode_maps.len(),
+        unreadable_unicode_maps: unicode_maps
+            .iter()
+            .filter(|id| !cmaps.contains_key(id))
+            .count(),
         ..PdfExtractionDiagnostics::default()
     };
 
-    for page_id in page_ids {
+    for (index, page_id) in page_ids.into_iter().enumerate() {
         let Some(page_body) = objects.get(&page_id) else {
+            diagnostics.pages_without_decoded_text.push(index + 1);
             continue;
         };
         let fonts =
@@ -196,7 +213,10 @@ pub fn extraction_diagnostics(bytes: &[u8]) -> Option<(Option<usize>, PdfExtract
             }
             if super::text_quality::assess_text(&page_text).is_suspicious() {
                 diagnostics.pages_with_suspicious_text_layers += 1;
+                diagnostics.suspicious_text_layer_pages.push(index + 1);
             }
+        } else {
+            diagnostics.pages_without_decoded_text.push(index + 1);
         }
     }
 

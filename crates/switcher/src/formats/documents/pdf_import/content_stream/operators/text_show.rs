@@ -2,7 +2,7 @@
 use super::super::super::fonts::{PdfCMap, decode_glyphs, hex_bytes, literal_bytes};
 use super::super::super::model::{FontInfo, TextGeometry, TextToken};
 use super::super::strings::{extract_literal_string, extract_trailing_ascii_words};
-use super::super::text_state::{advance_text_line, emit_token};
+use super::super::text_state::{advance_text_line, make_token};
 use super::{GraphicsState, TextState, operator_at};
 use scrupulous_studio_doc::TextStyle;
 use std::collections::BTreeMap;
@@ -70,35 +70,38 @@ pub(super) fn try_handle_operator(
     };
     let average_width = shown.width_em / shown.glyph_characters.max(1) as f32
         * state.graphics.horizontal_scale.abs();
-    let previous_count = tokens.len();
-    emit_token(
+    // Searchable scans can carry large upright cover words in an invisible OCR layer.
+    let mapped_ocr_text = nearly_horizontal
+        && state.graphics.render_mode == 3
+        && cmap.is_some()
+        && font.is_some_and(|font| font.ocr_text_layer);
+    if let Some(mut token) = make_token(
         &shown.text,
         matrix,
         state.graphics.font_size,
         page_height,
         style,
         average_width,
-        tokens,
-    );
-    if tokens.len() > previous_count
-        && nearly_horizontal
-        && let Some(token) = tokens.last_mut()
-    {
-        token.geometry = Some(TextGeometry {
-            baseline: matrix[5],
-            font_size: state.graphics.font_size.abs() * matrix[3].abs(),
-            below_baseline: -matrix[3].signum(),
-            centers: shown
-                .centers
-                .into_iter()
-                .map(|x| matrix[4] + matrix[0] * x)
-                .collect(),
-            right_edges: shown
-                .right_edges
-                .into_iter()
-                .map(|x| matrix[4] + matrix[0] * x)
-                .collect(),
-        });
+        mapped_ocr_text,
+    ) {
+        if nearly_horizontal {
+            token.geometry = Some(TextGeometry {
+                baseline: matrix[5],
+                font_size: state.graphics.font_size.abs() * matrix[3].abs(),
+                below_baseline: -matrix[3].signum(),
+                centers: shown
+                    .centers
+                    .into_iter()
+                    .map(|x| matrix[4] + matrix[0] * x)
+                    .collect(),
+                right_edges: shown
+                    .right_edges
+                    .into_iter()
+                    .map(|x| matrix[4] + matrix[0] * x)
+                    .collect(),
+            });
+        }
+        tokens.push(token);
     }
     state.matrix[4] += state.matrix[0] * shown.offset;
     state.matrix[5] += state.matrix[1] * shown.offset;

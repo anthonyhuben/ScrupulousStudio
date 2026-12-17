@@ -39,7 +39,12 @@ pub(super) fn find_body_start(page_lines: &[Vec<LineFragment>], doc: &mut Docume
             start_page_idx = 1;
             continue;
         }
-        if !has_extracted_title && lines.len() >= 2 {
+        // A title-only cover can precede a production note or the first script page.
+        // Keep the existing single-page fallback when there is no later content.
+        let title_only_cover = idx == 0
+            && matches!(lines.as_slice(), [line] if is_isolated_cover_title(line))
+            && page_lines[1..].iter().any(|page| !page.is_empty());
+        if !has_extracted_title && (lines.len() >= 2 || title_only_cover) {
             if !has_meaningful_title(&doc.title_page.title) {
                 clear_unreadable_title_fields(doc);
             }
@@ -58,6 +63,15 @@ pub(super) fn find_body_start(page_lines: &[Vec<LineFragment>], doc: &mut Docume
     }
     refine_title_from_running_headers(page_lines, start_page_idx, doc);
     start_page_idx
+}
+
+fn is_isolated_cover_title(line: &LineFragment) -> bool {
+    (165.0..=385.0).contains(&line.min_x)
+        && (160.0..=560.0).contains(&line.y)
+        && line.text.chars().count() <= 80
+        && line.text.chars().filter(|c| c.is_alphabetic()).take(4).count() == 4
+        && !line.text.trim_end().ends_with(['.', '!', '?', ':'])
+        && has_readable_title_text(&line.text)
 }
 
 /// Some scripts open on dialogue or an unnumbered visual before the first slugline.
@@ -510,6 +524,19 @@ mod tests {
         let mut doc = Document::default();
         assert_eq!(find_body_start(&pages, &mut doc), 1);
         assert_eq!(doc.title_page.title, "SAMPLE SERIES");
+    }
+
+    #[test]
+    fn preserves_a_centered_title_only_cover_before_a_production_note() {
+        let pages = vec![
+            vec![line(390.0, "THE SIGNAL ROOM")],
+            vec![line(190.0, "A note on production:")],
+            vec![line(90.0, "INT. LAB - NIGHT")],
+        ];
+        let mut doc = Document::default();
+        assert_eq!(find_body_start(&pages, &mut doc), 2);
+        assert_eq!(doc.title_page.title, "THE SIGNAL ROOM");
+        assert!(doc.include_title_page);
     }
 
     #[test]
