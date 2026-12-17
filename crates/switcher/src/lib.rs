@@ -2115,7 +2115,7 @@ fn sniff_document_traced(
             return Ok(doc);
         }
         if text.contains("<w:document")
-            || text.contains("schemas.openxmlformats.org/wordprocessingml")
+            || text.contains("wordprocessingml/")
         {
             let doc = trace.attempt(Content, ImportFormat::Docx, docx::read_xml(&text))?;
             doc.validate()?;
@@ -2691,7 +2691,7 @@ fn decode_document(path: &Path, bytes: &[u8], trace: &mut ImportTrace<'_>) -> Re
                         trace.attempt(Content, ImportFormat::OpenScreenplay, osf::read(&text))
                     } else if text.contains("<story") {
                         trace.attempt(Content, ImportFormat::AdobeStory, adobe_story::read(bytes))
-                    } else if text.contains("<w:document") {
+                    } else if text.contains("<w:document") || text.contains("wordprocessingml/") {
                         trace.attempt(Content, ImportFormat::Docx, docx::read_xml(&text))
                     } else {
                         trace.attempt(Extension, ImportFormat::OpenScreenplay, osf::read(&text))

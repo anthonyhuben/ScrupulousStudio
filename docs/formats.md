@@ -45,6 +45,10 @@ Comments, footnotes and endnotes become paragraph notes. Insertions become revis
 
 Explicit chapter or academic styles can select the corresponding long-form workspace. Screenplay styles take precedence when the document contains screenplay structure. Ordinary Word documents use the screenplay importer’s text and layout heuristics.
 
+Flat OPC and strict Word XML are also accepted. Nested fields retain their cached results, and common equations become editable text with fractions, scripts, roots and matrices. Common legacy symbol-font characters are converted to Unicode.
+
+Internal HTML, RTF and text alternative-format parts are imported at their anchors, subject to size and count limits. Unsupported or unreadable parts produce diagnostics. External parts are never opened.
+
 Images, embedded objects and the original table layout are not retained. External relationships are never fetched. Import diagnostics report unsupported embedded objects and unreadable optional annotation parts.
 
 Export menus switch to Novel-compatible formats when the active document is a Novel. Screenplay-specific formats such as Fountain, Final Draft, production scheduling and vendor screenplay formats remain available only for Screenplays. Both modes can export to PDF, PNG, CBZ, page-image ZIP, EPUB, FB2, DOCX, ODT, RTF, text, HTML, DITA, Markdown, LaTeX, AsciiDoc, Org-mode and reStructuredText using their own paragraph structure and typography. Screenplay SVG ZIP export outlines text into vector paths; CBZ and ZIP WebP exports use lossy WebP pages at quality 90.

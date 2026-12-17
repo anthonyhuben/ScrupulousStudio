@@ -7,6 +7,11 @@ use quick_xml::{
 use scrupulous_studio_doc::{ParagraphFormatOverride, TextStyleRange, TitleFormat};
 use std::collections::BTreeMap;
 
+mod chunks;
+mod fields;
+mod math;
+mod symbols;
+
 #[derive(Clone, Debug, Default)]
 pub struct DocxReadDiagnostics {
     pub warnings: Vec<String>,
@@ -182,6 +187,7 @@ struct WordStyle {
     underline: Option<bool>,
     strike: Option<bool>,
     highlight: Option<bool>,
+    font: Option<symbols::Font>,
     num_id: Option<String>,
     num_level: Option<u8>,
     left: Option<u32>,
@@ -444,6 +450,15 @@ fn on(node: &XmlNode) -> bool {
     })
 }
 
+fn symbol_font(properties: &XmlNode) -> Option<symbols::Font> {
+    let fonts = properties.child("rFonts")?;
+    let name = fonts
+        .attr("ascii")
+        .or_else(|| fonts.attr("hAnsi"))
+        .or_else(|| fonts.attr("eastAsia"))?;
+    Some(symbols::Font::named(name))
+}
+
 fn read_flags(properties: Option<&XmlNode>, style: &mut WordStyle) {
     if let Some(props) = properties {
         for (name, slot) in [
@@ -455,6 +470,9 @@ fn read_flags(properties: Option<&XmlNode>, style: &mut WordStyle) {
             if let Some(node) = props.child(name) {
                 *slot = Some(on(node));
             }
+        }
+        if let Some(font) = symbol_font(props) {
+            style.font = Some(font);
         }
         if let Some(highlight) = props.child("highlight") {
             style.highlight = Some(on(highlight));
@@ -595,6 +613,9 @@ fn merged_style(styles: &BTreeMap<String, WordStyle>, id: &str) -> WordStyle {
         if style.highlight.is_some() {
             result.highlight = style.highlight;
         }
+        if style.font.is_some() {
+            result.font = style.font;
+        }
         if style.num_id.is_some() {
             result.num_id.clone_from(&style.num_id);
         }
@@ -692,6 +713,7 @@ struct RunFlags {
     underline: bool,
     strike: bool,
     highlight: bool,
+    font: symbols::Font,
 }
 
 fn run_flags(
@@ -708,6 +730,7 @@ fn run_flags(
             result.underline = style.underline.unwrap_or(result.underline);
             result.strike = style.strike.unwrap_or(result.strike);
             result.highlight = style.highlight.unwrap_or(result.highlight);
+            result.font = style.font.unwrap_or(result.font);
         }
         for (name, slot) in [
             ("b", &mut result.bold),
@@ -718,6 +741,9 @@ fn run_flags(
             if let Some(flag) = rpr.child(name) {
                 *slot = on(flag);
             }
+        }
+        if let Some(font) = symbol_font(rpr) {
+            result.font = font;
         }
         if let Some(highlight) = rpr.child("highlight") {
             result.highlight = on(highlight);
@@ -784,10 +810,16 @@ fn collect_run_text(
             text.push_str(value);
             *offset = end;
         };
+    if matches!(node.name.as_str(), "oMath" | "oMathPara") {
+        let rendered = math::text(node);
+        append(text, ranges, offset, &rendered);
+        return;
+    }
     for child in &node.children {
         match child {
             XmlChild::Text(value) if node.name == "t" || node.name == "delText" => {
-                append(text, ranges, offset, value);
+                let decoded: String = value.chars().map(|ch| current.font.character(ch)).collect();
+                append(text, ranges, offset, &decoded);
             }
             XmlChild::Element(child) => match child.name.as_str() {
                 "tab" => append(text, ranges, offset, "\t"),
@@ -800,7 +832,11 @@ fn collect_run_text(
                         .and_then(char::from_u32)
                         .filter(|ch| !ch.is_control())
                     {
-                        append(text, ranges, offset, &code.to_string());
+                        let font = child
+                            .attr("font")
+                            .map(symbols::Font::named)
+                            .unwrap_or(current.font);
+                        append(text, ranges, offset, &font.character(code).to_string());
                     }
                 }
                 "br" if child.attr("type") == Some("page") => {
@@ -1116,6 +1152,7 @@ fn parse_paragraph(
                         underline: base.underline.unwrap_or(false),
                         strike: base.strike.unwrap_or(false),
                         highlight: base.highlight.unwrap_or(false),
+                        font: base.font.unwrap_or_default(),
                     },
                     styles,
                     &mut text,
@@ -1253,6 +1290,7 @@ fn parse_cell(
     previous: &mut Option<Element>,
     page_margins: (u32, u32),
     page_width_twips: u32,
+    chunks: &mut chunks::Imports<'_>,
 ) -> Result<Vec<ImportedParagraph>> {
     let mut result = Vec::new();
     for child in &cell.children {
@@ -1282,6 +1320,42 @@ fn parse_cell(
                 } else {
                     *previous = None;
                 }
+                let mut boxes = Vec::new();
+                text_boxes(node, &mut boxes);
+                for content in boxes {
+                    *previous = None;
+                    result.extend(parse_cell(
+                        content,
+                        styles,
+                        numbering,
+                        numbering_counters,
+                        diagnostics,
+                        previous,
+                        page_margins,
+                        page_width_twips,
+                        chunks,
+                    )?);
+                    *previous = None;
+                }
+            }
+            "altChunk" => {
+                for block in chunks.read(node.attr("id"), diagnostics) {
+                    match block {
+                        Block::Paragraph(item) => result.push(item),
+                        Block::Break => result.push(ImportedParagraph {
+                            paragraph: Paragraph::default(),
+                            centered: false,
+                            alignment: TitleAlignment::Left,
+                            page_break_before: true,
+                            page_break_after: false,
+                            annotations: Vec::new(),
+                            style_name: String::new(),
+                            explicit_kind: false,
+                            revisions: Vec::new(),
+                        }),
+                    }
+                }
+                *previous = None;
             }
             "tbl" => {
                 // Nested tables are read in row order within their containing cell.
@@ -1296,6 +1370,7 @@ fn parse_cell(
                             previous,
                             page_margins,
                             page_width_twips,
+                            chunks,
                         )?);
                     }
                 }
@@ -1311,6 +1386,7 @@ fn parse_cell(
                         previous,
                         page_margins,
                         page_width_twips,
+                        chunks,
                     )?);
                 }
             }
@@ -1324,6 +1400,7 @@ fn parse_cell(
                     previous,
                     page_margins,
                     page_width_twips,
+                    chunks,
                 )?);
             }
             "AlternateContent" => {
@@ -1341,6 +1418,7 @@ fn parse_cell(
                         previous,
                         page_margins,
                         page_width_twips,
+                        chunks,
                     )?);
                 }
             }
@@ -1358,6 +1436,7 @@ fn parse_table(
     diagnostics: &mut DocxReadDiagnostics,
     page_margins: (u32, u32),
     page_width_twips: u32,
+    chunks: &mut chunks::Imports<'_>,
 ) -> Result<Vec<Block>> {
     let mut columns: [Vec<ImportedParagraph>; 2] = [Vec::new(), Vec::new()];
     let mut column_previous = [None, None];
@@ -1383,6 +1462,7 @@ fn parse_table(
                 previous,
                 page_margins,
                 page_width_twips,
+                chunks,
             )?;
             if index < 2 {
                 columns[index].extend(content.clone());
@@ -1451,6 +1531,7 @@ fn collect_body_blocks(
     blocks: &mut Vec<Block>,
     page_margins: (u32, u32),
     page_width_twips: u32,
+    chunks: &mut chunks::Imports<'_>,
 ) -> Result<()> {
     for child in &container.children {
         let XmlChild::Element(node) = child else {
@@ -1502,9 +1583,14 @@ fn collect_body_blocks(
                         blocks,
                         page_margins,
                         page_width_twips,
+                        chunks,
                     )?;
                     *previous = None;
                 }
+            }
+            "altChunk" => {
+                blocks.extend(chunks.read(node.attr("id"), diagnostics));
+                *previous = None;
             }
             "tbl" => {
                 blocks.extend(parse_table(
@@ -1515,6 +1601,7 @@ fn collect_body_blocks(
                     diagnostics,
                     page_margins,
                     page_width_twips,
+                    chunks,
                 )?);
                 *previous = None;
             }
@@ -1530,6 +1617,7 @@ fn collect_body_blocks(
                         blocks,
                         page_margins,
                         page_width_twips,
+                        chunks,
                     )?;
                 }
             }
@@ -1549,6 +1637,7 @@ fn collect_body_blocks(
                         blocks,
                         page_margins,
                         page_width_twips,
+                        chunks,
                     )?;
                 }
             }
@@ -1562,6 +1651,7 @@ fn collect_body_blocks(
                 blocks,
                 page_margins,
                 page_width_twips,
+                chunks,
             )?,
             _ => {}
         }
@@ -2304,11 +2394,8 @@ pub fn read(bytes: &[u8]) -> Result<Document> {
 }
 
 pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
-    let paths = zip::list_entry_paths(bytes)?;
-    let path_map: BTreeMap<String, String> = paths
-        .into_iter()
-        .map(|path| (path.to_ascii_lowercase(), path))
-        .collect();
+    // Validate the directory before reading any entries.
+    zip::list_entry_paths(bytes)?;
     let wanted = |path: &str| {
         path.eq_ignore_ascii_case("[Content_Types].xml")
             || path.to_ascii_lowercase().ends_with(".xml")
@@ -2317,10 +2404,47 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
     // DOCX is a ZIP package with many binary assets. Inflate only XML and relationship parts,
     // which are enough to find the main story, style definitions, and linked headers/footers.
     let entries = zip::unpack_selected(bytes, MAX_DOCX_XML_TOTAL, MAX_DOCX_XML_PART, wanted)?;
-    let parts: BTreeMap<String, Vec<u8>> = entries
+    let mut parts: BTreeMap<String, Vec<u8>> = entries
         .into_iter()
         .map(|entry| (entry.path.to_ascii_lowercase(), entry.data))
         .collect();
+    // Read only the additional parts explicitly referenced by internal chunk relationships.
+    let mut chunk_warning = None;
+    let main = main_part(&parts)?;
+    if let Some(rels) = parts.get(&rels_path(&main).to_ascii_lowercase()) {
+        let rels = parse_xml(&crate::decode_text(rels))?;
+        let targets: std::collections::BTreeSet<_> =
+            chunks::targets(&rels, &main).into_iter().collect();
+        if !targets.is_empty() {
+            match zip::unpack_selected(bytes, MAX_DOCX_XML_TOTAL, chunks::MAX_CHUNK_BYTES, |path| {
+                let key = path.trim_start_matches('/').to_ascii_lowercase();
+                targets.contains(&key) && !parts.contains_key(&key)
+            }) {
+                Ok(extra) => {
+                    for entry in extra {
+                        parts.insert(
+                            entry.path.trim_start_matches('/').to_ascii_lowercase(),
+                            entry.data,
+                        );
+                    }
+                }
+                Err(_) => {
+                    chunk_warning = Some(
+                        "Alternative-format parts exceeded the import limits or could not be read."
+                            .to_owned(),
+                    )
+                }
+            }
+        }
+    }
+    let mut result = read_parts(parts)?;
+    if let Some(warning) = chunk_warning {
+        result.diagnostics.warnings.push(warning);
+    }
+    Ok(result)
+}
+
+fn main_part(parts: &BTreeMap<String, Vec<u8>>) -> Result<String> {
     let mut doc_part = "word/document.xml".to_owned();
     if let Some(root_rels) = parts.get("_rels/.rels") {
         if let Some(target) = relationship_target(
@@ -2331,15 +2455,16 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
                 .ok_or_else(|| invalid("invalid main document relationship target"))?;
         }
     }
+    Ok(doc_part)
+}
+
+fn read_parts(parts: BTreeMap<String, Vec<u8>>) -> Result<DocxReadResult> {
+    let doc_part = main_part(&parts)?;
     let document_bytes = parts
         .get(&doc_part.to_ascii_lowercase())
-        .or_else(|| {
-            path_map
-                .get(&doc_part.to_ascii_lowercase())
-                .and_then(|path| parts.get(&path.to_ascii_lowercase()))
-        })
         .ok_or_else(|| invalid("missing main document part"))?;
-    let document_root = parse_xml(&crate::decode_text(document_bytes))?;
+    let mut document_root = parse_xml(&crate::decode_text(document_bytes))?;
+    fields::prepare_story(&mut document_root);
 
     let mut diagnostics = DocxReadDiagnostics::default();
     let mut styles = BTreeMap::new();
@@ -2398,6 +2523,7 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
     let mut previous = None;
     let margins = page_margins(body);
     let page_width = page_width_twips(body);
+    let mut chunks = chunks::Imports::new(document_relationships.as_ref(), &doc_part, &parts);
     let mut numbering_counters = NumberingCounters::new();
     collect_body_blocks(
         body,
@@ -2409,6 +2535,7 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
         &mut blocks,
         margins,
         page_width,
+        &mut chunks,
     )?;
     let mut doc = Document::default();
     doc.paragraphs.clear();
@@ -2429,12 +2556,82 @@ pub fn read_with_diagnostics(bytes: &[u8]) -> Result<DocxReadResult> {
     })
 }
 
+// Flat OPC stores each XML part inside a package element. Reuse the same
+// relationship-aware importer as ZIP packages. Binary parts are intentionally
+// skipped because the editor cannot represent inline images.
+fn write_xml_node(node: &XmlNode, output: &mut String) {
+    output.push('<');
+    output.push_str(&node.name);
+    for (key, value) in &node.attrs {
+        output.push(' ');
+        output.push_str(key);
+        output.push_str("=\"");
+        output.push_str(&xml_escape(value));
+        output.push('"');
+    }
+    output.push('>');
+    for child in &node.children {
+        match child {
+            XmlChild::Element(element) => write_xml_node(element, output),
+            XmlChild::Text(text) => output.push_str(&xml_escape(text)),
+        }
+    }
+    output.push_str("</");
+    output.push_str(&node.name);
+    output.push('>');
+}
+
+fn read_flat_package(root: &XmlNode) -> Result<DocxReadResult> {
+    let mut parts = BTreeMap::new();
+    let mut total = 0usize;
+    for part in root.children_named("part") {
+        let Some(name) = part.attr("name") else {
+            continue;
+        };
+        let Some(path) = normalize_part("", name) else {
+            return Err(invalid("invalid Flat OPC part name"));
+        };
+        let path = path.to_ascii_lowercase();
+        if !(path.ends_with(".xml")
+            || path.ends_with(".rels")
+            || path.ends_with(".html")
+            || path.ends_with(".xhtml"))
+        {
+            continue;
+        }
+        let Some(data) = part.child("xmlData") else {
+            continue;
+        };
+        let mut content = String::new();
+        for child in &data.children {
+            if let XmlChild::Element(element) = child {
+                write_xml_node(element, &mut content);
+            }
+        }
+        if content.len() > MAX_DOCX_XML_PART {
+            return Err(invalid("Flat OPC XML part exceeds 16 MiB"));
+        }
+        total = total
+            .checked_add(content.len())
+            .filter(|total| *total <= MAX_DOCX_XML_TOTAL)
+            .ok_or_else(|| invalid("Flat OPC XML parts exceed 32 MiB"))?;
+        if parts.insert(path, content.into_bytes()).is_some() {
+            return Err(invalid("duplicate Flat OPC part"));
+        }
+    }
+    read_parts(parts)
+}
+
 pub fn read_xml(xml: &str) -> Result<Document> {
     parse_docx_xml(xml)
 }
 
 pub fn parse_docx_xml(xml: &str) -> Result<Document> {
-    let root = parse_xml(xml)?;
+    let mut root = parse_xml(xml)?;
+    if root.name == "package" {
+        return Ok(read_flat_package(&root)?.document);
+    }
+    fields::prepare_story(&mut root);
     let body = root.child("body").unwrap_or(&root);
     let mut diagnostics = DocxReadDiagnostics::default();
     let mut blocks = Vec::new();
@@ -2453,6 +2650,7 @@ pub fn parse_docx_xml(xml: &str) -> Result<Document> {
         &mut blocks,
         margins,
         page_width_twips(body),
+        &mut chunks::Imports::default(),
     )?;
     let mut doc = Document::default();
     doc.paragraphs.clear();
