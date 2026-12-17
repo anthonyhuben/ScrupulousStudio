@@ -806,6 +806,60 @@ with the last syllable whispered
 without moving the lips
 without pausing for breath
 words catching in the throat
+a beat, then a whisper
+a pause, then quietly
+a pause, then more firmly
+after a long exhale
+after a short breath
+after a sharp intake of breath
+after the door closes
+as if testing the words
+as if to reassure
+as if remembering
+as the question sinks in
+barely above a murmur
+catching the last word
+choosing the words slowly
+cutting the sentence short
+fighting to keep the voice level
+half to the person beside them
+in a breathy murmur
+in a clipped, even tone
+in a low, conversational tone
+in a mildly puzzled tone
+in a voice just loud enough to carry
+in a voice that drops at the end
+in a voice that sounds tired
+in a whisper to the person beside them
+in an uncertain tone
+in short bursts
+into the phone, after a pause
+letting the last word trail off
+lowering the volume
+more to the room than anyone
+on a quick intake of breath
+over the sound of the room
+pausing between words
+reading it back
+repeating it under the breath
+speaking into the receiver
+speaking more slowly now
+taking a moment to find the words
+through a half smile
+under the breath, then louder
+with a breath between each word
+with a faint trace of a smile
+with a little upward inflection
+with a pause before the last word
+with a puzzled lift in the voice
+with a sudden drop in volume
+with a weary exhale
+with an effort to sound casual
+with each word carefully spaced
+with the question still hanging
+without quite raising the voice
+without waiting for a reply
+words running together
 
 [delivery_fragments]
 amused
@@ -992,3 +1046,58 @@ trying it on
 eyes on the door
 each word slowly
 can't find the words
+looking around
+shakes his head
+shakes her head
+gets it
+mouth full
+looking closer
+small voice
+looks up
+small laugh
+off her nod
+off his nod
+off their nod
+just a whisper
+does a take
+glances around
+looks to ceiling
+lowers voice
+looking her over
+looks her over
+turns a page
+takes a step back
+turns away
+turns to her
+turns to him
+a small voice
+a long beat
+a short pause
+a quiet breath
+a quick breath
+a sharp breath
+a long exhale
+a short exhale
+a small sigh
+a soft sigh
+a quiet laugh
+a nervous laugh
+a faint smile
+a hesitant smile
+a wry smile
+a small shrug
+a slight nod
+a slow nod
+a quick glance
+a sideways glance
+a look of surprise
+a look of doubt
+as he turns away
+as she turns away
+as they turn away
+as he goes on
+as she goes on
+as they go on
+before he replies
+before she replies
+before they reply

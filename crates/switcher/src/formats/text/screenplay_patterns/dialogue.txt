@@ -1797,6 +1797,181 @@ are you suggesting
 are we doing the right thing
 could you possibly
 would you care to
+what are they
+what are you looking at
+what are you going to tell me
+what are you trying to say
+what are you asking me
+what are you doing about it
+what are we waiting for
+what are the chances of that
+what are you making of it
+what are we looking at
+what are you getting at here
+what are you so worried about
+what did you get
+what did you mean by that
+what did you think would happen
+what did you expect to happen
+what did I say
+what did we agree on
+what did you find out
+what did you have in mind
+what did that sound like
+what did you want from me
+what did you come up with
+what do you got
+what do you suppose happened
+what do you want to know
+what do you want to hear
+what do you make of that
+what do you think it means
+what do you mean to do
+what do I have to do
+what do I do with this
+what do we have here
+what do we call this
+what do they know
+what does that tell you
+what does it matter
+what does that mean for us
+what does this have to do with
+what does it sound like
+what happens after that
+what happens to us
+what happens from here
+what happens in the meantime
+what happened to all the
+what happened to your
+what is this place
+what is it you're trying to
+what is the point of
+what is he doing here
+what is she doing here
+what is it about
+what is it this time
+what is that supposed to prove
+what was I going to say
+what was it you said
+what was I thinking
+what was I supposed to do
+what was the question
+what were we talking about
+what were you about to say
+what were you doing there
+what were they doing there
+what would you have me do
+what would make you say that
+what would happen then
+what would be the point
+what would it take to
+what would you say to
+what's it got to do with
+what's this got to do with
+what's the point of that
+what's the point in
+what's the word for
+what's the story with
+what's the matter now
+what's bothering you
+what's going on out there
+what's going through your mind
+what's left of it
+what's taking so long
+what's that supposed to prove
+what's wrong with that
+what's wrong with it
+what's wrong with me
+what's wrong with you
+what's your point
+what's your plan
+what's your excuse
+what's your reason
+how did you find that out
+how did you get here
+how did that happen
+how do you figure that
+how do you get there
+how do you know for sure
+how do you tell the difference
+how do you want to handle it
+how does it work
+how does that sound to you
+how does it get there
+how long has that been going on
+how long will it take
+how long have we got
+how long have you been waiting
+how long do I have
+how much do you need
+how much of that did you hear
+how would you explain it
+how would I know that
+how could you tell
+how could that be
+how could I possibly
+how about now
+how about we try
+where are they going
+where are you taking me
+where are you coming from
+where did we leave it
+where do I go
+where does that go
+where does that come from
+where have they gone
+where have you been hiding
+when did this happen
+when did you find out
+when did you get back
+when do you have to leave
+when do we get to
+when does it start
+when was the last time you
+who are they
+who are you talking to
+who are we waiting for
+who did you tell
+who does he think he is
+who does she think she is
+who gave you that
+who knows about it
+who else was there
+who was that on the phone
+why are we here
+why are you so sure
+why are you asking
+why did that happen
+why does it have to be
+why don't we try
+why didn't you say
+why would he
+why would she
+why would they
+is it always this quiet
+is it too late
+is it all right if
+is it what I think
+is this the right place
+is that what happened
+is that what you think
+is there more to it
+are you out of your mind
+are you telling me you
+are you certain
+are we out of time
+are we agreed
+are we on the same page
+can I ask you something
+can you give me a minute
+can you tell me why
+can you say that again
+can we start over
+could you be more specific
+could you give me a moment
+would you say that again
+would you care to explain
+would it make a difference
 
 [dialogue_responses]
 I don't know about that
@@ -2417,6 +2592,100 @@ you never can tell
 you said a mouthful
 you should know
 you'd think so
+actually, that's true
+actually, I was going to
+actually, we were
+actually, you might be right
+all I was saying
+all I'm asking
+all I'm saying is
+all I need is
+all that matters is
+as I understand it
+as far as I'm concerned
+as far as we can tell
+as far as anyone knows
+as far as I can see
+as it turned out
+as things stand
+at any rate
+at the same time
+at least I think so
+at least that's something
+by the same token
+by the way, did
+for all I can tell
+for all I care
+for all we know
+for the time being
+from where I stand
+if I remember correctly
+if it were up to me
+if you put it that way
+if you want to know
+if you don't mind my asking
+in the first place
+in the same boat
+it could be worse
+it doesn't sound right
+it doesn't work that way
+it had to happen
+it just occurred to me
+it looks that way
+it makes no difference
+it might as well be
+it never occurred to me
+it ought to be
+it turns out that
+like I was saying
+like it or not
+more to the point
+my understanding is
+no matter what
+no wonder it
+no wonder you're
+not that I can tell
+not that I've heard
+not that I remember
+nothing of the kind
+on the whole
+one way or the other
+or words to that effect
+so I'm told
+so I've been told
+so you keep telling me
+so that's how it is
+that depends on
+that doesn't follow
+that doesn't make it right
+that has nothing to do with
+that may be so
+that's a fair question
+that's all I meant
+that's all I can say
+that's as far as
+that's easier said than done
+that's not the issue
+that's not the same thing
+that's not the question
+that's not much help
+that's what I was going to say
+that's what I mean
+that's what it sounds like
+that's what I'm talking about
+that's what I was afraid of
+there's a difference
+there's more to it
+there's only one way
+there's something else
+well, that makes sense
+well, if you put it that way
+well, as a matter of fact
+well, for one thing
+you make it sound like
+you said it yourself
+you'd have to ask
+you've got me there
 
 [dialogue_requests]
 please come in
@@ -2729,6 +2998,66 @@ tell me one more time
 try to be specific
 wait until I've finished
 would you mind telling me
+bear with me for a moment
+can you back up a little
+can you be more specific
+can you fill me in
+can you give me an example
+can you hear me at all
+can you let me finish
+can you put that another way
+can you show me what you mean
+can we leave it there
+can we talk about this
+can we take it from the top
+could you give me a straight answer
+could you hold on a moment
+could you speak up a little
+could you say that more slowly
+could you tell me why
+do me a favor and
+do you mind if I
+do you mind telling me
+give me a chance to explain
+give me a little time
+give me something to go on
+hear me out first
+help me understand
+hold the line
+keep an open mind
+keep your voice low
+let me be sure I understand
+let me think about it
+let me tell you something
+let's go back over it
+let's not get ahead of ourselves
+let's take it one step at a time
+let's try that again
+let's wait until
+look at it from my side
+make it quick
+make yourself clear
+please bear with me
+please don't take this the wrong way
+please explain what you mean
+please hold for a moment
+please speak a little slower
+please wait a minute
+say it a little louder
+say no more about it
+stay with me on this
+take a moment to think
+take a closer look
+tell me as much as you can
+tell me everything you remember
+tell me how you found out
+tell me what you make of it
+tell me what you need
+tell me where you were
+try to see it my way
+wait until you hear this
+would you mind starting again
+would you mind speaking up
 
 [dialogue_short_replies]
 absolutely
@@ -3038,3 +3367,157 @@ that's up to you
 there goes
 too much
 you bet
+what do you got
+what was what
+what's what
+your point being
+what's the catch
+what's the matter
+what else
+what next
+what for
+what about it
+what of it
+what a surprise
+what a shame
+what a waste
+what luck
+what timing
+who else
+who knew
+who cares
+who's calling
+who's there
+who's asking
+where to
+where from
+where else
+where now
+when exactly
+when then
+why me
+why now
+why not
+why so soon
+how come
+how so
+how about it
+how's it going
+how's that possible
+how very kind
+is that all
+is it really
+is it now
+isn't that so
+are you sure
+are you kidding
+can you imagine
+can it wait
+could be worse
+couldn't be better
+couldn't tell you
+wouldn't you know
+would that help
+should I
+shall we
+I'm back
+I'm in
+I'm out
+I'm here
+I'm listening
+I'm coming
+I'm going
+I'm trying
+I'm sorry
+I'm afraid so
+I'm afraid not
+I'm with you
+I'm game
+I'm sure
+I'm not sure
+I'm not convinced
+I've got it
+I've heard enough
+I've had enough
+I've got nothing
+I'll be there
+I'll be around
+I'll get back to you
+I'll see you then
+I'll go with you
+I'll be right outside
+I'd do it
+you'd better not
+you're back
+you're right
+you're wrong
+you got that right
+you heard me
+you heard wrong
+you and me
+we're back
+we're here
+we're ready
+we'll see
+we'll manage
+they're gone
+they're here
+he's gone
+she's gone
+it's him
+it's her
+it's us
+it's mine
+it's yours
+it's fine
+it's all right
+it's over
+it's enough
+that's enough
+that's it
+that's all
+that's mine
+that's yours
+that's right
+that's different
+that's the point
+this isn't right
+this can't be
+behind you
+with you
+and you are
+and so on
+so what
+so what now
+so far
+so am I
+so do I
+so did I
+neither can I
+not yet
+not really
+not exactly
+not quite
+no way
+no kidding
+no doubt
+no matter
+no chance
+no problem
+no, thank you
+yes, please
+yes, of course
+oh, I see
+oh, I know
+oh, I get it
+oh, really
+oh, right
+oh, sure
+oh, well
+oh, no
+oh, yeah
+well, maybe
+well, then
+well, well
+well, okay
+well, all right

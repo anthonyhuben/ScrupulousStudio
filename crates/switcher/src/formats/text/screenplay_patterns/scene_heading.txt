@@ -220,6 +220,18 @@ BEFORE SUNRISE
 AFTER SUNRISE
 BEFORE DUSK
 AFTER DUSK
+DAY - A MOMENT BEFORE
+NIGHT - A MOMENT BEFORE
+DAY - A FEW SECONDS LATER
+NIGHT - A FEW SECONDS LATER
+DAY - A FEW MINUTES LATER
+NIGHT - A FEW MINUTES LATER
+AFTERNOON - CONTINUOUS ACTION
+LATE NIGHT - CONTINUOUS
+EARLY DAYLIGHT
+FIRST THING IN THE MORNING
+JUST BEFORE SUNUP
+JUST AFTER SUNDOWN
 
 [standalone_scene_times]
 THE NEXT DAY
@@ -333,6 +345,12 @@ A MOMENT BEFORE THAT
 THE FOLLOWING DAYBREAK
 LATER THE SAME DAY
 LATER THE SAME NIGHT
+A BEAT BEFORE
+A LITTLE EARLIER
+EARLIER THE SAME DAY
+EARLIER THE SAME NIGHT
+LATER THE SAME MORNING
+LATER THE SAME EVENING
 
 [scene_locations]
 hall
@@ -1150,3 +1168,112 @@ university lecture hall
 visitor reception area
 warehouse storage aisle
 waiting room corridor
+administration reception
+airport transfer desk
+airport baggage office
+airport arrivals corridor
+airport departure gate
+apartment building laundry
+apartment mailroom
+apartment lift landing
+archive conservation room
+archive reading desk
+auditorium wings
+audition waiting room
+backstage dressing area
+bank consultation room
+basement service corridor
+bathroom washbasin
+bedroom landing
+book return area
+bus dispatch office
+bus station waiting room
+bus passenger shelter
+campus residence entrance
+car rental parking lot
+city records counter
+classroom entrance hall
+clinic reception area
+college admissions hall
+community center lobby
+conference control booth
+conference waiting area
+control room entrance
+court records room
+courtroom waiting area
+customer service counter
+delivery loading bay
+dormitory laundry room
+elevator control panel
+emergency reception area
+equipment storage room
+faculty common room
+ferry boarding ramp
+film editing room
+fire station office
+floor of the lobby
+front office reception
+garage inspection bay
+garden tool shed
+hotel service entrance
+hotel reception hall
+hospital admission desk
+hospital visitor lounge
+hospital service stairs
+house entrance hall
+interior landing
+kitchen breakfast nook
+laboratory prep room
+laundry service counter
+library book stacks
+library information desk
+library entrance hall
+loading dock office
+lobby elevator bank
+locker room entrance
+mail sorting office
+maintenance storage room
+market checkout aisle
+medical reception area
+meeting room corridor
+museum entrance hall
+night bus stop
+office reception counter
+office copy room
+office stair landing
+operating theater corridor
+parking garage exit
+patient waiting area
+phone service desk
+platform ticket office
+police station waiting room
+post office counter
+press briefing room
+public records counter
+radio broadcast booth
+railway station concourse
+reception waiting hall
+restaurant service corridor
+school attendance office
+school reception desk
+school library entrance
+security camera room
+security reception desk
+service lift landing
+shopping center entrance
+sound recording booth
+stage lighting booth
+station ticket counter
+studio editing room
+subway ticket booth
+supply room entrance
+telephone exchange
+theater stage door
+ticketing hall
+train dining car
+train passenger compartment
+university reception
+visitor waiting area
+ward reception desk
+warehouse loading bay
+workshop entrance

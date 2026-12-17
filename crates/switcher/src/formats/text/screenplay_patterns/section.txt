@@ -358,3 +358,30 @@ credits
 opening titles
 closing titles
 end of titles
+end of act break one
+end of act break two
+end of act break three
+end of the opening teaser
+end of the cold open sequence
+end of the opening act
+end of the final scene
+end of the first act
+end of the second act
+end of the third act
+end of the fourth act
+end of the fifth act
+first act ends
+second act ends
+third act ends
+fourth act ends
+fifth act ends
+opening act
+closing act
+act break one
+act break two
+act break three
+act break four
+end of the first part
+end of the second part
+end of the third part
+end of the opening sequence credits

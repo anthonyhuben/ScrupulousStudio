@@ -748,6 +748,55 @@ dolly out from
 zoom in toward
 zoom out from
 rack focus onto
+angle: the door
+angle: their pov
+angle: a car
+angle: the screen
+angle: the window
+angle: a hand
+angle: the book
+angle: the floor
+angle: the front door
+angle: the room
+angle: the staircase
+angle: the hallway
+angle: the table
+angle: the wall
+angle: the keys
+angle: the page
+angle: the desk
+angle: the clock
+angle: the phone
+angle: her pov
+angle: his pov
+close on: the page
+close on: her hand
+close on: his hand
+close on: the clock
+close on: the screen
+close on: the door
+close - the floor
+closer on the car
+closer on the screen
+closer on the doorway
+camera pulls focus onto
+camera racks focus to the background
+camera shifts focus to the foreground
+camera holds on the empty doorway
+camera pans across the faces
+camera tilts down the stairwell
+camera tracks past the doorway
+camera moves along the counter
+camera settles on the reflection
+focus racks between
+rack focus onto the page
+rack focus onto the doorway
+tilt down to the floor
+tilt up to the window
+pan along the line of chairs
+track back through the doorway
+zoom out from the close-up
+dolly back to a wide shot
 
 [shot_fragments]
 back on the
@@ -1015,3 +1064,12 @@ split diopter
 split screen insert
 extreme wide
 medium wide
+wider view
+closer view
+closer angle
+low angle pov
+overhead pov
+what we see
+what they see
+what he sees
+what she sees

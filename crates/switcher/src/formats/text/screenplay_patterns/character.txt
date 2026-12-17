@@ -1035,6 +1035,100 @@ waiting room receptionist
 ward administrator
 warehouse supervisor
 workshop technician
+accessibility coordinator
+admissions registrar
+airport information agent
+apartment superintendent
+archive conservator
+assistant archivist
+assistant stationmaster
+attendance officer
+audition coordinator
+audio describer
+backup singer
+banquet coordinator
+barista trainee
+book conservator
+book return attendant
+broadcast producer
+building concierge on duty
+bus route dispatcher
+cable studio operator
+campus tour coordinator
+car rental attendant
+care home aide
+catalogue librarian
+city records custodian
+classroom aide
+clinical receptionist
+college bursar
+community center worker
+conference technician
+control room assistant
+court transcriptionist
+crowd marshal
+customer support representative
+day shift dispatcher
+department administrator
+dialysis technician
+dormitory resident adviser
+editing assistant
+emergency admissions clerk
+employment counselor
+event ticket clerk
+exhibition technician
+facility coordinator
+film loader
+floor coordinator
+freight booking clerk
+front of house manager
+gallery receptionist
+guest relations agent
+help line operator
+hospital transport dispatcher
+hotel reservations clerk
+housekeeping supervisor
+information counter attendant
+intake coordinator
+inventory supervisor
+library circulation worker
+loading dock dispatcher
+maintenance desk clerk
+medical office assistant
+meeting room attendant
+museum registrar
+news desk assistant
+night duty clerk
+office transcriptionist
+operating theater attendant
+parking garage attendant
+patient liaison
+pharmacy cashier
+phone answering service operator
+press room attendant
+production runner
+rail platform attendant
+reading room attendant
+recording engineer
+registration desk attendant
+repair technician
+research coordinator on duty
+restaurant floor manager
+security control room operator
+service counter clerk
+shift dispatcher
+sound recording assistant
+stage lighting operator
+station information clerk
+student services adviser
+studio floor assistant
+ticket hall attendant
+train booking clerk
+transit control operator
+visitor desk attendant
+ward admissions clerk
+warehouse dispatch clerk
+workshop supervisor
 
 [cue_exclusions]
 yes

@@ -254,6 +254,24 @@ crosscut between
 intercut between
 flash back from
 flash forward from
+fade to and from black
+fade back to black
+fade back to white
+fade up on the scene
+fade down to silence
+fade audio to silence
+cut ahead to the next scene
+cut away to the next scene
+cut back into the scene
+cut to a new angle
+cut on the breath
+cut on the pause
+cut on the look
+dissolve from the close-up
+dissolve from the reflection
+dissolve through to the present
+crosscut to the other location
+intercut with the other location
 
 [transition_variants]
 fade in slowly from black
@@ -501,3 +519,24 @@ return to the first scene
 flashback ends, back to the present
 flash forward, next morning
 sound bridge into the next scene
+fade in, then hold
+fade out, then hold
+fade out on the silence
+fade in on the sound
+fade to black, sound fades
+fade to black, music continues
+fade to black on the pause
+cut back on the reply
+cut back on the sound
+cut back as the door opens
+cut from one end of the call to the other
+cut to the other end of the call
+cut to the reverse angle
+dissolve from the reflection to the room
+dissolve into the opening image
+intercut between the two ends
+intercut as the conversation continues
+match cut on the turn of the page
+match cut on the change of light
+return to the earlier scene
+return to the other end of the call
