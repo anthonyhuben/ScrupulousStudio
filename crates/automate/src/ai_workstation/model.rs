@@ -236,6 +236,8 @@ fn complete(
                 WritingTask::Draft => (1536, 0.8),
                 WritingTask::Revise => (1536, 0.55),
                 WritingTask::Brainstorm => (512, 0.85),
+                WritingTask::Plan => (1024, 0.65),
+                WritingTask::FromPlan => (1536, 0.7),
             };
             (
                 super::context::writing_role_as(*task, *format),
@@ -283,6 +285,7 @@ fn complete(
 
     let refinement = second_pass.then(|| {
         let instruction = match request {
+            Request::Compose { task: WritingTask::Plan, .. } => "Review your outline against the original brief and neighboring scenes. Strengthen the causal links between intention, obstacle, reaction and exit state. Preserve established facts. Return the complete corrected JSON outline with the same keys.",
             Request::Compose { format, .. } => match format {
                 SceneDraftFormat::Fountain => "Review your first pass against the original writing brief. Keep what works. Strengthen pacing, action, and character voices where it serves the brief. Correct continuity and formatting problems. Use the short screenplay example only as a format reference; do not copy or continue its story. Return the complete revised version in Fountain format.",
                 SceneDraftFormat::Scruple => "Review your first pass against the original writing brief. Keep what works. Strengthen pacing, action, and character voices where it serves the brief. Correct continuity and formatting problems. Use the short screenplay example only as a format reference; do not copy or continue its story. Return the complete revised version as Scruple v1 JSON Lines, beginning with the JSON header and one object per paragraph.",
@@ -310,6 +313,14 @@ fn complete(
         }
     ) {
         Some(IDEAS_GRAMMAR)
+    } else if matches!(
+        request,
+        Request::Compose {
+            task: WritingTask::Plan,
+            ..
+        }
+    ) {
+        Some(super::outline::GRAMMAR)
     } else {
         None
     };
@@ -400,7 +411,21 @@ fn complete(
     let (first, used) = complete_pass(&tokens, first_limit, temperature, grammar, second_pass)?;
     if let Some(turn) = refinement {
         let limit = response_tokens.min(context_size - used - turn.len());
-        return complete_pass(&turn, limit, 0.55, None, false).map(|(text, _)| text);
+        let grammar = if matches!(
+            request,
+            Request::Compose {
+                task: WritingTask::Plan,
+                ..
+            }
+        ) {
+            Some(
+                LlamaSampler::grammar(weights, super::outline::GRAMMAR, "root")
+                    .map_err(|error| format!("Could not constrain the revised outline. {error}"))?,
+            )
+        } else {
+            None
+        };
+        return complete_pass(&turn, limit, 0.55, grammar, false).map(|(text, _)| text);
     }
     Ok(first)
 }

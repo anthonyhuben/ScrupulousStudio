@@ -39,7 +39,11 @@ In **Compose**, attach UTF-8 Markdown files as genre and tone notes, a scene des
 
 Turn on **Use scene plan** to include the selected scene’s Index Card summary, Scene Mapping fields, and linked Beat Board notes. **Add scene reference…** includes another scene’s summary and a short Scruple excerpt. Click a reference to jump to that scene while keeping the writing target selected.
 
-With a scene plan available, **Brainstorm obstacles** uses it to suggest three ways the scene’s conflict could escalate. Choose **Use idea** to carry one direction into **Draft new scene** or **Revise scene**.
+Choose a scene and select **Outline scene** to generate an editable plan. The model uses the scene, neighboring scenes, existing mapping and linked beats, and the story arc when available. The outline identifies the character's immediate intention, the obstacle, and the reaction, then develops entry pressure, tactics, turns, a decisive choice, and the exit state across three acts. Review or edit the fields and choose **Apply to Scene Mapping**. Applying preserves the board position and can be undone. If the scene or its mapping changed during review, generate a fresh outline.
+
+Select **Write scene from outline** to draft the selected scene body using its mapped intention, obstacle, reaction, and available act beats. Review the Scruple preview before replacing the body. **Second Pass** also supports outlines.
+
+For alternatives, select an **Intention**, **Obstacle**, or **Reaction** brainstorm focus and choose **Brainstorm**. The model offers three directions based on the selected scene and any available plan. Choose **Use idea** to include one direction in a subsequent outline, draft, or revision.
 
 **Draft new scene** prepares one scene for insertion after the target or at the end of the screenplay. When you select a preceding scene, its ending supplies continuity. A one-line premise is enough, and the prompt asks the model to invent missing details. **Revise scene** keeps the selected heading and asks for targeted changes to the scene body. Both prompts treat craft advice as optional and give your brief priority. The editable preview validates the selected format before you apply the scene as one undoable edit. The workstation keeps notes and uncommitted previews with each open screenplay during the current session.
 

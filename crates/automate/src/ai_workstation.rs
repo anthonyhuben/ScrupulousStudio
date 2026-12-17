@@ -3,6 +3,7 @@ mod chat;
 mod context;
 mod facts;
 mod model;
+mod outline;
 mod worker;
 
 pub use facts::QuickQueryModel;
@@ -12,7 +13,7 @@ use crate::model_download;
 use chat::{ChatTarget, Conversation};
 #[cfg(test)]
 use context::writing_prompt;
-use context::{scene_heading, scene_plan_fields, writing_prompt_as};
+use context::{scene_heading, writing_prompt_as};
 use model::{GeneratedPasses, GeneratedText, WritingModel};
 use scrupulous_studio_doc::{Document, Id};
 use scrupulous_studio_engine::{SceneDraftEdit, SceneDraftFormat, scene_draft};
@@ -121,6 +122,8 @@ struct Brief {
     instructions: String,
     notes: Vec<Note>,
     brainstorm: Option<Brainstorm>,
+    focus: BrainstormFocus,
+    outline: Option<outline::OutlineReview>,
     direction: Option<(Id, String)>,
     draft: Option<Passes<Draft>>,
     error: Option<String>,
@@ -149,10 +152,31 @@ enum WritingTask {
     Draft,
     Revise,
     Brainstorm,
+    Plan,
+    FromPlan,
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum BrainstormFocus {
+    Intention,
+    #[default]
+    Obstacle,
+    Reaction,
+}
+
+impl BrainstormFocus {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Intention => "Intention",
+            Self::Obstacle => "Obstacle",
+            Self::Reaction => "Reaction",
+        }
+    }
 }
 
 struct Brainstorm {
     scene: Id,
+    focus: BrainstormFocus,
     ideas: [String; 3],
 }
 
@@ -165,6 +189,7 @@ impl Brainstorm {
         }
         Ok(Self {
             scene,
+            focus: BrainstormFocus::default(),
             ideas: ideas.map(|idea| idea.trim().to_owned()),
         })
     }
@@ -330,6 +355,7 @@ enum JobOutput {
         passes: GeneratedPasses,
     },
     Brainstormed(Brainstorm),
+    Planned(Box<Planned>),
     Chatted(GeneratedPasses),
 }
 
@@ -337,6 +363,13 @@ enum JobOutput {
 struct LiveWriting {
     text: String,
     second: bool,
+}
+
+struct Planned {
+    target: DraftTarget,
+    original: Option<scrupulous_studio_doc::SceneMapping>,
+    passes: Passes<outline::Outline>,
+    error: Option<String>,
 }
 
 struct Job {
@@ -518,6 +551,17 @@ impl AiWorkstation {
                         Ok(JobOutput::Brainstormed(brainstorm)) if !cancelled => {
                             brief.brainstorm = Some(brainstorm)
                         }
+                        Ok(JobOutput::Planned(plan)) => {
+                            let Planned {
+                                target,
+                                original,
+                                passes,
+                                error,
+                            } = *plan;
+                            brief.outline =
+                                Some(outline::OutlineReview::new(target, original, passes));
+                            brief.error = if cancelled { None } else { error };
+                        }
                         Err(error) if !cancelled => brief.error = Some(error),
                         _ => {}
                     }
@@ -579,7 +623,7 @@ impl AiWorkstation {
             ui.weak("Scruple");
             ui.checkbox(&mut self.second_pass, "Second Pass")
                 .on_hover_text(
-                    "Generate a refined version of the first scene draft, revision, or chat reply.",
+                    "Generate a refined version of the first outline, scene draft, revision, or chat reply.",
                 );
         });
         ui.separator();
@@ -636,99 +680,158 @@ impl AiWorkstation {
 
     fn show_compose(&mut self, app: &mut ScriptApp, ui: &mut egui::Ui) {
         let ready_model = self.ready_model();
-        egui::ScrollArea::vertical().id_salt("ai-workstation-compose").show(ui, |ui| {
-            let current = app.active_document;
-            let brief = self.briefs.entry(current).or_default();
-            ui.push_id(current, |ui| show_brief(ui, brief, app));
+        egui::ScrollArea::vertical()
+            .id_salt("ai-workstation-compose")
+            .show(ui, |ui| {
+                let current = app.active_document;
+                let brief = self.briefs.entry(current).or_default();
+                ui.push_id(current, |ui| show_brief(ui, brief, app));
 
-            let ready = ready_model.is_some();
-            let document = &app.session.document;
-            let target = brief.target.resolve(document, app.session.selected);
-            let has_plan = target.is_some_and(|id| scene_plan_fields(document, id).next().is_some());
-            let insertion_available = target.is_some() || !matches!(brief.target, SceneTarget::Scene(_));
-            let mut task = None;
-            let mut started = false;
-            ui.horizontal_wrapped(|ui| {
-                for (action, label, enabled, hint) in [
-                    (WritingTask::Draft, "Draft new scene", insertion_available,
-                        "Choose an insertion point."),
-                    (WritingTask::Revise, "Revise scene", target.is_some(),
-                        "Choose a scene to revise."),
-                    (WritingTask::Brainstorm, "Brainstorm obstacles", has_plan,
-                        "Choose a scene with an Index Card summary, Scene Mapping, or linked Beat Board notes."),
-                ] {
-                    if ui.add_enabled(ready && enabled, egui::Button::new(label))
-                        .on_disabled_hover_text(if ready { hint } else { "A downloaded model must be ready." })
-                        .clicked()
-                    {
-                        task = Some(action);
+                let ready = ready_model.is_some();
+                let document = &app.session.document;
+                let target = brief.target.resolve(document, app.session.selected);
+                let insertion_available =
+                    target.is_some() || !matches!(brief.target, SceneTarget::Scene(_));
+                ui.horizontal_wrapped(|ui| {
+                    ui.label("Brainstorm focus");
+                    for focus in [
+                        BrainstormFocus::Intention,
+                        BrainstormFocus::Obstacle,
+                        BrainstormFocus::Reaction,
+                    ] {
+                        ui.selectable_value(&mut brief.focus, focus, focus.label());
                     }
-                }
-            });
-            if let (Some(task), Some(model)) = (task, ready_model) {
-                brief.error = None;
-                let settings = GenerationSettings {
-                    cache_dir: &self.cache_dir,
-                    model,
-                    second_pass: self.second_pass,
-                    format: WORKSTATION_FORMAT,
-                };
-                match start_generation(ui.ctx(), settings, app, brief, target, task) {
-                    Ok(job) => {
-                        self.job = Some(job);
-                        started = true;
-                    }
-                    Err(error) => brief.error = Some(error),
-                }
-            }
-
-            if let Some(error) = &brief.error {
-                ui.colored_label(ui.visuals().error_fg_color, error);
-            }
-            show_brainstorm(ui, app, brief);
-            let generation = self.job.as_ref().filter(|job| {
-                matches!(job.kind, JobKind::Generate { document, .. } if document == current)
-                    && !job.discard_result
-            });
-            if let Some(job) = generation
-                && let JobKind::Generate { task, second_pass, .. } = job.kind
-                && task != WritingTask::Brainstorm
-            {
-                ui.separator();
-                let live = job.live();
-                let heading = ui.strong(if live.second {
-                    "Second Pass"
-                } else if second_pass {
-                    "First Pass"
-                } else if task == WritingTask::Revise {
-                    "Revising scene body"
-                } else {
-                    "Drafting new scene"
                 });
-                if started {
-                    heading.scroll_to_me(Some(egui::Align::Min));
+                let mut task = None;
+                let mut started = false;
+                ui.horizontal_wrapped(|ui| {
+                    for (action, label, enabled, hint) in [
+                        (
+                            WritingTask::Draft,
+                            "Draft new scene",
+                            insertion_available,
+                            "Choose an insertion point.",
+                        ),
+                        (
+                            WritingTask::Revise,
+                            "Revise scene",
+                            target.is_some(),
+                            "Choose a scene to revise.",
+                        ),
+                        (
+                            WritingTask::Brainstorm,
+                            "Brainstorm",
+                            target.is_some(),
+                            "Choose a scene to brainstorm.",
+                        ),
+                        (
+                            WritingTask::Plan,
+                            "Outline scene",
+                            target.is_some(),
+                            "Choose a scene to outline.",
+                        ),
+                        (
+                            WritingTask::FromPlan,
+                            "Write scene from outline",
+                            target.is_some_and(|id| {
+                                document.scene_mappings.get(&id).is_some_and(|m| {
+                                    !m.intention.trim().is_empty()
+                                        && !m.obstacle.trim().is_empty()
+                                        && !m.reaction.trim().is_empty()
+                                })
+                            }),
+                            "Add an intention, obstacle, and reaction to the selected scene first.",
+                        ),
+                    ] {
+                        if ui
+                            .add_enabled(ready && enabled, egui::Button::new(label))
+                            .on_disabled_hover_text(if ready {
+                                hint
+                            } else {
+                                "A downloaded model must be ready."
+                            })
+                            .clicked()
+                        {
+                            task = Some(action);
+                        }
+                    }
+                });
+                if let (Some(task), Some(model)) = (task, ready_model) {
+                    brief.error = None;
+                    let settings = GenerationSettings {
+                        cache_dir: &self.cache_dir,
+                        model,
+                        second_pass: self.second_pass,
+                        format: WORKSTATION_FORMAT,
+                    };
+                    match start_generation(ui.ctx(), settings, app, brief, target, task) {
+                        Ok(job) => {
+                            self.job = Some(job);
+                            started = true;
+                        }
+                        Err(error) => brief.error = Some(error),
+                    }
                 }
-                if !live.text.is_empty() {
-                    egui::ScrollArea::vertical()
-                        .id_salt((current, "live-script-draft", live.second))
-                        .max_height(260.0)
-                        .stick_to_bottom(true)
-                        .show(ui, |ui| {
-                            ui.add(
-                                egui::Label::new(egui::RichText::new(live.text).monospace())
-                                    .wrap()
-                                    .selectable(true),
-                            );
-                        });
+
+                if let Some(error) = &brief.error {
+                    ui.colored_label(ui.visuals().error_fg_color, error);
                 }
-            } else if brief.draft.is_some() {
-                ui.separator();
-                let applied = show_result(ui, app, brief, generation.is_some());
-                if applied {
-                    brief.draft = None;
+                show_brainstorm(ui, app, brief);
+                if let Some(review) = &mut brief.outline
+                    && let Some(scene) = review.show(ui, app)
+                {
+                    brief.outline = None;
+                    brief.use_scene_plan = true;
+                    brief.target = SceneTarget::Scene(scene);
                 }
-            }
-        });
+                let generation = self.job.as_ref().filter(|job| {
+                    matches!(job.kind, JobKind::Generate { document, .. } if document == current)
+                        && !job.discard_result
+                });
+                if let Some(job) = generation
+                    && let JobKind::Generate {
+                        task, second_pass, ..
+                    } = job.kind
+                    && task != WritingTask::Brainstorm
+                    && task != WritingTask::Plan
+                {
+                    ui.separator();
+                    let live = job.live();
+                    let heading = ui.strong(if live.second {
+                        "Second Pass"
+                    } else if second_pass {
+                        "First Pass"
+                    } else if task == WritingTask::FromPlan {
+                        "Writing scene from outline"
+                    } else if task == WritingTask::Revise {
+                        "Revising scene body"
+                    } else {
+                        "Drafting new scene"
+                    });
+                    if started {
+                        heading.scroll_to_me(Some(egui::Align::Min));
+                    }
+                    if !live.text.is_empty() {
+                        egui::ScrollArea::vertical()
+                            .id_salt((current, "live-script-draft", live.second))
+                            .max_height(260.0)
+                            .stick_to_bottom(true)
+                            .show(ui, |ui| {
+                                ui.add(
+                                    egui::Label::new(egui::RichText::new(live.text).monospace())
+                                        .wrap()
+                                        .selectable(true),
+                                );
+                            });
+                    }
+                } else if brief.draft.is_some() {
+                    ui.separator();
+                    let applied = show_result(ui, app, brief, generation.is_some());
+                    if applied {
+                        brief.draft = None;
+                    }
+                }
+            });
     }
 
     fn show_model(&mut self, ui: &mut egui::Ui) {
@@ -829,6 +932,10 @@ impl AiWorkstation {
                                 task: WritingTask::Brainstorm,
                                 ..
                             } => "Brainstorming on this device…",
+                            JobKind::Generate {
+                                task: WritingTask::Plan,
+                                ..
+                            } => "Outlining on this device…",
                             JobKind::Chat { .. } => "Replying on this device…",
                             _ => "Generating on this device…",
                         }
@@ -1051,7 +1158,7 @@ fn show_brainstorm(ui: &mut egui::Ui, app: &ScriptApp, brief: &mut Brief) {
         return;
     };
     ui.separator();
-    ui.strong("Obstacle ideas");
+    ui.strong(format!("{} ideas", brainstorm.focus.label()));
     let scene = scene_heading(&app.session.document, brainstorm.scene);
     if let Some(heading) = scene {
         ui.small(heading.text.trim());
@@ -1108,10 +1215,16 @@ fn start_generation(
     if task != WritingTask::Draft && snapshot.is_none() {
         return Err("Choose a target scene.".into());
     }
-    if task == WritingTask::Brainstorm
-        && id.is_none_or(|id| scene_plan_fields(document, id).next().is_none())
+    if task == WritingTask::FromPlan
+        && id.is_none_or(|id| {
+            document.scene_mappings.get(&id).is_none_or(|m| {
+                m.intention.trim().is_empty()
+                    || m.obstacle.trim().is_empty()
+                    || m.reaction.trim().is_empty()
+            })
+        })
     {
-        return Err("Add a summary, mapping, or linked beat to the target scene first.".into());
+        return Err("Add an intention, obstacle, and reaction to the selected scene first.".into());
     }
     let format = settings.format;
     let prompt = writing_prompt_as(
@@ -1134,6 +1247,8 @@ fn start_generation(
     });
     let cache_dir = settings.cache_dir.to_path_buf();
     let model = settings.model;
+    let original = id.and_then(|id| document.scene_mappings.get(&id).cloned());
+    let focus = brief.focus;
     let second_pass = settings.second_pass && task != WritingTask::Brainstorm;
     Job::start(
         ctx,
@@ -1155,13 +1270,37 @@ fn start_generation(
                 cancelled,
                 publish,
             )?;
+            if task == WritingTask::Plan {
+                let target = target.ok_or("Choose a scene to outline.")?;
+                let first = outline::Outline::parse(passes.first)?;
+                let (second, error) = match passes.second {
+                    Some(Ok(result)) => match outline::Outline::parse(result) {
+                        Ok(outline) => (Some(outline), None),
+                        Err(error) => (None, Some(format!("Second Pass failed. {error}"))),
+                    },
+                    Some(Err(error)) => (None, Some(format!("Second Pass failed. {error}"))),
+                    None => (None, None),
+                };
+                return Ok(JobOutput::Planned(Box::new(Planned {
+                    target,
+                    original,
+                    passes: Passes {
+                        first,
+                        second,
+                        show_second: false,
+                    },
+                    error,
+                })));
+            }
             if task == WritingTask::Brainstorm {
                 let scene = target.as_ref().ok_or("Choose a scene to brainstorm.")?.id;
-                return Brainstorm::from_result(scene, passes.first).map(JobOutput::Brainstormed);
+                let mut brainstorm = Brainstorm::from_result(scene, passes.first)?;
+                brainstorm.focus = focus;
+                return Ok(JobOutput::Brainstormed(brainstorm));
             }
             Ok(JobOutput::Drafted {
                 target,
-                revise: task == WritingTask::Revise,
+                revise: matches!(task, WritingTask::Revise | WritingTask::FromPlan),
                 format,
                 passes,
             })
@@ -1869,6 +2008,44 @@ mod tests {
             "SCENE 1 REFERENCE\n{heading}\nScruple excerpt:\n{excerpt}"
         )));
         assert_eq!(prompt.matches("Mara reads the empty timetable.").count(), 1);
+    }
+
+    #[test]
+    fn outline_and_planned_writing_use_scene_structure_and_neighbors() {
+        let app = screenplay();
+        let document = &app.session.document;
+        let id = document.paragraphs[0].id;
+        let snapshot = SceneSnapshot::capture(document, id).unwrap();
+        let mut brief = Brief::default();
+        let plan = writing_prompt(document, &brief, Some((id, &snapshot)), WritingTask::Plan);
+        assert!(plan.contains("NEXT SCENE"));
+        assert!(plan.contains("EXT. PLATFORM - NIGHT"));
+        let role = context::writing_role(WritingTask::Plan);
+        for field in ["intention", "obstacle", "reaction", "exit_state"] {
+            assert!(role.contains(field));
+        }
+        let planned = writing_prompt(
+            document,
+            &brief,
+            Some((id, &snapshot)),
+            WritingTask::FromPlan,
+        );
+        assert!(planned.contains("FIXED SCENE HEADING"));
+        assert!(context::writing_role(WritingTask::FromPlan).contains("Scene Mapping"));
+        for focus in [
+            BrainstormFocus::Intention,
+            BrainstormFocus::Obstacle,
+            BrainstormFocus::Reaction,
+        ] {
+            brief.focus = focus;
+            let prompt = writing_prompt(
+                document,
+                &brief,
+                Some((id, &snapshot)),
+                WritingTask::Brainstorm,
+            );
+            assert!(prompt.contains(&format!("BRAINSTORM FOCUS: {}", focus.label())));
+        }
     }
 
     #[test]

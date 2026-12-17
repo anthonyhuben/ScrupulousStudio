@@ -105,6 +105,8 @@ pub fn run_if_requested() -> bool {
             Request::Chat(request)
         } else {
             let task = match mode {
+                Some("--plan") => WritingTask::Plan,
+                Some("--from-plan") => WritingTask::FromPlan,
                 Some("--ideas") => WritingTask::Brainstorm,
                 Some("--revise") => WritingTask::Revise,
                 _ => WritingTask::Draft,
@@ -171,6 +173,12 @@ pub(super) fn generate(
                 }
                 WritingTask::Brainstorm => {
                     command.arg("--ideas");
+                }
+                WritingTask::Plan => {
+                    command.arg("--plan");
+                }
+                WritingTask::FromPlan => {
+                    command.arg("--from-plan");
                 }
             }
             command.arg("--scruple");
