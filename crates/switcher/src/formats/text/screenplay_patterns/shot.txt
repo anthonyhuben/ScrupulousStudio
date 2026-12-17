@@ -436,6 +436,97 @@ camera follows:
 whip pan:
 zoom in:
 zoom out:
+establishing frame
+medium two-shot
+medium two shot
+tight two-shot
+tight two shot
+wide two-shot
+wide two shot
+overhead wide shot
+overhead close-up
+overhead close up
+overhead medium shot
+low-angle close-up
+low angle close up
+high-angle close-up
+high angle close up
+low-angle medium shot
+high-angle medium shot
+low-angle wide shot
+high-angle wide shot
+eye-level medium shot
+eye-level close-up
+extreme wide shot
+very wide shot
+extreme long shot
+long-lens shot
+long lens shot
+over-the-shoulder close-up
+over the shoulder close-up
+over-the-shoulder medium shot
+over the shoulder medium shot
+reverse close-up
+reverse close up
+reverse medium shot
+reverse wide shot
+subjective camera
+subjective shot
+objective shot
+locked-off shot
+locked off shot
+handheld shot
+hand-held shot
+steadicam shot
+crane shot
+dolly shot
+tracking close-up
+tracking wide shot
+rack focus
+split diopter shot
+split-screen shot
+static frame
+freeze frame
+freeze-frame
+camera tracks back along the hall
+camera tracks through the doorway
+camera tracks around the table
+camera tracks alongside the counter
+camera pans across the room
+camera pans down the wall
+camera pans up the stairs
+camera tilts down to the floor
+camera tilts up to the ceiling
+camera pushes toward the doorway
+camera pushes closer to the screen
+camera pulls back through the doorway
+camera pulls back to include the room
+camera pulls back from the page
+camera moves into the hallway
+camera moves around the chair
+camera moves past the window
+camera settles into a wide shot
+camera holds the doorway in frame
+camera holds the empty frame
+camera remains fixed
+camera stays with the movement
+pan across the tabletop
+pan down to the floor
+pan up to the ceiling
+pan from the window to the door
+tilt down to the page
+tilt up to the doorway
+tilt from the floor to the ceiling
+push in from the doorway
+pull back through the doorway
+track from the hall into the room
+track around the table
+tracking from the hallway
+dolly across the room
+dolly past the window
+dolly around the table
+zoom in from the doorway
+zoom out from the screen
 
 [shot_fragments]
 back on the
@@ -540,6 +631,39 @@ split screen
 split-screen
 insert shot on
 insert shot from
+his POV
+her POV
+their POV
+our POV
+POV through the glass
+POV from the doorway
+POV from the hallway
+POV from inside the room
+POV from the back seat
+POV from the front seat
+POV through the window
+POV through the doorway
+POV at eye level
+over the shoulder toward the door
+over the shoulder toward the window
+over the shoulder toward the screen
+over the shoulder into the room
+over the shoulder back to the door
+reverse angle on the doorway
+reverse angle across the table
+reverse angle from the hallway
+reverse angle from the window
+reverse angle from behind the desk
+insert of the note
+insert of the photograph
+insert of the screen
+insert of the clock
+insert of the empty chair
+detail of the handle
+detail of the page
+detail of the display
+low angle on the stairs
+high angle on the landing
 
 [shot_movement]
 camera pans left
@@ -589,3 +713,8 @@ focus pulls to
 focus on
 hold on
 hold the shot on
+rack focus from the page to the doorway
+rack focus from the window to the room
+focus shifts from foreground to background
+focus shifts from background to foreground
+focus pulls from the screen to the doorway

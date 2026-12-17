@@ -218,6 +218,60 @@ return to the scene
 fade to end credits
 fade to opening credits
 fade to black, credits roll
+fade in from darkness
+fade out into black
+fade out into white
+fade slowly into black
+fade slowly into white
+fade quickly into black
+fade down to black
+fade up from white
+fade out, hold, fade in
+fade out, then fade in
+fade in, then fade out
+fade in on the next scene
+fade out on the last frame
+cut immediately to the next scene
+cut directly back to the scene
+cut straight back to the scene
+cut back to the original scene
+cut back to the same scene
+cut to a moment later
+cut to a moment earlier
+cut to a little later
+cut to the following morning
+cut to the following night
+cut to the recent past
+cut from the previous scene
+cut on the movement
+match dissolve to the next scene
+dissolve into the next scene
+dissolve into the present
+dissolve back into the scene
+dissolve back to the present
+dissolve to the following scene
+slow dissolve into the next scene
+quick dissolve to the next scene
+wipe across to the next scene
+wipe back to the present
+wipe back to the scene
+iris out on black
+iris in on the scene
+flash cut back to the scene
+flash cut back to the present
+flash forward to the next day
+flash back to the previous scene
+return from the flashback
+return from the dream
+end flashback, return to the scene
+end flashforward, return to the scene
+end intercut, return to the scene
+resume the previous scene
+resume the present scene
+intercut the two locations
+intercut with the previous scene
+intercut between the two scenes
+fade to black, then cut to the next scene
 
 [section_markers]
 end of teaser
@@ -237,3 +291,30 @@ end of the montage
 end of the teaser
 end of the episode
 end of the act
+end of cold open
+end cold open
+end of the cold open
+end of prologue
+end prologue
+end of the prologue
+end of epilogue
+end epilogue
+end of the epilogue
+end of opening sequence
+end of closing sequence
+end of the opening sequence
+end of the closing sequence
+end of title sequence
+end title sequence
+end of the title sequence
+end of intercut
+end intercut
+end of montage sequence
+end of dream sequence
+end of flashback sequence
+end of flashforward
+end flashforward
+end of preview
+end of part one
+end of part two
+end of part three

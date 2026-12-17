@@ -1016,6 +1016,370 @@ they head toward the stairs
 he makes for the door
 she makes for the door
 they make for the door
+he runs a finger along the edge of the table
+she runs a finger along the edge of the table
+they run a finger along the edge of the table
+he runs a hand through his hair
+she runs a hand through her hair
+they run a hand through their hair
+he runs his thumb along the rim of the cup
+she runs her thumb along the rim of the cup
+they run their thumb along the rim of the cup
+he rests one elbow on the table
+she rests one elbow on the table
+they rest one elbow on the table
+he rests his forehead against the glass
+she rests her forehead against the glass
+they rest their forehead against the glass
+he rests a hand on the back of the chair
+she rests a hand on the back of the chair
+they rest a hand on the back of the chair
+he rests his chin in his hand
+she rests her chin in her hand
+they rest their chin in their hand
+he rests both hands on the counter
+she rests both hands on the counter
+they rest both hands on the counter
+he slides the paper across the table
+she slides the paper across the table
+they slide the paper across the table
+he slides the chair back
+she slides the chair back
+they slide the chair back
+he slides a finger down the page
+she slides a finger down the page
+they slide a finger down the page
+he slides the key into the lock
+she slides the key into the lock
+they slide the key into the lock
+he slides the envelope under the door
+she slides the envelope under the door
+they slide the envelope under the door
+he slides the book toward the edge of the desk
+she slides the book toward the edge of the desk
+they slide the book toward the edge of the desk
+he sets the cup down beside the plate
+she sets the cup down beside the plate
+they set the cup down beside the plate
+he sets the folder on the desk
+she sets the folder on the desk
+they set the folder on the desk
+he sets the phone face down
+she sets the phone face down
+they set the phone face down
+he sets the keys on the counter
+she sets the keys on the counter
+they set the keys on the counter
+he sets the glass back on the table
+she sets the glass back on the table
+they set the glass back on the table
+he sets the bag beside the chair
+she sets the bag beside the chair
+they set the bag beside the chair
+he lifts the lid off the box
+she lifts the lid off the box
+they lift the lid off the box
+he lifts the page to the light
+she lifts the page to the light
+they lift the page to the light
+he lifts a corner of the blanket
+she lifts a corner of the blanket
+they lift a corner of the blanket
+he lifts the receiver from its cradle
+she lifts the receiver from its cradle
+they lift the receiver from its cradle
+he lowers the book into his lap
+she lowers the book into her lap
+they lower the book into their lap
+he lowers a hand from the door
+she lowers a hand from the door
+they lower a hand from the door
+he lowers his gaze to the floor
+she lowers her gaze to the floor
+they lower their gaze to the floor
+he lowers the window shade
+she lowers the window shade
+they lower the window shade
+he folds the note in half
+she folds the note in half
+they fold the note in half
+he folds the corner of the page
+she folds the corner of the page
+they fold the corner of the page
+he folds both arms across his chest
+she folds both arms across her chest
+they fold both arms across their chest
+he unfolds the piece of paper
+she unfolds the piece of paper
+they unfold the piece of paper
+he smooths the wrinkles out of the sheet
+she smooths the wrinkles out of the sheet
+they smooth the wrinkles out of the sheet
+he smooths the page against the table
+she smooths the page against the table
+they smooth the page against the table
+he rubs the bridge of his nose
+she rubs the bridge of her nose
+they rub the bridge of their nose
+he rubs a hand over his face
+she rubs a hand over her face
+they rub a hand over their face
+he rubs the fog from the glass
+she rubs the fog from the glass
+they rub the fog from the glass
+he rubs his palms together
+she rubs her palms together
+they rub their palms together
+he presses a hand against the glass
+she presses a hand against the glass
+they press a hand against the glass
+he presses the button beside the door
+she presses the button beside the door
+they press the button beside the door
+he presses the receiver to his ear
+she presses the receiver to her ear
+they press the receiver to their ear
+he presses a finger to his lips
+she presses a finger to her lips
+they press a finger to their lips
+he picks the envelope up by one corner
+she picks the envelope up by one corner
+they pick the envelope up by one corner
+he picks the phone up off the desk
+she picks the phone up off the desk
+they pick the phone up off the desk
+he picks a loose thread from his sleeve
+she picks a loose thread from her sleeve
+they pick a loose thread from their sleeve
+he picks the book up from the floor
+she picks the book up from the floor
+they pick the book up from the floor
+he pulls the chair closer to the table
+she pulls the chair closer to the table
+they pull the chair closer to the table
+he pulls the door shut behind him
+she pulls the door shut behind her
+they pull the door shut behind them
+he pulls the curtain aside
+she pulls the curtain aside
+they pull the curtain aside
+he pulls the drawer all the way open
+she pulls the drawer all the way open
+they pull the drawer all the way open
+he pulls the sleeve back from his wrist
+she pulls the sleeve back from her wrist
+they pull the sleeve back from their wrist
+he pulls a folded note from his pocket
+she pulls a folded note from her pocket
+they pull a folded note from their pocket
+he pushes the chair away from the table
+she pushes the chair away from the table
+they push the chair away from the table
+he pushes the door the rest of the way open
+she pushes the door the rest of the way open
+they push the door the rest of the way open
+he pushes the stack of papers aside
+she pushes the stack of papers aside
+they push the stack of papers aside
+he pushes the book back across the table
+she pushes the book back across the table
+they push the book back across the table
+he pushes the drawer closed
+she pushes the drawer closed
+they push the drawer closed
+he turns the page with one hand
+she turns the page with one hand
+they turn the page with one hand
+he turns the cup slowly between his hands
+she turns the cup slowly between her hands
+they turn the cup slowly between their hands
+he turns the handle without opening the door
+she turns the handle without opening the door
+they turn the handle without opening the door
+he turns his head toward the sound
+she turns her head toward the sound
+they turn their head toward the sound
+he turns the photo over
+she turns the photo over
+they turn the photo over
+he turns the chair toward the window
+she turns the chair toward the window
+they turn the chair toward the window
+he looks from the screen to the doorway
+she looks from the screen to the doorway
+they look from the screen to the doorway
+he looks down at his open hand
+she looks down at her open hand
+they look down at their open hand
+he looks up from the page
+she looks up from the page
+they look up from the page
+they look over their shoulder
+he looks through the gap in the curtain
+she looks through the gap in the curtain
+they look through the gap in the curtain
+he looks across the room without speaking
+she looks across the room without speaking
+they look across the room without speaking
+he glances at the clock above the door
+she glances at the clock above the door
+they glance at the clock above the door
+he glances from one face to the next
+she glances from one face to the next
+they glance from one face to the next
+he glances down at the note
+she glances down at the note
+they glance down at the note
+he glances over at the empty chair
+she glances over at the empty chair
+they glance over at the empty chair
+he glances toward the far end of the hall
+she glances toward the far end of the hall
+they glance toward the far end of the hall
+he stares at the blank screen
+she stares at the blank screen
+they stare at the blank screen
+he stares down at the table
+she stares down at the table
+they stare down at the table
+he stares through the rain streaked glass
+she stares through the rain streaked glass
+they stare through the rain streaked glass
+he stares at his reflection
+she stares at her reflection
+they stare at their reflection
+he leans closer to the screen
+she leans closer to the screen
+they lean closer to the screen
+he leans back against the doorframe
+she leans back against the doorframe
+they lean back against the doorframe
+he leans forward with both hands on the desk
+she leans forward with both hands on the desk
+they lean forward with both hands on the desk
+he leans around the edge of the doorway
+she leans around the edge of the doorway
+they lean around the edge of the doorway
+he leans over the back of the chair
+she leans over the back of the chair
+they lean over the back of the chair
+he steps around the end of the table
+she steps around the end of the table
+they step around the end of the table
+he steps back from the open window
+she steps back from the open window
+they step back from the open window
+he steps through the doorway into the hall
+she steps through the doorway into the hall
+they step through the doorway into the hall
+he steps aside to let him pass
+she steps aside to let her pass
+they step aside to let them pass
+he steps over the threshold
+she steps over the threshold
+they step over the threshold
+he walks the length of the hallway
+she walks the length of the hallway
+they walk the length of the hallway
+he walks past the open doorway
+she walks past the open doorway
+they walk past the open doorway
+he walks from the window to the desk
+she walks from the window to the desk
+they walk from the window to the desk
+he walks around the far side of the table
+she walks around the far side of the table
+they walk around the far side of the table
+he moves out of the doorway
+she moves out of the doorway
+they move out of the doorway
+he moves closer to the window
+she moves closer to the window
+they move closer to the window
+he moves to the other side of the desk
+she moves to the other side of the desk
+they move to the other side of the desk
+he moves a little farther down the hall
+she moves a little farther down the hall
+they move a little farther down the hall
+he sits on the edge of the chair
+she sits on the edge of the chair
+they sit on the edge of the chair
+he sits with his back to the window
+she sits with her back to the window
+they sit with their back to the window
+he sits down at the end of the table
+she sits down at the end of the table
+they sit down at the end of the table
+he sits forward in the chair
+she sits forward in the chair
+they sit forward in the chair
+he stands with one hand on the door
+she stands with one hand on the door
+they stand with one hand on the door
+he stands just inside the doorway
+she stands just inside the doorway
+they stand just inside the doorway
+he stands up from the desk
+she stands up from the desk
+they stand up from the desk
+he stands at the foot of the stairs
+she stands at the foot of the stairs
+they stand at the foot of the stairs
+he kneels beside the open drawer
+she kneels beside the open drawer
+they kneel beside the open drawer
+he kneels to pick the paper up
+she kneels to pick the paper up
+they kneel to pick the paper up
+he bends to look under the table
+she bends to look under the table
+they bend to look under the table
+he bends to pick up the dropped key
+she bends to pick up the dropped key
+they bend to pick up the dropped key
+he shakes his head without a word
+she shakes her head without a word
+they shake their head without a word
+he shakes the water from his hands
+she shakes the water from her hands
+they shake the water from their hands
+he nods toward the empty chair
+she nods toward the empty chair
+they nod toward the empty chair
+he nods once in the direction of the door
+she nods once in the direction of the door
+they nod once in the direction of the door
+he shrugs one shoulder
+she shrugs one shoulder
+they shrug one shoulder
+he sighs and lets the paper fall
+she sighs and lets the paper fall
+they sigh and let the paper fall
+he sighs and rubs his eyes
+she sighs and rubs her eyes
+they sigh and rub their eyes
+he blinks at the sudden light
+she blinks at the sudden light
+they blink at the sudden light
+he swallows and looks down
+she swallows and looks down
+they swallow and look down
+he wipes a hand across his mouth
+she wipes a hand across her mouth
+they wipe a hand across their mouth
+he frowns at the note
+she frowns at the note
+they frown at the note
+he smiles without looking up
+she smiles without looking up
+they smile without looking up
+he pauses with one hand on the handle
+she pauses with one hand on the handle
+they pause with one hand on the handle
+he listens with his ear against the door
+she listens with her ear against the door
+they listen with their ear against the door
 
 [action_expression]
 he raises his head
@@ -1083,6 +1447,62 @@ they blink in surprise
 they sigh with relief
 they draw a slow breath
 they hold a breath
+a flicker of recognition crosses her face
+a look of surprise crosses her face
+a faint smile touches her lips
+a crease forms between her brows
+her expression goes blank
+her smile fades
+her eyes narrow
+her gaze drops to the floor
+her gaze shifts to the doorway
+her shoulders sag
+her shoulders tense
+her jaw tightens
+her hand hangs at her side
+her fingers tighten around the handle
+her lips part
+her mouth opens, then closes
+her breath catches
+her face hardens
+a flicker of recognition crosses his face
+a flicker of recognition crosses their face
+a look of surprise crosses his face
+a look of surprise crosses their face
+a faint smile touches his lips
+a faint smile touches their lips
+a crease forms between his brows
+a crease forms between their brows
+his expression goes blank
+their expression goes blank
+his smile fades
+their smile fades
+his eyes narrow
+their eyes narrow
+their eyes widen
+his gaze drops to the floor
+their gaze drops to the floor
+his gaze shifts to the doorway
+their gaze shifts to the doorway
+his shoulders sag
+their shoulders sag
+his shoulders tense
+their shoulders tense
+his jaw tightens
+their jaw tightens
+his hand hangs at his side
+their hand hangs at their side
+his fingers tighten around the handle
+their fingers tighten around the handle
+his lips part
+their lips part
+his mouth opens, then closes
+their mouth opens, then closes
+his breath catches
+their breath catches
+their voice trails off
+his face hardens
+their face hardens
 
 [action_environment]
 the window opens
@@ -1135,3 +1555,64 @@ a figure appears at the window
 a figure moves out of frame
 a voice comes from the hall
 a voice speaks softly
+the fluorescent light hums
+the fluorescent tubes buzz
+the hallway lights wink out
+the light under the door disappears
+the light spills across the floor
+the light catches the edge of the glass
+the reflection slides across the glass
+the reflection vanishes from the window
+the monitor goes dark
+the cursor blinks
+the screen fills with static
+the image on the screen flickers
+the image goes out of focus
+the red light comes on
+the indicator light goes out
+the elevator doors slide apart
+the elevator doors slide shut
+the elevator chimes
+the elevator numbers change
+the latch clicks into place
+the latch gives
+the door stops halfway open
+the door catches on the frame
+the door eases shut
+the blind snaps up
+the blinds sway
+the curtain stirs
+the floorboards creak
+the steps stop outside
+footsteps fade down the hall
+footsteps stop at the door
+footsteps approach from the stairwell
+a shadow crosses the wall
+a shadow falls across the page
+a reflection appears in the glass
+a line of light appears under the door
+a light sweeps across the ceiling
+a light flashes in the distance
+a knock sounds at the door
+a second knock follows
+a muffled voice carries through the wall
+a phone vibrates against the desk
+a page flutters to the floor
+a stack of papers slides sideways
+a cup tips onto its side
+a drop of water hits the counter
+water runs down the window
+rain streaks the glass
+steam rises from the cup
+the fan slows to a stop
+the hum of the fan dies away
+the room fills with the sound of rain
+the sound cuts off
+the distant music fades
+the silence stretches
+a long silence follows
+a brief silence follows
+a beat of silence passes
+a moment of silence follows
+for a long moment nobody moves
+for a moment neither moves

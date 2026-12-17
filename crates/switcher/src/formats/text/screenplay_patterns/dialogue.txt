@@ -1078,6 +1078,159 @@ i was so
 if i had
 yes i do
 i am so
+I'd better
+I'd prefer to
+I'd have to
+I'd say
+I'd still
+I'd never
+I'd just
+you'd think
+you'd have to
+you'd never
+you'd be
+we'd have to
+we'd be
+he'd better
+she'd better
+they'd better
+it'd have to
+that'd be
+there'd be
+that's gotta
+you gotta
+we gotta
+I gotta
+you wanna
+we wanna
+I wanna
+ain't that
+aren't you
+weren't you
+haven't you
+hadn't you
+wouldn't you
+shouldn't you
+couldn't you
+isn't that
+wasn't that
+weren't we
+haven't we
+didn't we
+don't we
+can't we
+could we
+shall we
+would we
+might we
+must we
+here's the thing
+here's what
+there's a reason
+there's been
+that's the point
+that's funny
+it's about
+it's not
+it's like
+it's just
+it's been
+it's time
+it's too
+it's hard
+it's possible
+it's going to
+it's one of
+it depends
+it feels like
+it means
+it took
+it turns out
+what a relief
+what a shame
+what a surprise
+what on earth
+what in the world
+what's taking
+what's left
+who said
+who asked
+who would
+who could
+who cares
+who am I
+where's the
+where's my
+where's your
+when's the
+why can't we
+how are we
+how would you
+how was I
+how far
+how much
+how many
+if you say so
+if you ask
+if I were you
+if that's what
+if it weren't for
+if it wasn't for
+if it hadn't been
+if we ever
+if only
+for what it's worth
+as long as you
+as long as we
+as soon as you
+as soon as we
+the last thing I
+the only thing I
+the more I
+the sooner we
+all I know
+all I said
+all I want
+all we need
+all you have to
+no wonder
+no offense
+not at all
+not exactly
+not really
+not necessarily
+not that I
+not to mention
+well then
+well, that
+well, if
+oh, sure
+oh, please
+oh, yeah
+oh, great
+oh, good
+yeah, well
+okay, look
+okay, wait
+okay, fine
+okay, now
+right, but
+right, so
+right, I forgot
+look, I just
+listen, I just
+wait, did you
+wait, are you
+hang on a second
+hold on a minute
+believe me
+make sense
+makes sense
+fair enough
+for once
+after all
+any minute now
+one way or another
 
 [dialogue_questions]
 what do I mean
@@ -1285,6 +1438,57 @@ isn't that what
 aren't you supposed to
 wasn't that what
 weren't you going to
+what brought you here
+what happened to the
+what did you find
+what did you hear
+what did we do
+what do you suppose
+what do you call
+what are you waiting for
+what are you going to do
+what if we tried
+what if I told you
+what if you're wrong
+what if there's another
+what would it take
+what would you do
+what could possibly
+what else do you
+what else is there
+who do you think
+who are you supposed to be
+who's going to
+who's been
+who's there
+where does that leave us
+where did you hear
+where were we
+where do we go from here
+when are you going to
+when did that happen
+why on earth
+why would you say that
+why did you do that
+why are we doing this
+why can't you just
+why don't you tell me
+how long have you
+how does that work
+is that what you mean
+is that all
+is that clear
+is there a reason
+is there anything else
+is this about
+are we still
+are we supposed to
+do you have any idea
+do you want me to
+do you mind if
+did you just say
+did you ever think
+could you explain
 
 [dialogue_responses]
 I don't know about that
@@ -1639,6 +1843,156 @@ as far as I can tell
 in that case
 on the other hand
 to be perfectly honest
+you can say that again
+you have a point
+you've got a point
+you'd be surprised
+you never know
+you never said
+you never asked
+you sure about that
+you know what I mean
+you know something
+you know better
+you might be right
+you may be right
+you could be right
+you were wrong
+you were right about
+you were saying
+you got me
+you win
+I could be wrong
+I may be wrong
+I might be wrong
+I take it back
+I stand corrected
+I thought as much
+I doubt it
+I doubt that
+I wouldn't know
+I wouldn't count on it
+I wouldn't say that
+I wouldn't go that far
+I wouldn't put it that way
+I can't be sure
+I don't buy it
+I don't blame you
+we'll have to see
+we'll never know
+we'd better not
+we'd better hurry
+that's news to me
+that's all there is to it
+that's out of the question
+that makes no sense
+that sounds about right
+that figures
+that'll do
+that'll have to do
+it makes sense
+it figures
+it doesn't add up
+it doesn't look that way
+not to my knowledge
+not that I can remember
+not that it matters
+not as far as I know
+not in the least
+not in a million years
+not quite
+neither do I
+neither did I
+so I hear
+so you say
+so it seems
+so far so good
+as you wish
+if you insist
+if you must
+that remains to be seen
+sounds fair
+sounds about right
+sounds like a plan
+could be worse
+could've been worse
+can't complain
+can't argue with that
+hard to say
+hard to tell
+beats me
+no such luck
+no doubt about it
+no need
+no chance
+you okay
+uh-huh
+uh huh
+got it
+stop it
+get out
+me too
+you sure
+like what
+for what
+help me
+get away from me
+something like that
+tell me about it
+uh oh
+good morning
+forget it
+go away
+there you are
+this way
+uh-oh
+what are we gonna do
+which way
+you too
+about what
+and then what
+everything okay
+get in
+get off me
+good thinking
+how you doing
+know what
+not so much
+of what
+such as
+that right
+so do i
+well, yeah
+alone at last
+back off
+could be
+did it work
+do what
+don't you
+for who
+get down
+get off
+glad to hear it
+good idea
+guess not
+it really is
+little bit
+long story
+make me
+maybe not
+me neither
+mind if i come in
+no, no
+on it
+over here
+see you tomorrow
+since when
+very good
+what for
+which part
+will do
+you ready
+you what
 
 [dialogue_requests]
 please come in
@@ -1767,3 +2121,69 @@ don't look now
 don't even think about it
 don't let it get to you
 don't ask me
+would you do me a favor
+could you do me a favor
+do me a favor
+if you don't mind
+if it's all right
+if it's not too much trouble
+could I have a minute
+can I have a word
+give me a chance
+give me a straight answer
+give me some idea
+give me a hand
+give it a minute
+let me be clear
+let me get this right
+let me start over
+let me put it another way
+let me through
+let us know
+let's be reasonable
+let's be honest
+let's be clear
+let's get this straight
+let's take it from the top
+let's not jump to conclusions
+let's leave it at that
+let's wait and see
+let's take a minute
+let's hear it
+let's hear the rest
+tell me one thing
+tell me all about it
+tell me how you know
+tell me this
+please be careful
+please hear me out
+please take a seat
+please keep your voice down
+please give me a second
+please say that again
+say that again
+say it again
+say what you mean
+say no more
+keep me out of this
+keep it to yourself
+hold that thought
+hold on a second
+hold on a moment
+wait just a minute
+wait until I'm finished
+listen very carefully
+look, just
+look, I understand
+try to remember
+try to get some rest
+try it again
+think it through
+think for a minute
+don't take this the wrong way
+don't jump to conclusions
+don't put words in my mouth
+don't get any ideas
+don't tell me you
+don't let me stop you
+don't mind me

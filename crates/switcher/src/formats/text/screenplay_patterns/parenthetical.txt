@@ -534,3 +534,121 @@ turning to face the door
 turning to the window
 turning away from the phone
 turning back to the screen
+in a stage whisper
+in a half whisper
+in an urgent whisper
+in a breathless whisper
+in a barely audible whisper
+in a voice too low to hear
+in a voice hardly above a whisper
+in a voice that grows quieter
+in a voice that gets louder
+in a voice that breaks
+in a voice thick with emotion
+in a voice tight with anger
+in a voice edged with impatience
+in a voice heavy with fatigue
+in a voice strained by effort
+in a voice pitched low
+in a voice meant only for the listener
+in a level voice
+in a deliberately calm voice
+in a carefully controlled voice
+in a voice of forced calm
+in a bright voice
+in a dry voice
+in a hollow voice
+in a rough voice
+in a hoarse voice
+in a voice of mock surprise
+with a catch in the voice
+with a catch in her voice
+with a catch in his voice
+with a catch in their voice
+with a laugh in her voice
+with a laugh in his voice
+with a laugh in their voice
+with a tremor in her voice
+with a tremor in his voice
+with a tremor in their voice
+with a forced laugh
+with a strangled laugh
+with a breath of relief
+with a shaky breath
+with an unsteady breath
+with a long breath
+with a quiet exhale
+with a sharp exhale
+with a slow exhale
+with a rising note of panic
+with a hint of impatience
+with a hint of sadness
+with a hint of irony
+with a hint of concern
+with a touch of regret
+with a touch of warmth
+with a touch of bitterness
+with a trace of fear
+with a trace of doubt
+with a trace of relief
+with a note of confusion
+with a note of apology
+with a note of urgency
+with an air of resignation
+with studied indifference
+with forced cheer
+with growing impatience
+with exaggerated patience
+with unexpected warmth
+with a brittle laugh
+with a rueful laugh
+with a short, sharp laugh
+with a nervous smile
+with a small, uncertain smile
+with a weary smile
+with a slow nod
+with a quick nod
+after a brief pause
+after a moment of silence
+after a moment's hesitation
+after a short hesitation
+before finishing
+without taking a breath
+without raising her voice
+without raising his voice
+without raising their voice
+trying to sound convincing
+trying to keep calm
+trying to keep her voice steady
+trying to keep his voice steady
+trying to keep their voice steady
+interrupting gently
+interrupting sharply
+interrupting again
+speaking over the other voice
+finishing the thought
+continuing after a pause
+resuming after a beat
+more quietly now
+quieter now
+louder now
+quicker now
+slower now
+back to normal
+the words coming fast
+the words barely audible
+the last word whispered
+the last words trailing off
+the last word spoken softly
+under the breath
+off the phone
+into the phone, quietly
+into the radio, softly
+through the wall
+to the room at large
+to the others
+to the person beside them
+to the person on the phone
+half to themselves
+mostly to herself
+mostly to himself

@@ -609,6 +609,117 @@ transport dispatcher
 utility worker
 waiting room attendant
 window clerk
+accession clerk
+accounting clerk
+acoustics technician
+admissions officer
+air traffic controller
+airfield attendant
+ambulance attendant
+archive assistant
+archive clerk
+auction clerk
+audio engineer
+audio operator
+backstage assistant
+barber
+bell captain
+billing clerk
+box office attendant
+bus dispatcher
+cable installer
+camp counselor
+campus custodian
+campus guide
+card dealer
+case worker
+cell attendant
+ceremony host
+chief receptionist
+choir director
+city clerk
+claims adjuster
+coat check attendant
+college registrar
+communications officer
+conference organizer
+court stenographer
+court usher
+crossing guard
+custody officer
+delivery dispatcher
+department chair
+dialysis nurse
+diner cook
+dispatch operator
+district attorney
+dock worker
+dressmaker
+editorial assistant
+equipment manager
+exam proctor
+exercise instructor
+facilities manager
+front office assistant
+funeral director
+gallery attendant
+gate attendant
+guest services clerk
+head librarian
+help desk technician
+hotel concierge
+housing officer
+inventory clerk
+lab supervisor
+laundry attendant
+library aide
+loading dock worker
+mailroom clerk
+medical intern
+medical technician
+meeting organizer
+museum docent
+night auditor
+operating room nurse
+operations coordinator
+patient transporter
+payroll clerk
+personal assistant
+pharmacy clerk
+pharmacy technician
+photography assistant
+plant operator
+postal clerk
+press officer
+project manager
+public defender
+public relations officer
+radio dispatcher
+railway conductor
+railway porter
+records clerk
+records officer
+registration clerk
+reporting officer
+resident physician
+retail clerk
+screening officer
+ship steward
+show host
+storage attendant
+student representative
+studio assistant
+technical assistant
+transit officer
+trial clerk
+unit coordinator
+venue coordinator
+video technician
+ward clerk
+warehouse clerk
+ward orderly
+window attendant
+work study student
 
 [cue_exclusions]
 yes
@@ -698,6 +809,20 @@ ON THE INTERCOM
 IN UNISON
 TOGETHER
 SIMULTANEOUSLY
+ON INTERCOM SPEAKER
+ON SPEAKER PHONE
+OVER SPEAKERPHONE
+ON THE PHONE LINE
+ON THE LINE
+THROUGH THE INTERCOM
+THROUGH SPEAKER
+ON THE PA
+OVER THE PA
+OVER PA
+ON PA SYSTEM
+FROM THE HALLWAY
+FROM THE OTHER ROOM
+FROM THE NEXT ROOM
 
 [role_modifiers]
 first
@@ -745,6 +870,17 @@ senior
 junior
 offscreen
 off-camera
+on-duty
+off-duty
+on duty
+off duty
+on-call
+on call
+volunteer
+civilian
+office
+front desk
+front office
 
 [role_qualifiers]
 at desk
@@ -774,3 +910,29 @@ through the door
 from the hall
 from outside
 from the doorway
+at the front desk
+behind the front desk
+at the reception desk
+behind the reception desk
+in the waiting room
+in the exam room
+in the examination room
+in the operating room
+at the nurses station
+at the nurse's station
+at the security desk
+at the service counter
+at the ticket window
+in the ticket booth
+on the platform
+on the train
+on the bus
+in the lobby
+at the elevator
+by the window
+by the entrance
+at the top of the stairs
+at the bottom of the stairs
+in the control room
+over the intercom
+on the speakerphone

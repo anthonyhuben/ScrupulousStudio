@@ -144,6 +144,28 @@ a few seconds later
 a few minutes later
 a few hours later
 a day later
+MIDDAY
+MID-MORNING
+MID-AFTERNOON
+MID-EVENING
+LATE AFTERNOON - CONTINUOUS
+EARLY MORNING - CONTINUOUS
+LATE EVENING - CONTINUOUS
+DAY - MOMENTS LATER
+NIGHT - MOMENTS LATER
+DAY - A MOMENT LATER
+NIGHT - A MOMENT LATER
+MORNING - CONTINUOUS ACTION
+EVENING - CONTINUOUS ACTION
+CONTINUOUS - DUSK
+CONTINUOUS - DAWN
+CONTINUOUS - LATER
+LATER - THAT DAY
+LATER - THAT NIGHT
+LATER - SAME DAY
+LATER - SAME NIGHT
+DAY - A LITTLE LATER
+NIGHT - A LITTLE LATER
 
 [standalone_scene_times]
 THE NEXT DAY
@@ -177,6 +199,45 @@ THE PREVIOUS DAY
 THE PREVIOUS MORNING
 THE SAME NIGHT
 THE SAME DAY
+THE FOLLOWING AFTERNOON
+THE FOLLOWING EVENING
+THE NEXT AFTERNOON
+THE NEXT EVENING
+THE NEXT WEEK
+THE NEXT MONTH
+THE NEXT YEAR
+THE PREVIOUS AFTERNOON
+THE PREVIOUS EVENING
+THE PREVIOUS WEEK
+EARLIER THAT DAY
+EARLIER THAT NIGHT
+EARLIER THAT MORNING
+EARLIER THAT EVENING
+LATER THAT AFTERNOON
+LATER THAT WEEK
+LATER THAT MONTH
+LATER THAT YEAR
+THE SAME MORNING
+THE SAME AFTERNOON
+THE SAME EVENING
+A COUPLE OF MINUTES LATER
+A FEW DAYS LATER
+A FEW WEEKS LATER
+A FEW MONTHS LATER
+A FEW YEARS LATER
+A SHORT TIME LATER
+SOME TIME LATER
+A SECOND LATER
+A MINUTE LATER
+AN HOUR LATER
+A WEEK LATER
+A MONTH LATER
+A YEAR LATER
+A MOMENT BEFORE
+A FEW MOMENTS EARLIER
+A FEW MINUTES EARLIER
+A SHORT WHILE LATER
+BACK IN THE PRESENT
 
 [scene_locations]
 hall
@@ -432,3 +493,154 @@ conference room
 exam room
 operating room
 recovery room
+apartment landing
+apartment balcony
+apartment bathroom
+apartment entryway
+backyard
+side yard
+courthouse lobby
+courthouse corridor
+courtroom gallery
+courtroom entrance
+court chambers
+council chamber
+municipal building
+city hall
+city hall steps
+police station lobby
+police station hallway
+police interview room
+police briefing room
+fire station
+fire escape
+ambulance interior
+hospital reception
+hospital parking lot
+nurses station
+nurse's station
+emergency waiting room
+emergency entrance
+medical office
+medical laboratory
+patient room
+school office
+school auditorium
+school courtyard
+college dormitory
+dorm room
+dormitory hallway
+lecture hall
+seminar room
+campus walkway
+campus courtyard
+campus parking lot
+library basement
+library study room
+office reception
+office corridor
+office kitchenette
+office cubicle
+copy room
+mailroom
+break room
+conference lobby
+boardroom
+reception area
+service counter
+ticket booth
+ticket window
+railway station
+railway carriage
+subway platform
+subway station
+bus stop
+bus terminal
+train station entrance
+airport concourse
+airport terminal
+airport gate
+airport lounge
+airport runway
+hotel lobby
+hotel corridor
+hotel suite
+hotel kitchen
+motel room
+motel parking lot
+restaurant patio
+diner booth
+diner counter
+bookshop
+bookshop aisle
+bookstore aisle
+bookstore counter
+supermarket aisle
+supermarket checkout
+grocery store
+grocery aisle
+store stockroom
+department store
+shopping mall
+mall corridor
+parking garage level
+car wash
+service station
+gas station
+gas pump
+roadside diner
+roadside
+country road
+access road
+pedestrian bridge
+footbridge
+railroad crossing
+railway tracks
+suburban street
+residential street
+walkway
+park entrance
+park bench
+playground
+playground entrance
+basketball court
+tennis court
+athletic field
+school playing field
+river path
+lakeshore
+woodland path
+forest clearing
+wooded trail
+hillside
+cliff path
+beach house
+boat dock
+marina
+warehouse loading dock
+loading bay
+factory floor
+workshop floor
+storage locker
+linen closet
+utility room
+boiler room
+control booth
+sound booth
+editing suite
+recording studio
+rehearsal room
+backstage corridor
+stage entrance
+theater lobby
+theatre lobby
+projection booth
+museum gallery
+museum entrance
+art gallery
+chapel entrance
+church basement
+community center
+community hall
+meeting hall
+recreation room
