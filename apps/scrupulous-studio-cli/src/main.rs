@@ -3294,7 +3294,7 @@ fn screenplay_repair_preview(args: &[String]) -> Result<(), Box<dyn std::error::
     }
     let bytes = read_screenplay_input(args.first().map(String::as_str))?;
     let source = std::str::from_utf8(&bytes)?;
-    print_json(&scrupulous_switcher::screenplay_recovery::recover_source(
+    print_json(&scrupulous_switcher::screenplay_recovery::preview_source(
         source,
     ))
 }

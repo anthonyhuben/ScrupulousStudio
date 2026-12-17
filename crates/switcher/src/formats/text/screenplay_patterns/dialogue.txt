@@ -1,0 +1,703 @@
+# Generic dialogue wording for contextual screenplay import.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+I am
+I was
+I have
+I had
+I will
+I would
+I can
+I can't
+I cannot
+I could
+I should
+I must
+I don't
+I didn't
+I do
+I did
+I know
+I think
+I guess
+I mean
+I need
+I want
+I thought
+I believe
+I wonder
+I remember
+I understand
+I suppose
+I hope
+I wish
+I just
+I really
+I never
+I always
+I’m
+I've
+I'll
+I'd
+we are
+we were
+we have
+we had
+we will
+we would
+we can
+we can't
+we could
+we should
+we must
+we don't
+we didn't
+we do
+we did
+we know
+we think
+we need
+we want
+we just
+we really
+we never
+we always
+we're
+we've
+we'll
+we'd
+you are
+you were
+you have
+you had
+you will
+you would
+you can
+you can't
+you could
+you should
+you must
+you don't
+you didn't
+you do
+you did
+you know
+you think
+you need
+you want
+you just
+you really
+you never
+you always
+you're
+you've
+you'll
+you'd
+it's
+that's
+there's
+here's
+what's
+who's
+where's
+how's
+no
+no, I
+no, you
+no, we
+no way
+no thanks
+yes
+yes, I
+yes, we
+yes, you
+okay
+OK
+all right
+right
+right now
+sure
+of course
+I see
+I see what
+I don't know
+I don't think
+I don't want
+I don't care
+I don't understand
+I don't remember
+I don't believe
+I don't mean
+I don't want to
+I can't do
+I can't tell
+I can't believe
+I can't remember
+I can't help
+I can't see
+I can't let
+I can't say
+I won't
+I never said
+I told you
+I thought you
+I know you
+I need you
+I want you
+I have to
+I had to
+I used to
+I was going to
+I'm not
+I'm sorry
+I'm sure
+I'm afraid
+I'm going to
+I'm trying
+I'm looking
+I'm asking
+I'm telling you
+I'm talking about
+I'm on my way
+I'm here
+I'm fine
+I'm ready
+I'm leaving
+I'm coming
+I've got
+I've been
+I've never
+I've seen
+I'll be
+I'll get
+I'll tell you
+I'll take
+I'd rather
+I'd like
+we're going to
+we're not
+we're here
+we're ready
+we're talking about
+we've got
+we've been
+we'll have to
+we'll see
+we'll be
+we'd better
+we need to
+we have to
+we have got to
+we're supposed to
+we don't have
+we don't know
+we can't just
+you’re not
+you're going to
+you're going
+you're right
+you're wrong
+you're sure
+you're welcome
+you're telling me
+you've got
+you've been
+you'll have to
+you'll be
+you'll see
+you'd better
+you don't have
+you don't know
+you can't just
+you should have
+you have to
+you mean
+you said
+you told me
+you know what
+you know how
+what do you
+what are you
+what did you
+what can I
+what is
+what was
+what happened
+what if
+what about
+what kind of
+why are you
+why did you
+why don't you
+why would you
+why should I
+where are you
+where did you
+where is
+when did you
+when are we
+who are you
+who is
+who told you
+how did you
+how do you
+how can
+how are
+how long
+how about
+are you
+are we
+am I
+do you
+do we
+did you
+does he
+does she
+can you
+can we
+could you
+would you
+will you
+have you
+has he
+should we
+is that
+is this
+is it
+was that
+was it
+were you
+well
+well, I
+well, you
+well, we
+well, that's
+oh
+oh my
+oh, I
+oh, you
+oh, that
+oh, no
+hey
+hey, wait
+hey, look
+look
+look, I
+look at
+listen
+listen, I
+listen to me
+come on
+come here
+come in
+come back
+come with me
+let me
+let's
+let us
+please
+please don't
+please tell me
+thank you
+thanks
+sorry
+excuse me
+pardon me
+maybe I
+maybe you
+maybe we
+perhaps I
+perhaps you
+but I
+but you
+but we
+and I
+and you
+and we
+so I
+so you
+so we
+because I
+because you
+because we
+if I
+if you
+if we
+when I
+when you
+when we
+then I
+then you
+then we
+there is
+there are
+there was
+there were
+this is
+this isn't
+that is
+that isn't
+that's not
+that's what
+it is
+it isn't
+it was
+it wasn't
+it looks like
+it sounds like
+it doesn't
+it doesn't matter
+never mind
+not now
+you see,
+you know,
+we see,
+the point is
+the thing is
+the truth is
+I thought we
+I asked you
+I promise
+I swear
+I wonder if
+I need to
+I want to
+I was just
+I don't need
+I don't suppose
+I didn't mean
+I didn't know
+I didn't say
+I didn't see
+I couldn't tell
+I couldn't have
+I wouldn't have
+I should have
+I must have
+I might have
+I would have
+I could have
+I have no idea
+I have nothing
+I have something
+I have to say
+I have a feeling
+I told you so
+I thought so
+I hope so
+I hope not
+I think so
+I think we
+I think you
+I think it's
+I guess so
+I guess we
+I mean it
+I mean you
+I know that
+I know what
+I know how
+I know we
+I know, but
+I need it
+I want it
+I wish I
+I wish you
+I wish we
+I'm going
+I'm telling
+I'm glad
+I'm worried
+I've already
+I'll do
+I'll tell
+we ought to
+we used to
+we were going
+we don't think
+we didn't know
+we didn't see
+we can't keep
+we should have
+we could have
+we would have
+we must have
+we know what
+we know how
+we know that
+we think it's
+we need you
+we want to
+we want you
+we're going
+we're trying
+we've already
+you need to
+you ought to
+you used to
+you were going
+you don't think
+you didn't know
+you didn't see
+you can't keep
+you could have
+you would have
+you must have
+you know that
+you think it's
+you need me
+you want to
+you want me
+you're here
+you're trying
+you're supposed to
+you've already
+are they
+are there
+are those
+are these
+is there
+is he
+is she
+is it really
+was it really
+were they
+were there
+do you know
+do you want
+do we have
+do they know
+does he know
+does she know
+does it matter
+did you see
+did you hear
+did you say
+did you mean
+did you get
+did we miss
+did they say
+can we go
+can we get
+can you tell
+can you see
+can you hear
+can you please
+could we try
+could it be
+would it be
+would you mind
+would you please
+will you just
+will you please
+what have you
+what can we
+what should we
+what do we
+what is it
+what was that
+what happened to
+what makes you
+what about the
+what if I
+what if you
+what if we
+what if it
+what's going on
+what's wrong
+what's that
+what's the matter
+what's your
+what's happening
+why don't we
+why would I
+why is it
+why was that
+how can you
+how do we
+how much time
+how long have
+how about we
+how about you
+where are we
+where have you
+where is the
+when was the
+who said that
+who did that
+who knows
+hold on
+hold it
+wait a minute
+wait a second
+wait for me
+hang on
+hang in there
+listen to what
+look at me
+look at this
+look at that
+look, we
+look, you
+listen, we
+listen, you
+okay, but
+okay, so
+okay, I
+okay, let's
+all right, I
+all right, we
+all right, you
+all right, then
+no, that's
+yes, but
+yes, it
+oh, really
+oh, come on
+oh, right
+oh, well
+sure thing
+of course I
+of course we
+of course you
+of course not
+not yet
+not anymore
+not a chance
+no problem
+no idea
+no kidding
+yeah, but
+yeah, I
+yeah, sure
+I beg your pardon
+I take it
+I take that back
+I take your point
+I have to go
+I mean, really
+I don't get it
+I don't mind
+I don't see
+I don't know if
+I never meant
+I never thought
+I was wrong
+I was hoping
+I was wondering
+I was afraid
+I can tell
+I can see
+I can hear
+I can do
+I can explain
+I can wait
+I'm not saying
+I'm not sure
+I'm not going
+I'm not trying
+I'm asking you
+I'm looking for
+I've got to
+I'll have to
+I'd like to
+I'd rather not
+there's no
+there's a
+there's nothing
+there's something
+there's still
+there isn't
+there aren't
+there wasn't
+it'll be
+it'd be
+it would be
+it might be
+it must be
+it has to
+it had to
+it can't be
+it couldn't be
+it sounds as if
+it seems to me
+that's because
+that's why
+that's how
+that's all
+that's enough
+that's right
+that's a good
+that's what I
+that's what you
+that's what we
+this wasn't
+this might
+this could
+that wasn't
+that would
+that could
+that can't
+that doesn't
+that sounds
+maybe we should
+maybe you should
+maybe I should
+maybe it's
+perhaps we should
+if you ask me
+if you don't
+if we don't
+if I were
+if I can
+if it weren't
+because I don't
+because you don't
+because we don't
+when did that
+when I was
+when you were
+then why
+then how
+so what
+so you're
+so that's
+but that's
+but it's
+but you said
+but I thought
+and that's
+and that's why
+what I mean is
+what I'm saying is
+the way I see it
+the way you see it
+the problem is
+the reason is
+the last thing
+as far as I
+as far as you
+for all I know
+for all you know
+to be honest
+to tell you the truth
+as a matter of fact
+in other words
+by the way
+on second thought
+come to think of it
+let me see
+let me know
+let me get
+let me make sure
+let's go
+let's get
+let's see
+let's not
+let's just
+why not
+why don't
+how come
+what a
+what the

@@ -1,0 +1,257 @@
+# Generic parenthetical wording for contextual screenplay import.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+to him
+to her
+to them
+to me
+to you
+to the
+off
+off screen
+off camera
+off mic
+off his
+off her
+off their
+into the
+into his
+into her
+on the phone
+on speaker
+on the radio
+re:
+beat
+a beat
+long beat
+brief beat
+pause
+a pause
+quietly
+softly
+whisper
+whispering
+whispers
+sotto voce
+laughing
+laughs
+sighing
+sighs
+shouting
+shouts
+yelling
+yells
+under her breath
+under his breath
+under their breath
+under my breath
+through gritted teeth
+through tears
+choking up
+hesitant
+hesitantly
+angry
+angrily
+sadly
+nervously
+in disbelief
+in a whisper
+in a low voice
+with a sigh
+with a laugh
+trying not to laugh
+on the verge of tears
+under his voice
+under her voice
+under their voices
+under his breath to
+under her breath to
+under their breath to
+under his breath as
+under her breath as
+under his breath, to
+under her breath, to
+in his head
+in her head
+to himself
+to herself
+to themselves
+to one another
+to each other
+to the room
+to the crowd
+to the officer
+to the driver
+to the guard
+to the phone
+into phone
+into his phone
+into her phone
+into their phone
+into the phone
+into the radio
+into his radio
+into her radio
+into the microphone
+into a microphone
+into the intercom
+into his mic
+into her mic
+on the line
+on the intercom
+on the loudspeaker
+on the television
+on the phone with
+over the phone
+over the radio
+over the intercom
+over the speaker
+through the phone
+through the door
+from the hallway
+from offscreen
+offscreen
+off-screen
+offscreen, to
+off-screen, to
+off-camera
+into camera
+to camera
+to the camera
+to himself, quietly
+to herself, quietly
+a long moment
+a short pause
+a brief pause
+a long pause
+a moment
+a moment later
+after a beat
+after a pause
+after a moment
+after a long beat
+beat, then
+beat, to
+pause, then
+pause, to
+briefly
+quiet
+quietly, to
+softly, to
+whispered
+in a whisper to
+in a softer voice
+in a soft voice
+in a quiet voice
+in a calm voice
+in a strained voice
+in a flat voice
+in a shaky voice
+in a trembling voice
+in an amused voice
+in a firm voice
+in a cold voice
+in a hushed voice
+in a normal voice
+in a rush
+in a low murmur
+in a panic
+in surprise
+in shock
+in anger
+in frustration
+in amusement
+in disbelief at
+incredulously
+flatly
+dryly
+wryly
+calmly
+firmly
+coldly
+sharply
+gently
+urgently
+quickly
+slowly
+carefully
+deliberately
+reluctantly
+hesitates
+hesitating
+after hesitating
+interrupting
+interrupts
+cutting in
+cuts in
+overlapping
+overlaps
+continuing
+continues
+still laughing
+laughing nervously
+laughing softly
+laughing through tears
+trying to laugh
+trying to breathe
+trying to stay calm
+trying to sound casual
+trying to remember
+trying to explain
+trying to be heard
+trying to hold back tears
+fighting back tears
+holding back tears
+holding back a laugh
+suppressing a laugh
+stifling a laugh
+chuckles
+chuckling
+scoffs
+scoffing
+snorts
+snorting
+groans
+groaning
+gasps
+gasping
+coughs
+coughing
+swallows
+swallowing
+stammers
+stammering
+stutters
+stuttering
+mumbling
+mumbles
+muttering
+mutters
+murmuring
+murmurs
+calling out
+calls out
+calling from
+calling to
+shouting over
+shouting to
+yelling at
+yelling over
+screaming
+screams
+through clenched teeth
+through tears of
+through a smile
+through a mouthful
+with a gasp
+with a groan
+with a chuckle
+with a smile
+with a laugh, to
+with mock surprise
+with mock seriousness
+without looking up
+without turning around
+without missing a beat
+without hesitation

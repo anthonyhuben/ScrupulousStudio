@@ -799,7 +799,11 @@ pub fn read_unformatted(text: &str) -> Result<Document> {
 
 pub(crate) fn looks_like_unformatted_screenplay(text: &str) -> bool {
     let lines = text.lines().map(str::trim).collect::<Vec<_>>();
-    if smart::has_labeled_structure(&lines) || smart::mixed_case_cues(&lines).contains(&true) {
+    let has_scene = lines.iter().any(|line| is_screenplay_scene_heading(line));
+    if smart::has_labeled_structure(&lines)
+        || smart::mixed_case_cues(&lines).contains(&true)
+        || smart::context::cue_mask(&lines, has_scene).contains(&true)
+    {
         return true;
     }
     if lines.iter().any(|line| is_screenplay_scene_heading(line)) {
@@ -816,7 +820,7 @@ fn following_speech_line(lines: &[&str], cue_index: usize) -> bool {
     while index < lines.len() && lines[index].is_empty() {
         index += 1;
     }
-    if index < lines.len() && is_standalone_parenthetical(lines[index]) {
+    if index < lines.len() && smart::context::delivery_direction(lines[index]) {
         index += 1;
         while index < lines.len() && lines[index].is_empty() {
             index += 1;
@@ -824,7 +828,7 @@ fn following_speech_line(lines: &[&str], cue_index: usize) -> bool {
     }
     lines
         .get(index)
-        .is_some_and(|line| is_plausible_dialogue(line))
+        .is_some_and(|line| smart::context::speech_evidence(line))
 }
 
 fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
@@ -869,6 +873,7 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
     let mixed_cues = smart::mixed_case_cues(&lines);
     let labeled = smart::has_labeled_structure(&lines);
     let has_scene = lines.iter().any(|line| is_screenplay_scene_heading(line));
+    let contextual_cues = smart::context::cue_mask(&lines, has_scene);
     for (index, raw_line) in lines.iter().enumerate() {
         let line = raw_line.trim();
         if line.is_empty() {
@@ -923,6 +928,7 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
         if ((is_character_cue_candidate(line) || is_explicit_character_cue(line))
             && following_speech_line(&lines, index))
             || mixed_cues[index]
+            || contextual_cues[index]
         {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::Character, &line.to_uppercase())?;
@@ -930,12 +936,19 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
             dialogue_run = false;
             continue;
         }
-        if is_standalone_parenthetical(line) && (awaiting_dialogue || dialogue_run) {
+        if (is_standalone_parenthetical(line)
+            || (awaiting_dialogue && smart::context::delivery_direction(line)))
+            && (awaiting_dialogue || dialogue_run)
+        {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::Parenthetical, line)?;
             awaiting_dialogue = true;
             dialogue_run = false;
             continue;
+        }
+        if dialogue_run && smart::context::narrative_action(line) {
+            flush(&mut doc, current_kind, &mut current_lines)?;
+            dialogue_run = false;
         }
         if awaiting_dialogue || dialogue_run {
             if current_kind != Element::Dialogue {
@@ -1004,6 +1017,7 @@ pub(crate) fn classify_imported_screenplay_preserving(doc: &mut Document, explic
     }
 
     smart::repair_labeled_elements(doc, explicit);
+    smart::context::recover_paragraphs(doc, explicit);
     let mixed_cues = smart::mixed_case_cues(
         &doc.paragraphs
             .iter()
@@ -1193,6 +1207,7 @@ fn is_character_cue_candidate(text: &str) -> bool {
         || is_screenplay_scene_heading(text)
         || is_screenplay_section_heading(text)
         || is_pronoun_speech_line(text)
+        || smart::context::narrative_action(text)
     {
         return false;
     }
@@ -1364,36 +1379,13 @@ pub(crate) fn is_screenplay_scene_heading(text: &str) -> bool {
             text = rest.trim();
         }
     }
-    let upper = text.to_uppercase();
-    if matches!(
-        upper.as_str(),
-        "INT." | "EXT." | "EST." | "INT./EXT." | "EXT./INT." | "INT/EXT." | "EXT/INT." | "I/E."
-    ) {
-        return true;
-    }
-    [
-        "INT./EXT.",
-        "EXT./INT.",
-        "INT/EXT.",
-        "EXT/INT.",
-        "INT/EXT ",
-        "EXT/INT ",
-        "I/E.",
-        "I/E ",
-        "INT.",
-        "EXT.",
-        "EST.",
-        "INT ",
-        "EXT ",
-        "EST ",
-    ]
-    .iter()
-    .any(|prefix| upper.starts_with(prefix) && upper.len() > prefix.trim().len())
+    smart::context::scene_prefix(text)
 }
 
-fn is_screenplay_transition(text: &str) -> bool {
+pub(crate) fn is_screenplay_transition(text: &str) -> bool {
     let upper = text.trim().trim_end_matches(['*', ' ']).to_uppercase();
-    upper.ends_with(" TO:")
+    smart::context::transition_wording(text)
+        || upper.ends_with(" TO:")
         || (upper.len() <= 35
             && is_all_caps(&upper)
             && [
@@ -1420,6 +1412,11 @@ fn is_screenplay_transition(text: &str) -> bool {
                 | "SMASH CUT TO:"
                 | "SMASH CUT TO BLACK."
                 | "BLACKOUT."
+                | "BLACKOUT:"
+                | "BLACKOUT"
+                | "BLACK OUT."
+                | "BLACK OUT:"
+                | "BLACK OUT"
                 | "TITLES UP:"
                 | "TITLE UP:"
                 | "CREDITS UP:"
@@ -1435,45 +1432,7 @@ fn is_screenplay_transition(text: &str) -> bool {
 }
 
 pub(crate) fn is_screenplay_shot(text: &str) -> bool {
-    let text = text.trim();
-    if text.is_empty() || text.chars().count() > 80 || !is_all_caps(text) {
-        return false;
-    }
-    let upper = text.to_uppercase();
-    [
-        "ANGLE ON",
-        "ANGLE AT",
-        "ANGLE -",
-        "ANOTHER ANGLE",
-        "CLOSE ON",
-        "CLOSE-UP",
-        "CLOSE UP",
-        "CLOSEUP",
-        "EXTREME CLOSE-UP",
-        "EXTREME CLOSE UP",
-        "ECU",
-        "CU ON",
-        "WIDE SHOT",
-        "POV",
-        "P.O.V.",
-        "PAN TO",
-        "INSERT",
-        "BACK TO SCENE",
-        "TRACKING SHOT",
-        "MOVING SHOT",
-        "AERIAL SHOT",
-        "TWO SHOT",
-        "SUPER:",
-        "SUPERIMPOSE:",
-        "CHYRON:",
-        "TITLE CARD:",
-        "TITLE CARD -",
-        "OVER BLACK",
-        "ON BLACK",
-    ]
-    .iter()
-    .any(|prefix| upper.starts_with(prefix))
-        || upper.starts_with("ON ")
+    is_all_caps(text.trim()) && smart::context::is_shot(text, true)
 }
 
 pub(crate) fn is_act_or_end_marker(text: &str) -> bool {

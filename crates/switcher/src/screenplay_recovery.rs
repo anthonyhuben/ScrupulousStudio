@@ -8,6 +8,10 @@ use regex::Regex;
 use serde::Serialize;
 use std::{borrow::Cow, collections::BTreeSet, sync::OnceLock};
 
+#[path = "screenplay_assessment.rs"]
+mod assessment;
+pub use assessment::{ElementScore, LineAssessment, RecoveryPreview, preview_source};
+
 #[derive(Clone, Debug, Serialize)]
 pub struct RecoveryChange {
     /// One-based line number in the original input.
@@ -53,9 +57,13 @@ fn numbered_scene_pattern() -> &'static Regex {
 
 fn time_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(
-        r"(?i)\s[-–—]\s*(day|night|dawn|dusk|morning|afternoon|evening|continuous|later|moments later|same time|sunrise|sunset)(?:\s*\([^\n]*\))?\s*$"
-    ).unwrap())
+    PATTERN.get_or_init(|| {
+        let times = text::smart::context::scene_times()
+            .map(regex::escape)
+            .collect::<Vec<_>>()
+            .join("|");
+        Regex::new(&format!(r"(?i)\s[-–—]\s*(?:{times})(?:\s*\([^\n]*\))?\s*$")).unwrap()
+    })
 }
 
 fn strip_decoration(line: &str) -> &str {
@@ -437,41 +445,11 @@ fn strong_scene(line: &str) -> bool {
 }
 
 fn camera_direction(line: &str) -> bool {
-    let upper = line.to_ascii_uppercase();
-    [
-        "CLOSE-UP OF ",
-        "CLOSE UP OF ",
-        "CLOSE ON ",
-        "WIDE SHOT ",
-        "WIDE SHOT: ",
-        "ANGLE ON ",
-        "ANGLE AT ",
-        "TRACKING SHOT OF ",
-        "AERIAL SHOT OF ",
-        "POV OF ",
-        "CAMERA PANS TO ",
-        "CAMERA TILTS TO ",
-    ]
-    .iter()
-    .any(|prefix| upper.starts_with(prefix))
+    text::smart::context::is_shot(line, true)
 }
 
 fn transition(line: &str) -> bool {
-    matches!(
-        line.trim()
-            .trim_end_matches([':', '.'])
-            .to_ascii_uppercase()
-            .as_str(),
-        "CUT TO"
-            | "SMASH CUT TO"
-            | "MATCH CUT TO"
-            | "DISSOLVE TO"
-            | "FADE IN"
-            | "FADE OUT"
-            | "FADE TO BLACK"
-            | "CUT TO BLACK"
-            | "WIPE TO"
-    )
+    text::smart::context::transition_wording(line)
 }
 
 fn transition_heading(line: &str) -> String {
@@ -586,6 +564,9 @@ pub fn recover_source(source: &str) -> Recovery {
         total_changes: 0,
     };
     if source.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
+        return report;
+    }
+    if source.lines().take(100_001).count() > 100_000 {
         return report;
     }
     let lines: Vec<_> = source.lines().collect();

@@ -13,6 +13,46 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 - Use I, we and you openings and contractions such as I’m, we’re and you’re as dialogue evidence near a speaker cue, including all-caps speech.
 - Recognize sentence-case camera directions and normalize common transitions.
 
+## Element wording files
+
+The detector includes a separate UTF-8 text file for each element in
+[`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
+The files cover action, character cues, dialogue, parentheticals, scene headings,
+shots and transitions. The lists contain over 2,000 entries. Each line contains one generic phrase. Lines beginning
+with `#` are comments. Bracketed section names identify how the detector uses
+the phrases. For example, action has separate subject, opening and verb lists.
+
+Edit the appropriate file to add wording and rebuild the application to include
+the changes. Keep character entries to generic roles. Speaker identities are
+inferred from the current document. Dialogue wording is evidence near a cue,
+and action wording helps prevent descriptive sentences from becoming dialogue.
+Scene heading time entries also support recovery of nonstandard slugs.
+
+## Line confidence
+
+The repair preview includes a `lines` array with original line numbers, text,
+suggested elements, confidence levels and ranked scores for all seven elements.
+Each score includes its supporting evidence. Uncertain lines also include
+`context_needed` describing what could distinguish the alternatives.
+
+Scores range from 0 to 100 and represent heuristic support, not calibrated
+probabilities. Suggestions can differ from applied repairs. Blank and protected
+lines have no scores. The preview assesses at most 10,000 lines and reports
+`total_lines` and `assessment_truncated` when the limit is reached. Inputs over
+100,000 lines are left unassessed.
+
+## Evaluating local scripts
+
+An optional ignored test measures precision and recall after removing the
+original element types from local Scruple files. Set
+`SCRUPULOUS_SCREENPLAY_CORPUS` to a directory containing `.scrupule` files and run
+
+    cargo test -p scrupulous-switcher --lib evaluate_untyped_screenplay_elements -- --ignored --nocapture
+
+The test prints aggregate counts and generic prefixes only. The source files
+remain unchanged. These results measure recovery on the supplied scripts and
+do not establish accuracy on unseen screenplay styles.
+
 ## Preview
 
 Run the following command to inspect the recovered text and line-addressed changes without modifying the source file.

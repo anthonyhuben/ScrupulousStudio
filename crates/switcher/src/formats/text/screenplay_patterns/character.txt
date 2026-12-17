@@ -1,0 +1,344 @@
+# Generic character wording for contextual screenplay import.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+man
+woman
+boy
+girl
+child
+teen
+teenager
+young man
+young woman
+older man
+older woman
+old man
+old woman
+little boy
+little girl
+voice
+male voice
+female voice
+offscreen voice
+voice over
+narrator
+announcer
+reporter
+anchor
+newsreader
+operator
+dispatcher
+receptionist
+assistant
+clerk
+cashier
+customer
+waiter
+waitress
+server
+bartender
+cook
+chef
+driver
+passenger
+pilot
+captain
+officer
+police officer
+detective
+sergeant
+lieutenant
+chief
+guard
+security guard
+soldier
+doctor
+nurse
+paramedic
+medic
+patient
+therapist
+teacher
+student
+professor
+principal
+parent
+mother
+father
+mom
+dad
+sister
+brother
+friend
+neighbor
+stranger
+messenger
+technician
+engineer
+scientist
+agent
+supervisor
+manager
+attendant
+salesman
+saleswoman
+witness
+lawyer
+judge
+clerk of court
+crowd
+all
+both
+everyone
+adult
+older adult
+young adult
+little child
+small child
+teen boy
+teen girl
+young boy
+young girl
+elderly man
+elderly woman
+middle aged man
+middle aged woman
+middle-aged man
+middle-aged woman
+masked figure
+hooded figure
+unknown voice
+distorted voice
+filtered voice
+recorded voice
+automated voice
+voice on radio
+voice on phone
+voice over radio
+voice over phone
+radio voice
+computer voice
+intercom voice
+crowd voice
+police dispatcher
+emergency operator
+radio operator
+phone operator
+switchboard operator
+security officer
+patrol officer
+traffic officer
+desk officer
+uniformed officer
+police detective
+homicide detective
+detective sergeant
+police chief
+patrolman
+patrolwoman
+sheriff
+deputy
+constable
+inspector
+agent in charge
+federal agent
+special agent
+security personnel
+night guard
+armed guard
+prison guard
+prisoner
+inmate
+suspect
+bystander
+eyewitness
+prosecutor
+defense attorney
+attorney
+bailiff
+court reporter
+juror
+magistrate
+firefighter
+fire chief
+ambulance driver
+emergency medic
+surgeon
+resident doctor
+attending physician
+physician
+nurse practitioner
+orderly
+hospital orderly
+receptionist at desk
+medical examiner
+coroner
+lab technician
+lab assistant
+researcher
+research assistant
+analyst
+technologist
+computer technician
+radio technician
+camera operator
+photographer
+journalist
+correspondent
+television reporter
+sports reporter
+newsreader on television
+news anchor
+host
+presenter
+producer
+director
+stage manager
+stagehand
+usher
+ticket seller
+conductor
+train conductor
+bus driver
+cab driver
+taxi driver
+truck driver
+delivery driver
+chauffeur
+flight attendant
+co-pilot
+copilot
+navigator
+sailor
+crew member
+ship captain
+ship officer
+hotel clerk
+desk clerk
+store clerk
+sales clerk
+sales assistant
+sales representative
+shopkeeper
+shop assistant
+store manager
+shift manager
+office manager
+floor manager
+security manager
+building superintendent
+janitor
+custodian
+maintenance worker
+factory worker
+construction worker
+technician at console
+factory foreman
+foreman
+farm worker
+gardener
+housekeeper
+maid
+butler
+cook at stove
+barista
+hostess
+restaurant patron
+patron
+diner
+customer at counter
+delivery person
+courier
+mail carrier
+postal worker
+substitute teacher
+school counselor
+school secretary
+school principal
+head teacher
+dean
+coach
+teammate
+classmate
+class representative
+student at desk
+parent in crowd
+grandmother
+grandfather
+grandparent
+aunt
+uncle
+cousin
+husband
+wife
+spouse
+partner
+roommate
+colleague
+coworker
+co-worker
+boss
+employee
+intern
+trainee
+apprentice
+recruit
+assistant manager
+office assistant
+passerby
+pedestrian
+commuter
+traveler
+traveller
+tourist
+visitor
+resident
+neighbor at door
+neighbors
+children
+students
+police
+security
+crowd members
+people
+voices
+both voices
+all voices
+
+[cue_exclusions]
+yes
+no
+okay
+ok
+well
+what
+why
+how
+hey
+wait
+stop
+look
+listen
+hello
+oh
+ah
+right
+later
+continued
+day
+night
+fade
+cut
+angle
+close
+wide
+on
+off
+insert
+back
+pov
+super
+the
+a
+an

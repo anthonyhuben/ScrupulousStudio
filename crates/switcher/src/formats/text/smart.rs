@@ -120,23 +120,7 @@ pub(crate) fn mixed_case_cues(lines: &[&str]) -> Vec<bool> {
 
 /// Recognize sentence-case camera directions in a document with scene headings.
 pub(crate) fn mixed_case_shot(text: &str) -> bool {
-    let upper = text.trim().to_uppercase();
-    [
-        "CLOSE ON ",
-        "CLOSE UP ",
-        "CLOSE-UP ",
-        "EXTREME CLOSE-UP ",
-        "EXTREME CLOSE UP ",
-        "WIDE SHOT",
-        "ANGLE ON ",
-        "ANGLE AT ",
-        "ANOTHER ANGLE",
-        "TRACKING SHOT",
-        "AERIAL SHOT",
-        "TWO SHOT",
-    ]
-    .iter()
-    .any(|prefix| upper.starts_with(prefix))
+    context::is_shot(text, true)
 }
 
 fn safe_to_rewrite(p: &Paragraph) -> bool {
@@ -302,3 +286,10 @@ mod tests {
         assert_eq!(doc.paragraphs[1].kind, Element::Dialogue);
     }
 }
+
+#[cfg(test)]
+#[path = "smart_corpus_tests.rs"]
+mod corpus_tests;
+
+#[path = "smart_context.rs"]
+pub(crate) mod context;

@@ -282,6 +282,8 @@ pub(crate) fn cue(mut name: &str) -> bool {
     }
     !crate::text::is_act_or_end_marker(name)
         && !crate::text::is_pronoun_speech_line(name)
+        && !crate::text::is_screenplay_shot(name)
+        && !crate::text::is_screenplay_transition(name)
         && !name.contains(['(', ')'])
         && name.chars().any(char::is_uppercase)
         && !name.chars().any(char::is_lowercase)
@@ -891,7 +893,9 @@ fn read_with_dialect(
     let smart_labels = !highland && crate::text::smart::has_labeled_structure(&smart_lines);
     let smart_scenes = !highland && smart_lines.iter().any(|line| scene(line));
     let smart_cues = if !highland {
-        crate::text::smart::mixed_case_cues(&smart_lines)
+        let mixed = crate::text::smart::mixed_case_cues(&smart_lines);
+        let contextual = crate::text::smart::context::cue_mask(&smart_lines, smart_scenes);
+        mixed.iter().zip(contextual).map(|(a, b)| *a || b).collect()
     } else {
         vec![false; lines.len()]
     };
@@ -997,14 +1001,30 @@ fn read_with_dialect(
             (Element::Action, raw.to_owned())
         } else if natural_scene && !speech {
             (Element::SceneHeading, trimmed.to_owned())
-        } else if smart_scenes && !speech && crate::text::smart::mixed_case_shot(trimmed) {
+        } else if !highland
+            && !speech
+            && raw == raw.trim_end()
+            && crate::text::is_screenplay_transition(trimmed)
+        {
+            (Element::Transition, trimmed.to_owned())
+        } else if !speech
+            && !highland
+            && (crate::text::is_screenplay_shot(trimmed)
+                || (smart_scenes && crate::text::smart::context::is_shot(trimmed, true)))
+        {
             (Element::Shot, trimmed.to_owned())
         } else if let Some(content) = trimmed.strip_prefix("> ") {
             quote = true;
             forced = true;
             (Element::Action, content.trim_start().to_owned())
         } else if speech {
-            if trimmed.starts_with('(')
+            if !highland
+                && !trimmed.starts_with(['(', '['])
+                && crate::text::smart::context::delivery_direction(trimmed)
+                && next.is_some_and(crate::text::smart::context::speech_evidence)
+            {
+                (Element::Parenthetical, trimmed.to_owned())
+            } else if trimmed.starts_with('(')
                 && let Some(end) = parenthetical_end(&lines, i)
             {
                 consumed = end;
@@ -1038,7 +1058,7 @@ fn read_with_dialect(
                         | "CUT TO BLACK."
                         | "SMASH CUT TO BLACK."
                 ))
-            && cue(classifier)
+            && (cue(classifier) || (highland && crate::text::is_screenplay_transition(classifier)))
         {
             (Element::Transition, trimmed.to_owned())
         } else if at_boundary

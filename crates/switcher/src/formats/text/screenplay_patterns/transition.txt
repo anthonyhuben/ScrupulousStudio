@@ -1,0 +1,81 @@
+# Generic transition wording for contextual screenplay import.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+black out
+blackout
+fade in
+fade out
+fade to black
+fade to title
+fade to
+fade up
+fade up on
+cut to
+cut to black
+smash cut to
+match cut to
+hard cut to
+flash cut to
+flash to
+time cut to
+time jump to
+jump cut to
+dissolve to
+slow dissolve to
+quick dissolve to
+match dissolve to
+wipe to
+intercut
+intercut with
+back to
+freeze frame
+titles up
+title up
+credits up
+FADE TO WHITE
+FADE FROM BLACK
+FADE FROM WHITE
+FADE THROUGH BLACK
+FADE TO GREY
+FADE TO GRAY
+FADE TO RED
+FADE TO THE END
+FADE TO CREDITS
+FADE UP FROM BLACK
+FADE OUT ON
+FADE IN ON
+CUT TO WHITE
+CUT TO TITLE
+CUT TO PRESENT
+CUT TO FLASHBACK
+CUT TO BLACK AND WHITE
+HARD CUT TO BLACK
+HARD CUT TO WHITE
+SMASH CUT TO BLACK
+SMASH CUT TO WHITE
+MATCH CUT TO BLACK
+MATCH CUT TO WHITE
+MATCH ON ACTION
+CROSS DISSOLVE TO
+DISSOLVE TO BLACK
+DISSOLVE TO WHITE
+DISSOLVE THROUGH BLACK
+LONG DISSOLVE TO
+SHORT DISSOLVE TO
+WIPE TO BLACK
+WIPE TO WHITE
+IRIS IN
+IRIS OUT
+IRIS IN ON
+IRIS OUT ON
+LAP DISSOLVE TO
+FLASH TO BLACK
+FLASH TO WHITE
+FLASHBACK TO
+BACK TO PRESENT
+END FLASHBACK
+END MONTAGE
+END OF MONTAGE
+END DREAM
+END SEQUENCE

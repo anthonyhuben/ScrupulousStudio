@@ -1,0 +1,583 @@
+# Generic action wording for contextual screenplay import.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+he
+she
+they
+it
+the
+a
+an
+his
+her
+their
+its
+as
+then
+there
+suddenly
+meanwhile
+on
+in
+from
+with
+another
+both
+everyone
+someone
+something
+nothing
+across
+behind
+through
+
+[action_openings]
+we see
+we hear
+we follow
+we move
+we pan
+we pull back
+we push in
+you see the
+you hear the
+a beat
+a pause
+a moment
+a long beat
+a long pause
+a moment later
+for a moment
+for a beat
+in the distance
+in the background
+in the foreground
+in silence
+on the floor
+on the table
+on the wall
+on the screen
+on the monitor
+on the desk
+on the other side
+as she
+as he
+as they
+as the
+then she
+then he
+then they
+the door opens
+the door closes
+the door slams
+the door swings
+the door creaks
+the door flies
+the lights flicker
+the lights go
+the lights dim
+the lights come
+the phone rings
+the phone buzzes
+the phone vibrates
+the alarm sounds
+the alarm goes
+the screen lights up
+the screen goes
+the room falls silent
+the room goes quiet
+the room is empty
+the wind blows
+the rain falls
+the engine starts
+the engine stops
+the car pulls
+the car stops
+the car moves
+the car turns
+the crowd moves
+the crowd parts
+the crowd watches
+the sound of
+the shadow of
+a door opens
+a door closes
+a door slams
+a hand reaches
+a hand grabs
+a hand slides
+a hand moves
+a figure appears
+a figure stands
+a figure moves
+a light flickers
+a light comes on
+a phone rings
+a car pulls
+a car drives
+a car stops
+a voice calls
+a voice whispers
+a knock at
+a knock on
+footsteps echo
+footsteps approach
+footsteps stop
+silence
+suddenly
+meanwhile
+moments later
+she draws a breath
+she takes a breath
+she holds her breath
+she lets out
+she looks up
+she looks down
+she looks away
+she looks over
+she glances back
+she glances toward
+she turns toward
+she turns away
+she shakes her head
+she nods once
+she raises an eyebrow
+she folds her arms
+she crosses her arms
+she reaches for
+she pulls back
+she steps aside
+she steps back
+she leans in
+she leans forward
+she leans against
+she backs away
+she slips past
+she makes her way
+she stops short
+she takes a step
+she walks to
+she walks away
+she picks up
+she sets down
+she puts down
+she opens the
+she closes the
+he draws a breath
+he takes a breath
+he holds his breath
+he lets out
+he looks up
+he looks down
+he looks away
+he looks over
+he glances back
+he glances toward
+he turns toward
+he turns away
+he shakes his head
+he nods once
+he raises an eyebrow
+he folds his arms
+he crosses his arms
+he reaches for
+he pulls back
+he steps aside
+he steps back
+he leans in
+he leans forward
+he leans against
+he backs away
+he slips past
+he makes his way
+he stops short
+he takes a step
+he walks to
+he walks away
+he picks up
+he sets down
+he puts down
+he opens the
+he closes the
+they exchange a glance
+they look at each other
+they turn toward
+they turn away
+they take a step
+they move past
+they stand in
+they make their way
+they stop at
+they hurry toward
+they watch as
+his eyes widen
+his eyes follow
+his hand reaches
+his fingers curl
+his voice trails off
+his head snaps
+her eyes widen
+her eyes follow
+her hand reaches
+her fingers curl
+her voice trails off
+her head snaps
+their eyes meet
+their hands touch
+their voices overlap
+the door swings open
+the door swings shut
+the door eases open
+the door slides open
+the door clicks shut
+the door creaks open
+the door bangs shut
+the door flies open
+the door closes behind
+the window slides open
+the window rattles
+the window fogs up
+the window shatters
+the latch clicks
+the lock clicks
+the handle turns
+the light snaps on
+the light goes out
+the light flickers
+the light spills
+the lights go out
+the lights come up
+the lights blink
+the lights flash
+the lights buzz
+the screen flickers
+the screen goes dark
+the screen flashes
+the screen displays
+the monitor goes
+the monitor flickers
+the monitor shows
+the phone starts ringing
+the phone goes off
+the phone stops ringing
+the phone lights up
+the radio crackles
+the radio hisses
+the radio goes silent
+the speakers crackle
+the alarm blares
+the alarm stops
+the alarm cuts off
+the engine turns over
+the engine idles
+the engine dies
+the tires squeal
+the brakes squeal
+the car pulls away
+the car pulls up
+the car rolls to a stop
+the car disappears
+the headlights sweep
+the headlights catch
+the crowd falls silent
+the crowd turns
+the crowd surges
+the crowd closes in
+the room goes silent
+the room fills with
+the room empties
+the room darkens
+the footsteps fade
+the footsteps grow louder
+the footsteps stop
+the sound fades
+the sound cuts out
+the sound grows louder
+the wind picks up
+the wind dies down
+the rain picks up
+the rain patters
+the rain lets up
+the smoke drifts
+the dust settles
+the glass shatters
+the glass falls
+the water ripples
+the water rises
+a shadow crosses
+a shadow falls
+a shadow moves
+a shadow flickers
+a light flashes
+a light blinks
+a light goes out
+a hand closes around
+a hand slips
+a hand reaches for
+a hand pulls
+a hand pushes
+a hand rests on
+a hand appears
+a figure steps
+a figure turns
+a figure crosses
+a figure emerges
+a figure disappears
+a voice calls out
+a voice breaks
+a voice trails off
+a voice comes over
+a voice rises
+a knock sounds
+a knock interrupts
+a phone vibrates
+a phone lights up
+a car pulls up
+a car speeds away
+a car comes to a stop
+a door opens slowly
+a door swings shut
+a door clicks open
+a door slams shut
+a moment passes
+a beat passes
+a long silence
+a brief silence
+for a long moment
+in the stillness
+in the hallway
+in the doorway
+from the doorway
+from inside the
+through the doorway
+across the room
+behind the glass
+meanwhile, in
+suddenly, the
+then, in
+
+[action_verbs]
+looks
+turns
+walks
+steps
+moves
+nods
+opens
+closes
+runs
+crosses
+grabs
+glances
+stares
+smiles
+shrugs
+sits
+stands
+rises
+pulls
+pushes
+reaches
+leans
+takes
+puts
+holds
+drops
+slams
+sighs
+laughs
+whispers
+enters
+exits
+follows
+appears
+disappears
+watches
+listens
+frowns
+shakes
+raises
+lowers
+taps
+points
+stops
+starts
+begins
+continues
+says
+flickers
+flicker
+glows
+dims
+rings
+buzzes
+vibrates
+creaks
+swings
+flies
+slides
+slips
+falls
+flashes
+blinks
+stumbles
+catches
+throws
+kicks
+hits
+strikes
+kneels
+crouches
+paces
+hurries
+rushes
+sprints
+jumps
+leaps
+spins
+peers
+squints
+winks
+blushes
+freezes
+hesitates
+pauses
+waits
+breathes
+gasps
+groans
+moans
+cries
+yells
+shouts
+screams
+mutters
+murmurs
+chuckles
+smirks
+grins
+scowls
+glares
+gestures
+waves
+claps
+folds
+unfolds
+fold
+unfold
+gesturing
+flares
+burns
+crashes
+rattles
+thuds
+clatters
+rumbles
+hums
+hisses
+screeches
+explodes
+shatters
+scatters
+spills
+pours
+wipes
+washes
+wakes
+dozes
+sleeps
+dreams
+swallows
+gulps
+sneezes
+coughs
+chokes
+trembles
+shivers
+shudders
+flinches
+unlocks
+locks
+unrolls
+rolls
+drives
+parks
+accelerates
+brakes
+skids
+circles
+approaches
+retreats
+returns
+leaves
+arrives
+passes
+wonders
+sees
+hears
+cross
+walk
+turn
+step
+move
+open
+close
+run
+arches
+balances
+bends
+bows
+braces
+brushes
+checks
+clenches
+clicks
+covers
+crawls
+dangles
+dives
+drags
+ducks
+emerges
+escapes
+exhales
+fidgets
+finishes
+gathers
+goes
+hangs
+hides
+hops
+hovers
+inches
+inhales
+jolts
+lifts
+lurks
+marches
+meets
+mixes
+observes
+overturns
+picks
+places
+presses
+rests
+rides
+scoops
+seizes
+sets
+shifts
+snatches
+snaps
+sways
+tilts
+touches
+trips
+tugs
+twists
+uncurls
+vanishes
+whirls
+withdraws
