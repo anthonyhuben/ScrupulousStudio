@@ -1,0 +1,41 @@
+name: Linux Soundscapes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/soundscapes/**'
+      - 'crates/playback/mp3/**'
+      - 'crates/playback/wav/**'
+      - 'Cargo.lock'
+      - '.github/workflows/soundscapes.yml'
+  pull_request:
+    paths:
+      - 'crates/soundscapes/**'
+      - 'crates/playback/mp3/**'
+      - 'crates/playback/wav/**'
+      - 'Cargo.lock'
+      - '.github/workflows/soundscapes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playback:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ALSA development libraries
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+      - name: Install workspace Rust version
+        run: |
+          version=$(sed -n 's/^rust-version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)
+          rustup toolchain install "$version" --profile minimal
+          rustup override set "$version"
+      - name: Run Soundscapes tests with an ALSA null output
+        run: |
+          config="$RUNNER_TEMP/scrupulous-alsa.conf"
+          printf 'pcm.!default { type null }\n' > "$config"
+          export ALSA_CONFIG_PATH="$config"
+          cargo test --locked -p scrupulous-soundscapes --all-targets -- --include-ignored

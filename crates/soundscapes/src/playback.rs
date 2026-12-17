@@ -377,9 +377,13 @@ fn run(
     let key = decode(KEY)?;
     let carriage_return = decode(RETURN)?;
     let stream_status = status.clone();
-    let mut device = DeviceSinkBuilder::from_default_device()
-        .map_err(|e| e.to_string())?
-        .with_buffer_size(rodio::cpal::BufferSize::Fixed(512))
+    let builder = DeviceSinkBuilder::from_default_device().map_err(|e| e.to_string())?;
+    // ALSA plugins such as PipeWire can require device-selected periods.
+    #[cfg(target_os = "linux")]
+    let builder = builder.with_buffer_size(rodio::cpal::BufferSize::Default);
+    #[cfg(not(target_os = "linux"))]
+    let builder = builder.with_buffer_size(rodio::cpal::BufferSize::Fixed(512));
+    let mut device = builder
         .with_error_callback(move |e| {
             let _ = stream_status.try_send(Err(e.to_string()));
         })
@@ -577,10 +581,9 @@ fn run(
             if final_vol > 0.001 {
                 if !track.loaded {
                     // Decode frames on demand and restart the compressed source at EOF.
-                    if let Ok(source) = Mp3LoopSource::new(track.bytes) {
-                        track.player.append(source);
-                        track.loaded = true;
-                    }
+                    let source = Mp3LoopSource::new(track.bytes)?;
+                    track.player.append(source);
+                    track.loaded = true;
                 }
                 track.player.set_volume(final_vol);
                 if track.player.is_paused() {
