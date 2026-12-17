@@ -471,7 +471,7 @@ cargo run -p scrupulous-studio-cli -- screenplay apply-plan /tmp/draft.scrupulou
 
 See the [AI screenplay authoring guide](docs/ai-authoring.md) for the structured input format and an edit/review loop.
 
-The CLI also connects Claude and ChatGPT to saved screenplay drafts through MCP. Open the interactive scene browser, search and compare drafts, retrieve planning context, and preview edits before saving a separate revision copy. [MCP setup guide](docs/mcp.md)
+The CLI connects Claude and ChatGPT to screenplay creation, structural analysis, scene drafting, and reviewed revision workflows through MCP. Use the CLI to analyze scenes and characters or preview and apply revision proposals. [MCP setup guide](docs/mcp.md)
 
 ### Debug file detection and import
 

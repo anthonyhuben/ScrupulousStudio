@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 [dependencies]
 scrupulous-studio-engine.workspace = true
+scrupulous-studio-analysis.workspace = true
 scrupulous-switcher.workspace = true
 scrupulous-studio-layout.workspace = true
 scrupulous-studio-doc.workspace = true

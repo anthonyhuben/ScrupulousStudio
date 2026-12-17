@@ -3644,6 +3644,7 @@ version = "0.5.0"
 dependencies = [
  "axum",
  "rmcp",
+ "scrupulous-studio-analysis",
  "scrupulous-studio-doc",
  "scrupulous-studio-engine",
  "scrupulous-studio-layout",

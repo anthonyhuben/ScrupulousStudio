@@ -186,3 +186,48 @@ scrupulous-studio-cli screenplay scene draft.scrupulous 8
 ```
 
 `apply-plan` requires every planning answer, verifies that `scene_id` still identifies a Scene Heading, updates the heading's synopsis and mapping, and preserves its existing board position and other document metadata. Planning data is stored in the native `.scrupulous` file. After the plan is reviewed, draft the scene and append its Fountain or JSON paragraphs as described above.
+
+## Analyze structure and use revision proposals
+
+The CLI and MCP server share the same layout-independent report. Use the summary for totals and page through detailed sections as needed.
+
+```sh
+scrupulous-studio-cli screenplay search draft.scrupulous "radio signal" --limit 25
+scrupulous-studio-cli screenplay compare baseline.scrupulous revised.scrupulous --match-by id
+scrupulous-studio-cli screenplay analyze draft.scrupulous
+scrupulous-studio-cli screenplay analyze draft.scrupulous --section scenes --offset 0 --limit 25
+scrupulous-studio-cli screenplay analyze draft.scrupulous --section characters
+scrupulous-studio-cli screenplay analyze draft.scrupulous --section issues
+```
+
+Search and comparison also accept `--offset` and `--limit`. Comparison matches normalized headings by default. Use `--match-by id` for drafts sharing stable heading IDs. Detailed output includes `next_offset` until the section is exhausted. The report counts whitespace-delimited words and identifies structural issues with stable scene and paragraph IDs. Omitted scenes are listed but excluded from action, dialogue, character, and location totals. Use scene text and planning material to interpret the findings.
+
+Retrieve the revision contract with `screenplay revision-schema`. A proposal can combine targeted commands, a Story Embryo, a scene draft, and a scene plan. The operations run in that order. Scene drafting requires a complete Story Embryo.
+
+```json
+{
+  "scene_draft": {
+    "mode": "replace_body",
+    "scene_id": 1,
+    "format": "json",
+    "draft": {
+      "paragraphs": [
+        {"kind": "Action", "text": "The receiver crackles."},
+        {"kind": "Character", "text": "MAYA"},
+        {"kind": "Dialogue", "text": "Who is there?"}
+      ]
+    }
+  }
+}
+```
+
+Save the proposal as `proposal.json`, then preview and apply it. The CLI applies the current input and proposal on each invocation. Keep both unchanged between preview and apply.
+
+```sh
+scrupulous-studio-cli screenplay preview-revision draft.scrupulous proposal.json
+scrupulous-studio-cli screenplay apply-revision draft.scrupulous revised.scrupulous proposal.json
+```
+
+Scene draft modes are `append_scene`, `insert_after`, `append_body`, and `replace_body`. All except `append_scene` require a heading ID. Complete scenes contain one heading and body. Body drafts contain no heading. Scene drafts accept Fountain, Scruple, or structured JSON up to 128 KiB. Replacing a body preserves its heading ID and reanchors attached notes and tags to that heading. Use `set_text` to preserve individual paragraph IDs.
+
+For Claude and ChatGPT setup, new screenplay creation, and reviewed saves, see the [MCP guide](mcp.md).

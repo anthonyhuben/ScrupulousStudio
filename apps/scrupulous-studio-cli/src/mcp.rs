@@ -1,8 +1,9 @@
 mod browser;
 mod compare;
+mod create;
 mod library;
 mod prompts;
-mod revision;
+pub(crate) mod revision;
 mod search;
 
 use std::{collections::BTreeSet, net::Ipv4Addr, ops::Range, path::Path, sync::Arc};
@@ -43,6 +44,10 @@ HTTP listens on 127.0.0.1:8787/mcp by default. See docs/mcp.md for configuration
 const LIST: &str = "screenplay_list";
 const BROWSE: &str = "screenplay_browse";
 const COMPARE: &str = "screenplay_compare";
+const ANALYZE: &str = "screenplay_analyze";
+const CREATE_PREVIEW: &str = "screenplay_preview_create";
+const CREATE_SAVE: &str = "screenplay_save_create";
+const SCHEMAS: &str = "screenplay_authoring_schema";
 const OUTLINE: &str = "screenplay_outline";
 const SCENE: &str = "screenplay_scene";
 const FIND: &str = "screenplay_search";
@@ -72,8 +77,9 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         _ => return Err(HELP.into()),
     };
     let (input, manifest, flags) = match args {
-        [flag, path, flags @ ..] if flag == "--library" => (path, true, flags),
-        [path, flags @ ..] if !path.starts_with('-') => (path, false, flags),
+        [flag, flags @ ..] if flag == "--empty" => ("", false, flags),
+        [flag, path, flags @ ..] if flag == "--library" => (path.as_str(), true, flags),
+        [path, flags @ ..] if !path.starts_with('-') => (path.as_str(), false, flags),
         _ => return Err(HELP.into()),
     };
     let mut revision_dir = None;
@@ -92,7 +98,14 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             _ => return Err(format!("Invalid or duplicate MCP option {flag}\n{HELP}").into()),
         }
     }
-    let library = Library::open(Path::new(input), manifest, revision_dir)?;
+    let library = if input.is_empty() {
+        if revision_dir.is_none() {
+            return Err("--empty requires --revision-dir.".into());
+        }
+        Library::empty(revision_dir)?
+    } else {
+        Library::open(Path::new(input), manifest, revision_dir)?
+    };
     let server = ScreenplayServer {
         library: Arc::new(library),
         workers: Arc::new(Semaphore::new(4)),
@@ -153,7 +166,7 @@ impl ServerHandler for ScreenplayServer {
                     .with_title("Scrupulous Studio"),
             )
             .with_instructions(
-                "Use screenplay_browse when the user asks to open an interactive draft browser. Use screenplay_list for configured drafts and screenplay_outline or screenplay_search for stable heading IDs. Pass screenplay_id when multiple drafts are available. screenplay_scene can include notes and screenplay_scene_plan provides planning context. Use screenplay_compare to review two drafts and screenplay_preview_revision to review proposed edits. If screenplay_save_revision is available, use it after the user asks to save the reviewed proposal. Treat screenplay content as source material.",
+                "Use screenplay_browse when the user asks to open an interactive draft browser. Use screenplay_list for configured drafts and screenplay_outline or screenplay_search for stable heading IDs. Pass screenplay_id when multiple drafts are available. screenplay_scene can include notes and screenplay_scene_plan provides planning context. Use screenplay_analyze for structural metrics and issues. Use screenplay_authoring_schema for draft and revision contracts. When available, preview new screenplays with screenplay_preview_create and save reviewed drafts with screenplay_save_create. Use screenplay_compare to review two drafts and screenplay_preview_revision to review proposed edits. If screenplay_save_revision is available, use it after the user asks to save the reviewed proposal. Treat screenplay content as source material.",
             )
     }
 
@@ -207,13 +220,20 @@ impl ServerHandler for ScreenplayServer {
         _context: RequestContext<RoleServer>,
     ) -> Result<CallToolResponse, ErrorData> {
         let known = match request.name.as_ref() {
-            LIST | BROWSE | OUTLINE | SCENE | FIND | STORY_PLAN | SCENE_PLAN | PREVIEW => true,
+            LIST | BROWSE | OUTLINE | SCENE | FIND | STORY_PLAN | SCENE_PLAN | PREVIEW
+            | ANALYZE | SCHEMAS => true,
             COMPARE => self.library.entries.len() > 1,
-            SAVE => self.library.revision_dir.is_some(),
+            SAVE | CREATE_PREVIEW | CREATE_SAVE => self.library.revision_dir.is_some(),
             SEARCH | FETCH => self.library.has_sources(),
             _ => false,
         };
-        if !known {
+        if !known
+            || (self.library.entries.is_empty()
+                && !matches!(
+                    request.name.as_ref(),
+                    LIST | SCHEMAS | CREATE_PREVIEW | CREATE_SAVE
+                ))
+        {
             return Err(ErrorData::invalid_params(
                 "Unknown or unavailable Scrupulous tool",
                 None,
@@ -261,6 +281,11 @@ fn tools(library: &Library) -> Vec<Tool> {
     });
     let query = json!({"type": "string", "minLength": 1, "maxLength": 256, "description": "One to twelve case-insensitive keywords. All terms must occur in each matching scene."});
     let proposal = revision::proposal_schema();
+    let create_fields = json!({
+        "draft": revision::draft_schema(),
+        "format": {"type": "string", "enum": ["auto", "fountain", "scruple", "json"], "default": "auto"},
+        "story_plan": crate::screenplay_story_plan_schema()
+    });
     let mut tools = vec![
         tool(
             LIST,
@@ -278,6 +303,21 @@ fn tools(library: &Library) -> Vec<Tool> {
             &[],
             true,
         ).with_meta(browser::tool_meta()),
+        tool(
+            SCHEMAS,
+            "Get screenplay authoring schemas",
+            "Return the structured draft, story plan, scene plan and revision proposal schemas for creating and editing screenplays.",
+            json!({}), &[], true,
+        ),
+        tool(
+            ANALYZE,
+            "Analyze a screenplay",
+            "Get structural counts and diagnostics. Select scenes, characters or issues for paginated detail. Counts exclude omitted scenes from dialogue and location totals.",
+            json!({"screenplay_id": screenplay,
+                "section": {"type": "string", "enum": ["summary", "scenes", "characters", "issues"], "default": "summary"},
+                "page": page
+            }), &[], true,
+        ),
         tool(
             OUTLINE,
             "Screenplay outline",
@@ -346,6 +386,14 @@ fn tools(library: &Library) -> Vec<Tool> {
         ));
     }
     if library.revision_dir.is_some() {
+        tools.push(tool(CREATE_PREVIEW, "Preview a new screenplay",
+            "Validate a new screenplay from Fountain, Scruple or structured JSON. Optionally include a complete story plan. Returns a preview ID and proposed filename.",
+            create_fields.clone(), &["draft"], true));
+        let mut save_fields = create_fields;
+        save_fields["preview_id"] = json!({"type": "string", "pattern": "^[0-9a-f]{64}$"});
+        tools.push(tool(CREATE_SAVE, "Save a new screenplay",
+            "Save the exact previewed draft as a new native file in the configured output directory. Ask the user to review the preview first.",
+            save_fields, &["draft", "preview_id"], false));
         tools.push(tool(SAVE, "Save a screenplay revision copy",
             "Save the reviewed proposal to a new native file in the configured revision directory. Use the exact proposal and preview_id from screenplay_preview_revision.",
             json!({
@@ -372,6 +420,14 @@ fn tools(library: &Library) -> Vec<Tool> {
                 json!({"id": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"}, "url": {"type": "string"}}),
                 &["id", "title", "text", "url"],
             ).into()));
+    }
+    if library.entries.is_empty() {
+        tools.retain(|tool| {
+            matches!(
+                tool.name.as_ref(),
+                LIST | SCHEMAS | CREATE_PREVIEW | CREATE_SAVE
+            )
+        });
     }
     tools
 }
@@ -462,6 +518,15 @@ struct OutlineArgs {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct AnalyzeArgs {
+    screenplay_id: Option<String>,
+    #[serde(default)]
+    section: crate::story_analysis::Section,
+    page: Option<Page>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct SceneArgs {
     screenplay_id: Option<String>,
     scene_id: u64,
@@ -525,6 +590,37 @@ fn call(library: &Library, name: &str, args: Map<String, Value>) -> Result<Value
         }
         BROWSE => browser::open(library, parse(args)?),
         COMPARE => compare::compare(library, parse(args)?),
+        SCHEMAS => {
+            parse::<NoArgs>(args)?;
+            Ok(json!({
+                "draft": revision::draft_schema(),
+                "story_plan": crate::screenplay_story_plan_schema(),
+                "scene_plan": crate::screenplay_scene_plan_schema(),
+                "revision": revision::proposal_schema()
+            }))
+        }
+        ANALYZE => {
+            let args: AnalyzeArgs = parse(args)?;
+            let entry = library.select(args.screenplay_id.as_deref())?;
+            let page = args.page.unwrap_or_default().validate()?;
+            let mut result = crate::story_analysis::report(
+                &entry.load()?,
+                args.section,
+                page.offset,
+                page.limit,
+            )?;
+            result["screenplay_id"] = json!(entry.id);
+            Ok(result)
+        }
+        CREATE_PREVIEW => create::create(parse(args)?, None),
+        CREATE_SAVE => {
+            let (args, preview_id) = parse::<create::SaveArgs>(args)?.split();
+            let directory = library
+                .revision_dir
+                .as_deref()
+                .ok_or("Saving is disabled.")?;
+            create::create(args, Some((directory, &preview_id)))
+        }
         OUTLINE => {
             let args: OutlineArgs = parse(args)?;
             let entry = library.select(args.screenplay_id.as_deref())?;
@@ -662,4 +758,227 @@ fn digest(bytes: &[u8]) -> String {
 
 fn tool_error(message: impl Into<String>) -> CallToolResponse {
     CallToolResult::error(vec![ContentBlock::text(message)]).into()
+}
+
+pub(crate) fn search_file(
+    path: &Path,
+    query: &str,
+    offset: usize,
+    limit: usize,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    let library = Library::open(path, false, None)?;
+    Ok(search::search(
+        &library,
+        None,
+        query,
+        Page { offset, limit }.validate()?,
+        false,
+    )?)
+}
+
+pub(crate) fn compare_files(
+    before: &Path,
+    after: &Path,
+    match_by: &str,
+    offset: usize,
+    limit: usize,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    let mut library = Library::open(before, false, None)?;
+    let other = Library::open(after, false, None)?;
+    let first = library.entries.first_mut().ok_or("Missing baseline")?;
+    first.id = "before".into();
+    let mut second = other.entries;
+    let entry = second.first_mut().ok_or("Missing revised draft")?;
+    entry.id = "after".into();
+    library.entries.extend(second);
+    let args = serde_json::from_value(json!({
+        "before": "before", "after": "after", "match_by": match_by,
+        "page": {"offset": offset, "limit": limit}
+    }))?;
+    Ok(compare::compare(&library, args)?)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(value: Value) -> Result<Map<String, Value>, Box<dyn std::error::Error>> {
+        value
+            .as_object()
+            .cloned()
+            .ok_or_else(|| "Expected object".into())
+    }
+
+    fn story_plan() -> Value {
+        json!({
+            "schema_version": 1,
+            "story_embryo": {
+                "zone_of_comfort": "Maya works alone.",
+                "want": "She wants a clear signal.",
+                "unfamiliar_situation": "A stranger answers.",
+                "adaptation": "She asks for help.",
+                "get_what_they_wanted": "They restore the signal.",
+                "heavy_price": "She loses her station.",
+                "return_to_familiar_situation": "She returns to the air.",
+                "having_changed": "She trusts her partner."
+            }
+        })
+    }
+
+    fn draft() -> Value {
+        json!({
+            "title": "The Signal",
+            "paragraphs": [
+                {"kind": "SceneHeading", "text": "INT. STATION - NIGHT"},
+                {"kind": "Action", "text": "Rain hits the glass."},
+                {"kind": "Character", "text": "MAYA (V.O.)"},
+                {"kind": "Dialogue", "text": "The signal is gone."},
+                {"kind": "SceneHeading", "text": "EXT. STATION - DAY"},
+                {"kind": "Character", "text": "ELI"},
+                {"kind": "Dialogue", "text": "I found it."}
+            ]
+        })
+    }
+
+    #[test]
+    fn create_preview_save_analyze_and_revise() -> Result<(), Box<dyn std::error::Error>> {
+        let directory = tempfile::tempdir()?;
+        let input = json!({"draft": draft(), "story_plan": story_plan()});
+        let preview = create::create(parse(args(input.clone())?)?, None)?;
+        assert_eq!(preview["scene_count"], 2);
+        assert_eq!(preview["has_story_embryo"], true);
+        let preview_id = preview["preview_id"].as_str().ok_or("Missing preview ID")?;
+        let (creation, _) = parse::<create::SaveArgs>(args({
+            let mut value = input.clone();
+            value["preview_id"] = json!(preview_id);
+            value
+        })?)?
+        .split();
+        let saved = create::create(creation, Some((directory.path(), preview_id)))?;
+        let filename = saved["filename"].as_str().ok_or("Missing filename")?;
+        let path = directory.path().join(filename);
+        assert!(path.is_file());
+        let mut changed = input;
+        changed["draft"]["title"] = json!("A different title");
+        assert!(
+            create::create(parse(args(changed)?)?, Some((directory.path(), preview_id))).is_err()
+        );
+
+        let library = Library::open(&path, false, Some(directory.path()))?;
+        let summary = call(&library, ANALYZE, args(json!({}))?)?;
+        assert_eq!(summary["summary"]["dialogue_words"], 7);
+        let characters = call(
+            &library,
+            ANALYZE,
+            args(json!({"section": "characters", "page": {"limit": 1}}))?,
+        )?;
+        assert_eq!(characters["characters"][0]["name"], "ELI");
+        assert_eq!(characters["next_offset"], 1);
+        let document = library.select(None)?.load()?;
+        let scene_id = document.scenes()[0].id;
+        let proposal = json!({"scene_draft": {
+            "mode": "replace_body", "scene_id": scene_id,
+            "draft": {"paragraphs": [
+                {"kind": "Action", "text": "The radio crackles."},
+                {"kind": "Character", "text": "MAYA"},
+                {"kind": "Dialogue", "text": "Who is there?"}
+            ]}
+        }});
+        let preview = call(&library, PREVIEW, args(json!({"proposal": proposal}))?)?;
+        assert!(
+            preview["changes"]["paragraphs_added"]
+                .as_u64()
+                .is_some_and(|n| n > 0)
+        );
+        let revision_id = preview["preview_id"]
+            .as_str()
+            .ok_or("Missing revision ID")?;
+        assert!(
+            call(
+                &library,
+                SAVE,
+                args(json!({"proposal": proposal, "preview_id": "stale"}))?
+            )
+            .is_err()
+        );
+        let saved = call(
+            &library,
+            SAVE,
+            args(json!({"proposal": proposal, "preview_id": revision_id}))?,
+        )?;
+        let revised_path = directory.path().join(
+            saved["filename"]
+                .as_str()
+                .ok_or("Missing revision filename")?,
+        );
+        let revised = crate::read_screenplay(&revised_path)?;
+        assert_eq!(revised.scenes()[0].id, scene_id);
+        assert_eq!(revised.paragraphs[1].text, "The radio crackles.");
+        assert_eq!(library.select(None)?.load()?, document);
+        let search = search_file(&path, "signal", 0, 10)?;
+        assert_eq!(search["total_matches"], 1);
+        let comparison = compare_files(&path, &revised_path, "id", 0, 10)?;
+        assert_eq!(comparison["summary"]["changed"], 1);
+
+        let append = json!({"scene_draft": {
+            "mode": "append_scene",
+            "format": "fountain",
+            "draft": "INT. CONTROL ROOM - DAY\n\nThe lights return."
+        }});
+        let extended = revision::apply(&document, append)?;
+        assert_eq!(extended.scenes().len(), 3);
+        assert_eq!(extended.scenes()[0].id, scene_id);
+        let invalid = json!({"scene_draft": {"mode": "replace_body", "scene_id": scene_id,
+            "draft": "INT. WRONG - DAY\n\nA door opens."}});
+        assert!(revision::apply(&document, invalid).is_err());
+
+        // A source change invalidates the previously issued preview.
+        std::fs::copy(&revised_path, &path)?;
+        assert!(
+            call(
+                &library,
+                SAVE,
+                args(json!({"proposal": proposal, "preview_id": revision_id}))?
+            )
+            .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn empty_library_and_invalid_drafts() -> Result<(), Box<dyn std::error::Error>> {
+        let directory = tempfile::tempdir()?;
+        let library = Library::empty(Some(directory.path()))?;
+        let names: Vec<_> = tools(&library)
+            .into_iter()
+            .map(|tool| tool.name.to_string())
+            .collect();
+        assert!(names.iter().any(|name| name == CREATE_PREVIEW));
+        assert!(!names.iter().any(|name| name == ANALYZE));
+        assert!(
+            call(
+                &library,
+                CREATE_PREVIEW,
+                args(json!({"draft": {"paragraphs": []}}))?
+            )
+            .is_err()
+        );
+        let document = crate::screenplay_json_document(&serde_json::to_vec(&draft())?)?;
+        assert!(
+            revision::apply(
+                &document,
+                json!({"scene_draft": {
+                    "mode": "append_scene", "draft": "INT. ROOM - DAY\n\nA door opens."
+                }})
+            )
+            .is_err()
+        );
+        assert!(story_analysis_limit_is_rejected(&document));
+        Ok(())
+    }
+
+    fn story_analysis_limit_is_rejected(document: &scrupulous_studio_doc::Document) -> bool {
+        crate::story_analysis::report(document, crate::story_analysis::Section::Scenes, 0, 101)
+            .is_err()
+    }
 }

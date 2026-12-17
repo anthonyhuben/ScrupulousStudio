@@ -39,6 +39,17 @@ pub(super) struct Entry {
 }
 
 impl Library {
+    pub fn empty(revision_dir: Option<&Path>) -> Result<Self, Box<dyn std::error::Error>> {
+        let revision_dir = revision_dir.map(Path::canonicalize).transpose()?;
+        if revision_dir.as_ref().is_some_and(|path| !path.is_dir()) {
+            return Err("MCP revision output requires an existing directory".into());
+        }
+        Ok(Self {
+            entries: Vec::new(),
+            revision_dir,
+        })
+    }
+
     pub fn open(
         path: &Path,
         manifest: bool,
