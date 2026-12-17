@@ -6,6 +6,9 @@ use std::collections::BTreeSet;
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
+#[path = "smart.rs"]
+pub(crate) mod smart;
+
 /// Standard screenplay formatting indents in monospace columns (from left margin).
 pub const COL_SCENE_HEADING: usize = 0;
 pub const COL_ACTION: usize = 0;
@@ -790,6 +793,9 @@ pub fn read_unformatted(text: &str) -> Result<Document> {
 
 pub(crate) fn looks_like_unformatted_screenplay(text: &str) -> bool {
     let lines = text.lines().map(str::trim).collect::<Vec<_>>();
+    if smart::has_labeled_structure(&lines) || smart::mixed_case_cues(&lines).contains(&true) {
+        return true;
+    }
     if lines.iter().any(|line| is_screenplay_scene_heading(line)) {
         return true;
     }
@@ -854,6 +860,9 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
 
     let joined_scene_lines = join_split_scene_heading_lines(text);
     let lines = joined_scene_lines.lines().collect::<Vec<_>>();
+    let mixed_cues = smart::mixed_case_cues(&lines);
+    let labeled = smart::has_labeled_structure(&lines);
+    let has_scene = lines.iter().any(|line| is_screenplay_scene_heading(line));
     for (index, raw_line) in lines.iter().enumerate() {
         let line = raw_line.trim();
         if line.is_empty() {
@@ -864,6 +873,13 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
         if is_page_break_marker(line) {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::PageBreak, "")?;
+            awaiting_dialogue = false;
+            dialogue_run = false;
+            continue;
+        }
+        if labeled && smart::labeled_element(line).is_some() {
+            flush(&mut doc, current_kind, &mut current_lines)?;
+            push(&mut doc, Element::Action, line)?;
             awaiting_dialogue = false;
             dialogue_run = false;
             continue;
@@ -882,7 +898,9 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
             dialogue_run = false;
             continue;
         }
-        if is_screenplay_shot(line) {
+        if is_screenplay_shot(line)
+            || (has_scene && !awaiting_dialogue && !dialogue_run && smart::mixed_case_shot(line))
+        {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::Shot, line)?;
             awaiting_dialogue = false;
@@ -896,8 +914,9 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
             dialogue_run = false;
             continue;
         }
-        if (is_character_cue_candidate(line) || is_explicit_character_cue(line))
-            && following_speech_line(&lines, index)
+        if ((is_character_cue_candidate(line) || is_explicit_character_cue(line))
+            && following_speech_line(&lines, index))
+            || mixed_cues[index]
         {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::Character, &line.to_uppercase())?;
@@ -978,6 +997,18 @@ pub(crate) fn classify_imported_screenplay_preserving(doc: &mut Document, explic
         return;
     }
 
+    smart::repair_labeled_elements(doc, explicit);
+    let mixed_cues = smart::mixed_case_cues(
+        &doc.paragraphs
+            .iter()
+            .map(|p| p.text.trim())
+            .collect::<Vec<_>>(),
+    );
+    let has_scene = doc
+        .paragraphs
+        .iter()
+        .any(|p| p.kind == Element::SceneHeading || is_screenplay_scene_heading(&p.text));
+
     let count = doc.paragraphs.len();
     let mut scenes = vec![false; count];
     let mut transitions = vec![false; count];
@@ -993,14 +1024,14 @@ pub(crate) fn classify_imported_screenplay_preserving(doc: &mut Document, explic
         if generic {
             scenes[index] = is_screenplay_scene_heading(text);
             transitions[index] = is_screenplay_transition(text);
-            shots[index] = is_screenplay_shot(text);
+            shots[index] = is_screenplay_shot(text) || (has_scene && smart::mixed_case_shot(text));
             centered[index] = is_act_or_end_marker(text);
         }
         if paragraph.kind == Element::Character {
             cues[index] = true;
         } else if (generic || paragraph.kind == Element::Centered)
             && !explicit.contains(&paragraph.id)
-            && is_character_cue_candidate(text)
+            && (is_character_cue_candidate(text) || mixed_cues[index])
         {
             if let Some((dialogue, parenthetical_index)) = following_dialogue(doc, index)
                 && !explicit.contains(&doc.paragraphs[dialogue].id)

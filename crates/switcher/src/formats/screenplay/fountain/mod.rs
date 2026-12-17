@@ -131,6 +131,17 @@ fn title_end(lines: &[Line<'_>], highland: bool) -> Option<usize> {
     let start = lines
         .iter()
         .position(|line| !(line.hidden() || highland && line.text.trim().is_empty()))?;
+    if !highland
+        && crate::text::smart::labeled_element(&lines[start].text).is_some()
+        && crate::text::smart::has_labeled_structure(
+            &lines
+                .iter()
+                .map(|line| line.text.as_ref())
+                .collect::<Vec<_>>(),
+        )
+    {
+        return None;
+    }
     let mut known_key = false;
     let mut keys = 0;
     let mut indented = false;
@@ -865,6 +876,19 @@ fn read_with_dialect(
             index
         };
     }
+    // AI drafts sometimes use screenplay labels or title-case speaker names.
+    // Keep located Highland text untouched so its source offsets remain valid.
+    let smart_lines = lines
+        .iter()
+        .map(|line| line.text.trim())
+        .collect::<Vec<_>>();
+    let smart_labels = !highland && crate::text::smart::has_labeled_structure(&smart_lines);
+    let smart_scenes = !highland && smart_lines.iter().any(|line| scene(line));
+    let smart_cues = if !highland {
+        crate::text::smart::mixed_case_cues(&smart_lines)
+    } else {
+        vec![false; lines.len()]
+    };
     let mut speech = false;
     let mut annotation_after_blank = false;
     let mut leading_directive = false;
@@ -949,7 +973,10 @@ fn read_with_dialect(
         let mut consumed = i;
         let mut forced = false;
         let mut quote = false;
-        let (kind, text) = if let Some((kind, value)) = explicit(
+        let smart_label = smart_labels && crate::text::smart::labeled_element(trimmed).is_some();
+        let (kind, text) = if smart_label {
+            (Element::Action, trimmed.to_owned())
+        } else if let Some((kind, value)) = explicit(
             if trimmed.starts_with('!') && !highland {
                 raw.trim_start()
             } else {
@@ -964,6 +991,8 @@ fn read_with_dialect(
             (Element::Action, raw.to_owned())
         } else if natural_scene && !speech {
             (Element::SceneHeading, trimmed.to_owned())
+        } else if smart_scenes && !speech && crate::text::smart::mixed_case_shot(trimmed) {
+            (Element::Shot, trimmed.to_owned())
         } else if let Some(content) = trimmed.strip_prefix("> ") {
             quote = true;
             forced = true;
@@ -1007,12 +1036,12 @@ fn read_with_dialect(
         {
             (Element::Transition, trimmed.to_owned())
         } else if at_boundary
-            && next.is_some_and(|next| {
-                !source::blank(next)
-                    && explicit(next.trim(), highland)
-                        .is_none_or(|(kind, _)| kind == Element::Lyrics)
-            })
-            && cue(cue_caret(classifier).unwrap_or(classifier))
+            && (smart_cues[i]
+                || (next.is_some_and(|next| {
+                    !source::blank(next)
+                        && explicit(next.trim(), highland)
+                            .is_none_or(|(kind, _)| kind == Element::Lyrics)
+                }) && cue(cue_caret(classifier).unwrap_or(classifier))))
         {
             (Element::Character, trimmed.to_owned())
         } else {
@@ -1074,6 +1103,7 @@ fn read_with_dialect(
             };
             let join = !at_boundary
                 && !quote
+                && !smart_label
                 && !markup_row(trimmed)
                 && d.paragraphs
                     .last()
@@ -1155,6 +1185,20 @@ fn read_with_dialect(
     }
     attach_pending_notes(&mut d, &mut pending_notes)?;
     d.show_scene_numbers = d.paragraphs.iter().any(|p| p.scene_number.is_some());
+    if highland {
+        // Highland keeps source offsets for its annotations. Do not strip labels
+        // from any paragraph whose text may be mapped back to the source.
+        explicit_types.extend(
+            d.paragraphs
+                .iter()
+                .filter(|p| {
+                    p.text
+                        .lines()
+                        .any(|line| crate::text::smart::labeled_element(line).is_some())
+                })
+                .map(|p| p.id),
+        );
+    }
     crate::text::classify_imported_screenplay_preserving(&mut d, &explicit_types);
     d.validate()?;
     Ok(d)
