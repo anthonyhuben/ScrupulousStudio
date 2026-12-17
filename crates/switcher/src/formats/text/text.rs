@@ -451,6 +451,10 @@ fn indent_first_line(text: &str, columns: usize) -> String {
 }
 
 pub fn read_formatted(text: &str) -> Result<Document> {
+    let recovered = crate::screenplay_recovery::recovered_text(text);
+    if recovered != text {
+        return read_unformatted(&recovered);
+    }
     let mut doc = Document::default();
     doc.paragraphs.clear();
     let text = extract_screenplay_front_matter(&mut doc, normalize_plain_text(text));
@@ -662,6 +666,8 @@ fn next_formatted_line<'a>(lines: &[&'a str], index: usize) -> Option<(usize, &'
 }
 
 pub fn read_unformatted(text: &str) -> Result<Document> {
+    let recovered = crate::screenplay_recovery::recovered_text(text);
+    let text = recovered.as_ref();
     let mut doc = Document::default();
     doc.paragraphs.clear();
 
@@ -1250,7 +1256,7 @@ fn is_character_cue_candidate(text: &str) -> bool {
     (1..=4).contains(&words)
 }
 
-fn is_plausible_dialogue(text: &str) -> bool {
+pub(crate) fn is_plausible_dialogue(text: &str) -> bool {
     let trimmed = text.trim();
     if trimmed.is_empty() || trimmed.chars().count() > 700 || is_all_caps(trimmed) {
         return false;
@@ -1274,7 +1280,7 @@ fn starts_with_word(text: &str, word: &str) -> bool {
         })
 }
 
-fn is_screenplay_scene_heading(text: &str) -> bool {
+pub(crate) fn is_screenplay_scene_heading(text: &str) -> bool {
     let mut text = text.trim().trim_start_matches('!').trim();
     if let Some((number, rest)) = text.split_once(char::is_whitespace) {
         let token = number.trim_matches(['.', '#']);

@@ -264,6 +264,12 @@ fn read_impl(source: &str, source_kind: MarkdownSource) -> Result<Document> {
     if source.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
         return Err(Error::Invalid("Markdown input exceeds 16 MiB".into()));
     }
+    if source_kind == MarkdownSource::Document && !source.trim_start().starts_with("---") {
+        let recovery = crate::screenplay_recovery::recover_source(source);
+        if recovery.total_changes > 0 {
+            return crate::fountain::read(&recovery.text);
+        }
+    }
     let normalized = source
         .trim_start_matches('\u{feff}')
         .replace("\r\n", "\n")

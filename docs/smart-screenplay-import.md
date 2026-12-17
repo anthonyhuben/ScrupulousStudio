@@ -1,14 +1,23 @@
 # Smart screenplay import
 
-Text and Fountain imports recognize common patterns in AI-generated drafts. The shared importer also uses contextual classification for generic paragraphs from other document formats.
+Text, Fountain and Markdown screenplay drafts can be recovered during import. The importer looks for corroborating screenplay structure before repairing AI-generated formatting. Other document adapters retain their native element types and use the shared contextual classifier for generic paragraphs.
 
-## Recognized patterns
+## Supported repairs
 
-- Labeled elements such as `Scene: INT. LAB - NIGHT`, `Shot: Close on the monitor`, `Character: Alice`, and `Dialogue: I can see it.`
-- Title-case speaker names followed by plausible speech, including names with `(V.O.)` or `(O.S.)` extensions.
-- Sentence-case camera directions such as `Close on the monitor` and `Wide shot of the lab` when a scene heading is present.
-- Parentheticals and dialogue following a detected character cue.
+- Remove enclosing screenplay code fences and structural Markdown heading, list and bold markers.
+- Recover labels such as `Slugline:`, `Camera direction:`, `Speaker:`, `Speech:` and `Delivery direction:`, including labels on separate lines.
+- Split inline turns such as `Alice (whispering): “Wait here.”`, `Bob — I will.` and `Dialogue (Alice): Hello.` into character, parenthetical and dialogue elements.
+- Recover scene headings such as `Interior - Lab - Night`, `INT HOUSE - DAY` and numbered scene headings.
+- Correct recognizable scene headings, camera directions, transitions and parentheticals assigned the wrong label.
+- Infer speaker cues and dialogue from nearby speech, including sentence-case names, voice-over extensions and dialogue that starts with ordinary prose.
+- Recognize sentence-case camera directions and normalize common transitions.
 
-Labels require supporting evidence from other screenplay labels. A lone colon in prose is left alone. Explicitly typed paragraphs and paragraphs with text-offset annotations are protected from label rewriting. Ambiguous text may remain as Action and can be retagged in the editor.
+## Preview
 
-Import creates an editable document. Keep the source file if you need to compare the recovered formatting with the original.
+Run the following command to inspect the recovered text and line-addressed changes without modifying the source file.
+
+    scrupulous-studio-cli screenplay repair-preview draft.fountain
+
+The command also accepts `-` for standard input. The JSON output contains `text`, `changes` and `total_changes`. Change details are limited to the first 1,000 entries. Line numbers refer to the original input.
+
+Recovery requires supporting evidence and leaves ordinary prose and unrecognized formats unchanged. Explicitly typed paragraphs and text-offset annotations in native documents are preserved. Ambiguous lines may still need to be retagged in the editor. Highland source text is kept intact for annotation offsets. Keep the original file for comparison.

@@ -797,7 +797,12 @@ fn read_with_dialect(
     if input.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
         return Err(Error::Invalid("Fountain input exceeds 16 MiB".into()));
     }
-    let normalized = source::normalize(input);
+    let recovered = if !highland && spans.is_none() {
+        crate::screenplay_recovery::recovered_text(input)
+    } else {
+        Cow::Borrowed(input)
+    };
+    let normalized = source::normalize(&recovered);
     let mut lines = source::lines(&normalized);
     let mut references = crate::markup::References::new();
     let mut definitions = BTreeSet::new();

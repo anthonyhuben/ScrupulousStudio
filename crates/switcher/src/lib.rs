@@ -78,6 +78,7 @@ pub mod rst;
 pub mod rtf;
 #[path = "formats/production/scheduling.rs"]
 pub mod scheduling;
+pub mod screenplay_recovery;
 #[path = "formats/media/screenplay_svg.rs"]
 pub mod screenplay_svg;
 #[path = "formats/screenplay/scrivener.rs"]

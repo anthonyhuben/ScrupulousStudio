@@ -3288,6 +3288,17 @@ fn read_screenplay_input(path: Option<&str>) -> Result<Vec<u8>, Box<dyn std::err
     Ok(bytes)
 }
 
+fn screenplay_repair_preview(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+    if args.len() > 1 {
+        return Err("Usage: screenplay repair-preview [INPUT|-]".into());
+    }
+    let bytes = read_screenplay_input(args.first().map(String::as_str))?;
+    let source = std::str::from_utf8(&bytes)?;
+    print_json(&scrupulous_switcher::screenplay_recovery::recover_source(
+        source,
+    ))
+}
+
 fn screenplay_source_document(
     bytes: &[u8],
     format: &str,
@@ -4062,9 +4073,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         "--version" => println!("Scrupulous {}", env!("CARGO_PKG_VERSION")),
         "mcp" => mcp::run(&a[1..])?,
         "screenplay" => match a.get(1).map(String::as_str).unwrap_or("help") {
-            "help" | "--help" | "-h" => println!("{SCREENPLAY_HELP}"),
+            "help" | "--help" | "-h" => println!(
+                "{SCREENPLAY_HELP}\n  scrupulous-studio-cli screenplay repair-preview [INPUT|-]\n"
+            ),
             "schema" => print_json(&screenplay_json_schema())?,
             "write" => screenplay_write(&a[2..])?,
+            "repair-preview" => screenplay_repair_preview(&a[2..])?,
             "analyze" => story_analysis::cli(&a[2..])?,
             "search" => story_analysis::search_cli(&a[2..])?,
             "compare" => story_analysis::compare_cli(&a[2..])?,
