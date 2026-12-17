@@ -1078,3 +1078,692 @@ i was so
 if i had
 yes i do
 i am so
+
+[dialogue_questions]
+what do I mean
+what do I want
+what do I need
+what do I do
+what do I have
+what do we want
+what do we do
+what do you do
+what do you say
+what do you have
+what do you remember
+what do they want
+what did I do
+what did I tell you
+what did you mean
+what did you think
+what did you want
+what did you need
+what did you see
+what did he do
+what did he say
+what did she do
+what did she say
+what did they say
+what did they tell you
+what did it say
+why do I have to
+why do we have to
+why do you want
+how do I do it
+how do we know
+how do you mean
+how do you feel
+how do you know that
+how do they do it
+how did we get here
+how did you do that
+where did I go
+where did you go
+where did you come from
+where did you hear that
+where did he go
+where did it go
+can I come in
+can I help
+can we do that
+can you do that
+can you get out
+can you help
+can you tell me
+could you help
+would it help
+are we okay
+are we ready
+are we going
+are you okay
+are you ready
+are you going
+are you coming
+are you still there
+are they sure
+are they going
+is she all right
+is she okay
+is it okay
+what makes you say that
+what makes you think that
+what do you mean by that
+what are you talking about
+what was that about
+what is going on
+what is wrong with you
+what's that supposed to mean
+what's the point
+what am I supposed to do
+what have you done
+what have we got
+what do you want from me
+what do you expect
+how much longer
+why didn't you tell me
+why not just
+where are you going
+who said anything about
+who do you think you are
+what do you mean by
+what do you think of
+what do you think about
+what do you want from
+what do you want me to
+what do you need from me
+what do you need me to
+what do you expect me to
+what do you call that
+what did you mean by
+what did you think of
+what did you want to
+what did you expect
+what did you just say
+what did I miss
+what does that have to do with
+what does it mean
+what does it look like
+what are you trying to
+what are we supposed to
+what are they going to
+what are you doing here
+what are we going to do
+what happened to it
+what happened to them
+what happened next
+what went wrong
+what if that happens
+what if it doesn't work
+what if we have to
+what if you can't
+what if I'm wrong
+what makes you think
+what makes it so
+what would happen if
+what would you do if
+what should I do now
+what should we do now
+what's the matter with
+what's the difference between
+what's the problem with
+what's that supposed to
+what's going to happen
+what's taking you so long
+why do you say that
+why do you think that
+why do you have to
+why do you keep
+why did you say that
+why did you leave
+why didn't you say so
+why would I do that
+why would you think that
+why should I believe you
+why can't we just
+why don't we just
+why not give it a try
+why is it that
+how do you feel about
+how do you expect me to
+how did you find out
+how did you know that
+how did it happen
+how can you tell
+how can I help
+how long have you been
+how long has it been
+how much do you know
+how much time do we have
+how am I supposed to
+how are we supposed to
+how is that possible
+where did you get that
+where are we going
+where is it now
+where did that come from
+when did you get here
+when are you coming back
+when was the last time
+when do we have to
+who told you that
+who else knows
+who is going to
+who did you talk to
+which one do you
+which way did
+is that supposed to
+is it supposed to
+is there any way
+is there something wrong
+is everything all right
+are you sure about that
+are you telling me
+are you trying to
+are you going to
+are you still here
+are we going to
+can you explain that
+can you hear me
+can you see me
+can you do me a favor
+can we talk about
+can we get back to
+can I ask you
+can I have a minute
+could you please
+could you tell me
+could you give me
+would you mind if
+would you rather
+would it be all right
+should we wait here
+should I come back
+shouldn't we be
+didn't you say
+haven't you heard
+isn't that what
+aren't you supposed to
+wasn't that what
+weren't you going to
+
+[dialogue_responses]
+I don't know about that
+I don't know what happened
+I don't know what to say
+I don't know if I can
+I don't know why
+I don't know yet
+I don't understand why
+I don't want to hear it
+I don't want to go
+I don't want to leave
+I don't have a choice
+I don't have time
+I don't have any idea
+I don't have to
+I didn't mean to
+I didn't say that
+I didn't know that
+I didn't see anything
+I didn't hear anything
+I can't help it
+I can do that
+I can see that
+I can hear you
+I thought you said
+I thought we were
+I thought it was
+I was just trying to
+I was going to say
+I was going to ask
+I was hoping you
+I suppose so
+I suppose not
+I know what you mean
+I know how you feel
+I know it's not
+I know, I know
+I'm not going anywhere
+I'm not going to
+I'm not trying to
+I'm just saying
+I'm just trying to
+I'm sorry about that
+I'm glad you said that
+I'm afraid so
+I'm sure of it
+I've never seen
+I'll let you know
+I'll tell you what
+I'll be right back
+I'll take care of it
+I'll think about it
+we don't know yet
+we don't have time
+we don't have to
+we don't need to
+we can't stay here
+we have to go now
+we have to leave
+we'll see about that
+we're running out of time
+you don't have to
+you don't have to worry
+you don't know that
+you didn't tell me
+you can't be serious
+you can do it
+you have no idea
+you've got to be kidding
+you're right about that
+you're not alone
+that's what I thought
+that's what I'm saying
+that's not what I meant
+that's not the point
+it's not that simple
+it's not your fault
+it's not what you think
+it's okay with me
+it's too late
+it's a long story
+it's up to you
+it's the only way
+it doesn't work
+it has to be
+there's no way
+there's no point
+there's no time
+there's something wrong
+there's got to be
+there isn't much
+that makes sense
+that can't be right
+that doesn't sound right
+that's a good point
+that's not fair
+that's not true
+this is not the time
+this is going to work
+maybe we should go
+maybe we should wait
+perhaps you're right
+no, I don't think so
+no, that's not it
+no, I mean it
+no, I didn't
+yes, I know
+yes, of course
+yeah, right
+oh, I don't know
+oh, I get it
+oh, that's right
+well, maybe
+wait, what
+not that I know of
+not if I can help it
+of course it is
+of course I do
+of course you do
+I hadn't thought of that
+I never said that
+I never thought of it
+I never meant to
+I never told you
+I didn't mean it
+I didn't realize
+I didn't expect that
+I didn't ask you
+I didn't know you were
+I didn't say you were
+I didn't think you would
+I didn't want to
+I didn't have time
+I don't see why
+I don't see how
+I don't believe you
+I don't believe that's
+I don't care what
+I don't care if
+I don't mind if
+I don't suppose you
+I don't want you to
+I don't want to hear
+I don't want to know
+I don't want to see
+I don't think we should
+I don't think you should
+I don't think it is
+I don't think it was
+I don't think so either
+I don't know either
+I don't know anyone
+I don't know anything
+I don't know what to do
+I don't know where to go
+I don't know how it works
+I don't know what you're
+I don't know if we can
+I don't know why you
+I can't see anything
+I can't hear you
+I can't tell the difference
+I can't remember where
+I can't make sense of
+I can't believe you did
+I can't stay here
+I can't go back
+I can't let you
+I can see what you mean
+I can hear what you're saying
+I can tell you that
+I can take care of it
+I can handle it
+I can do this myself
+I have to tell you
+I have to get going
+I have to find out
+I have to go now
+I have a question
+I have no choice
+I have nothing to say
+I had no idea
+I had to see you
+I had to make sure
+I thought you were
+I thought I heard
+I thought we agreed
+I thought it was you
+I thought you meant
+I thought you knew
+I thought we could
+I think you're right
+I think we should
+I think we have to
+I think it's time
+I think it's better
+I think it might be
+I think that means
+I think you know
+I hope you understand
+I hope you're right
+I hope you didn't
+I hope we can
+I wish I knew
+I wish you could
+I wish it were
+I wish I could
+I wish you would
+I mean, I don't
+I mean, you can't
+I mean, what if
+I mean, it's not
+I mean, that's not
+I mean, of course
+I mean, if you
+I'm just saying that
+I'm not sure what
+I'm not asking you
+I'm not talking about
+I'm not the only one
+I'm sorry, I thought
+I'm sorry, but
+I'm sorry about this
+I'm glad you're here
+I'm afraid I can't
+I'm afraid that
+I'm beginning to think
+I've never seen anything
+I've already told you
+I've got to go
+I've got a question
+I'll see you later
+I'll do what I can
+I'll tell you why
+I'd like to know
+I'd rather not say
+we don't think so
+we didn't know that
+we have to make sure
+we need to find out
+we can talk about it
+we can do that
+we should have known
+we should go now
+we're not going to
+we're supposed to be
+we've got to go
+you don't need to
+you don't want to
+you don't have to go
+you don't know what
+you don't think I
+you didn't have to
+you didn't tell us
+you can't expect me to
+you can't tell me
+you can tell me
+you should have known
+you should have said
+you have to listen
+you're not going to
+you're going to have to
+you're supposed to be
+it's not what it looks like
+it's not that I
+it's not as if
+it's not worth it
+it's not my decision
+it's not going to happen
+it's not the same
+it's not a problem
+it's not a big deal
+it's not what I expected
+it's not what I meant
+it's not up to me
+it's all I can do
+it's all we've got
+it's all right now
+it's been a while
+it's been a long time
+it's time to go
+it's time we
+it's going to be okay
+that's not the way
+that's not what I said
+that's not what I mean
+that's not what you said
+that's not how it works
+that's not my fault
+that's not the problem
+that's not the answer
+that's not a reason
+that's not necessarily true
+that's what you think
+that's all I wanted
+that's all I know
+that's just what I mean
+that's just the point
+that's beside the point
+that's a good idea
+that's a little different
+there's no reason to
+there's no way to
+there's no need to
+there's no time to
+there's nothing I can do
+there's nothing you can do
+there's something I need
+there's something about it
+there's got to be a way
+it sounds to me like
+it looks to me like
+it doesn't seem right
+it doesn't seem like
+it doesn't make any sense
+it doesn't have to be
+it would be better
+it might be better
+it could have been
+it should have been
+that would make sense
+that would be fine
+that must be it
+this could be important
+this is getting serious
+this is the last thing
+this isn't what I meant
+well, I don't think
+well, I thought you
+well, I suppose
+well, that's not
+well, maybe you're right
+oh, I didn't know
+oh, that's different
+oh, I see what you mean
+oh, I wouldn't do that
+yeah, I guess so
+yeah, but I don't
+no, that's not what
+no, I didn't mean
+no, I don't know
+no, not really
+no, not yet
+yes, I understand
+yes, I know that
+yes, but what if
+of course we can
+of course you're right
+as far as I know
+as far as I can tell
+in that case
+on the other hand
+to be perfectly honest
+
+[dialogue_requests]
+please come in
+please sit down
+please listen to me
+let me think
+let me finish
+let me explain
+let's get out of here
+let's go back
+let's take a look
+let's try again
+listen to this
+wait here
+come back here
+come on in
+come on out
+go back
+go ahead
+go on
+get out of here
+get back here
+keep quiet
+keep talking
+stay here
+stay with me
+take a look
+take your time
+take it easy
+give me a minute
+give me a second
+tell me what happened
+tell me the truth
+tell me again
+think about it
+forget about it
+leave me alone
+don't worry about it
+don't look at me
+don't be ridiculous
+don't move
+don't touch anything
+please don't go
+please don't say that
+please don't tell me
+please don't make me
+please let me finish
+please let me explain
+please wait here
+please stay here
+please come with me
+please tell us
+please give me a moment
+please don't get upset
+let me get this straight
+let me put it this way
+let me ask you something
+let me know if
+let's get this over with
+let's start again
+let's go somewhere else
+let's talk for a minute
+let's see if we can
+let's not make this worse
+let's just wait
+let's try something else
+look at me when
+look at the time
+look at it this way
+look, I'm trying to
+listen to what I'm saying
+listen, I know
+listen, you have to
+wait, I thought
+wait, what do you mean
+wait, that's not
+wait until I get back
+hold on, I need to
+hold on, what happened
+hang on, let me
+come back in
+come over and see
+come on, let's go
+come on, you know
+come here for a second
+go back to what
+go on, I'm listening
+get out of my way
+get back to me
+get a grip
+keep your voice down
+keep me posted
+keep an eye on
+stay where you are
+stay right there
+take a deep breath
+take a minute
+take another look
+take me through it
+give us a minute
+give it a rest
+give me some time
+tell me what you mean
+tell me how it happened
+tell me when you're ready
+tell me what you saw
+tell me what to do
+tell me where it is
+think about what I said
+think it over
+try to calm down
+try to get some sleep
+try to understand
+remember what I told you
+forget what I said
+leave it where it is
+leave me out of it
+don't get me wrong
+don't be so sure
+don't make a sound
+don't be afraid
+don't be silly
+don't take it personally
+don't tell anyone
+don't look now
+don't even think about it
+don't let it get to you
+don't ask me

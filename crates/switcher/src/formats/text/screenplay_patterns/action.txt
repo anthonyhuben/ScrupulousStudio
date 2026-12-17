@@ -924,3 +924,214 @@ visits
 wanders
 wraps
 yawns
+
+[action_movement]
+she walks toward the door
+she moves toward the stairs
+he reaches for the door
+he looks up at the doorway
+she looks up at the doorway
+they look up at the doorway
+he looks back at the room
+she looks back at the room
+they look back at the room
+he looks across at the table
+she looks across at the table
+they look across at the table
+he looks through the glass
+she looks through the glass
+they look through the glass
+he glances over at the screen
+she glances over at the screen
+they glance over at the screen
+he glances down at the phone
+she glances down at the phone
+they glance down at the phone
+he glances back toward the door
+she glances back toward the door
+they glance back toward the door
+he turns back toward the window
+she turns back toward the window
+they turn back toward the window
+he turns away from the screen
+she turns away from the screen
+they turn away from the screen
+he steps out of the doorway
+she steps out of the doorway
+they step out of the doorway
+he steps into the hallway
+she steps into the hallway
+they step into the hallway
+he walks along the hall
+she walks along the hall
+they walk along the hall
+he moves across the room
+she moves across the room
+they move across the room
+he moves closer to the door
+she moves closer to the door
+they move closer to the door
+he moves away from the window
+she moves away from the window
+they move away from the window
+he reaches into the drawer
+she reaches into the drawer
+they reach into the drawer
+he puts down the note
+she puts down the note
+they put down the note
+he sets aside the book
+she sets aside the book
+they set aside the book
+he slides across the floor
+she slides across the floor
+they slide across the floor
+he opens the window
+she opens the window
+they open the window
+he closes the door
+she closes the door
+they close the door
+he pushes back the chair
+she pushes back the chair
+they push back the chair
+he pulls closer the chair
+she pulls closer the chair
+they pull closer the chair
+he sits down at the table
+she sits down at the table
+they sit down at the table
+he waits outside the room
+she waits outside the room
+they wait outside the room
+he stops beside the desk
+she stops beside the desk
+they stop beside the desk
+he continues down the hallway
+she continues down the hallway
+they continue down the hallway
+he heads toward the stairs
+she heads toward the stairs
+they head toward the stairs
+he makes for the door
+she makes for the door
+they make for the door
+
+[action_expression]
+he raises his head
+he raises his eyebrows
+he turns his head
+he lifts his head
+he lifts his eyes
+he lifts his hand
+she raises her eyebrows
+she shakes her hand
+she tilts her head
+she lifts her hand
+she lifts her hands
+she uncrosses her arms
+she takes a deep breath
+he lowers his eyes
+he closes his eyes
+he opens his eyes
+he unfolds his arms
+he rubs his eyes
+he tilts his head
+he bows his head
+he takes a deep breath
+he lets out a sigh
+he smiles faintly
+he frowns slightly
+he shrugs once
+he blinks in surprise
+he sighs with relief
+he draws a slow breath
+he holds a breath
+she lowers her eyes
+she closes her eyes
+she opens her eyes
+she unfolds her arms
+she rubs her eyes
+she bows her head
+she lets out a sigh
+she smiles faintly
+she frowns slightly
+she shrugs once
+she blinks in surprise
+she sighs with relief
+she draws a slow breath
+she holds a breath
+they nod once
+they shake their head
+they raise their eyebrows
+they lower their eyes
+they close their eyes
+they open their eyes
+they fold their arms
+they unfold their arms
+they cross their arms
+they rub their eyes
+they tilt their head
+they bow their head
+they take a deep breath
+they let out a sigh
+they look away
+they smile faintly
+they frown slightly
+they shrug once
+they blink in surprise
+they sigh with relief
+they draw a slow breath
+they hold a breath
+
+[action_environment]
+the window opens
+the lights come on
+a hand reaches out
+the camera pulls back
+the door swings closed
+the door slides shut
+the door clicks open
+the door rattles in its frame
+the window eases open
+the window slides shut
+the window rattles in its frame
+the window catches the light
+the lights flicker on
+the lights flicker off
+the lights dim slowly
+the lights come back on
+the lights go out one by one
+the screen fades to black
+the screen comes to life
+the screen fills with text
+the screen goes blank
+the screen lights up again
+the phone buzzes again
+the radio crackles to life
+the radio falls silent
+the radio plays softly
+the room falls quiet
+the room fills with light
+the room grows dark
+the room empties out
+the crowd turns toward the door
+the crowd moves aside
+the crowd gathers around
+the footsteps fade away
+the footsteps draw closer
+the footsteps stop abruptly
+the footsteps echo down the hall
+the sound fades away
+the sound cuts off abruptly
+a hand rests on the desk
+a hand reaches through the doorway
+a hand moves across the screen
+a shadow falls across the floor
+a shadow moves across the wall
+a shadow passes the window
+a figure stands in the doorway
+a figure appears at the window
+a figure moves out of frame
+a voice comes from the hall
+a voice speaks softly

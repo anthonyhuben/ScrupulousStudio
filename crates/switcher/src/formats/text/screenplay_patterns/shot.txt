@@ -475,3 +475,117 @@ on the last
 on the first
 on the word
 on a close up
+
+[shot_framing]
+angle through the door
+close on the floor
+close on the stairs
+establishing shot
+establishing view
+wide establishing shot
+wide angle shot
+wide-angle shot
+medium-wide shot
+medium wide shot
+medium close shot
+medium close-up shot
+medium closeup
+close shot of
+close shot on
+extreme close shot
+tight close-up of
+close shot of the
+low-angle shot
+high-angle shot
+low angle shot
+high angle shot
+overhead shot
+overhead view
+top-down view
+bird's-eye view
+birds-eye view
+eye-level shot
+eye level shot
+profile shot
+in profile
+from above
+from below
+from behind
+from the side
+from the doorway
+from the hallway
+from the window
+reverse shot on
+reverse angle from
+reverse to
+two-shot on
+two-shot of
+three-shot
+three shot of
+group shot
+over-the-shoulder shot
+over the shoulder shot
+over the shoulder on
+over the shoulder of
+over the shoulder from
+point-of-view shot
+point of view shot
+point of view from
+pov shot
+pov shot of
+pov from inside
+pov through
+pov across
+split screen
+split-screen
+insert shot on
+insert shot from
+
+[shot_movement]
+camera pans left
+camera pans right
+camera tracks in
+camera tracks out
+camera tracks past
+camera tracks toward
+camera moves closer
+camera moves away
+camera moves alongside
+camera follows along
+camera swings around
+camera rises to
+camera lowers to
+camera settles on
+camera holds on
+camera remains on
+camera pulls out
+camera pulls away from
+camera pushes closer
+camera pans back to
+camera tilts back to
+pan left to
+pan right to
+pan across to
+tilt up from
+tilt down from
+push in toward
+pull out from
+pull back to reveal
+track alongside
+tracking along
+tracking past
+tracking through
+dolly toward
+dolly back from
+dolly in toward
+zoom in on
+zoom out to
+zoom back to
+rack focus to
+rack focus from
+focus shifts to
+focus shifts from
+focus pulls to
+focus on
+hold on
+hold the shot on

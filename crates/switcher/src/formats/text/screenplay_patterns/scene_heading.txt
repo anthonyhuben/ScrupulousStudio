@@ -123,6 +123,27 @@ NIGHTFALL
 EARLY DAWN
 LATE DUSK
 ESTABLISHING
+early morning light
+first light of day
+late afternoon light
+early hours
+early hours of the morning
+late at night
+middle of the night
+middle of the day
+mid afternoon
+mid morning
+mid evening
+just before dawn
+just after dawn
+just before sunset
+just after sunset
+just before sunrise
+just after sunrise
+a few seconds later
+a few minutes later
+a few hours later
+a day later
 
 [standalone_scene_times]
 THE NEXT DAY
@@ -156,3 +177,258 @@ THE PREVIOUS DAY
 THE PREVIOUS MORNING
 THE SAME NIGHT
 THE SAME DAY
+
+[scene_locations]
+hall
+hallway
+corridor
+room
+bedroom
+living room
+dining room
+kitchen
+bathroom
+classroom
+school hall
+school hallway
+gym
+library
+laboratory
+hospital room
+lobby
+elevator
+stairwell
+entrance
+meeting room
+locker room
+storage room
+laundry room
+parking lot
+street
+sidewalk
+alley
+courtyard
+yard
+garden
+porch
+balcony
+roof
+street corner
+train station
+platform
+car
+bus
+train
+truck
+restaurant
+cafe
+coffee shop
+shop
+hotel room
+hospital corridor
+police station
+house
+apartment
+front porch
+back alley
+back porch
+main street
+empty classroom
+small house
+dark room
+apartment hallway
+apartment door
+apartment lobby
+apartment building
+apartment kitchen
+apartment stairwell
+apartment living room
+house hallway
+house entrance
+house porch
+house staircase
+house kitchen
+house bedroom
+hotel hallway
+hotel entrance
+hotel elevator
+hotel stairwell
+hotel dining room
+hotel front desk
+hotel reception area
+hospital hallway
+hospital waiting room
+hospital entrance
+hospital stairwell
+hospital reception area
+hospital elevator
+hospital examination room
+school entrance
+school library
+school gym
+school cafeteria
+school stairwell
+school parking lot
+school classroom
+school corridor
+classroom doorway
+classroom interior
+library entrance
+library reading room
+library stacks
+library corridor
+office hallway
+office entrance
+office lobby
+office kitchen
+office stairwell
+office elevator
+office reception area
+office waiting room
+office conference room
+office doorway
+office building
+station platform
+station hallway
+station lobby
+station entrance
+station waiting room
+train platform
+train carriage
+train compartment
+bus interior
+bus shelter
+car park
+car dashboard
+car back seat
+car front seat
+car passenger seat
+car door
+car window
+street entrance
+street intersection
+street crossing
+street curb
+alley entrance
+alley doorway
+alley wall
+parking garage entrance
+parking garage stairwell
+parking lot entrance
+parking lot exit
+parking lot corner
+restaurant entrance
+restaurant kitchen
+restaurant dining room
+restaurant booth
+restaurant counter
+coffee shop entrance
+coffee shop counter
+coffee shop table
+store entrance
+store counter
+store aisle
+store window
+shop entrance
+shop counter
+building hallway
+building lobby
+building stairwell
+building entrance
+building rooftop
+roof entrance
+roof access door
+courtyard entrance
+garden path
+garden gate
+front steps
+back steps
+front garden
+back garden
+front yard
+back yard
+front door
+back door
+side door
+service door
+office door
+bedroom door
+classroom door
+hall closet
+storage closet
+supply closet
+small office
+large office
+empty office
+small bedroom
+large bedroom
+empty bedroom
+small kitchen
+empty kitchen
+empty hallway
+long hallway
+narrow hallway
+quiet hallway
+dimly lit hallway
+dimly lit room
+crowded lobby
+empty lobby
+quiet room
+small room
+large room
+empty room
+back seat of the car
+front seat of the car
+inside the car
+outside the building
+office
+school
+hospital
+garage
+theater
+theatre
+auditorium
+cafeteria
+workshop
+warehouse
+church
+chapel
+hotel
+motel
+market
+bookstore
+bakery
+diner
+bar
+clinic
+infirmary
+basement
+attic
+roof deck
+reception
+bath
+lounge
+studio
+stage
+parking garage
+parking structure
+intersection
+crosswalk
+bridge
+field
+park
+forest
+woods
+beach
+shore
+lake
+riverbank
+highway
+road
+driveway
+side entrance
+back entrance
+conference room
+exam room
+operating room
+recovery room

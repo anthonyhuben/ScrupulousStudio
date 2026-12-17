@@ -87,6 +87,18 @@ mod wording {
         false
     }
 
+    pub(super) fn phrase_start(section: &str, text: &str) -> bool {
+        let Some(entries) = sections().get(section) else {
+            return false;
+        };
+        let text = normalize(text);
+        entries.contains(&text)
+            || text.char_indices().any(|(index, ch)| {
+                (ch.is_whitespace() || matches!(ch, ',' | '.' | '!' | '?' | ':'))
+                    && entries.contains(&text[..index])
+            })
+    }
+
     pub(super) fn scene_prefix(text: &str) -> bool {
         let text = normalize(text);
         sections().get("scene_prefixes").is_some_and(|prefixes| {
@@ -109,6 +121,33 @@ pub(crate) fn scene_prefix(text: &str) -> bool {
 
 pub(crate) fn scene_times() -> impl Iterator<Item = &'static str> {
     wording::entries("scene_times")
+}
+
+/// A location and time without an interior/exterior prefix. Use only with
+/// independent screenplay context, since ordinary documents can contain dashes.
+pub(crate) fn bare_scene_heading(text: &str) -> bool {
+    let text = text.trim();
+    if text.chars().count() > 100 || !uppercase(text) {
+        return false;
+    }
+    let Some((location, time)) = [" - ", " – ", " — "]
+        .iter()
+        .find_map(|separator| text.split_once(separator))
+    else {
+        return false;
+    };
+    let time = time.trim().trim_end_matches('.');
+    wording::exact("scene_locations", location)
+        && (wording::exact("scene_times", time) || wording::exact("standalone_scene_times", time))
+}
+
+/// Require an existing slug, multiple bare slugs, or a corroborating speaker.
+pub(crate) fn has_scene_context(lines: &[&str]) -> bool {
+    if lines.iter().any(|line| is_screenplay_scene_heading(line)) {
+        return true;
+    }
+    let bare_count = lines.iter().filter(|line| bare_scene_heading(line)).count();
+    bare_count >= 2 || (bare_count == 1 && cue_mask(lines, false).contains(&true))
 }
 
 /// Check one or more parenthesized cue extensions, including combined cues.
@@ -135,10 +174,12 @@ pub(crate) fn valid_cue_extensions(mut suffix: &str) -> bool {
 
 /// Exact transition phrases from the editable wording list.
 pub(crate) fn transition_wording(text: &str) -> bool {
-    wording::exact(
-        "transition_phrases",
-        text.trim().trim_end_matches([':', '.']),
-    )
+    let text = text.trim().trim_end_matches([':', '.']);
+    wording::exact("transition_phrases", text) || wording::exact("transition_variants", text)
+}
+
+pub(crate) fn section_marker(text: &str) -> bool {
+    wording::exact("section_markers", text.trim().trim_end_matches([':', '.']))
 }
 
 fn plain(text: &str) -> String {
@@ -177,6 +218,39 @@ pub(crate) fn is_shot(text: &str, in_screenplay: bool) -> bool {
     }
     if wording::starts("shot_prefixes", text) {
         return text.chars().count() <= 60 || !text.contains(['.', '!', '?']);
+    }
+    if in_screenplay && !text.ends_with(['.', '!', '?']) {
+        let technical = [
+            "establishing shot",
+            "medium close",
+            "wide-angle shot",
+            "low-angle shot",
+            "high-angle shot",
+            "over-the-shoulder shot",
+            "rack focus",
+            "zoom in",
+            "zoom out",
+        ];
+        let lower = text.to_lowercase();
+        let clear_mixed_case = technical.iter().any(|prefix| lower.starts_with(prefix));
+        let ambiguous = ["hold on", "focus on", "from ", "in profile"];
+        let ambiguous = ambiguous.iter().any(|prefix| lower.starts_with(prefix));
+        if !ambiguous
+            && (uppercase(text) || clear_mixed_case)
+            && (wording::phrase_start("shot_framing", text)
+                || wording::phrase_start("shot_movement", text))
+        {
+            return true;
+        }
+        if uppercase(text)
+            && (wording::exact("shot_framing", text)
+                && matches!(
+                    lower.as_str(),
+                    "from above" | "from below" | "from behind" | "from the side" | "in profile"
+                ))
+        {
+            return true;
+        }
     }
     if in_screenplay
         && uppercase(text)
@@ -236,6 +310,12 @@ pub(crate) fn narrative_action(text: &str) -> bool {
     if text.ends_with(['?', '!']) || text.contains(['“', '”', '"']) {
         return false;
     }
+    if ["action_movement", "action_expression", "action_environment"]
+        .iter()
+        .any(|section| wording::phrase_start(section, text))
+    {
+        return true;
+    }
     let descriptive = wording::exact("action_subjects", first);
     let verb = w.iter().enumerate().take(7).skip(1).any(|(index, word)| {
         action_verb(word) && !matches!(w[index - 1].as_str(), "is" | "are" | "was" | "were" | "be")
@@ -269,7 +349,7 @@ pub(crate) fn speech_evidence(text: &str) -> bool {
     if w.is_empty() {
         return false;
     }
-    if wording::starts("dialogue_openings", text) {
+    if dialogue_wording(text) {
         return true;
     }
     // A complete sentence or a short reply can follow a cue even when it has
@@ -278,6 +358,17 @@ pub(crate) fn speech_evidence(text: &str) -> bool {
         && (!uppercase(text) || (w.len() >= 2 && text.ends_with(['.', '?', '!'])))
         && (text.ends_with(['.', '?', '!', '”', '"', '…'])
             || (w.len() <= 4 && !text.ends_with(':')))
+}
+
+pub(crate) fn dialogue_wording(text: &str) -> bool {
+    wording::starts("dialogue_openings", text)
+        || [
+            "dialogue_questions",
+            "dialogue_responses",
+            "dialogue_requests",
+        ]
+        .iter()
+        .any(|section| wording::phrase_start(section, text))
 }
 
 pub(crate) fn delivery_direction(text: &str) -> bool {
@@ -294,7 +385,9 @@ pub(crate) fn delivery_direction(text: &str) -> bool {
     if text.ends_with(['.', '!', '?', ':']) {
         return false;
     }
-    wording::starts("delivery_prefixes", text) || wording::starts("reaction_prefixes", text)
+    wording::starts("delivery_prefixes", text)
+        || wording::starts("reaction_prefixes", text)
+        || wording::phrase_start("delivery_variants", text)
 }
 
 fn cue_shape(text: &str) -> bool {
@@ -302,6 +395,7 @@ fn cue_shape(text: &str) -> bool {
     if text.is_empty()
         || text.chars().count() > 42
         || is_screenplay_scene_heading(text)
+        || bare_scene_heading(text)
         || is_screenplay_transition(text)
         || is_shot(text, true)
         || is_act_or_end_marker(text)
@@ -334,7 +428,27 @@ fn role_cue(text: &str) -> bool {
                 && !suffix.is_empty()
         })
         .map_or(base, |(name, _)| name);
-    wording::exact("character_roles", base)
+    if wording::exact("character_roles", base) {
+        return true;
+    }
+    let words: Vec<_> = base.split_whitespace().collect();
+    if words.len() < 2 || words.len() > 8 {
+        return false;
+    }
+    for start in 0..=2.min(words.len() - 1) {
+        if start > 0 && !wording::exact("role_modifiers", &words[..start].join(" ")) {
+            continue;
+        }
+        for end in (start + 1)..=words.len() {
+            if wording::exact("character_roles", &words[start..end].join(" "))
+                && (end == words.len()
+                    || wording::exact("role_qualifiers", &words[end..].join(" ")))
+            {
+                return true;
+            }
+        }
+    }
+    false
 }
 
 fn cue_key(text: &str) -> String {
@@ -407,10 +521,11 @@ pub(crate) fn cue_mask(lines: &[&str], has_scene: bool) -> Vec<bool> {
 pub(crate) fn recover_paragraphs(doc: &mut Document, explicit: &BTreeSet<Id>) {
     let lines: Vec<String> = doc.paragraphs.iter().map(|p| plain(&p.text)).collect();
     let refs: Vec<&str> = lines.iter().map(String::as_str).collect();
-    let has_scene = doc
-        .paragraphs
-        .iter()
-        .any(|p| p.kind == Element::SceneHeading || is_screenplay_scene_heading(&p.text));
+    let has_scene = has_scene_context(&refs)
+        || doc
+            .paragraphs
+            .iter()
+            .any(|p| p.kind == Element::SceneHeading || is_screenplay_scene_heading(&p.text));
     let cues = cue_mask(&refs, has_scene);
     let next = next_visible(&refs);
     let generic = |p: &scrupulous_studio_doc::Paragraph| {
@@ -453,6 +568,59 @@ pub(crate) fn recover_paragraphs(doc: &mut Document, explicit: &BTreeSet<Id>) {
 mod tests {
     use super::*;
     use scrupulous_studio_doc::Paragraph;
+
+    #[test]
+    fn generic_locations_require_screenplay_context() {
+        assert!(bare_scene_heading("HALLWAY - NIGHT"));
+        assert!(!bare_scene_heading("Hallway - night"));
+        assert!(!bare_scene_heading("HALLWAY - THE NEXT STEP"));
+        assert!(!has_scene_context(&["HALLWAY - NIGHT"]));
+        assert!(has_scene_context(&["HALLWAY - NIGHT", "KITCHEN - DAY"]));
+        assert!(has_scene_context(&[
+            "HALLWAY - NIGHT",
+            "OFFICER",
+            "I can hear you.",
+        ]));
+
+        let source =
+            "HALLWAY - NIGHT\n\nOlder Nurse on the Radio\nI can hear you.\n\nKITCHEN - DAY";
+        for doc in [
+            crate::text::read_unformatted(source).unwrap(),
+            crate::fountain::read(source).unwrap(),
+        ] {
+            assert!(
+                doc.paragraphs
+                    .iter()
+                    .any(|p| { p.kind == Element::SceneHeading && p.text == "HALLWAY - NIGHT" })
+            );
+            assert!(doc.paragraphs.iter().any(|p| {
+                p.kind == Element::Character
+                    && p.text.eq_ignore_ascii_case("Older Nurse on the Radio")
+            }));
+            assert!(
+                doc.paragraphs
+                    .iter()
+                    .any(|p| { p.kind == Element::Dialogue && p.text == "I can hear you." })
+            );
+        }
+    }
+
+    #[test]
+    fn new_wording_sections_are_used_with_context() {
+        assert!(role_cue("second nurse on the radio"));
+        assert!(!role_cue("someone in the hall speaks"));
+        assert!(dialogue_wording("What do you mean by that?"));
+        assert!(dialogue_wording("Please don't go."));
+        assert!(narrative_action("She glances down at the phone."));
+        assert!(narrative_action("The lights go out one by one."));
+        assert!(delivery_direction("in a low, quiet voice"));
+        assert!(is_shot("RACK FOCUS TO THE DOOR", true));
+        assert!(is_shot("Establishing shot of the room", true));
+        assert!(!is_shot("Hold on to the door.", true));
+        assert!(transition_wording("FADE OUT TO BLACK."));
+        assert!(section_marker("END OF EPISODE."));
+        assert!(!is_screenplay_transition("END OF EPISODE."));
+    }
 
     #[test]
     fn camera_and_scene_syntax_respect_sentence_context() {

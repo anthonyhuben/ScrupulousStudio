@@ -891,7 +891,9 @@ fn read_with_dialect(
         .map(|line| line.text.trim())
         .collect::<Vec<_>>();
     let smart_labels = !highland && crate::text::smart::has_labeled_structure(&smart_lines);
-    let smart_scenes = !highland && smart_lines.iter().any(|line| scene(line));
+    let smart_scenes = !highland
+        && (smart_lines.iter().any(|line| scene(line))
+            || crate::text::smart::context::has_scene_context(&smart_lines));
     let smart_cues = if !highland {
         let mixed = crate::text::smart::mixed_case_cues(&smart_lines);
         let contextual = crate::text::smart::context::cue_mask(&smart_lines, smart_scenes);
@@ -975,7 +977,9 @@ fn read_with_dialect(
         let next_outline = next.is_some_and(|line| line.trim_start().starts_with(['#', '=']));
         let classifier_text = plain_text(trimmed);
         let classifier = classifier_text.trim();
-        let natural_scene = scene(classifier) || numbered_scene(classifier).is_some();
+        let natural_scene = scene(classifier)
+            || numbered_scene(classifier).is_some()
+            || (smart_scenes && crate::text::smart::context::bare_scene_heading(classifier));
         let next_starts_scene = next.is_some_and(|line| {
             let line = line.trim();
             scene(line) || forced_scene(line).is_some()

@@ -799,14 +799,14 @@ pub fn read_unformatted(text: &str) -> Result<Document> {
 
 pub(crate) fn looks_like_unformatted_screenplay(text: &str) -> bool {
     let lines = text.lines().map(str::trim).collect::<Vec<_>>();
-    let has_scene = lines.iter().any(|line| is_screenplay_scene_heading(line));
+    let has_scene = smart::context::has_scene_context(&lines);
     if smart::has_labeled_structure(&lines)
         || smart::mixed_case_cues(&lines).contains(&true)
         || smart::context::cue_mask(&lines, has_scene).contains(&true)
     {
         return true;
     }
-    if lines.iter().any(|line| is_screenplay_scene_heading(line)) {
+    if has_scene {
         return true;
     }
     lines.iter().enumerate().any(|(index, line)| {
@@ -872,7 +872,7 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
     let lines = joined_scene_lines.lines().collect::<Vec<_>>();
     let mixed_cues = smart::mixed_case_cues(&lines);
     let labeled = smart::has_labeled_structure(&lines);
-    let has_scene = lines.iter().any(|line| is_screenplay_scene_heading(line));
+    let has_scene = smart::context::has_scene_context(&lines);
     let contextual_cues = smart::context::cue_mask(&lines, has_scene);
     for (index, raw_line) in lines.iter().enumerate() {
         let line = raw_line.trim();
@@ -895,7 +895,9 @@ fn read_unformatted_screenplay_lines(text: &str) -> Result<Document> {
             dialogue_run = false;
             continue;
         }
-        if is_screenplay_scene_heading(line) {
+        if is_screenplay_scene_heading(line)
+            || (has_scene && smart::context::bare_scene_heading(line))
+        {
             flush(&mut doc, current_kind, &mut current_lines)?;
             push(&mut doc, Element::SceneHeading, &line.to_uppercase())?;
             awaiting_dialogue = false;
@@ -1024,10 +1026,12 @@ pub(crate) fn classify_imported_screenplay_preserving(doc: &mut Document, explic
             .map(|p| p.text.trim())
             .collect::<Vec<_>>(),
     );
-    let has_scene = doc
-        .paragraphs
-        .iter()
-        .any(|p| p.kind == Element::SceneHeading || is_screenplay_scene_heading(&p.text));
+    let scene_lines: Vec<_> = doc.paragraphs.iter().map(|p| p.text.as_str()).collect();
+    let has_scene = smart::context::has_scene_context(&scene_lines)
+        || doc
+            .paragraphs
+            .iter()
+            .any(|p| p.kind == Element::SceneHeading || is_screenplay_scene_heading(&p.text));
 
     let count = doc.paragraphs.len();
     let mut scenes = vec![false; count];
@@ -1042,7 +1046,8 @@ pub(crate) fn classify_imported_screenplay_preserving(doc: &mut Document, explic
             && !explicit.contains(&paragraph.id);
         let text = paragraph.text.trim();
         if generic {
-            scenes[index] = is_screenplay_scene_heading(text);
+            scenes[index] = is_screenplay_scene_heading(text)
+                || (has_scene && smart::context::bare_scene_heading(text));
             transitions[index] = is_screenplay_transition(text);
             shots[index] = is_screenplay_shot(text) || (has_scene && smart::mixed_case_shot(text));
             centered[index] = is_act_or_end_marker(text);
@@ -1442,34 +1447,36 @@ pub(crate) fn is_act_or_end_marker(text: &str) -> bool {
         .trim_matches(['*', '_', '-', '=', '~', '.', '•'])
         .trim()
         .to_owned();
-    matches!(
-        normalized.as_str(),
-        "ACT ONE"
-            | "ACT TWO"
-            | "ACT THREE"
-            | "ACT FOUR"
-            | "ACT FIVE"
-            | "ACT I"
-            | "ACT II"
-            | "ACT III"
-            | "ACT IV"
-            | "ACT V"
-            | "END OF ACT ONE"
-            | "END OF ACT TWO"
-            | "END OF ACT THREE"
-            | "END OF ACT FOUR"
-            | "END OF ACT FIVE"
-            | "END OF EPISODE"
-            | "END OF PILOT"
-            | "END OF TEASER"
-            | "COLD OPEN"
-            | "END COLD OPEN"
-            | "PROLOGUE"
-            | "EPILOGUE"
-            | "THE END"
-            | "FIN"
-            | "INTERMISSION"
-    ) || (normalized.starts_with("ACT ") && normalized.len() <= 20)
+    smart::context::section_marker(text)
+        || matches!(
+            normalized.as_str(),
+            "ACT ONE"
+                | "ACT TWO"
+                | "ACT THREE"
+                | "ACT FOUR"
+                | "ACT FIVE"
+                | "ACT I"
+                | "ACT II"
+                | "ACT III"
+                | "ACT IV"
+                | "ACT V"
+                | "END OF ACT ONE"
+                | "END OF ACT TWO"
+                | "END OF ACT THREE"
+                | "END OF ACT FOUR"
+                | "END OF ACT FIVE"
+                | "END OF EPISODE"
+                | "END OF PILOT"
+                | "END OF TEASER"
+                | "COLD OPEN"
+                | "END COLD OPEN"
+                | "PROLOGUE"
+                | "EPILOGUE"
+                | "THE END"
+                | "FIN"
+                | "INTERMISSION"
+        )
+        || (normalized.starts_with("ACT ") && normalized.len() <= 20)
 }
 
 fn is_screenplay_section_heading(text: &str) -> bool {

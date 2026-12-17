@@ -515,6 +515,100 @@ jury foreperson
 jury member
 judge's clerk
 legal assistant
+accountant
+administrator
+adviser
+apartment manager
+archivist at desk
+assistant director
+assistant principal
+assistant teacher
+assistant coach
+bar manager
+bartender on duty
+building inspector
+bus conductor
+bus station clerk
+cab dispatcher
+camera assistant
+campus officer
+campus security
+cashier at register
+class monitor
+class president
+college professor
+community officer
+concierge
+construction supervisor
+counselor
+court attendant
+court secretary
+crew member on radio
+customer service agent
+delivery worker
+desk attendant
+desk sergeant
+diner at counter
+door attendant
+editor
+emergency dispatcher
+event coordinator
+examiner
+facility manager
+floor attendant
+front desk attendant
+garage attendant
+hall monitor
+head nurse
+head waiter
+hotel employee
+intercom operator
+interpreter
+lab director
+library patron
+lobby attendant
+maintenance supervisor
+medical receptionist
+museum attendant
+night receptionist
+night supervisor
+office receptionist
+office secretary
+parking clerk
+platform attendant
+police receptionist
+porter
+principal's assistant
+production assistant
+radio host
+radio presenter
+reception desk clerk
+reception desk attendant
+restaurant host
+restaurant staff
+school administrator
+school office assistant
+security dispatcher
+security supervisor
+service attendant
+shop clerk
+shift supervisor
+signal operator
+sound technician
+station clerk
+student adviser
+student volunteer
+substitute instructor
+taxi passenger
+teacher's assistant
+ticket agent
+ticket clerk
+ticket inspector
+train conductor on radio
+transport dispatcher
+utility worker
+waiting room attendant
+window clerk
 
 [cue_exclusions]
 yes
@@ -604,3 +698,79 @@ ON THE INTERCOM
 IN UNISON
 TOGETHER
 SIMULTANEOUSLY
+
+[role_modifiers]
+first
+second
+third
+fourth
+fifth
+older
+younger
+young
+old
+elderly
+middle-aged
+tall
+short
+adult
+teenage
+uniformed
+plainclothes
+night
+day
+desk
+front-desk
+hospital
+school
+security
+police
+radio
+phone
+distant
+muffled
+filtered
+distorted
+recorded
+automated
+unseen
+unidentified
+other
+another
+new
+relief
+assistant
+deputy
+senior
+junior
+offscreen
+off-camera
+
+[role_qualifiers]
+at desk
+at the desk
+behind the desk
+at the counter
+behind the counter
+at the door
+by the door
+in the doorway
+in the hall
+in the hallway
+in the room
+in the crowd
+in the car
+in the back
+in the front
+on the phone
+on phone
+on the radio
+on radio
+over the radio
+over the phone
+on the intercom
+on the speaker
+through the door
+from the hall
+from outside
+from the doorway

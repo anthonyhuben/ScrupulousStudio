@@ -18,7 +18,7 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 The detector includes a separate UTF-8 text file for each element in
 [`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
 The files cover action, character cues, dialogue, parentheticals, scene headings,
-shots and transitions. The lists contain over 3,500 entries. Each line contains one generic phrase. Lines beginning
+shots and transitions. The lists contain over 5,000 entries. Each line contains one generic phrase. Lines beginning
 with `#` are comments. Bracketed section names identify how the detector uses
 the phrases. For example, action has separate subject, opening and verb lists.
 
@@ -31,6 +31,14 @@ Character cue extensions support combinations such as `(V.O.) (CONT'D)`.
 Shot fragments such as `BACK ON THE CLOCK` require compact uppercase formatting.
 Relative time headings such as `THE NEXT MORNING` are recognized in uppercase.
 Parenthetical reaction phrases are kept in a separate section from delivery cues.
+The files also separate movement, expression and environmental action, dialogue
+questions and requests, camera framing and movement, and transition variants.
+Speaker roles can combine generic modifiers and location qualifiers.
+
+An uppercase location and time without an interior/exterior prefix can be
+recovered as a scene heading when another slug or a speaker turn corroborates
+the screenplay context. The importer preserves the location and time as written.
+Section endings are recognized as section markers.
 
 ## Line confidence
 

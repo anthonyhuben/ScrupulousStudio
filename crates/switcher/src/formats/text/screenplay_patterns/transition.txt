@@ -125,10 +125,6 @@ fade up to
 fade to the end credits
 cut to credits
 fade to opening titles
-end of teaser
-end teaser
-end of act
-end scene
 time cut to the next
 time jump to the next scene
 cut back
@@ -176,9 +172,68 @@ iris in from black
 iris out to black
 flash cut to white
 flash cut to black
+end flashback, back to
+
+[transition_variants]
+fade in slowly from black
+fade in slowly from white
+fade in to the scene
+fade in to the next scene
+fade out to black
+fade out to white
+fade out on the scene
+fade to black and fade in
+fade to black, then fade in
+fade to black, hold
+fade to white and hold
+fade through to the next scene
+cut back to the present scene
+cut back to the hallway
+cut back to the room
+cut to the following shot
+cut directly to the next scene
+cut straight to the next scene
+hard cut to the next shot
+dissolve to the previous shot
+slow dissolve to black
+slow dissolve to white
+quick dissolve to black
+cross-dissolve to black
+cross-dissolve to white
+cross-dissolve to
+cross dissolve to the next scene
+lap dissolve to the next scene
+wipe to the next shot
+wipe to the previous scene
+iris in from white
+time cut to the next shot
+time jump to the next shot
+flash cut to the next scene
+intercut with the next scene
+intercut between scenes
+back to the previous scene
+back to the present day
+return to the present
+return to the scene
+fade to end credits
+fade to opening credits
+fade to black, credits roll
+
+[section_markers]
+end of teaser
+end teaser
+end of act
+end scene
 end of scene
 end of episode
 end of flashback
-end flashback, back to
 end of opening titles
 end of closing credits
+end of the scene
+end of the sequence
+end of the flashback
+end of the dream
+end of the montage
+end of the teaser
+end of the episode
+end of the act

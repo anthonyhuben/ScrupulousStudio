@@ -43,6 +43,7 @@ pub struct RecoveryPreview {
 
 fn score_line(
     line: &str,
+    scene_context: bool,
     cue: bool,
     follows_cue: bool,
     follows_direction: bool,
@@ -84,6 +85,9 @@ fn score_line(
     }
     if text::smart::context::speech_evidence(value) {
         scores[2].support(42, "Wording resembles spoken language");
+        if text::smart::context::dialogue_wording(value) {
+            scores[2].support(48, "Recognized conversational wording");
+        }
         if follows_cue
             || follows_direction
             || (continuing_speech
@@ -108,6 +112,8 @@ fn score_line(
     }
     if text::is_screenplay_scene_heading(value) || super::repaired_scene(value).is_some() {
         scores[4].support(98, "Scene prefix or recoverable scene heading");
+    } else if scene_context && text::smart::context::bare_scene_heading(value) {
+        scores[4].support(84, "Generic location and time in screenplay context");
     }
     if camera_direction(value) {
         scores[5].support(96, "Camera direction wording");
@@ -183,9 +189,10 @@ pub fn preview_source(source: &str) -> RecoveryPreview {
         })
         .collect();
     let refs: Vec<_> = cleaned.iter().map(String::as_str).collect();
-    let has_scene = refs.iter().any(|line| {
-        text::is_screenplay_scene_heading(line) || super::repaired_scene(line).is_some()
-    });
+    let has_scene = text::smart::context::has_scene_context(&refs)
+        || refs
+            .iter()
+            .any(|line| super::repaired_scene(line).is_some());
     let cues = text::smart::context::cue_mask(&refs, has_scene);
     let is_label =
         |index: usize, kind: &str| label_parts(refs[index]).is_some_and(|(label, _)| label == kind);
@@ -213,6 +220,7 @@ pub fn preview_source(source: &str) -> RecoveryPreview {
             .is_some_and(|i| cues[i] || is_label(i, "Character"));
         let scores = score_line(
             line,
+            has_scene,
             cues[index],
             follows_cue,
             follows_direction,

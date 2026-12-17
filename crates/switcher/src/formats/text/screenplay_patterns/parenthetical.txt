@@ -421,3 +421,116 @@ off their expressions
 off his expression
 off her expression
 off their look
+
+[delivery_variants]
+to the radio
+under his breath, softly
+under her breath, softly
+under their breath, softly
+under his breath, almost inaudible
+under her breath, almost inaudible
+in a voice barely above a whisper
+in a voice just above a whisper
+in a voice full of doubt
+in a voice full of relief
+in a voice full of surprise
+in a voice that is barely audible
+in a calm, low voice
+in a low, steady voice
+in a low, quiet voice
+in a quiet, even voice
+in a soft, gentle voice
+in a quick, nervous voice
+in a firm, even voice
+in a flat, tired voice
+in a strained, quiet voice
+in a shaky, uncertain voice
+in a voice that catches
+in a voice that trails away
+in an unusually soft voice
+in an almost inaudible voice
+with a hint of amusement
+with a note of relief
+with a note of doubt
+with a note of warning
+with a note of regret
+with a touch of sarcasm
+with an effort at calm
+with a little hesitation
+with an audible sigh
+with a sharp intake of breath
+with a long exhale
+with a slight smile
+with a small shrug
+with a quiet chuckle
+with a nervous chuckle
+with a short laugh
+with a tired sigh
+with a heavy sigh
+with a trace of impatience
+with a trace of amusement
+almost to himself
+almost to herself
+almost to themselves
+more to himself than anyone
+more to herself than anyone
+as if to himself
+as if to herself
+as if to themselves
+half to himself
+half to herself
+half to the room
+half under his breath
+half under her breath
+trying to sound calm
+trying to sound cheerful
+trying to sound certain
+trying to keep a straight face
+trying to find the words
+searching for the words
+after a short silence
+after a long silence
+after a moment's pause
+after a brief hesitation
+after a moment, quietly
+after a beat, softly
+after a beat, then
+after a pause, quietly
+after a pause, softly
+after a long beat, then
+after a brief pause, to
+after a moment, to
+looking toward the window
+looking down at the floor
+looking up from the table
+looking over a shoulder
+looking back at the room
+without looking down
+without looking back
+without looking at the others
+without raising the voice
+without a pause
+still looking away
+still facing the door
+still speaking softly
+still on the phone
+speaking into the phone
+speaking into the radio
+speaking over the intercom
+speaking through the door
+speaking under his breath
+speaking under her breath
+speaking very quietly
+speaking more slowly
+speaking at the same time
+overlapping, softly
+both at once
+both speaking
+then, after a pause
+then, more quietly
+then, a little louder
+then, to the room
+turning to face the door
+turning to the window
+turning away from the phone
+turning back to the screen
