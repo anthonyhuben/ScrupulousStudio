@@ -310,3 +310,51 @@ begin act twelve
 act twelve ends
 end of part twelve
 part twelve
+end teaser sequence
+end of teaser sequence
+end cold open sequence
+end of cold open sequence
+teaser begins
+teaser ends
+cold open ends
+cold open begins
+end of first act
+end of second act
+end of third act
+end of fourth act
+end of fifth act
+first act
+second act
+third act
+fourth act
+fifth act
+act break begins
+act break ends
+commercial break begins
+commercial break ends
+return from commercial break
+end of commercial break
+end of act break
+end of part
+part one ends
+part two ends
+part three ends
+end of opening montage
+end of closing montage
+end of the intercut
+end of intercut sequence
+end of the flash forward
+end flash forward
+end of prologue sequence
+end of epilogue sequence
+end of preview sequence
+end of recap
+end of opening credits
+end of end credits
+opening credits
+closing credits
+end credits
+credits
+opening titles
+closing titles
+end of titles

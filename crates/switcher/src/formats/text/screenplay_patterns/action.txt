@@ -1678,6 +1678,363 @@ they lean some of their weight on the counter
 they rake their fingers through their hair
 they brush dust from their sleeve
 they fan the photographs out on the table
+he uncaps the pen with one hand
+he recaps the pen and sets it down
+he turns the envelope over in his hands
+he turns the envelope so the address faces up
+he slides the photograph out of the envelope
+he holds the photograph up to the light
+he tilts the photograph toward the light
+he rubs a thumb over the print
+he runs a finger down the list
+he traces the line of writing with his finger
+he squints at the small print
+he flips back to the previous page
+he leafs through the loose pages
+he sets the stack of papers on the chair
+he squares the stack against the desk
+he sifts through the papers on the floor
+he pulls a sheet free of the stack
+he scribbles a note in the margin
+he scratches a word out
+he underlines the last line
+he holds the page steady with one hand
+he shuffles the papers into a pile
+he rolls the paper into a tube
+he peels the label off the bottle
+he picks at the corner of the label
+he turns the bottle slowly in his hands
+he sets the bottle on its side
+he lifts the lid and peers inside
+he tips the contents onto the table
+he shakes the empty container
+he fits the lid back into place
+he reaches around the edge of the door
+he feels along the wall for the switch
+he flicks the switch with his elbow
+he shields his eyes from the glare
+he blinks until the light comes into focus
+he shifts out of the beam of light
+he steps into the pool of light
+he backs into the hallway
+he backs toward the open door
+he squeezes past the chair
+he sidles along the wall
+he slips through the gap in the curtains
+he pauses on the threshold
+he hesitates with a hand on the latch
+he leans out into the hallway
+he peeks around the doorframe
+he peers through the narrow opening
+he presses an ear to the door
+he cups a hand behind his ear
+he holds up a hand for quiet
+he waves the others through
+he beckons from the far doorway
+he motions toward the empty seat
+he points to the mark on the map
+he circles the spot with a fingertip
+he taps the face of the clock
+he checks the time against the wall clock
+he turns the watch toward the light
+he rolls up the cuff to check the time
+he unwinds the cord from the base
+he sets the receiver back in its cradle
+he lifts the receiver halfway to his ear
+he holds the phone away from his face
+he covers the mouthpiece with one hand
+he punches in the number again
+he holds the line with one finger on the button
+he slides the phone across to the other person
+he turns the screen toward the room
+he scrolls back to the top of the page
+he swipes the screen with a thumb
+he wipes the smudge off the screen
+he taps the corner of the display
+he leans in to read the display
+he squints at the reflection in the screen
+he slides the chair under the desk
+he catches the chair before it tips
+he rights the chair with a foot
+he hooks a foot around the chair leg
+he rests a heel on the lower rung
+he sinks back into the cushions
+he bounces once on the edge of the seat
+he rises halfway from the chair
+he settles back into the seat
+he shifts from one foot to the other
+he rocks on his heels
+he straightens to full height
+he loosens the collar at his neck
+he rolls one sleeve up to the elbow
+he smooths the front of his coat
+he buttons the coat with one hand
+he hangs the coat on the hook
+he drapes the scarf over the back of the chair
+he fishes the keys out of a pocket
+he rummages in the bottom of the bag
+he empties the bag onto the desk
+he pats each pocket in turn
+he checks inside the folded note
+he turns the key over twice
+he works the latch with his thumb
+he holds the door a few inches open
+he draws the curtain across the window
+he pulls the shade halfway down
+he lifts the blind with two fingers
+he lets the curtain fall back into place
+he presses his palm to the window
+he wipes a clear patch in the fogged glass
+he watches the street through the glass
+he leans against the closed door
+he rests both palms on the edge of the desk
+he folds one hand over the other
+he interlaces his fingers tightly
+he uncurls one finger at a time
+he holds a hand halfway to his mouth
+he stops with one hand on the handle
+he turns back before reaching the door
+he looks over his shoulder at the empty hall
+he waits for the footsteps to fade
+he listens for a reply from the other room
+she uncaps the pen with one hand
+she recaps the pen and sets it down
+she turns the envelope over in her hands
+she turns the envelope so the address faces up
+she slides the photograph out of the envelope
+she holds the photograph up to the light
+she tilts the photograph toward the light
+she rubs a thumb over the print
+she runs a finger down the list
+she traces the line of writing with her finger
+she squints at the small print
+she flips back to the previous page
+she leafs through the loose pages
+she sets the stack of papers on the chair
+she squares the stack against the desk
+she sifts through the papers on the floor
+she pulls a sheet free of the stack
+she scribbles a note in the margin
+she scratches a word out
+she underlines the last line
+she holds the page steady with one hand
+she shuffles the papers into a pile
+she rolls the paper into a tube
+she peels the label off the bottle
+she picks at the corner of the label
+she turns the bottle slowly in her hands
+she sets the bottle on its side
+she lifts the lid and peers inside
+she tips the contents onto the table
+she shakes the empty container
+she fits the lid back into place
+she reaches around the edge of the door
+she feels along the wall for the switch
+she flicks the switch with her elbow
+she shields her eyes from the glare
+she blinks until the light comes into focus
+she shifts out of the beam of light
+she steps into the pool of light
+she backs into the hallway
+she backs toward the open door
+she squeezes past the chair
+she sidles along the wall
+she slips through the gap in the curtains
+she pauses on the threshold
+she hesitates with a hand on the latch
+she leans out into the hallway
+she peeks around the doorframe
+she peers through the narrow opening
+she presses an ear to the door
+she cups a hand behind her ear
+she holds up a hand for quiet
+she waves the others through
+she beckons from the far doorway
+she motions toward the empty seat
+she points to the mark on the map
+she circles the spot with a fingertip
+she taps the face of the clock
+she checks the time against the wall clock
+she turns the watch toward the light
+she rolls up the cuff to check the time
+she unwinds the cord from the base
+she sets the receiver back in its cradle
+she lifts the receiver halfway to her ear
+she holds the phone away from her face
+she covers the mouthpiece with one hand
+she punches in the number again
+she holds the line with one finger on the button
+she slides the phone across to the other person
+she turns the screen toward the room
+she scrolls back to the top of the page
+she swipes the screen with a thumb
+she wipes the smudge off the screen
+she taps the corner of the display
+she leans in to read the display
+she squints at the reflection in the screen
+she slides the chair under the desk
+she catches the chair before it tips
+she rights the chair with a foot
+she hooks a foot around the chair leg
+she rests a heel on the lower rung
+she sinks back into the cushions
+she bounces once on the edge of the seat
+she rises halfway from the chair
+she settles back into the seat
+she shifts from one foot to the other
+she rocks on her heels
+she straightens to full height
+she loosens the collar at her neck
+she rolls one sleeve up to the elbow
+she smooths the front of her coat
+she buttons the coat with one hand
+she hangs the coat on the hook
+she drapes the scarf over the back of the chair
+she fishes the keys out of a pocket
+she rummages in the bottom of the bag
+she empties the bag onto the desk
+she pats each pocket in turn
+she checks inside the folded note
+she turns the key over twice
+she works the latch with her thumb
+she holds the door a few inches open
+she draws the curtain across the window
+she pulls the shade halfway down
+she lifts the blind with two fingers
+she lets the curtain fall back into place
+she presses her palm to the window
+she wipes a clear patch in the fogged glass
+she watches the street through the glass
+she leans against the closed door
+she rests both palms on the edge of the desk
+she folds one hand over the other
+she interlaces her fingers tightly
+she uncurls one finger at a time
+she holds a hand halfway to her mouth
+she stops with one hand on the handle
+she turns back before reaching the door
+she looks over her shoulder at the empty hall
+she waits for the footsteps to fade
+she listens for a reply from the other room
+they uncap the pen with one hand
+they recap the pen and set it down
+they turn the envelope over in their hands
+they turn the envelope so the address faces up
+they slide the photograph out of the envelope
+they hold the photograph up to the light
+they tilt the photograph toward the light
+they rub a thumb over the print
+they run a finger down the list
+they trace the line of writing with their finger
+they squint at the small print
+they flip back to the previous page
+they leaf through the loose pages
+they set the stack of papers on the chair
+they square the stack against the desk
+they sift through the papers on the floor
+they pull a sheet free of the stack
+they scribble a note in the margin
+they scratch a word out
+they underline the last line
+they hold the page steady with one hand
+they shuffle the papers into a pile
+they roll the paper into a tube
+they peel the label off the bottle
+they pick at the corner of the label
+they turn the bottle slowly in their hands
+they set the bottle on its side
+they lift the lid and peer inside
+they tip the contents onto the table
+they shake the empty container
+they fit the lid back into place
+they reach around the edge of the door
+they feel along the wall for the switch
+they flick the switch with their elbow
+they shield their eyes from the glare
+they blink until the light comes into focus
+they shift out of the beam of light
+they step into the pool of light
+they back into the hallway
+they back toward the open door
+they squeeze past the chair
+they sidle along the wall
+they slip through the gap in the curtains
+they pause on the threshold
+they hesitate with a hand on the latch
+they lean out into the hallway
+they peek around the doorframe
+they peer through the narrow opening
+they press an ear to the door
+they cup a hand behind their ear
+they hold up a hand for quiet
+they wave the others through
+they beckon from the far doorway
+they motion toward the empty seat
+they point to the mark on the map
+they circle the spot with a fingertip
+they tap the face of the clock
+they check the time against the wall clock
+they turn the watch toward the light
+they roll up the cuff to check the time
+they unwind the cord from the base
+they set the receiver back in its cradle
+they lift the receiver halfway to their ear
+they hold the phone away from their face
+they cover the mouthpiece with one hand
+they punch in the number again
+they hold the line with one finger on the button
+they slide the phone across to the other person
+they turn the screen toward the room
+they scroll back to the top of the page
+they swipe the screen with a thumb
+they wipe the smudge off the screen
+they tap the corner of the display
+they lean in to read the display
+they squint at the reflection in the screen
+they slide the chair under the desk
+they catch the chair before it tips
+they right the chair with a foot
+they hook a foot around the chair leg
+they rest a heel on the lower rung
+they sink back into the cushions
+they bounce once on the edge of the seat
+they rise halfway from the chair
+they settle back into the seat
+they shift from one foot to the other
+they rock on their heels
+they straighten to full height
+they loosen the collar at their neck
+they roll one sleeve up to the elbow
+they smooth the front of their coat
+they button the coat with one hand
+they hang the coat on the hook
+they drape the scarf over the back of the chair
+they fish the keys out of a pocket
+they rummage in the bottom of the bag
+they empty the bag onto the desk
+they pat each pocket in turn
+they check inside the folded note
+they turn the key over twice
+they work the latch with their thumb
+they hold the door a few inches open
+they draw the curtain across the window
+they pull the shade halfway down
+they lift the blind with two fingers
+they let the curtain fall back into place
+they press their palm to the window
+they wipe a clear patch in the fogged glass
+they watch the street through the glass
+they lean against the closed door
+they rest both palms on the edge of the desk
+they fold one hand over the other
+they interlace their fingers tightly
+they uncurl one finger at a time
+they hold a hand halfway to their mouth
+they stop with one hand on the handle
+they turn back before reaching the door
+they look over their shoulder at the empty hall
+they wait for the footsteps to fade
+they listen for a reply from the other room
 
 [action_expression]
 he raises his head
@@ -1867,6 +2224,66 @@ a flush rises in their cheeks
 confusion flickers across their face
 recognition dawns on their face
 relief loosens their shoulders
+a muscle jumps beside his mouth
+a crease appears between his eyebrows
+the color drains from his face
+his eyes drift toward the window
+his gaze settles on the empty chair
+his breath comes in short bursts
+his lips press into a thin line
+his mouth works soundlessly
+his shoulders lift with a breath
+his fingers go slack
+his hand hovers over the page
+his brow smooths out
+his smile falters
+his eyes shine in the dim light
+his expression changes to one of surprise
+his jaw works for a moment
+his shoulders draw inward
+his head tips to one side
+a slow smile spreads across his face
+a breath catches in his throat
+a muscle jumps beside her mouth
+a crease appears between her eyebrows
+the color drains from her face
+her eyes drift toward the window
+her gaze settles on the empty chair
+her breath comes in short bursts
+her lips press into a thin line
+her mouth works soundlessly
+her shoulders lift with a breath
+her fingers go slack
+her hand hovers over the page
+her brow smooths out
+her smile falters
+her eyes shine in the dim light
+her expression changes to one of surprise
+her jaw works for a moment
+her shoulders draw inward
+her head tips to one side
+a slow smile spreads across her face
+a breath catches in her throat
+a muscle jumps beside their mouth
+a crease appears between their eyebrows
+the color drains from their face
+their eyes drift toward the window
+their gaze settles on the empty chair
+their breath comes in short bursts
+their lips press into a thin line
+their mouth works soundlessly
+their shoulders lift with a breath
+their fingers go slack
+their hand hovers over the page
+their brow smooths out
+their smile falters
+their eyes shine in the dim light
+their expression changes to one of surprise
+their jaw works for a moment
+their shoulders draw inward
+their head tips to one side
+a slow smile spreads across their face
+a breath catches in their throat
 
 [action_environment]
 the window opens
@@ -2063,3 +2480,68 @@ the noise falls away
 the silence breaks
 the pause hangs there
 not a sound comes from outside
+the fluorescent ballast buzzes overhead
+the ceiling fan wobbles on its stem
+the fan blades slow to a stop
+the last light under the door goes out
+the strip of light narrows
+the light shifts across the carpet
+the lamp pools light on the desk
+the glass reflects the room behind it
+the reflection breaks into ripples
+the image lags behind the sound
+the monitor displays a blinking cursor
+the progress bar creeps forward
+the indicator blinks twice
+the handset rattles against the cradle
+the line goes silent
+the dial tone returns
+the intercom gives a burst of static
+the speaker cuts out
+the elevator bell sounds
+the elevator light stalls on the floor number
+the doors part with a soft chime
+the train pulls away from the platform
+the bus kneels at the curb
+the wheels hiss over the wet road
+the wind rattles the loose sign
+the gutter overflows
+the rain patters against the sill
+the radiator gives a hollow knock
+the vent rattles above the door
+the refrigerator motor stops
+the water bubbles to the surface
+steam fogs the lower pane
+the shade snaps back into its housing
+the curtain brushes the floor
+the floorboards give a low creak
+the door rebounds from the jamb
+the latch catches on the second try
+the handle turns a fraction
+the lock clicks from the other side
+the hinge squeaks
+the drawer sticks halfway open
+the papers fan out across the floor
+the envelope skids to a stop
+the photograph curls at the corners
+the page lifts in the draft
+the book falls open
+the clock ticks off another second
+a phone buzzes inside the bag
+a soft chime sounds in the distance
+a muffled announcement echoes overhead
+a low hum fills the room
+a chair scrapes back
+a footstep sounds on the landing
+another footstep follows
+footsteps pass the closed door
+footsteps recede down the stairs
+a ripple passes through the crowd
+the crowd falls quiet
+the conversation dwindles to a murmur
+the last voices die away
+the music comes up beneath the silence
+the music thins to a single note
+the noise returns all at once
+a beat passes without an answer
+a pause stretches between them

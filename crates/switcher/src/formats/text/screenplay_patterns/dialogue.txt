@@ -1670,6 +1670,133 @@ how so
 come again
 say again
 say what now
+what are you doing
+what are you doing in here
+what are you thinking
+what are you saying
+what do you think you're doing
+what do we do now
+what happens now
+what about you
+what's he doing
+what's this
+where is she
+where is he
+how is he
+how is she
+how are you doing
+how did it go
+how's she doing
+who is it
+who's that
+am I wrong
+is it bad
+is this a bad time
+isn't it
+do you mind
+did you hear that
+what are they doing
+what are they saying
+where did they go
+who's calling
+what's going on here
+can you hear me now
+is anyone there
+how did that sound
+how did you come by
+how do you explain
+how do you figure
+how do you plan to
+how do you propose
+how does it feel
+how does that help
+how does that sound
+how long ago was
+how long until
+how long do we have
+how much of it
+how would I know
+how would you know
+what am I missing
+what are we missing
+what are the odds
+what are the chances
+what are the rules
+what are you getting at
+what are you implying
+what are you not telling me
+what are you talking about now
+what did we agree
+what did you expect me to say
+what did you make of it
+what did you want to ask
+what do I call it
+what do I know
+what do I owe you
+what do I tell them
+what do we have to work with
+what do you care
+what do you have in mind
+what do you know about
+what do you suggest
+what do you take me for
+what do you want me to say
+what happens if we're wrong
+what happens when we get there
+what has gotten into you
+what if we don't
+what if we can't
+what if I say no
+what if you were wrong
+what makes that different
+what makes it so hard
+what makes you so sure
+what more do you want
+what would you call it
+what would you have done
+what's all this
+what's become of
+what's holding us up
+what's in it for you
+what's it supposed to mean
+what's left to do
+what's that got to do with it
+what's the difference
+what's the hurry
+what's the worst that could happen
+when did you last
+when do you expect
+when do you think
+when was that
+where are you headed
+where did I put
+where does it say
+where have I heard
+who does that belong to
+who else is coming
+who gave you
+who sent you
+who told you to
+who wants to know
+why am I
+why are they
+why can't I
+why did I
+why does it have to
+why do you ask
+why is everyone
+why would anyone
+why would you think
+is there something
+is this really
+is this what you meant
+is it always like this
+is it just me
+are you telling me that
+are you suggesting
+are we doing the right thing
+could you possibly
+would you care to
 
 [dialogue_responses]
 I don't know about that
@@ -2174,6 +2301,122 @@ which part
 will do
 you ready
 you what
+it's okay
+that's okay
+it's nothing
+that's great
+that's it
+that's true
+it's me
+I'm okay
+I'm good
+I'm on it
+it's over
+it's a start
+it's getting late
+it's gone
+it's nice
+it's not enough
+it's not that bad
+that's good
+that's nice
+that's not the way out
+that was different
+that was you
+she's good
+she's not here
+he's gone
+he's here
+no, I don't
+no, you go
+now we're talking
+or not
+oh good
+oh no
+oh boy
+oh, my
+oh yeah
+me, too
+I don't see anything
+I didn't do that
+I'll be okay
+I'm not the first
+I don't know what you're talking about
+I want to go home
+I have to talk to you
+I'll go
+we need to talk
+we have to get out of here
+this is going to be great
+as far as that goes
+as far as we know
+as I recall
+as I was saying
+as you can see
+at least I tried
+believe it or not
+for one thing
+for the most part
+funny you should ask
+if that's the case
+in a manner of speaking
+in any case
+in my experience
+in that sense
+in the meantime
+it comes down to
+it depends on
+it doesn't follow
+it hardly matters
+it just so happens
+it remains to be seen
+it would appear
+let's put it this way
+maybe you're right
+mind you
+my point exactly
+not by a long shot
+not for lack of trying
+not in so many words
+not that you'd notice
+not to speak of
+nothing of the sort
+nothing worth mentioning
+on the contrary
+on the face of it
+once in a while
+one thing at a time
+or so I'm told
+quite the opposite
+so you keep saying
+so I've heard
+so it would seem
+that would explain it
+that's a relief
+that's a separate issue
+that's how it goes
+that's just it
+that's my understanding
+that's out of my hands
+that's the way I see it
+there's that
+there's no telling
+there's no way of knowing
+there's something to that
+well, that explains it
+well, you'd know
+what a difference
+what else is new
+you can never tell
+you don't say
+you got that right
+you have my word
+you may have a point
+you must be joking
+you never can tell
+you said a mouthful
+you should know
+you'd think so
 
 [dialogue_requests]
 please come in
@@ -2444,6 +2687,48 @@ please let me know
 please make room
 please speak up
 please step inside
+tell me how it went
+tell me when to stop
+tell me if I'm wrong
+tell me you're joking
+let me help you
+let's get to work
+let's find out
+let go
+let go of me
+look out
+get back
+get away from her
+stop that
+say it
+good night
+have a nice day
+bear in mind
+before you say anything
+could you start over
+do me one favor
+give me the details
+give me a moment to think
+give us a moment
+hang on while I
+hear me out on this
+keep me in the loop
+let me ask you this
+let's start at the beginning
+let's take this slowly
+let's work this out
+listen to the whole thing
+make sure you
+mind telling me
+please don't interrupt
+please tell me what happened
+remind me again
+say that one more time
+tell me exactly what
+tell me one more time
+try to be specific
+wait until I've finished
+would you mind telling me
 
 [dialogue_short_replies]
 absolutely
@@ -2680,3 +2965,76 @@ your turn
 you're all set
 you're too kind
 you're welcome
+what now
+doing what
+a what
+how's that
+I'll say
+no one
+tell me
+that one
+no time
+maybe later
+may I
+no thank you
+you, too
+absolutely right
+agreed
+any luck
+as you said
+be right there
+better not
+by all means
+certainly not
+couldn't agree more
+depends on who
+do tell
+don't mention it
+don't ask
+don't bet on it
+don't count on it
+fair enough then
+fine with me
+for the moment
+give or take
+go on then
+got that
+got you
+half past
+I should think so
+I take it so
+in a sense
+just a second
+just the opposite
+let's hope so
+more or less
+no need for that
+no one else
+no problem at all
+not far off
+not for long
+not from here
+not since then
+not to worry
+nothing like it
+nothing to it
+one more time
+on my way
+only just
+quite right
+quite sure
+rather not
+right you are
+same difference
+see you then
+so it is
+so they say
+sounds familiar
+sure enough
+that's a thought
+that's odd
+that's the trouble
+that's up to you
+there goes
+too much
+you bet

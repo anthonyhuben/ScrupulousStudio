@@ -19,7 +19,7 @@ The detector includes a separate UTF-8 text file for each element in
 [`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
 The files cover action, character cues, dialogue, parentheticals, scene headings,
 shots and transitions. The separate `section.txt` list holds act breaks, teasers
-and other section markers. The lists contain over 9,000 entries. Each line
+and other section markers. The lists contain over 10,000 entries. Each line
 contains one generic phrase. Lines beginning with `#` are comments.
 Bracketed section names identify how the detector uses
 the phrases. For example, action has separate subject, opening and verb lists.

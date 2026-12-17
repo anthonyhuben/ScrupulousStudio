@@ -925,6 +925,116 @@ watch attendant
 window cleaner
 workshop instructor
 yard supervisor
+access desk attendant
+accreditation officer
+admissions coordinator
+airline gate agent
+airport shuttle driver
+archive technician
+assistant conductor
+assistant curator
+assistant librarian
+assistant manager on duty
+assistant stage manager
+audio mixer
+backstage dresser
+bag check attendant
+barista on duty
+boarding agent
+book returns clerk
+box office cashier
+broadcast technician
+building concierge
+bus depot attendant
+call handler
+camera technician
+campus tour guide
+car rental agent
+car park cashier
+cargo clerk
+cataloguing assistant
+checkout cashier
+cinema usher
+city desk editor
+clinic receptionist
+coat room attendant
+college admissions clerk
+communications dispatcher
+conference moderator
+conservation technician
+control room technician
+court administrator
+courtroom deputy
+courtroom stenographer
+crew coordinator
+custodial supervisor
+customer support agent
+day care assistant
+dormitory attendant
+emergency call operator
+exhibit attendant
+facilities coordinator
+film editor
+floor usher
+food service worker
+freight dispatcher
+front desk receptionist
+gallery guide
+ground crew member
+guest services agent
+hall attendant
+help desk analyst
+hospital transport aide
+hotel desk clerk
+inventory assistant
+laboratory demonstrator
+library circulation assistant
+loading dock supervisor
+mail sorting clerk
+maintenance dispatcher
+medical transcriptionist
+museum security officer
+music librarian
+night desk attendant
+office administrator
+office coordinator
+operating room assistant
+parking lot attendant
+patient care assistant
+pharmacy assistant
+photo editor
+platform supervisor
+pool lifeguard
+postal service worker
+production coordinator
+property caretaker
+public information officer
+radio control operator
+railway ticket clerk
+reception assistant
+records archivist
+research coordinator
+retail supervisor
+school attendance clerk
+security control operator
+service desk clerk
+shift coordinator
+shop floor assistant
+sound board operator
+stage door keeper
+station dispatcher
+student services clerk
+studio floor manager
+telephone receptionist
+ticket office clerk
+transit dispatcher
+university administrator
+video editor
+visitor services attendant
+waiting room receptionist
+ward administrator
+warehouse supervisor
+workshop technician
 
 [cue_exclusions]
 yes
@@ -1061,6 +1171,12 @@ ON THE LOUDSPEAKER
 FROM THE SPEAKER
 FROM DOWNSTAIRS
 FROM THE STAIRWELL
+OVER THE PAGING SYSTEM
+ON THE INTERPHONE
+ON THE AIR
+OFF THE RADIO
+VOICEMAIL
+OVER PA SYSTEM
 
 [role_modifiers]
 first
@@ -1138,6 +1254,25 @@ stand-in
 temporary
 visiting
 weekend
+afternoon shift
+back office
+booking
+campus
+city
+clinic
+dispatch
+emergency
+field office
+graveyard shift
+hospital intake
+late shift
+on-duty desk
+reception
+relief shift
+school office
+shift
+switchboard
+ticket office
 
 [role_qualifiers]
 at desk
@@ -1243,3 +1378,26 @@ over the monitor
 over the speakers
 through the glass
 through the speaker
+at the baggage desk
+at the box office
+at the checkout
+at the dispatch desk
+at the front of the room
+at the information desk
+at the nurses' station
+at the rear of the room
+at the ticket counter
+behind the glass partition
+behind the reception counter
+by the elevator doors
+by the stairwell door
+from the back office
+from the front desk
+from the speakers
+in the back office
+in the control booth
+in the elevator
+in the next booth
+in the rear seat
+in the waiting area
+on the paging system

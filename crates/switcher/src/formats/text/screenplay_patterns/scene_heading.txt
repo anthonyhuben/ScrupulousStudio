@@ -205,6 +205,21 @@ A MONTH EARLIER
 A YEAR EARLIER
 THAT AFTERNOON
 THE FOLLOWING WEEK
+DAY - A FEW MOMENTS LATER
+NIGHT - A FEW MOMENTS LATER
+DAY - SECONDS LATER
+NIGHT - SECONDS LATER
+DAY - MINUTES LATER
+NIGHT - MINUTES LATER
+MORNING - MOMENTS LATER
+AFTERNOON - MOMENTS LATER
+EVENING - MOMENTS LATER
+DAY - CONTINUOUS ACTION
+NIGHT - CONTINUOUS ACTION
+BEFORE SUNRISE
+AFTER SUNRISE
+BEFORE DUSK
+AFTER DUSK
 
 [standalone_scene_times]
 THE NEXT DAY
@@ -310,6 +325,14 @@ TWO YEARS LATER
 THREE YEARS LATER
 SEVERAL YEARS LATER
 MANY YEARS LATER
+A FEW SECONDS BEFORE
+A FEW MINUTES BEFORE
+A LITTLE WHILE LATER
+A SHORT TIME BEFORE
+A MOMENT BEFORE THAT
+THE FOLLOWING DAYBREAK
+LATER THE SAME DAY
+LATER THE SAME NIGHT
 
 [scene_locations]
 hall
@@ -1021,3 +1044,109 @@ waterfront
 workbench
 workroom
 yard entrance
+admissions waiting area
+airport departure lounge
+airport security lane
+airport arrivals hall
+apartment vestibule
+apartment service stairs
+apartment courtyard
+archive reading room
+arena service tunnel
+auditorium projection room
+back stairwell
+back service entrance
+bank service counter
+basement landing
+bathroom stall
+bedroom doorway
+book return chute
+bus passenger compartment
+bus shelter bench
+cafeteria serving line
+campus mailroom
+campus residence hall
+car rear seat
+car rental office
+carriage platform
+cellar steps
+city records office
+clinic treatment room
+coat room
+college residence hall
+conference anteroom
+conference reception area
+control room gallery
+corridor outside the office
+courthouse waiting area
+courtroom corridor
+custodial office
+delivery entrance
+dormitory common room
+dormitory stairwell
+dressing room mirror
+elevator vestibule
+emergency admissions desk
+emergency department corridor
+exhibit gallery
+factory loading bay
+faculty mailroom
+ferry passenger deck
+film screening room
+flight departure gate
+front entrance hall
+garage service bay
+ground floor lobby
+hall outside the classroom
+hall outside the office
+hospital reception desk
+hospital lift
+hospital service corridor
+hotel service corridor
+hotel reception desk
+hotel stairwell landing
+house side entrance
+information counter lobby
+interior stairwell
+kitchen service entrance
+laboratory anteroom
+laundry room entrance
+library reading area
+library stairwell
+loading dock entrance
+lobby seating area
+maintenance workshop
+market checkout
+medical intake room
+meeting room entrance
+museum ticket desk
+night bus interior
+office building lobby
+office supply room
+parking garage ramp
+parking garage elevator
+platform waiting area
+police station reception
+press room entrance
+rail station concourse
+radio recording booth
+reception waiting area
+restaurant service entrance
+school assembly hall
+school administration office
+school corridor landing
+security camera booth
+service counter window
+service stair landing
+shop stockroom
+sound mixing booth
+stage door entrance
+station ticket hall
+studio control booth
+studio recording floor
+subway ticket hall
+train passenger car
+university lecture hall
+visitor reception area
+warehouse storage aisle
+waiting room corridor

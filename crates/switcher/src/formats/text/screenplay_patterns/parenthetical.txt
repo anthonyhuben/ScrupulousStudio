@@ -762,6 +762,50 @@ with the last word drawn out
 without quite finishing
 without waiting for an answer
 words coming out in a rush
+after a moment's thought
+after a little hesitation
+after the line goes quiet
+as the words sink in
+before the other can answer
+before either can answer
+between short breaths
+by way of explanation
+choosing the next word carefully
+cutting the other speaker off
+half into the receiver
+in a voice pitched just above a murmur
+in a voice that barely reaches the door
+in a voice stripped of expression
+in a voice held deliberately level
+in a voice low enough for one listener
+in a rush of words
+in an exaggerated whisper
+in an even tone
+in something close to a whisper
+letting the question hang
+lowering the pitch of the voice
+mouth close to the microphone
+on the last syllable
+over the fading laughter
+pausing for a response
+reading the last line aloud
+repeating the question slowly
+sounding out the word
+speaking into the dead line
+speaking over the announcement
+speaking with a dry mouth
+stopping halfway through
+through an open doorway
+under the sound of the music
+waiting for an answer
+with a lift in the voice
+with a sudden edge to the voice
+with each word distinct
+with the effort of staying calm
+with the last syllable whispered
+without moving the lips
+without pausing for breath
+words catching in the throat
 
 [delivery_fragments]
 amused
@@ -916,3 +960,35 @@ with mock concern
 with quiet urgency
 with urgency
 wryly amused
+getting it
+looks around
+off looks
+no answer
+as he goes
+as she goes
+as they go
+looks at her
+looks at him
+looks at them
+looks away
+thinks a moment
+thinks about it
+thinking of herself
+thinking of himself
+thinking of themselves
+before he can answer
+before she can answer
+before they can answer
+giving in
+getting it now
+giving in a little
+not getting it
+still thinking
+thinking it through
+thinks better of it
+thinks, then
+trying again
+trying it on
+eyes on the door
+each word slowly
+can't find the words

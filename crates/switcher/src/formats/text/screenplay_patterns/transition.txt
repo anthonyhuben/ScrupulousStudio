@@ -236,6 +236,24 @@ j cut to
 fade audio out
 fade audio in
 cut audio to silence
+cut ahead to
+cut back from
+cut forward to
+cut straight back to
+dissolves into
+dissolve from black
+dissolve from white
+fade back in
+fade back to
+fade down to
+fade up from
+hard cut on
+match cut back to
+smash cut from
+crosscut between
+intercut between
+flash back from
+flash forward from
 
 [transition_variants]
 fade in slowly from black
@@ -445,3 +463,41 @@ audio continues over black
 sound continues over black
 music carries over the cut
 sound carries over the cut
+cut back to the other end
+cut back to the conversation
+cut back to the phone call
+cut back to the opening shot
+cut back to the wide shot
+cut from the wide to the close-up
+cut from the close-up to the wide
+cut from one location to the other
+cut on the turn
+cut on the last syllable
+cut as the sound fades
+cut as the music begins
+cut as the door closes
+dissolve from the present to the past
+dissolve from the past to the present
+dissolve from one image to the next
+dissolve from the wide shot
+dissolve slowly into the next scene
+fade in from black, sound first
+fade out to black, sound continues
+fade to black, hold for a beat
+fade to black, hold, then fade in
+fade up on the next scene
+fade back in on the room
+fade down as the voices recede
+hard cut on the last word
+match cut from one image to the next
+match cut on the turn
+match cut on the opening gesture
+match dissolve back to the opening
+intercut the two ends of the conversation
+intercut the two sides of the call
+intercut between the rooms
+return to the opening location
+return to the first scene
+flashback ends, back to the present
+flash forward, next morning
+sound bridge into the next scene

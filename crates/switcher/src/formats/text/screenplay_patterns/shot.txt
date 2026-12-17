@@ -693,6 +693,61 @@ caption over:
 superimposed caption:
 text over black:
 text over picture:
+cut in to
+cut-in on
+cut-in of
+cut in on
+cutaway from
+cutaway through
+close detail of
+close view of
+medium close on
+medium-long view
+medium wide view
+wide establishing view
+wide master on
+wide overhead view
+high-angle view of
+low-angle view of
+overhead angle on
+overhead view of
+over-the-shoulder view
+over the shoulder view
+reverse view of
+two shot on
+two shot from
+three-shot on
+three-shot from
+camera pans from
+camera tilts from
+camera tracks from
+camera cranes toward
+camera dollies toward
+camera dollies back
+camera slides past
+camera slides toward
+camera arcs around
+camera pulls focus from
+camera pulls focus to
+camera racks focus to
+camera racks focus from
+camera holds the frame
+camera holds the shot
+camera tracks alongside
+camera backs down
+camera rises above
+camera descends toward
+camera turns toward
+pan from left to right
+pan from right to left
+pan along the
+tilt from the
+track alongside the
+tracking view of
+dolly out from
+zoom in toward
+zoom out from
+rack focus onto
 
 [shot_fragments]
 back on the
@@ -850,6 +905,18 @@ view through the window
 view through the windshield
 view in the side mirror
 view in the rearview mirror
+in the foreground, out of focus
+in the background, in focus
+in the reflection of the window
+in the reflection of the mirror
+framed in the doorway
+framed in the window
+framed against the light
+framed against the wall
+view from the doorway
+view from the hallway
+view through the glass
+view over the desk
 
 [shot_movement]
 camera pans left
@@ -946,3 +1013,5 @@ insert shot
 clock insert
 split diopter
 split screen insert
+extreme wide
+medium wide
