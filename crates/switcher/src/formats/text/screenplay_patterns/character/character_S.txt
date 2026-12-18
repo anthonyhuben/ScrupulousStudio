@@ -11,17 +11,25 @@ salesperson
 saleswoman
 school administrator
 school attendance clerk
+school attendance officer
 school caretaker
 school coach
 school counselor
+school counselor on duty
 school custodian
+school district official
 school librarian
 school nurse
 school office assistant
+school office secretary
 school principal
+school principal's assistant
 school receptionist
+school resource officer
 school secretary
 school security officer
+school sports trainer
+school visitor
 schoolboy
 schoolgirl
 scientist
@@ -87,8 +95,11 @@ sound recording assistant
 sound technician
 special agent
 sports announcer
+sports commentator
+sports photographer
 sports reporter
 spouse
+stadium announcer
 stage door attendant
 stage door keeper
 stage lighting operator
@@ -116,7 +127,11 @@ student adviser
 student aide
 student assistant
 student at desk
+student athlete
 student council president
+student counselor
+student journalist
+student reporter
 student representative
 student services adviser
 student services clerk
@@ -151,6 +166,7 @@ SIMULTANEOUSLY
 
 [role_modifiers]
 school
+school athletic
 school office
 second
 security

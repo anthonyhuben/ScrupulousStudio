@@ -3,6 +3,8 @@
 
 [shot_prefixes]
 rack focus
+rack focus from the notebook to the desk
+rack focus from the phone to the doorway
 rack focus onto
 rack focus onto the doorway
 rack focus onto the page
@@ -47,4 +49,7 @@ rack focus to
 [shot_standalone]
 reaction insert
 reaction shot
+reverse on the bleachers
+reverse on the classroom door
+reverse on the sideline
 reverse shot

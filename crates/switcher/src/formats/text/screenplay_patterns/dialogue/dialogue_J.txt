@@ -12,9 +12,16 @@ just tell me
 just a second
 just asking
 just checking
+just in case
 just kidding
 just looking
 just saying
 just the opposite
 just this once
 just wondering
+
+[dialogue_requests]
+just give me a second
+just let me explain
+just listen to me
+just tell me what happened

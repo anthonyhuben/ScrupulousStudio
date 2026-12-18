@@ -45,3 +45,6 @@ behind the foreground object
 beyond the foreground doorframe
 bird's-eye view
 birds-eye view
+
+[shot_labels]
+back on the

@@ -25,26 +25,49 @@ school administration office
 school assembly hall
 school attendance office
 school auditorium
+school auditorium stage
+school band room
 school cafeteria
+school cafeteria entrance
 school classroom
+school classroom doorway
 school corridor
 school corridor landing
+school counseling office
 school courtyard
+school drop-off lane
 school entrance
 school entrance hall
+school faculty lounge
+school front steps
 school gym
+school gym bleachers
+school gym entrance
+school gym floor
 school gymnasium
 school hall
 school hallway
 school health office
+school health room
 school library
+school library desk
 school library entrance
+school main entrance
+school main office
+school main staircase
 school office
 school parking lot
+school parking lot entrance
 school playing field
+school practice field
 school reception
 school reception desk
+school sports field
+school stadium
+school stadium entrance
 school stairwell
+school track
+school track entrance
 screening room
 sea wall
 security booth
@@ -96,6 +119,12 @@ sound recording booth
 soundstage
 soundstage entrance
 sports center
+sports equipment shed
+stadium concourse
+stadium entrance tunnel
+stadium field
+stadium stands
+stadium tunnel
 stage
 stage door
 stage door entrance

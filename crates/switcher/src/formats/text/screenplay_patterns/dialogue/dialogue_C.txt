@@ -38,34 +38,53 @@ couldn't you
 can I
 can I ask you
 can I ask you something
+can I borrow that for a second
 can I come in
+can I come with you
+can I get back to you
 can I have a minute
 can I help
+can I talk to you for a minute
 can we do that
+can we do this later
 can we get back to
+can we have a minute
+can we just go home
 can we start over
 can we talk about
+can we talk about this
 can you do me a favor
 can you do that
 can you explain that
+can you explain that again
 can you get out
 can you give me a minute
+can you give me a ride
 can you hear me
 can you hear me now
 can you help
+can you keep this between us
 can you say that again
 can you see me
 can you tell me
+can you tell me what happened
 can you tell me why
+can you wait a second
 come again
 could I
+could I talk to you
+could we have a moment
+could we talk somewhere else
+could you be a little more specific
 could you be more specific
 could you explain
 could you give me
 could you give me a moment
+could you give us some space
 could you help
 could you please
 could you possibly
+could you say that again
 could you tell me
 
 [dialogue_responses]
@@ -77,6 +96,7 @@ could've been worse
 
 [dialogue_requests]
 call me back
+call me when you get there
 call when you can
 can I have a word
 can we leave it there
@@ -91,11 +111,13 @@ can you let me finish
 can you put that another way
 can you show me what you mean
 carry on
+check the time for me
 come and sit down
 come back here
 come back in
 come back later
 come back tomorrow
+come back when you're ready
 come here for a second
 come on in
 come on out
@@ -104,6 +126,7 @@ come on, you know
 come over and see
 come this way
 come through here
+come with me for a minute
 could I have a minute
 could you do me a favor
 could you give me a straight answer
@@ -116,6 +139,7 @@ could you tell me why
 [dialogue_short_replies]
 can hardly wait
 can it wait
+can we not
 can you imagine
 can't be helped
 can't be sure

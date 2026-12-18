@@ -24,6 +24,7 @@ AFTER MIDNIGHT
 AFTER SUNRISE
 AFTERNOON
 AFTERNOON - CONTINUOUS ACTION
+AFTERNOON - MOMENTS BEFORE
 AFTERNOON - MOMENTS LATER
 AN HOUR EARLIER
 AT THE SAME MOMENT
@@ -37,12 +38,14 @@ A FEW DAYS LATER
 A FEW HOURS BEFORE
 A FEW MINUTES BEFORE
 A FEW MINUTES EARLIER
+A FEW MOMENTS BEFORE
 A FEW MOMENTS EARLIER
 A FEW MOMENTS LATER
 A FEW MONTHS BEFORE
 A FEW MONTHS EARLIER
 A FEW MONTHS LATER
 A FEW SECONDS BEFORE
+A FEW SECONDS EARLIER
 A FEW WEEKS BEFORE
 A FEW WEEKS EARLIER
 A FEW WEEKS LATER
@@ -50,6 +53,7 @@ A FEW YEARS BEFORE
 A FEW YEARS EARLIER
 A FEW YEARS LATER
 A FORTNIGHT LATER
+A LITTLE BEFORE
 A LITTLE EARLIER
 A LITTLE LATER
 A LITTLE WHILE LATER
@@ -136,7 +140,13 @@ arena service tunnel
 arrival hall
 art gallery
 assembly hall
+athletic department office
+athletic equipment room
 athletic field
+athletic field sideline
+athletic track
+athletic track entrance
+athletic training room
 atrium
 attic
 attic landing
@@ -144,6 +154,7 @@ audition room
 audition waiting room
 auditorium
 auditorium balcony
+auditorium control booth
 auditorium entrance
 auditorium projection room
 auditorium wings

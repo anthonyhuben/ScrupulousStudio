@@ -68,6 +68,7 @@ how about now
 how about we try
 how am I supposed to
 how are we supposed to
+how are we supposed to know
 how are you doing
 how can I help
 how can you tell
@@ -89,7 +90,9 @@ how did you get here
 how did you know that
 how do
 how do I do it
+how do I get there
 how do they do it
+how do we get back
 how do we know
 how do you expect me to
 how do you explain
@@ -119,6 +122,7 @@ how is that possible
 how long ago was
 how long do I have
 how long do we have
+how long does it take
 how long has it been
 how long has that been going on
 how long have we got
@@ -127,6 +131,7 @@ how long have you been
 how long have you been waiting
 how long until
 how long will it take
+how many times do I have to
 how much do you know
 how much do you need
 how much longer
@@ -136,6 +141,7 @@ how much time do we have
 how should
 how so
 how was
+how was your day
 how will
 how would I know
 how would I know that
@@ -152,6 +158,7 @@ help me
 how you doing
 
 [dialogue_requests]
+hang on a second
 hang on while I
 hang on, let me
 have a nice day
@@ -159,6 +166,7 @@ hear me out
 hear me out first
 hear me out on this
 help me understand
+hold on a minute
 hold on a moment
 hold on a second
 hold on, I need to
@@ -172,11 +180,14 @@ half right
 hang in there
 happy to help
 have it your way
+have you
 he's gone
 hear you loud and clear
 here it is
+here we go again
 here you go
 how about it
+how about that
 how come
 how kind
 how nice

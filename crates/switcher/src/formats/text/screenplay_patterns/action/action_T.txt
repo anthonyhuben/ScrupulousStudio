@@ -281,6 +281,7 @@ they back toward the open door
 they balance the stack against their hip
 they balance the tray on one palm
 they beckon from the far doorway
+they bend to adjust a shoelace
 they bend to look under the table
 they bend to pick up the dropped key
 they blink at the sudden light
@@ -294,13 +295,19 @@ they cap the pen with a click
 they catch the chair before it tips
 they catch the cup before it slides off
 they check inside the folded note
+they check the empty shelf above the hooks
 they check the hallway through the glass
 they check the label against the note
+they check the missed call on the screen
 they check the screen for a message
 they check the time against the wall clock
+they check the time on the scoreboard
 they circle the spot with a fingertip
 they clasp both hands in their lap
 they clear their throat
+they click the seat belt into place
+they climb the bleacher steps
+they close the book without marking the page
 they close the door
 they close the folder with a flat palm
 they continue down the hallway
@@ -318,6 +325,7 @@ they drape the coat over the chair
 they drape the scarf over the back of the chair
 they draw the curtain across the window
 they drum their fingers on the desk
+they dry their hands on the towel
 they ease onto the arm of the sofa
 they ease out of the seat
 they ease the door closed
@@ -337,15 +345,20 @@ they flatten the receipt with their palm
 they flex their fingers before taking the pen
 they flick the switch with their elbow
 they flip back to the previous page
+they flip the notebook to a clean page
 they fold both arms across their chest
+they fold both arms over their chest
 they fold one hand over the other
 they fold the corner of the page
 they fold the map along its worn creases
 they fold the note in half
+they fold the note into a small square
+they fold the towel into a neat square
 they frown at the note
 they fumble for the light switch
 they fumble for the right key
 they fumble with the clasp
+they fumble with the locker combination
 they glance at the clock above the door
 they glance back toward the door
 they glance down at the note
@@ -353,45 +366,63 @@ they glance down at the phone
 they glance from one face to the next
 they glance over at the empty chair
 they glance over at the screen
+they glance toward the classroom door
 they glance toward the far end of the hall
 they glance toward the sound
+they glance up at the scoreboard
 they hang the coat on the hook
+they hang the coat over the banister
+they hang the jacket inside the locker
 they head toward the stairs
 they hesitate before answering
 they hesitate with a hand on the latch
 they hold a hand halfway to their mouth
 they hold the door a few inches open
 they hold the door ajar
+they hold the door for the person behind them
 they hold the folded paper against their chest
 they hold the label up for a closer look
 they hold the line with one finger on the button
 they hold the page steady with one hand
 they hold the phone away from their face
+they hold the phone low at their side
 they hold the photograph up to the light
 they hold up a finger
 they hold up a hand for quiet
 they hook a finger around the handle
 they hook a foot around the chair leg
+they hook the bag strap over a shoulder
 they hunch down in the seat
 they hunch over the open drawer
 they interlace their fingers tightly
+they jog along the edge of the track
+they jot a few words in the margin
+they kick the shoes off by the door
 they kneel beside the open drawer
 they kneel to pick the paper up
+they lace their shoes at the bench
 they latch the case shut
 they lay the papers out side by side
 they leaf through the loose pages
+they lean across the aisle
 they lean against the closed door
+they lean against the kitchen counter
+they lean against the row of lockers
+they lean against the stairwell railing
 they lean around the doorjamb
 they lean around the edge of the doorway
+they lean away from the phone
 they lean back against the doorframe
 they lean closer to hear
 they lean closer to the screen
+they lean forward against the railing
 they lean forward with both hands on the desk
 they lean in to read the display
 they lean out into the hallway
 they lean over the back of the chair
 they lean over the sink
 they lean some of their weight on the counter
+they lean toward the open car window
 they let the breath out slowly
 they let the curtain fall back into place
 they lift a corner of the blanket
@@ -404,20 +435,28 @@ they lift the receiver from its cradle
 they lift the receiver halfway to their ear
 they listen for a reply from the other room
 they listen to the silence on the line
+they listen to the voice on the other end
 they listen with their ear against the door
 they look across at the table
+they look across the empty field
 they look across the room without speaking
 they look back at the room
+they look back through the rear window
 they look down at their open hand
+they look down the row of lockers
+they look down the stairwell
 they look from the note to the door
 they look from the screen to the doorway
+they look out through the kitchen window
 they look over their shoulder
 they look over their shoulder at the empty hall
 they look through the gap in the curtain
 they look through the glass
+they look up as the bell rings
 they look up at the doorway
 they look up from the page
 they loosen the collar at their neck
+they loosen the laces on their shoes
 they loosen the strap around the case
 they lower a hand from the door
 they lower the book into their lap
@@ -440,22 +479,30 @@ they nod once in the direction of the door
 they nod toward the empty chair
 they nudge the chair away with a foot
 they open the folder on their lap
+they open the refrigerator and look inside
 they open the window
 they open their mouth, then close it
+they pace the length of the sideline
 they pad across the floor
 they pat each pocket in turn
 they pause halfway up the stairs
+they pause in the locker room doorway
+they pause on the landing
 they pause on the threshold
 they pause with one hand on the handle
+they pause with the phone still in hand
 they peek around the doorframe
 they peel the label off the bottle
 they peer over the railing
+they peer through the car window
+they peer through the gym door window
 they peer through the narrow opening
 they perch on the arm of the chair
 they perch on the edge of the desk
 they perch on the edge of the seat
 they pick a loose thread from their sleeve
 they pick at the corner of the label
+they pick at the corner of the placemat
 they pick the book up from the floor
 they pick the envelope up by one corner
 they pick the phone up off the desk
@@ -466,6 +513,7 @@ they pocket the loose change
 they pocket the ticket
 they point to the mark on the map
 they pour the last of the water into the glass
+they pour water into the waiting glass
 they press a finger to their lips
 they press a hand against the glass
 they press an ear to the door
@@ -476,13 +524,18 @@ they press their lips together
 they press their palm to the window
 they prop the window open
 they pull a folded note from their pocket
+they pull a folded shirt from the locker
 they pull a sheet free of the stack
 they pull closer the chair
 they pull the book from the shelf
+they pull the chair away from the table
 they pull the chair closer to the table
+they pull the chair out from the desk
 they pull the curtain aside
 they pull the door shut behind them
 they pull the drawer all the way open
+they pull the gym door open a crack
+they pull the seat belt across their chest
 they pull the shade halfway down
 they pull the sleeve back from their wrist
 they punch in the number again
@@ -493,17 +546,25 @@ they push the chair away from the table
 they push the door the rest of the way open
 they push the drawer closed
 they push the stack of papers aside
+they push through the glass entrance
 they put down the note
+they raise a hand toward the stands
+they raise the phone halfway to their ear
 they rake their fingers through their hair
+they reach across the passenger seat
 they reach around the edge of the door
 they reach into the drawer
 they recap the pen and set it down
 they reposition the lamp on the desk
+they rest a foot on the bench
 they rest a hand on the back of the chair
 they rest a hand on the banister
+they rest a hand on the car door
 they rest a heel on the lower rung
+they rest a palm against the kitchen sink
 they rest a shoulder against the frame
 they rest both hands on the counter
+they rest both hands on the steering wheel
 they rest both palms on the edge of the desk
 they rest one elbow on the table
 they rest their chin in their hand
@@ -516,6 +577,7 @@ they rise halfway from the chair
 they rock back on their heels
 they rock from heel to toe
 they rock on their heels
+they roll a shoulder
 they roll one sleeve up to the elbow
 they roll the paper into a tube
 they roll the pen between their fingers
@@ -524,6 +586,7 @@ they rub a hand over their face
 they rub a thumb over the print
 they rub the bridge of their nose
 they rub the fog from the glass
+they rub the towel over their hair
 they rub their palms together
 they rummage in the bottom of the bag
 they run a finger along the edge of the table
@@ -532,39 +595,50 @@ they run a finger under the heading
 they run a hand through their hair
 they run their thumb along the rim of the cup
 they scan the list from top to bottom
+they scoop the loose papers into a folder
 they scoot over on the bench
 they scratch a word out
 they scribble a note in the margin
 they scroll back to the top of the page
 they scroll through the missed calls
+they set a mug on the kitchen counter
 they set aside the book
 they set the bag beside the chair
+they set the bag on the locker room bench
 they set the bottle on its side
 they set the case upright
 they set the cup down beside the plate
 they set the cup on its saucer
 they set the folder on the desk
 they set the glass back on the table
+they set the keys beside the front door
 they set the keys on the counter
+they set the notebook beside the open book
+they set the phone down without speaking
 they set the phone face down
 they set the receiver back in its cradle
 they set the receiver down gently
 they set the stack of papers on the chair
 they settle back into the seat
+they settle into a seat in the stands
 they shake the empty container
 they shake the water from their hands
 they shake their head a fraction
 they shake their head without a word
 they shield their eyes from the glare
+they shield their eyes from the sun
 they shield their eyes with a hand
 they shift from one foot to the other
 they shift out of the beam of light
 they shift the stack to the other arm
 they shift their gaze from face to face
 they shift their weight onto one foot
+they shoulder the bag on the way out
 they shrug one shoulder
 they shuffle the pages into order
 they shuffle the papers into a pile
+they shut the locker with a flat palm
+they shut the refrigerator door
 they sidestep around the chair
 they sidestep the open door
 they sidestep the open drawer
@@ -575,6 +649,7 @@ they sigh and rub their eyes
 they sink back into the cushions
 they sit back with their arms folded
 they sit down at the end of the table
+they sit down at the kitchen table
 they sit down at the table
 they sit forward in the chair
 they sit on the edge of the chair
@@ -584,6 +659,9 @@ they slide a finger down the page
 they slide a hand along the rail
 they slide across the floor
 they slide down in the seat
+they slide into the back row
+they slide into the back seat
+they slide the bag along the bench
 they slide the book toward the edge of the desk
 they slide the bookmark between the pages
 they slide the card across the counter
@@ -591,22 +669,29 @@ they slide the chair back
 they slide the chair under the desk
 they slide the envelope under the door
 they slide the key into the lock
+they slide the mug across the table
 they slide the paper across the table
 they slide the phone across to the other person
+they slide the phone into a pocket
 they slide the photograph out of the envelope
 they slip through the gap in the curtains
 they slouch against the wall
 they slouch in the passenger seat
+they slow to a walk
 they smile without looking up
 they smooth the front of their coat
+they smooth the note against their knee
 they smooth the page against the table
 they smooth the wrinkles out of the sheet
 they sort the envelopes into two piles
+they spin the dial on the locker
 they square the stack against the desk
 they squeeze past the chair
+they squint across the field
 they squint at the faded lettering
 they squint at the reflection in the screen
 they squint at the small print
+they squint in the bright daylight
 they stand at the foot of the stairs
 they stand just inside the doorway
 they stand up from the desk
@@ -618,25 +703,35 @@ they stare through the rain streaked glass
 they start to speak, then stop
 they steady themselves against the railing
 they step around the end of the table
+they step aside in the crowded hallway
 they step aside to let them pass
 they step back from the open window
+they step into the empty classroom
 they step into the hallway
 they step into the pool of light
+they step off the bottom bleacher
 they step out of the doorway
 they step over the threshold
 they step through the doorway into the hall
 they stop beside the desk
 they stop with one hand on the handle
 they straighten to full height
+they stretch one arm across their chest
 they swallow and look down
 they swallow before continuing
+they swing one leg over the bench
+they swing the locker door open
 they swipe the screen with a thumb
 they swipe to the next image
 they swirl the liquid around the glass
 they swivel the chair toward the door
+they take the stairs two at a time
+they tap a finger against the steering wheel
 they tap the corner of the display
+they tap the end of the pencil against the desk
 they tap the face of the clock
 they thread a way through the chairs
+they tighten the laces on their shoes
 they tilt the photograph toward the light
 they tip the contents onto the table
 they tiptoe past the desk
@@ -651,8 +746,10 @@ they tug the door open a crack
 they turn at the sound of footsteps
 they turn away from the screen
 they turn back before reaching the door
+they turn back toward the field
 they turn back toward the window
 they turn back two pages
+they turn sideways to let the others pass
 they turn the bottle slowly in their hands
 they turn the chair toward the window
 they turn the cup slowly between their hands
@@ -662,9 +759,12 @@ they turn the envelope so the address faces up
 they turn the handle without opening the door
 they turn the key over twice
 they turn the knob without opening it
+they turn the mug by its handle
 they turn the page with one hand
+they turn the phone face up
 they turn the phone over on the desk
 they turn the photo over
+they turn the rearview mirror slightly
 they turn the saucer until the handle faces out
 they turn the screen toward the room
 they turn the watch toward the light
@@ -683,6 +783,7 @@ they unroll the sheet on the desk
 they unscrew the cap on the bottle
 they unwind the cord from the base
 they unzip the outer pocket
+they wait for the classroom to empty
 they wait for the footsteps to fade
 they wait just inside the door
 they wait outside the room
@@ -690,8 +791,10 @@ they walk along the hall
 they walk around the far side of the table
 they walk from the window to the desk
 they walk past the open doorway
+they walk the curve of the track
 they walk the length of the hallway
 they watch the street through the glass
+they wave from the far sideline
 they wave the others through
 they wedge the chair under the handle
 they wipe a clear patch in the fogged glass
@@ -700,6 +803,7 @@ they wipe a hand across their mouth
 they wipe the ring of water from the table
 they wipe the smudge off the screen
 they work the latch with their thumb
+they wrap a towel around their shoulders
 
 [action_expression]
 the color drains from her face
@@ -712,6 +816,7 @@ the tension leaves her shoulders
 the tension leaves his shoulders
 the tension leaves their shoulders
 their breath catches
+their breath comes a little faster
 their breath comes in short bursts
 their brow draws together
 their brow furrows
@@ -724,6 +829,8 @@ their expression tightens
 their eyes adjust to the dark
 their eyes dart to the door
 their eyes drift toward the window
+their eyes flick to the scoreboard
+their eyes follow the movement across the field
 their eyes narrow
 their eyes search the room
 their eyes shine in the dim light
@@ -734,29 +841,36 @@ their face hardens
 their fingers go slack
 their fingers go still
 their fingers tighten around the handle
+their fingers tighten on the railing
 their fingers unclench
 their gaze drops to the floor
+their gaze drops to the phone
 their gaze settles on the empty chair
 their gaze shifts to the doorway
+their gaze shifts toward the bleachers
 their gaze stops on the doorway
 their hand goes still
 their hand hangs at their side
 their hand hovers over the page
 their head tips to one side
+their jaw shifts as if to speak
 their jaw tightens
 their jaw works for a moment
 their jaw works in silence
 their knees buckle
 their lips part
+their lips part, then close
 their lips press into a thin line
 their lips press together
 their mouth draws into a line
+their mouth opens without a sound
 their mouth opens, then closes
 their mouth works soundlessly
 their posture softens
 their shoulders draw inward
 their shoulders draw up
 their shoulders drop a little
+their shoulders ease down
 their shoulders lift with a breath
 their shoulders sag
 their shoulders tense
@@ -793,22 +907,29 @@ they unfold their arms
 [action_environment]
 the air conditioner hums
 the alarm gives a single chirp
+the announcement crackles over the intercom
 the announcement cuts off mid-sentence
 the announcement dissolves into static
 the battery indicator flashes
+the bell echoes through the stairwell
+the bell rings in the empty hallway
+the bleachers rattle
 the blind snaps up
 the blinds sway
 the bolt slides back
 the book falls open
 the bulb flickers twice before catching
 the bulbs buzz overhead
+the bus doors fold open
 the bus doors fold shut
 the bus kneels at the curb
 the bus pulls clear of the curb
+the bus pulls into the drop-off lane
 the buzzer sounds again
 the call drops
 the camera pulls back
 the car idles at the curb
+the car rolls into the driveway
 the ceiling fan wobbles on its stem
 the chatter fades to a murmur
 the clock ticks off another second
@@ -819,6 +940,7 @@ the conversation dwindles to a murmur
 the crowd falls quiet
 the crowd gathers around
 the crowd moves aside
+the crowd settles into the stands
 the crowd shifts to make room
 the crowd turns toward the door
 the crowd's murmur dies away
@@ -847,6 +969,7 @@ the doorbell sounds twice
 the doors part with a soft chime
 the doors slide together
 the drawer sticks halfway open
+the echo of the bell lingers
 the edge of the shadow moves
 the edges of the room disappear into shadow
 the elevator bell sounds
@@ -859,6 +982,7 @@ the elevator light stalls on the floor number
 the elevator numbers change
 the elevator stops between floors
 the elevator stops with a jolt
+the empty locker doors rattle
 the engine catches
 the engine settles into a steady idle
 the engine sputters out
@@ -867,6 +991,7 @@ the envelope skids to a stop
 the fan blades slow to a stop
 the fan slows to a stop
 the fan stirs the pages
+the field falls quiet
 the floor creaks in the next room
 the floor creaks underfoot
 the floor trembles
@@ -874,9 +999,11 @@ the floorboards creak
 the floorboards give a low creak
 the fluorescent ballast buzzes overhead
 the fluorescent light hums
+the fluorescent lights buzz in the hall
 the fluorescent tube hums and steadies
 the fluorescent tubes buzz
 the footfalls grow fainter
+the footsteps cross the porch
 the footsteps draw closer
 the footsteps echo down the hall
 the footsteps fade away
@@ -886,6 +1013,9 @@ the footsteps stop short
 the glass reflects the room behind it
 the glow from the window fades
 the gutter overflows
+the gym floor squeaks underfoot
+the gym lights hum overhead
+the hallway empties
 the hallway lights wink out
 the handle turns a fraction
 the handle turns halfway
@@ -894,6 +1024,7 @@ the handset rattles against the cradle
 the hinge squeaks
 the hinges complain
 the hinges squeak in the quiet
+the house settles into silence
 the hubbub continues outside
 the hum drops to a lower pitch
 the hum of the fan dies away
@@ -903,6 +1034,7 @@ the image lags behind the sound
 the image on the screen flickers
 the indicator blinks twice
 the indicator light goes out
+the intercom clicks off
 the intercom clicks on
 the intercom gives a burst of static
 the kettle clicks off
@@ -911,10 +1043,12 @@ the kettle starts to whistle
 the lamp casts a narrow pool of light
 the lamp pools light on the desk
 the lamp throws a shadow up the wall
+the last bell fades down the hall
 the last light drains out of the room
 the last light under the door goes out
 the last note hangs in the air
 the last voices die away
+the last voices fade down the corridor
 the latch catches on the second try
 the latch clicks into place
 the latch gives
@@ -940,6 +1074,8 @@ the line crackles with static
 the line goes silent
 the lock clicks from the other side
 the lock gives a quiet click
+the locker latch clicks shut
+the locker room door swings back
 the loose sheet slides to the floor
 the monitor displays a blinking cursor
 the monitor goes dark
@@ -951,9 +1087,11 @@ the music comes up beneath the silence
 the music thins to a single note
 the neon sign sputters
 the noise falls away
+the noise from the field carries inside
 the noise returns all at once
 the note slips under the door
 the numbers on the display jump
+the numbers on the scoreboard change
 the overhead lights stutter
 the page catches in the draft
 the page lifts in the draft
@@ -971,6 +1109,7 @@ the picture clears
 the picture holds for a moment
 the pipes knock
 the pipes rattle behind the wall
+the porch light comes on
 the progress bar creeps forward
 the progress bar fills to the end
 the progress bar stops
@@ -984,6 +1123,7 @@ the rain drums on the roof
 the rain lashes the windows
 the rain patters against the sill
 the rain softens to a patter
+the rain taps against the kitchen window
 the recorded message starts again
 the red light comes on
 the reflection breaks into ripples
@@ -991,6 +1131,7 @@ the reflection doubles in the dark glass
 the reflection slides across the glass
 the reflection vanishes from the window
 the refrigerator hums back to life
+the refrigerator hums in the quiet
 the refrigerator kicks on
 the refrigerator motor stops
 the room empties out
@@ -1000,8 +1141,12 @@ the room fills with the sound of rain
 the room goes still again
 the room grows dark
 the room holds its breath
+the school bell cuts through the chatter
+the scoreboard clock stops
+the scoreboard flickers on
 the screen brightens by degrees
 the screen comes to life
+the screen door closes softly
 the screen fades to black
 the screen fills with static
 the screen fills with text
@@ -1014,6 +1159,7 @@ the silence breaks
 the silence stretches
 the sound cuts off
 the sound cuts off abruptly
+the sound echoes off the gym walls
 the sound fades away
 the speaker crackles
 the speaker cuts out
@@ -1030,6 +1176,7 @@ the text on the screen changes
 the ticking becomes audible
 the tires hiss on wet pavement
 the tires splash through the puddle
+the track lights glow in the dusk
 the traffic swells in the distance
 the train brakes squeal
 the train doors slide open
@@ -1043,6 +1190,7 @@ the water stops running
 the wheels hiss over the wet road
 the wind rattles the loose sign
 the wind rattles the window frame
+the wind ripples through the grass
 the window catches the light
 the window comes down with a rattle
 the window eases open

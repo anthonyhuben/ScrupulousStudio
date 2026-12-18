@@ -25,6 +25,7 @@ intercut between both speakers
 intercut between locations
 intercut between phone lines
 intercut between scenes
+intercut between the field and the stands
 intercut between the rooms
 intercut between the two ends
 intercut between the two scenes

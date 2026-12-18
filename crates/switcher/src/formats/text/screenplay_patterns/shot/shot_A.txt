@@ -11,6 +11,7 @@ angle -
 angle a
 ANGLE ACROSS
 angle across the
+angle across the bleachers
 angle across the room
 angle around
 angle at
@@ -54,6 +55,7 @@ ANGLE ON OUR
 ANGLE ON THE
 angle on the balcony
 angle on the ceiling
+angle on the classroom door
 angle on the clock
 angle on the dashboard
 angle on the desk
@@ -61,6 +63,7 @@ angle on the dial
 ANGLE ON THE DOOR
 angle on the doorway
 angle on the empty chair
+angle on the empty field
 angle on the empty hallway
 angle on the empty room
 angle on the entrance
@@ -72,6 +75,8 @@ angle on the hallway
 angle on the handle
 angle on the landing
 angle on the lock
+angle on the locker
+angle on the locker door
 angle on the mirror
 ANGLE ON THE MONITOR
 ANGLE ON THE OTHER
@@ -83,6 +88,7 @@ angle on the rear view
 angle on the rearview mirror
 angle on the reflection
 ANGLE ON THE ROOM
+angle on the scoreboard
 ANGLE ON THE SCREEN
 angle on the silhouette
 angle on the stairs
@@ -151,3 +157,6 @@ approach in tracking shot
 
 [shot_framing]
 angle through the door
+
+[shot_labels]
+angle on

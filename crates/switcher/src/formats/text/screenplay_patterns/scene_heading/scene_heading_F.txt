@@ -11,8 +11,10 @@ FIRST THING IN THE MORNING
 factory floor
 factory loading bay
 faculty common room
+faculty entrance
 faculty lounge
 faculty mailroom
+faculty meeting room
 faculty office
 farmhouse kitchen
 ferry boarding ramp
@@ -33,6 +35,9 @@ flight departure gate
 floor of the lobby
 flower shop
 food court
+football field entrance
+football field sideline
+football practice field
 footbridge
 forest
 forest clearing
@@ -44,4 +49,5 @@ front office reception
 front porch
 front seat of the car
 front steps
+front steps of the house
 front yard

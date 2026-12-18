@@ -3,6 +3,7 @@
 
 [section_markers]
 second act
+second act break
 second act ends
 start of act 1
 start of act 2

@@ -33,6 +33,7 @@ medical assistant
 medical examiner
 medical intern
 medical office assistant
+medical orderly
 medical receptionist
 medical records clerk
 medical staff

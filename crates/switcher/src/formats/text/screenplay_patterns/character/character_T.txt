@@ -9,6 +9,10 @@ teacher
 teacher's aide
 teacher's assistant
 teaching assistant
+team captain
+team manager
+team medic
+team trainer
 teammate
 technical assistant
 technical director
@@ -42,6 +46,9 @@ ticket seller
 ticket taker
 tour leader
 tourist
+track coach
+track official
+track runner
 traffic controller
 traffic officer
 train attendant
@@ -52,6 +59,7 @@ train driver
 train operator
 train passenger
 trainee
+training assistant
 transit control operator
 transit dispatcher
 transit officer

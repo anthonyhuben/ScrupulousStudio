@@ -16,6 +16,7 @@ emergency dispatcher
 emergency medic
 emergency nurse
 emergency operator
+emergency room orderly
 employee
 employment counselor
 engineer

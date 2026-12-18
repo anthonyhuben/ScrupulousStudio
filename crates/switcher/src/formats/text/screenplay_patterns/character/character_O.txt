@@ -11,6 +11,7 @@ office receptionist
 office secretary
 office temp
 office transcriptionist
+office volunteer
 officer
 officer on radio
 offscreen voice
@@ -70,6 +71,7 @@ ON INTERCOM
 ON INTERCOM SPEAKER
 ON MIC
 ON MONITOR
+ON PA
 ON PA SYSTEM
 ON PHONE
 ON RADIO
@@ -78,6 +80,7 @@ ON SPEAKER PHONE
 ON SPEAKERPHONE
 ON TAPE
 ON THE AIR
+ON THE FIELD MIC
 ON THE INTERCOM
 ON THE INTERPHONE
 ON THE LINE
@@ -125,6 +128,7 @@ on phone
 on radio
 on the bus
 on the elevator
+on the field
 on the headset
 on the intercom
 on the monitor
@@ -135,8 +139,10 @@ on the platform
 on the radio
 on the recording
 on the screen
+on the sideline
 on the speaker
 on the speakerphone
+on the track
 on the train
 over the headset
 over the intercom

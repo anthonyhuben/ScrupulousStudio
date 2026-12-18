@@ -55,9 +55,11 @@ speaking into the receiver
 speaking just above a whisper
 speaking more slowly
 speaking more slowly now
+speaking on the exhale
 speaking over the announcement
 speaking over the intercom
 speaking over the other voice
+speaking through a pause
 speaking through the door
 speaking toward the door
 speaking under her breath
@@ -83,6 +85,7 @@ shakes his head
 shaking her head
 shaking his head
 shaking their head
+she looks up
 sigh
 sighs, then
 slow
@@ -103,6 +106,7 @@ speaking over them
 stage whisper
 startled
 stiffly
+still listening
 still thinking
 strained
 struggling for words

@@ -110,6 +110,7 @@ end of intercut
 end of intercut sequence
 end of intermission
 end of montage sequence
+end of opening act
 end of opening credits
 end of opening montage
 end of opening sequence
@@ -140,6 +141,8 @@ end of part three
 end of part twelve
 end of part two
 end of pilot
+end of postscript
+end of prelude
 end of preview
 end of preview sequence
 end of program

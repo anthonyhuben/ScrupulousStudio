@@ -10,6 +10,7 @@ pauses, then
 [delivery_variants]
 pausing between words
 pausing for a response
+pausing to collect the words
 
 [delivery_fragments]
 playing it off

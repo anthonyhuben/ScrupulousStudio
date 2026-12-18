@@ -33,6 +33,7 @@ EARLY NIGHT
 ESTABLISHING
 EVENING
 EVENING - CONTINUOUS ACTION
+EVENING - MOMENTS BEFORE
 EVENING - MOMENTS LATER
 
 [standalone_scene_times]
@@ -58,6 +59,7 @@ elevator vestibule
 emergency admissions desk
 emergency call center
 emergency department corridor
+emergency department waiting area
 emergency entrance
 emergency reception area
 emergency waiting room

@@ -9,6 +9,7 @@ head librarian
 head nurse
 head teacher
 head waiter
+health office assistant
 help desk analyst
 help desk technician
 help line operator
@@ -16,6 +17,7 @@ home health aide
 homicide detective
 hooded figure
 hospital admission clerk
+hospital admissions nurse
 hospital intake clerk
 hospital orderly
 hospital patient
@@ -24,6 +26,7 @@ hospital receptionist
 hospital staff
 hospital transport aide
 hospital transport dispatcher
+hospital volunteer
 host
 hostess
 hotel bellhop
@@ -38,6 +41,7 @@ hotel porter
 hotel receptionist
 hotel reservations clerk
 house manager
+household visitor
 housekeeper
 housekeeping supervisor
 housing officer
@@ -50,5 +54,6 @@ how
 
 [role_modifiers]
 head
+home team
 hospital
 hospital intake

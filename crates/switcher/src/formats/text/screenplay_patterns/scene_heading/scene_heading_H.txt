@@ -11,11 +11,20 @@ HOURS LATER
 hall
 hall closet
 hall outside the classroom
+hall outside the gym
+hall outside the locker room
 hall outside the office
+hall outside the principal's office
 hallway
 harbor office
 head office
 help desk
+high school attendance office
+high school entrance
+high school gym
+high school library
+high school parking lot
+high school stairwell
 highway
 hillside
 hospital
@@ -24,6 +33,7 @@ hospital admissions
 hospital corridor
 hospital elevator
 hospital entrance
+hospital examination area
 hospital examination room
 hospital garden
 hospital hallway
@@ -37,6 +47,7 @@ hospital room
 hospital service corridor
 hospital service stairs
 hospital stairwell
+hospital visitor entrance
 hospital visitor lounge
 hospital waiting room
 hospital ward
@@ -63,12 +74,15 @@ hotel stairwell
 hotel stairwell landing
 hotel suite
 house
+house basement stairs
 house bedroom
 house entrance
 house entrance hall
 house entryway
+house front steps
 house hallway
 house kitchen
 house porch
+house rear entrance
 house side entrance
 house staircase

@@ -74,6 +74,7 @@ turning to them
 turning toward the door
 
 [delivery_variants]
+taking a moment before answering
 taking a moment to find the words
 the last word spoken softly
 the last word whispered
@@ -118,7 +119,9 @@ turning to the window
 
 [delivery_fragments]
 takes a step back
+taking a look
 talking fast
+talking quickly
 teary
 tender
 tentative
@@ -155,6 +158,7 @@ trailing off
 trying again
 trying it on
 trying not to smile
+trying to whisper
 turns a page
 turns away
 turns to her

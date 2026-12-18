@@ -23,13 +23,16 @@ cafe terrace
 cafeteria
 cafeteria counter
 cafeteria serving line
+campus athletic center
 campus courtyard
 campus entrance
 campus mailroom
+campus main entrance
 campus parking lot
 campus radio station
 campus residence entrance
 campus residence hall
+campus security desk
 campus security office
 campus walkway
 car
@@ -38,8 +41,10 @@ car dashboard
 car door
 car front seat
 car park
+car passenger compartment
 car passenger seat
 car rear seat
+car rearview mirror
 car rental counter
 car rental office
 car rental parking lot
@@ -49,6 +54,7 @@ carriage entrance
 carriage platform
 cash office
 cellar steps
+changing room
 chapel
 chapel entrance
 checkout counter
@@ -61,20 +67,26 @@ city library
 city records counter
 city records office
 classroom
+classroom back row
 classroom door
 classroom doorway
 classroom entrance hall
+classroom front row
 classroom interior
+classroom threshold
+classroom window
 cliff path
 clinic
 clinic reception area
 clinic treatment room
+coach's office
 coat check
 coat room
 coffee shop
 coffee shop counter
 coffee shop entrance
 coffee shop table
+college admissions desk
 college admissions hall
 college dormitory
 college hall
@@ -104,6 +116,9 @@ copy room
 corner store
 corporate lobby
 corridor
+corridor outside the classroom
+corridor outside the gym
+corridor outside the locker room
 corridor outside the office
 council chamber
 country road
@@ -122,6 +137,7 @@ courtroom waiting area
 courtyard
 courtyard entrance
 covered walkway
+cross-country trail
 crosswalk
 crowded lobby
 custodial office

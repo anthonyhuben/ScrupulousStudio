@@ -171,6 +171,7 @@ yes, I know
 yes, I know that
 yes, I understand
 yes, of course
+you already know that
 you can do it
 you can never tell
 you can say that again
@@ -190,6 +191,7 @@ you don't know what
 you don't need to
 you don't say
 you don't think I
+you don't understand
 you don't want to
 you got me
 you got that right
@@ -227,7 +229,9 @@ you win
 you'd be surprised
 you'd have to ask
 you'd think so
+you're going to be fine
 you're going to have to
+you're missing something
 you're not alone
 you're not going to
 you're right about that
@@ -248,6 +252,7 @@ you heard me
 you heard wrong
 you know me
 you made it
+you never know
 you read my mind
 you said it
 you tell me

@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [character_roles]
+academic adviser
 access desk attendant
 accessibility coordinator
 accession clerk
@@ -53,7 +54,9 @@ arena usher
 armed guard
 assistant
 assistant archivist
+assistant athletic director
 assistant coach
+assistant coach on duty
 assistant conductor
 assistant curator
 assistant director
@@ -65,7 +68,10 @@ assistant principal's secretary
 assistant stage manager
 assistant stationmaster
 assistant teacher
+athletic director
+athletic trainer
 attendance officer
+attendance secretary
 attendant
 attending physician
 attorney
@@ -92,6 +98,8 @@ adult
 afternoon shift
 another
 assistant
+assistant athletic
+athletic
 automated
 
 [role_qualifiers]
@@ -112,9 +120,11 @@ at the door
 at the elevator
 at the end of the corridor
 at the far end of the hall
+at the field entrance
 at the front desk
 at the front of the room
 at the gate
+at the gym door
 at the information desk
 at the loading dock
 at the microphone
@@ -132,8 +142,11 @@ at the reception window
 at the registration table
 at the security desk
 at the service counter
+at the sideline
 at the sound board
+at the stadium entrance
 at the switchboard
+at the team bench
 at the ticket counter
 at the ticket window
 at the top of the stairs

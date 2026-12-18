@@ -15,6 +15,7 @@ remind me again
 [dialogue_short_replies]
 rather not
 ready when you are
+really now
 right away
 right behind you
 right here

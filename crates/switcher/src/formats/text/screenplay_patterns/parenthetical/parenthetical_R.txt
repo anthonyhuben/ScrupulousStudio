@@ -14,10 +14,12 @@ reading from the page
 reading from the screen
 reading it back
 reading the last line aloud
+reading the message aloud
 reading under her breath
 reading under his breath
 reading under their breath
 repeating it under the breath
+repeating the last question
 repeating the last word
 repeating the question slowly
 resuming after a beat
@@ -26,6 +28,7 @@ resuming after a beat
 reading
 reading again
 reading further
+reading it back
 reading off screen
 reads
 reads off screen

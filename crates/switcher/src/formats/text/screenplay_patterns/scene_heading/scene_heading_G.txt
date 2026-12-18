@@ -7,9 +7,11 @@ GOLDEN HOUR
 [scene_locations]
 garage
 garage bay
+garage entrance
 garage inspection bay
 garage office
 garage service bay
+garage workbench
 garden
 garden gate
 garden path
@@ -23,5 +25,12 @@ grocery aisle
 grocery store
 ground floor lobby
 gym
+gym bleachers
+gym entrance hall
+gym floor
+gym mezzanine
 gym office
+gym storage room
+gymnasium doorway
 gymnasium entrance
+gymnasium hallway

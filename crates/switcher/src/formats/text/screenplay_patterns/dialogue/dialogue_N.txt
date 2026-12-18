@@ -50,16 +50,21 @@ no wonder it
 no wonder you're
 no, I didn't
 no, I didn't mean
+no, I didn't mean that
 no, I don't
 no, I don't know
 no, I don't think so
+no, I get it
 no, I mean it
 no, no
 no, not really
 no, not yet
 no, that's not it
 no, that's not what
+no, that's not what I said
+no, we have time
 no, you go
+no, you're missing the point
 not as far as I know
 not by a long shot
 not for lack of trying
@@ -86,6 +91,7 @@ now we're talking
 [dialogue_short_replies]
 need a hand
 neither can I
+never mind
 no big deal
 no chance
 no clue
@@ -93,6 +99,7 @@ no comment
 no doubt
 no harm done
 no hurry
+no idea
 no kidding
 no matter
 no need for that

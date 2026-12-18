@@ -6,6 +6,9 @@ vehicle inspector
 venue coordinator
 video editor
 video technician
+visiting coach
+visiting player
+visiting team captain
 visitor
 visitor at the desk
 visitor desk attendant
@@ -52,4 +55,5 @@ VOICEOVER
 
 [role_modifiers]
 visiting
+visiting team
 volunteer

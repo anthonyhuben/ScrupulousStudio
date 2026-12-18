@@ -42,6 +42,7 @@ LATER THAT MORNING
 LATER THAT NIGHT
 LATER THAT WEEK
 LATER THAT YEAR
+LATER THE SAME AFTERNOON
 LATER THE SAME DAY
 LATER THE SAME EVENING
 LATER THE SAME MORNING
@@ -53,6 +54,10 @@ laboratory anteroom
 laboratory entrance
 laboratory prep room
 laboratory storeroom
+lacrosse field
+lacrosse practice field
+lacrosse sideline
+lacrosse team room
 lake
 lake dock
 lakeshore
@@ -81,6 +86,7 @@ library reference desk
 library stacks
 library stairwell
 library storeroom
+library study carrel
 library study room
 linen closet
 living room
@@ -92,8 +98,13 @@ lobby
 lobby elevator bank
 lobby seating area
 lobby stairwell
+locker bank
 locker room
+locker room benches
+locker room corridor
 locker room entrance
+locker room lockers
+locker room showers
 long hallway
 lookout point
 lounge

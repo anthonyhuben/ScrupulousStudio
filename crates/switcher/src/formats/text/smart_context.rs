@@ -226,6 +226,22 @@ fn uppercase(text: &str) -> bool {
 /// shorter ON form to compact uppercase fragments to avoid prose sentences.
 pub(crate) fn is_shot(text: &str, in_screenplay: bool) -> bool {
     let text = text.trim();
+    // Some imports put a camera label and the following action on one line.
+    // Only accept an uppercase label with an explicit separator.
+    if in_screenplay
+        && [" - ", " – ", " — ", ":"].iter().any(|separator| {
+            text.split_once(separator).is_some_and(|(label, body)| {
+                let label = label.trim();
+                uppercase(label)
+                    && label.chars().count() <= 60
+                    && !label.contains(['.', '!', '?'])
+                    && !body.trim().is_empty()
+                    && wording::starts("shot_labels", label)
+            })
+        })
+    {
+        return true;
+    }
     if text.is_empty() || text.chars().count() > 100 || !text.chars().any(char::is_alphabetic) {
         return false;
     }
@@ -719,6 +735,17 @@ mod tests {
         assert!(!scene_prefix("The interior of the room."));
         assert!(scene_prefix("THE NEXT MORNING"));
         assert!(!scene_prefix("The next morning"));
+    }
+
+    #[test]
+    fn camera_labels_can_precede_long_action_on_the_same_line() {
+        let line = "BACK ON THE FIELD - The players gather near the sideline as the crowd slowly makes its way down from the stands.";
+        assert!(is_shot(line, true));
+        assert!(!is_shot(line, false));
+        assert!(is_shot("ON SCREEN: The message fills the display.", true));
+        assert!(is_shot("FLASH CUT - The hallway is suddenly empty.", true));
+        assert!(!is_shot("Back on the field, the players gather.", true));
+        assert!(!is_shot("Back on his feet, the player stands.", true));
     }
 
     #[test]

@@ -3,11 +3,14 @@
 
 [section_markers]
 fifth act
+fifth act break
 fifth act ends
 fin
 final act
 final curtain
 first act
+first act break
 first act ends
 fourth act
+fourth act break
 fourth act ends

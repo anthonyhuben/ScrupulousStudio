@@ -18,10 +18,12 @@ must we
 
 [dialogue_responses]
 make me
+maybe I was wrong
 maybe not
 maybe we should go
 maybe we should wait
 maybe you're right
+maybe you're right about
 me neither
 me too
 me, too
@@ -52,4 +54,5 @@ might be
 more or less
 my mistake
 my pleasure
+my point exactly
 my turn

@@ -55,6 +55,9 @@ bedroom door
 bedroom doorway
 bedroom landing
 bike path
+bleacher aisle
+bleacher steps
+bleachers under the stands
 boardroom
 boardwalk
 boat cabin
@@ -95,3 +98,4 @@ bus station entrance
 bus station waiting room
 bus stop
 bus terminal
+bus turnaround

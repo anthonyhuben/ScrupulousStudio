@@ -10,6 +10,7 @@ day shift dispatcher
 day shift nurse
 daycare worker
 dean
+dean of students
 defense attorney
 delivery dispatcher
 delivery driver
@@ -24,6 +25,7 @@ desk officer
 desk sergeant
 detective
 detective sergeant
+detention supervisor
 dialysis nurse
 dialysis technician
 diner

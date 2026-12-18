@@ -5,17 +5,20 @@
 DAWN
 DAY
 DAY - A FEW MINUTES LATER
+DAY - A FEW MOMENTS BEFORE
 DAY - A FEW MOMENTS LATER
 DAY - A FEW SECONDS LATER
 DAY - A LITTLE LATER
 DAY - A MOMENT BEFORE
 DAY - A MOMENT LATER
+DAY - CONTINUING
 DAY - CONTINUOUS
 DAY - CONTINUOUS ACTION
 DAY - ESTABLISHING
 DAY - LATER
 DAY - MINUTES LATER
 DAY - MOMENTS LATER
+DAY - SAME MOMENT
 DAY - SAME TIME
 DAY - SECONDS LATER
 DAYBREAK
@@ -28,6 +31,7 @@ DUSK
 DAYS LATER
 
 [scene_locations]
+dance studio
 dark room
 daycare
 delivery area
@@ -37,6 +41,7 @@ department office
 department store
 departure gate
 departure hall
+detention room
 dimly lit hallway
 dimly lit room
 diner
@@ -46,6 +51,7 @@ dining car
 dining room
 dispatch office
 dispatch room
+doorway to the hall
 dorm room
 dormitory common room
 dormitory entrance
@@ -53,7 +59,9 @@ dormitory hallway
 dormitory laundry room
 dormitory lounge
 dormitory stairwell
+dressing area
 dressing room corridor
 dressing room mirror
 drive-through window
 driveway
+driveway entrance

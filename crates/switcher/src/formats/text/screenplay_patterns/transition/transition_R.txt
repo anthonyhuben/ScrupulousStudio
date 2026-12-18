@@ -9,6 +9,7 @@ resume the present scene
 resume the previous scene
 return from the dream
 return from the flashback
+return to the classroom
 return to the earlier scene
 return to the first location
 return to the first scene

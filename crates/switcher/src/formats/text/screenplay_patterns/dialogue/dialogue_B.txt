@@ -49,6 +49,7 @@ by the way, did
 bear in mind
 bear with me
 bear with me for a moment
+bear with me for a second
 before you say anything
 
 [dialogue_short_replies]
@@ -56,6 +57,7 @@ back in a minute
 be right there
 been there
 behind you
+believe me
 better not
 both of us
 brilliant

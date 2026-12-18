@@ -21,12 +21,14 @@ fade in from black on
 fade in from white
 FADE IN ON
 fade in on black
+fade in on the next morning
 fade in slowly
 fade in to
 fade into
 fade out
 FADE OUT ON
 fade out on black
+fade out on the last word
 fade out on white
 fade out slowly
 fade out to
@@ -87,6 +89,7 @@ fade down to black
 fade from black to the next scene
 fade from white to the next scene
 fade in after black
+fade in as the room comes into focus
 fade in as the sound fades
 fade in from black, sound first
 fade in from darkness
@@ -111,6 +114,7 @@ fade out on the sound
 fade out to black
 fade out to black, sound continues
 fade out to white
+fade out with the sound continuing
 fade out, hold on black
 fade out, hold, fade in
 fade out, then cut to black
@@ -123,6 +127,7 @@ fade through to black
 fade through to the next scene
 fade through to white
 fade to black and fade in
+fade to black as the bell fades
 fade to black as the sound continues
 fade to black on the last word
 fade to black on the pause

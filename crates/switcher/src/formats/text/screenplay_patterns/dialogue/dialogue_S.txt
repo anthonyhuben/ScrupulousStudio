@@ -42,8 +42,11 @@ say again
 say what now
 should I
 should I come back
+should I come back later
+should we tell someone
 should we wait here
 shouldn't we be
+shouldn't we be going
 still there
 
 [dialogue_responses]
@@ -79,6 +82,7 @@ say no more about it
 say that again
 say that one more time
 say what you mean
+show me where it is
 slow down a little
 speak a little louder
 speak up
@@ -117,6 +121,7 @@ so am I
 so did I
 so do I
 so far
+so I've heard
 so it is
 so much for that
 so that's that

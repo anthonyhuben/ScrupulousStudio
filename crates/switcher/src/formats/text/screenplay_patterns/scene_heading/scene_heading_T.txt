@@ -71,6 +71,11 @@ TWO YEARS LATER
 taxi stand
 teacher's office
 teachers lounge
+team bench
+team bus interior
+team changing room
+team locker room
+team meeting room
 telephone exchange
 tennis court
 terminal entrance
@@ -98,6 +103,9 @@ train platform
 train station
 train station entrance
 train yard
+training facility
+training room entrance
+training room floor
 tram stop
 transit center
 truck

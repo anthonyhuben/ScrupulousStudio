@@ -19,6 +19,7 @@ INTERIOR.
 
 [scene_locations]
 indoor pool
+indoor running track
 infirmary
 information booth
 information counter

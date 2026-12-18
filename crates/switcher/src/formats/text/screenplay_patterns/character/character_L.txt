@@ -37,6 +37,8 @@ loading dock supervisor
 loading dock worker
 loading supervisor
 lobby attendant
+locker room attendant
+locker room supervisor
 luggage attendant
 
 [cue_exclusions]

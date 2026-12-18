@@ -19,6 +19,8 @@ dissolve through white
 dissolve to
 DISSOLVE TO BLACK
 dissolve to black and hold
+dissolve to the following day
+dissolve to the next morning
 dissolve to the next scene
 dissolve to the next shot
 dissolve to the present
@@ -35,7 +37,9 @@ dissolve back to the original scene
 dissolve back to the present
 dissolve backward in time
 dissolve forward in time
+dissolve from day to night
 dissolve from one image to the next
+dissolve from the hallway to the room
 dissolve from the past to the present
 dissolve from the present to the past
 dissolve from the reflection to the room

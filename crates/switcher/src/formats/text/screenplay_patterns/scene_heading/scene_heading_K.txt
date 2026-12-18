@@ -3,6 +3,9 @@
 
 [scene_locations]
 kitchen
+kitchen back door
 kitchen breakfast nook
+kitchen breakfast table
+kitchen counter
 kitchen doorway
 kitchen service entrance

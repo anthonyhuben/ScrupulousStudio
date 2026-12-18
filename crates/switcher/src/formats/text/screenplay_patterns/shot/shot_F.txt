@@ -57,3 +57,6 @@ frame shifts to
 
 [shot_standalone]
 full shot
+
+[shot_labels]
+flash cut

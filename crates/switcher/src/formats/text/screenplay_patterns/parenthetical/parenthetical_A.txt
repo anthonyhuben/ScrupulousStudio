@@ -32,14 +32,17 @@ angry
 a beat, then a whisper
 a pause, then more firmly
 a pause, then quietly
+after a beat of uncertainty
 after a beat, softly
 after a beat, then
 after a brief hesitation
+after a brief intake of breath
 after a brief pause
 after a brief pause, to
 after a little hesitation
 after a long beat, then
 after a long exhale
+after a long look
 after a long silence
 after a moment of silence
 after a moment's hesitation
@@ -56,6 +59,7 @@ after a short silence
 after an awkward hesitation
 after an uncomfortable silence
 after another breath
+after the bell rings
 after the door closes
 after the laughter dies down
 after the line goes quiet
@@ -64,14 +68,18 @@ almost to herself
 almost to himself
 almost to themselves
 almost too quietly to hear
+almost under the breath
 almost without a sound
 as if remembering
+as if searching for the words
 as if testing the words
+as if the answer is obvious
 as if to herself
 as if to himself
 as if to reassure
 as if to themselves
 as the question sinks in
+as the question trails off
 as the words sink in
 
 [delivery_fragments]
@@ -108,11 +116,14 @@ anxious
 apologetic
 as he goes
 as he goes on
+as he nods
 as he turns away
 as she goes
 as she goes on
+as she nods
 as she turns away
 as they go
 as they go on
+as they nod
 as they turn away
 ashamed

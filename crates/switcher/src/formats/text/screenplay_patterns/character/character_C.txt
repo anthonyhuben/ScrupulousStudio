@@ -20,6 +20,7 @@ camp counselor
 campus custodian
 campus guide
 campus officer
+campus safety officer
 campus security
 campus tour coordinator
 campus tour guide
@@ -68,6 +69,7 @@ class president
 class representative
 classmate
 classroom aide
+classroom assistant
 cleaning supervisor
 clerk
 clerk of court
@@ -150,7 +152,9 @@ crew chief
 crew coordinator
 crew member
 crew member on radio
+cross-country coach
 crossing guard
+crossing guard on duty
 crowd
 crowd marshal
 crowd members

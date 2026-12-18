@@ -29,6 +29,7 @@ forget about it
 forget what I said
 
 [dialogue_short_replies]
+fair enough
 fair enough then
 fair point
 fine by me
@@ -37,4 +38,5 @@ first I've heard
 for now
 for the moment
 forget about it
+forget it
 from the top

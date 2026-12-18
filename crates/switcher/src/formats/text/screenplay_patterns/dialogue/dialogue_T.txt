@@ -106,12 +106,18 @@ that depends on
 that doesn't follow
 that doesn't make it right
 that doesn't sound right
+that doesn't surprise me
+that explains a lot
 that figures
 that has nothing to do with
+that has nothing to do with it
+that isn't what I meant
+that makes more sense
 that makes no sense
 that makes sense
 that may be so
 that must be it
+that must have been
 that remains to be seen
 that right
 that sounds about right
@@ -125,6 +131,7 @@ that'll have to do
 that's a fair question
 that's a good idea
 that's a good point
+that's a good question
 that's a little different
 that's a relief
 that's a separate issue
@@ -138,6 +145,7 @@ that's beside the point
 that's easier said than done
 that's good
 that's great
+that's how I feel
 that's how it goes
 that's it
 that's just it
@@ -148,9 +156,11 @@ that's news to me
 that's nice
 that's not a reason
 that's not fair
+that's not going to work
 that's not how it works
 that's not much help
 that's not my fault
+that's not my point
 that's not necessarily true
 that's not the answer
 that's not the issue
@@ -166,6 +176,7 @@ that's not what I meant
 that's not what I said
 that's not what you said
 that's okay
+that's one way to look at it
 that's out of my hands
 that's out of the question
 that's the way I see it
@@ -193,12 +204,14 @@ there's no time to
 there's no way
 there's no way of knowing
 there's no way to
+there's no way to know
 there's nothing I can do
 there's nothing you can do
 there's only one way
 there's something about it
 there's something else
 there's something I need
+there's something I need to tell you
 there's something to that
 there's something wrong
 there's that
@@ -231,6 +244,7 @@ tell me as much as you can
 tell me everything
 tell me everything you remember
 tell me exactly what
+tell me exactly what you saw
 tell me from the beginning
 tell me how it happened
 tell me how it went
@@ -289,6 +303,7 @@ that's better
 that's different
 that's enough
 that's fine
+that's funny
 that's good news
 that's it
 that's mine
@@ -311,6 +326,7 @@ they're here
 this can't be
 this isn't right
 this ought to do
+to be honest
 too bad
 too easy
 too much

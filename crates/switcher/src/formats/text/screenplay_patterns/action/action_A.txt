@@ -143,6 +143,9 @@ a crease appears between their eyebrows
 a crease deepens between her brows
 a crease deepens between his brows
 a crease deepens between their brows
+a crease forms above her nose
+a crease forms above his nose
+a crease forms above their nose
 a crease forms between her brows
 a crease forms between his brows
 a crease forms between their brows
@@ -170,6 +173,9 @@ a muscle jumps beside their mouth
 a muscle jumps in her cheek
 a muscle jumps in his cheek
 a muscle jumps in their cheek
+a quick smile crosses her face
+a quick smile crosses his face
+a quick smile crosses their face
 a slow smile spreads across her face
 a slow smile spreads across his face
 a slow smile spreads across their face
@@ -213,6 +219,7 @@ a moment of silence follows
 a muffled announcement echoes overhead
 a muffled voice carries through the wall
 a page flutters to the floor
+a pause opens between the words
 a pause stretches between them
 a phone buzzes inside the bag
 a phone vibrates against the desk

@@ -15,9 +15,11 @@ camera dollies toward
 camera drifts along
 CAMERA FOLLOWS
 camera follows as
+camera follows up the stairs
 camera follows:
 camera glides over
 camera holds on the empty doorway
+camera holds on the empty stands
 camera holds the doorway in frame
 camera holds the empty frame
 camera holds the frame
@@ -27,6 +29,7 @@ camera moves across
 camera moves along the counter
 camera moves around the chair
 camera moves closer to
+camera moves down the corridor
 CAMERA MOVES IN
 camera moves into the hallway
 camera moves past
@@ -38,6 +41,7 @@ CAMERA PANS ACROSS
 camera pans across the
 camera pans across the faces
 camera pans across the room
+camera pans along the row of lockers
 camera pans down the wall
 camera pans from
 CAMERA PANS OVER
@@ -65,9 +69,11 @@ camera racks focus to
 camera racks focus to the background
 camera remains fixed
 camera rises above
+camera rises above the bleachers
 camera settles behind
 camera settles into a wide shot
 camera settles on the reflection
+camera shifts focus to the doorway
 camera shifts focus to the foreground
 camera slides past
 camera slides toward
@@ -76,6 +82,7 @@ camera swings to
 camera tilts along
 camera tilts back up
 CAMERA TILTS DOWN
+camera tilts down from the ceiling
 camera tilts down the stairwell
 camera tilts down to
 camera tilts down to the floor
@@ -86,6 +93,7 @@ camera tilts up to
 camera tilts up to the ceiling
 camera tilts:
 CAMERA TRACKS
+camera tracks along the lockers
 camera tracks alongside
 camera tracks alongside the counter
 camera tracks around the table
@@ -128,17 +136,20 @@ CLOSE ON OUR
 CLOSE ON THE
 close on the back of
 CLOSE ON THE BUTTON
+close on the car window
 CLOSE ON THE CLOCK
 close on the clock face
 close on the closed door
 close on the desk lamp
 close on the dial
 CLOSE ON THE DOOR
+close on the door latch
 close on the doorway
 close on the edge of
 CLOSE ON THE EYES
 CLOSE ON THE FACE
 close on the face of
+close on the folded note
 CLOSE ON THE HAND
 close on the handle
 CLOSE ON THE HANDS
@@ -146,17 +157,21 @@ CLOSE ON THE LETTER
 close on the listener
 close on the lit screen
 close on the lock
+close on the locker handle
 CLOSE ON THE MONITOR
 CLOSE ON THE NOTE
+close on the notebook
 CLOSE ON THE OBJECT
 close on the open door
 close on the page
 CLOSE ON THE PHONE
+close on the phone display
 close on the phone screen
 close on the photograph
 close on the reflection
 close on the reflection in
 CLOSE ON THE ROOM
+close on the scoreboard
 CLOSE ON THE SCREEN
 close on the speaker
 close on the surface of
@@ -178,6 +193,9 @@ close shot
 close up
 close up of
 CLOSE UP ON
+close up on the clock
+close up on the message
+close up on the screen
 close up on:
 close up the
 close up:
@@ -267,3 +285,7 @@ closer angle
 closer view
 cutaway
 cutaways
+
+[shot_labels]
+close on
+close up on

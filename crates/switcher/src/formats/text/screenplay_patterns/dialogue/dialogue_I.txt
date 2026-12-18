@@ -411,7 +411,9 @@ it's too
 I’m
 
 [dialogue_questions]
+is anyone else coming
 is anyone there
+is everybody okay
 is everything all right
 is it all right if
 is it always like this
@@ -419,35 +421,48 @@ is it always this quiet
 is it bad
 is it just me
 is it okay
+is it really that bad
 is it supposed to
+is it time to go
 is it too late
 is it what I think
 is she all right
 is she okay
 is that all
+is that all you wanted
 is that clear
 is that really necessary
 is that supposed to
 is that what happened
 is that what you mean
+is that what you meant
 is that what you think
+is that why you called
 is there a reason
 is there any way
 is there anything else
 is there more to it
 is there something
 is there something wrong
+is there somewhere we can talk
 is this a bad time
 is this about
+is this about what happened
+is this going to take long
 is this really
+is this seat taken
 is this the right place
 is this what you meant
+is this what you wanted
 isn't it
 isn't that what
 
 [dialogue_responses]
+I already told you
+I assumed you knew
 I can do that
 I can do this myself
+I can explain
 I can handle it
 I can hear what you're saying
 I can hear you
@@ -456,24 +471,29 @@ I can see what you mean
 I can take care of it
 I can tell you that
 I can't be sure
+I can't believe you
 I can't believe you did
 I can't go back
 I can't hear you
 I can't help it
 I can't let you
 I can't make sense of
+I can't remember
 I can't remember where
 I can't see anything
 I can't stay here
+I can't stay long
 I can't tell the difference
 I could be wrong
 I didn't ask you
+I didn't ask you to
 I didn't do that
 I didn't expect that
 I didn't have time
 I didn't hear anything
 I didn't know that
 I didn't know you were
+I didn't know you were here
 I didn't mean it
 I didn't mean to
 I didn't realize
@@ -482,6 +502,7 @@ I didn't say you were
 I didn't see anything
 I didn't think you would
 I didn't want to
+I don't believe that
 I don't believe that's
 I don't believe you
 I don't blame you
@@ -489,6 +510,7 @@ I don't buy it
 I don't care if
 I don't care what
 I don't have a choice
+I don't have a clue
 I don't have any idea
 I don't have time
 I don't have to
@@ -502,6 +524,7 @@ I don't know if we can
 I don't know what happened
 I don't know what to do
 I don't know what to say
+I don't know what you mean
 I don't know what you're
 I don't know what you're talking about
 I don't know where to go
@@ -509,6 +532,7 @@ I don't know why
 I don't know why you
 I don't know yet
 I don't mind if
+I don't remember saying
 I don't see anything
 I don't see how
 I don't see why
@@ -528,27 +552,36 @@ I don't want to see
 I don't want you to
 I doubt it
 I doubt that
+I figured you'd ask
+I forgot to tell you
+I guess we could
 I had no idea
 I had to make sure
 I had to see you
 I hadn't thought of that
 I have a question
 I have no choice
+I have no idea
 I have nothing to say
 I have to find out
 I have to get going
 I have to go now
 I have to talk to you
 I have to tell you
+I have to tell you something
 I hope we can
 I hope you didn't
 I hope you understand
 I hope you're right
+I just thought you should know
+I just wanted to know
+I knew something was wrong
 I know how you feel
 I know it's not
 I know what you mean
 I know, I know
 I may be wrong
+I mean it
 I mean, I don't
 I mean, if you
 I mean, it's not
@@ -561,7 +594,11 @@ I never meant to
 I never said that
 I never thought of it
 I never told you
+I only wanted to help
+I remember now
+I said I was sorry
 I stand corrected
+I still don't understand
 I suppose not
 I suppose so
 I take it back
@@ -586,9 +623,12 @@ I thought you said
 I thought you were
 I want to go home
 I was going to ask
+I was going to ask you
 I was going to say
 I was hoping you
+I was just about to call
 I was just trying to
+I was trying to help
 I wish I could
 I wish I knew
 I wish it were
@@ -625,18 +665,25 @@ I'm not asking you
 I'm not going anywhere
 I'm not going to
 I'm not sure what
+I'm not sure what you mean
 I'm not talking about
 I'm not the first
 I'm not the only one
 I'm not trying to
 I'm okay
 I'm on it
+I'm on my way
+I'm pretty sure that
 I'm sorry about that
 I'm sorry about this
 I'm sorry, but
 I'm sorry, I thought
 I'm sure of it
+I'm telling you
+I'm trying to explain
+I've already checked
 I've already told you
+I've been waiting for
 I've got a question
 I've got to go
 I've never seen
@@ -666,17 +713,20 @@ it doesn't follow
 it doesn't have to be
 it doesn't look that way
 it doesn't make any sense
+it doesn't matter to me
 it doesn't seem like
 it doesn't seem right
 it doesn't sound right
 it doesn't work
 it doesn't work that way
+it feels like
 it figures
 it had to happen
 it hardly matters
 it has to be
 it just occurred to me
 it just so happens
+it looks like we're
 it looks that way
 it looks to me like
 it makes no difference
@@ -688,8 +738,10 @@ it ought to be
 it really is
 it remains to be seen
 it should have been
+it sounds like you
 it sounds to me like
 it turns out that
+it wasn't supposed to happen
 it would appear
 it would be better
 it's a long story
@@ -725,10 +777,13 @@ it's nothing
 it's okay
 it's okay with me
 it's over
+it's probably nothing
 it's the only way
+it's the other way around
 it's time to go
 it's time we
 it's too late
+it's too late for that
 it's up to you
 
 [dialogue_requests]
@@ -737,10 +792,18 @@ if it's not too much trouble
 if you don't mind
 
 [dialogue_short_replies]
+I beg your pardon
 I bet
+I doubt it
+I get it now
+I guess so
 I hear you
+I knew it
+I mean it
 I should think so
+I suppose so
 I take it so
+I thought so
 I'd do it
 I'll be around
 I'll be right outside
@@ -770,6 +833,7 @@ I've got nothing
 I've had enough
 I've heard enough
 if we must
+if you say so
 in a minute
 in a second
 in a sense

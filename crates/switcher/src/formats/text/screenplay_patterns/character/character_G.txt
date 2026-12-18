@@ -26,7 +26,9 @@ guest relations agent
 guest services agent
 guest services clerk
 gym attendant
+gym coach
 gym receptionist
+gym supervisor
 
 [role_modifiers]
 graveyard shift

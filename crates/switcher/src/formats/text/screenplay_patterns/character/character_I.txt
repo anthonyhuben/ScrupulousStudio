@@ -32,8 +32,10 @@ IN UNISON
 in the back
 in the back office
 in the back row
+in the bleachers
 in the booth
 in the car
+in the classroom
 in the control booth
 in the control room
 in the corridor
@@ -47,12 +49,14 @@ in the front row
 in the hall
 in the hallway
 in the lobby
+in the locker room
 in the next booth
 in the next room
 in the operating room
 in the rear seat
 in the room
 in the stairwell
+in the stands
 in the ticket booth
 in the waiting area
 in the waiting room

@@ -11,6 +11,10 @@ INSERT OF
 INSERT ON
 INSERT SHOT
 INSERT SHOT OF
+insert shot of the car keys
+insert shot of the notebook
+insert shot of the phone display
+insert shot of the scoreboard
 insert shot:
 insert:
 
@@ -30,3 +34,11 @@ insert shot on
 
 [shot_standalone]
 insert shot
+insert: locker combination dial
+insert: notebook margin
+insert: phone message
+insert: scoreboard clock
+
+[shot_labels]
+insert
+insert shot of

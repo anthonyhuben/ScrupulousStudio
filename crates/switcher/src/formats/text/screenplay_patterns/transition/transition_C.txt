@@ -28,14 +28,21 @@ cut back into the scene
 cut back to
 cut back to black
 cut back to the
+cut back to the classroom
+cut back to the field
+cut back to the hallway
+cut back to the house
+cut back to the locker room
 cut back to the past
 cut back to the present
 cut back to the scene
+cut back to the stands
 cut directly to
 cut forward to
 cut on the breath
 cut on the look
 cut on the pause
+cut on the school bell
 cut straight back to
 cut straight to
 cut to
@@ -50,7 +57,10 @@ cut to end credits
 CUT TO FLASHBACK
 cut to opening titles
 CUT TO PRESENT
+cut to the empty field
 cut to the following scene
+cut to the next afternoon
+cut to the next morning
 cut to the next scene
 cut to the next shot
 cut to the past
@@ -75,10 +85,12 @@ cross-dissolve to white
 cut as the door closes
 cut as the music begins
 cut as the sound fades
+cut back as the bell rings
 cut back as the door opens
 cut back on the reply
 cut back on the sound
 cut back to the conversation
+cut back to the empty hallway
 cut back to the hallway
 cut back to the opening shot
 cut back to the original scene
@@ -95,11 +107,15 @@ cut directly to the next scene
 cut from one end of the call to the other
 cut from one location to the other
 cut from the close-up to the wide
+cut from the field to the stands
+cut from the hallway to the classroom
+cut from the phone to the other room
 cut from the previous scene
 cut from the wide to the close-up
 cut immediately to the next scene
 cut in mid-sentence
 cut mid-sentence
+cut on the closing door
 cut on the first word
 cut on the last syllable
 cut on the last word

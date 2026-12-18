@@ -25,8 +25,10 @@ please don't interrupt
 please don't make me
 please don't say that
 please don't take this the wrong way
+please don't tell anyone
 please don't tell me
 please explain what you mean
+please give me a chance
 please give me a moment
 please give me a second
 please have a look
@@ -46,6 +48,7 @@ please speak up
 please stay here
 please step inside
 please take a seat
+please tell me the truth
 please tell me what happened
 please tell us
 please wait a minute
@@ -59,3 +62,4 @@ point taken
 poor thing
 pretty close
 pretty much
+probably not

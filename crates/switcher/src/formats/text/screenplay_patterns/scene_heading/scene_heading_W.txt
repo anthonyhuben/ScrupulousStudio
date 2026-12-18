@@ -25,7 +25,9 @@ warehouse storage aisle
 washroom
 waterfront
 wooded trail
+woodland clearing
 woodland path
+woodland road
 woods
 workbench
 workroom

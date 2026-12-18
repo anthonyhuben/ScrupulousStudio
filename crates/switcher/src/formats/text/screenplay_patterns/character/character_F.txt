@@ -14,6 +14,8 @@ farm worker
 father
 federal agent
 female voice
+field attendant
+field groundskeeper
 film clerk
 film editor
 film loader
@@ -29,6 +31,7 @@ first officer
 first student
 first voice
 first woman
+fitness instructor
 flight attendant
 flight crew
 flight instructor
@@ -52,6 +55,7 @@ front desk receptionist
 front of house manager
 front office assistant
 front office manager
+front office secretary
 funeral director
 
 [cue_exclusions]

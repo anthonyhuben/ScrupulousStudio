@@ -30,6 +30,7 @@ overhead close up
 overhead close-up
 overhead establishing shot
 overhead medium shot
+overhead shot of the staircase
 overhead view of
 overhead wide shot
 overhead:
@@ -77,3 +78,7 @@ overhead view
 [shot_standalone]
 overhead angle
 overhead pov
+
+[shot_labels]
+on screen
+on the screen

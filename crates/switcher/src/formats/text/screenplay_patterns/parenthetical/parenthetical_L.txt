@@ -21,6 +21,7 @@ looking up
 [delivery_variants]
 letting the last word trail off
 letting the question hang
+letting the silence stretch
 looking back at the room
 looking down at the floor
 looking over a shoulder
@@ -36,8 +37,13 @@ lowering their voice to a whisper
 
 [delivery_fragments]
 looking around
+looking at her phone
+looking at his phone
 looking closer
+looking her in the eye
 looking her over
+looking him in the eye
+looking past the door
 looks around
 looks at her
 looks at him
