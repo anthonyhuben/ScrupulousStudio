@@ -86,8 +86,11 @@ then, after a pause
 then, more quietly
 then, to the room
 through a closed door
+through a forced smile
 through a half smile
 through a laugh
+through a long sigh
+through a quiet laugh
 through a receiver
 through an open doorway
 through the headset
@@ -96,6 +99,7 @@ to the caller on the line
 to the group at the table
 to the listening room
 to the others
+to the person at the counter
 to the person beside them
 to the person on the phone
 to the radio
@@ -125,6 +129,7 @@ talking quickly
 teary
 tender
 tentative
+then a pause
 then, amused
 then, apologetic
 then, coughing
@@ -153,6 +158,7 @@ through his teeth
 through their teeth
 tighter
 tired
+to the others
 too bright
 trailing off
 trying again

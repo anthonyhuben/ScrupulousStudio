@@ -7,13 +7,19 @@ back to scene
 BACK TO SCENE:
 BACK TO SHOT
 back to the
+back to the counter
+back to the display case
 BACK TO THE DOOR
 BACK TO THE HALL
+back to the hallway
 BACK TO THE MONITOR
 BACK TO THE PHONE
+back to the photograph
 BACK TO THE ROOM
 BACK TO THE SCENE
 BACK TO THE SCREEN
+back to the shop
+back to the sidewalk
 BACK TO THE STREET
 BACK TO THE WINDOW
 back to:
@@ -48,3 +54,7 @@ birds-eye view
 
 [shot_labels]
 back on the
+back to scene
+
+[shot_standalone]
+back on the display

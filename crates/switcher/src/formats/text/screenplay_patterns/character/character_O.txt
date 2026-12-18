@@ -4,6 +4,7 @@
 [character_roles]
 office administrator
 office assistant
+office clerk
 office coordinator
 office custodian
 office manager
@@ -30,6 +31,8 @@ operating theater attendant
 operations coordinator
 operator
 operator on the line
+orchard caretaker
+orchard worker
 order window clerk
 orderly
 other driver
@@ -100,6 +103,7 @@ OVER PA
 OVER PA SYSTEM
 OVER RADIO
 OVER SPEAKERPHONE
+OVER THE INTERCOM
 OVER THE LOUDSPEAKER
 OVER THE PA
 OVER THE PAGING SYSTEM

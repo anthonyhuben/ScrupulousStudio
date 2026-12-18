@@ -18,6 +18,8 @@ newspaper vendor
 newsreader
 newsreader on radio
 newsreader on television
+newsstand attendant
+newsstand customer
 night auditor
 night clerk
 night desk attendant
@@ -43,3 +45,7 @@ new
 newly hired
 night
 night shift
+
+[role_qualifiers]
+near the counter
+near the register

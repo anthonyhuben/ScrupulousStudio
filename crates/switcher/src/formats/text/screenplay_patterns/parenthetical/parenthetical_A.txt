@@ -30,8 +30,11 @@ angry
 
 [delivery_variants]
 a beat, then a whisper
+a breath, then a reply
 a pause, then more firmly
 a pause, then quietly
+a quick glance at the door
+a small, uncertain smile
 after a beat of uncertainty
 after a beat, softly
 after a beat, then
@@ -39,6 +42,7 @@ after a brief hesitation
 after a brief intake of breath
 after a brief pause
 after a brief pause, to
+after a held look
 after a little hesitation
 after a long beat, then
 after a long exhale
@@ -63,13 +67,17 @@ after the bell rings
 after the door closes
 after the laughter dies down
 after the line goes quiet
+after the pause
 almost singing the words
 almost to herself
 almost to himself
+almost to the other person
 almost to themselves
 almost too quietly to hear
 almost under the breath
 almost without a sound
+as he does
+as he turns away
 as if remembering
 as if searching for the words
 as if testing the words
@@ -78,12 +86,18 @@ as if to herself
 as if to himself
 as if to reassure
 as if to themselves
+as she does
+as she turns away
 as the question sinks in
 as the question trails off
 as the words sink in
+as they do
+as they turn away
+aside to the person beside them
 
 [delivery_fragments]
 a faint smile
+a held look
 a hesitant smile
 a little breathless
 a little embarrassed
@@ -108,6 +122,7 @@ a small shrug
 a small sigh
 a small voice
 a soft sigh
+a startled look
 a whisper
 a wry smile
 amused

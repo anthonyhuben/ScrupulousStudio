@@ -9,6 +9,7 @@ right, I forgot
 right, so
 
 [dialogue_requests]
+read the last line again
 remember what I told you
 remind me again
 
@@ -16,6 +17,7 @@ remind me again
 rather not
 ready when you are
 really now
+really though
 right away
 right behind you
 right here

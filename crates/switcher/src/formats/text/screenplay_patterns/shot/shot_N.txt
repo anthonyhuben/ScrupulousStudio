@@ -4,4 +4,10 @@
 [shot_prefixes]
 NEW ANGLE
 NEW ANGLE ON
+new angle on the display case
+new angle on the doorway
+new angle through the glass
 new angle:
+
+[shot_labels]
+new angle

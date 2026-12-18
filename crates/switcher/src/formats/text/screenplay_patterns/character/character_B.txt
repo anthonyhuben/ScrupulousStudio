@@ -10,6 +10,13 @@ bag check attendant
 baggage clerk
 baggage handler
 bailiff
+bakery cashier
+bakery counter clerk
+bakery customer
+bakery delivery driver
+bakery server
+bakery shop owner
+bakery worker
 band member
 bandleader
 bank customer
@@ -34,6 +41,10 @@ boarding agent
 book conservator
 book return attendant
 book returns clerk
+bookshop clerk
+bookshop owner
+bookstore cashier
+bookstore customer
 booth operator
 boss
 both
@@ -71,24 +82,29 @@ back
 [role_modifiers]
 back office
 backstage
+bakery
 booking
 
 [role_qualifiers]
 behind the booth
 behind the counter
 behind the desk
+behind the display
 behind the front desk
 behind the glass
 behind the glass partition
 behind the microphone
 behind the reception counter
 behind the reception desk
+behind the register
 by the bleachers
+by the display case
 by the door
 by the elevator
 by the elevator doors
 by the entrance
 by the rail
+by the shop door
 by the stairwell
 by the stairwell door
 by the window

@@ -14,12 +14,17 @@ SUNSET
 [standalone_scene_times]
 SECONDS LATER
 SEVERAL DAYS LATER
+several hours later
+several minutes later
 SEVERAL MONTHS LATER
 SEVERAL WEEKS LATER
 SEVERAL YEARS LATER
+SOME TIME AGO
 SOME TIME LATER
 
 [scene_locations]
+sales counter
+sales floor of the store
 school
 school administration office
 school assembly hall
@@ -94,10 +99,14 @@ service stair landing
 service stairwell
 service station
 shop
+shop back entrance
 shop counter
+shop display window
 shop entrance
 shop floor
 shop stockroom
+shop storeroom
+shop window display
 shopping center entrance
 shopping mall
 shore
@@ -105,9 +114,12 @@ side corridor
 side door
 side entrance
 side landing
+side room
 side street
 side yard
 sidewalk
+sidewalk cafe
+sitting room
 small bedroom
 small house
 small kitchen
@@ -118,6 +130,7 @@ sound mixing booth
 sound recording booth
 soundstage
 soundstage entrance
+souvenir shop
 sports center
 sports equipment shed
 stadium concourse
@@ -148,17 +161,29 @@ storage bay
 storage closet
 storage locker
 storage room
+storage room behind the shop
 store aisle
+store checkout aisle
 store counter
+store customer service desk
+store delivery bay
 store entrance
+store front entrance
+store loading dock
+store loading entrance
+store stock room
 store stockroom
 store window
+storefront window
 street
 street corner
+street corner crosswalk
 street crossing
 street curb
 street entrance
 street intersection
+street outside the shop
+street vendor stall
 studio
 studio booth
 studio control booth
@@ -168,6 +193,8 @@ studio lobby
 studio lot
 studio office
 studio recording floor
+suburban intersection
+suburban sidewalk
 suburban street
 subway car
 subway entrance

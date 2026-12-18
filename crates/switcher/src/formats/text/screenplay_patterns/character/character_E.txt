@@ -26,6 +26,8 @@ event attendant
 event coordinator
 event ticket clerk
 everyone
+evidence clerk
+evidence technician
 exam invigilator
 exam proctor
 examiner

@@ -55,16 +55,20 @@ no, I don't
 no, I don't know
 no, I don't think so
 no, I get it
+no, I hadn't thought of that
 no, I mean it
 no, no
 no, not really
 no, not yet
+no, that doesn't sound right
 no, that's not it
+no, that's not quite it
 no, that's not what
 no, that's not what I said
 no, we have time
 no, you go
 no, you're missing the point
+no, you're right about that
 not as far as I know
 not by a long shot
 not for lack of trying
@@ -121,6 +125,7 @@ not a chance
 not a problem
 not a word
 not again
+not at all
 not even close
 not exactly
 not far off

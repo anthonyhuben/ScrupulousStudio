@@ -49,53 +49,82 @@ don't you think
 don't you want
 
 [dialogue_questions]
+did anyone come by
 did anyone get hurt
 did anyone see you
 did anyone tell you
+did he mention a name
 did he say where
 did I
+did I hear you correctly
+did I say something wrong
+did she say when
 did she tell you why
+did they leave a message
 did they leave already
 did they make it to practice
 did you check the schedule
 did you ever think
 did you follow me here
 did you get my message
+did you happen to see
 did you hear that
 did you hear the bell
 did you just say
 did you know about this
+did you look at the back
+did you make this
+did you mean to say
 did you see what happened
 did you talk to anyone
+did you tell them everything
+did you write this down
 didn't you say
 do I
 do I have to go
 do I know you from somewhere
+do I look like I know
 do we have enough time
 do we have to do this now
 do we know where
 do we really have to
+do you happen to know
+do you have a better explanation
 do you have a minute
 do you have any idea
+do you have the original
 do you know how this works
 do you know what happened
+do you know what that means
 do you know where they went
+do you know who sent it
 do you know why
 do you mind
 do you mind if
 do you mind if I sit here
+do you mind telling me
+do you remember the address
 do you remember what
 do you see what I mean
+do you suppose it could be
+do you think it was an accident
+do you think that matters
 do you think this is funny
 do you think we should
 do you want me to
 do you want to talk about it
+does anyone else know
 does anyone know
 does it have to be today
+does it look familiar
+does it make any difference
 does that make sense
+does that mean what I think
 does that mean you're leaving
+does that remind you of
 does that sound right
 does this belong to you
+does this look right to you
 
 [dialogue_responses]
 did it work
@@ -124,6 +153,7 @@ don't give up
 don't go anywhere
 don't hang up
 don't jump to conclusions
+don't leave anything out
 don't leave yet
 don't let it get to you
 don't let me stop you
@@ -135,6 +165,7 @@ don't make this harder
 don't mind me
 don't move
 don't put words in my mouth
+don't read it out loud
 don't rush
 don't say anything yet
 don't start without me

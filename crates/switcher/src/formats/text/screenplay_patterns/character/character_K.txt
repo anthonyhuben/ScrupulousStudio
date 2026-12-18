@@ -1,2 +1,8 @@
 # Character wording beginning with K.
 # One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+kitchen assistant
+kitchen helper
+kitchen porter
+kitchen worker

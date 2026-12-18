@@ -4,6 +4,16 @@
 [shot_prefixes]
 in-camera zoom
 INSERT -
+insert - a handwritten note
+insert - a newspaper clipping
+insert - a photograph
+insert - the clock face
+insert - the date on the page
+insert - the detail in the photograph
+insert - the folded letter
+insert - the open notebook
+insert - the printed label
+insert - the shop receipt
 insert close up
 insert close-up
 insert detail
@@ -16,6 +26,7 @@ insert shot of the notebook
 insert shot of the phone display
 insert shot of the scoreboard
 insert shot:
+insert tight on the handwriting
 insert:
 
 [shot_framing]
@@ -33,6 +44,8 @@ insert shot from
 insert shot on
 
 [shot_standalone]
+insert - the clipping
+insert - the date
 insert shot
 insert: locker combination dial
 insert: notebook margin
@@ -41,4 +54,5 @@ insert: scoreboard clock
 
 [shot_labels]
 insert
+insert shot
 insert shot of

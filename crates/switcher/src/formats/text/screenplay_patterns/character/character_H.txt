@@ -32,10 +32,12 @@ hostess
 hotel bellhop
 hotel clerk
 hotel concierge
+hotel desk attendant
 hotel desk clerk
 hotel employee
 hotel guest
 hotel housekeeper
+hotel maid
 hotel manager
 hotel porter
 hotel receptionist

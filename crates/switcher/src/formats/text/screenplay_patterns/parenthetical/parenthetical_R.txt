@@ -13,6 +13,7 @@ reading from the note
 reading from the page
 reading from the screen
 reading it back
+reading the label aloud
 reading the last line aloud
 reading the message aloud
 reading under her breath

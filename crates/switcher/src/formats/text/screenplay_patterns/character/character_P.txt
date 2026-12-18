@@ -17,6 +17,8 @@ part-time employee
 partner
 passenger
 passerby
+pastry assistant
+pastry chef
 patient
 patient care assistant
 patient liaison
@@ -46,6 +48,10 @@ physical education teacher
 physical therapist
 physician
 pianist
+pie baker
+pie shop customer
+pie shop employee
+pie shop server
 pilot
 plant operator
 platform announcer
@@ -54,11 +60,13 @@ platform supervisor
 podcaster
 police
 police chief
+police desk officer
 police detective
 police dispatcher
 police officer
 police radio
 police receptionist
+police records clerk
 pool attendant
 pool lifeguard
 pool manager
@@ -78,6 +86,11 @@ principal's assistant
 print shop assistant
 prison guard
 prisoner
+private investigator
+private investigator on the phone
+private investigator's assistant
+produce clerk
+produce vendor
 producer
 production assistant
 production coordinator

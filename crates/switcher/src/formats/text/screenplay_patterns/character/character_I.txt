@@ -6,6 +6,8 @@ information counter attendant
 information desk clerk
 inmate
 inspector
+insurance adjuster
+insurance representative
 intake assistant
 intake coordinator
 intake nurse
@@ -14,23 +16,28 @@ intercom voice
 intern
 interpreter
 interview panelist
+interview subject
 interviewee
 interviewer
 interviewer on the phone
+interviewing detective
 inventory assistant
 inventory clerk
 inventory supervisor
+investigating officer
 it technician
 
 [cue_exclusions]
 insert
 
 [cue_extensions]
+IN THE OTHER ROOM
 IN UNISON
 
 [role_qualifiers]
 in the back
 in the back office
+in the back room
 in the back row
 in the bleachers
 in the booth
@@ -40,6 +47,7 @@ in the control booth
 in the control room
 in the corridor
 in the crowd
+in the dining room
 in the doorway
 in the elevator
 in the exam room
@@ -48,15 +56,19 @@ in the front
 in the front row
 in the hall
 in the hallway
+in the kitchen
 in the lobby
 in the locker room
+in the morgue
 in the next booth
 in the next room
 in the operating room
 in the rear seat
 in the room
+in the shop
 in the stairwell
 in the stands
 in the ticket booth
 in the waiting area
 in the waiting room
+in the window

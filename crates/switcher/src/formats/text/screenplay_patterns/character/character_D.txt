@@ -12,6 +12,8 @@ daycare worker
 dean
 dean of students
 defense attorney
+deli clerk
+delivery courier
 delivery dispatcher
 delivery driver
 delivery person
@@ -31,12 +33,18 @@ dialysis technician
 diner
 diner at counter
 diner cook
+diner customer
+diner manager
+diner patron
+diner server
 dining hall attendant
 dining room manager
 director
 dispatch operator
 dispatcher
 dispatcher on radio
+display attendant
+display designer
 distant voice
 distorted voice
 district attorney
@@ -65,6 +73,7 @@ day
 deputy
 desk
 desk duty
+diner
 dispatch
 distant
 distorted

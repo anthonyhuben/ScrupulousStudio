@@ -23,6 +23,8 @@ parking lot
 parking lot corner
 parking lot entrance
 parking lot exit
+parking lot of the shop
+parking lot walkway
 parking ramp
 parking structure
 passageway
@@ -30,12 +32,22 @@ patient intake
 patient room
 patient waiting area
 pedestrian bridge
+pedestrian crossing
 pedestrian tunnel
 pharmacy counter
 phone booth
 phone service desk
 photo lab
 picnic area
+pie counter
+pie display case
+pie kitchen
+pie shop back room
+pie shop counter
+pie shop dining room
+pie shop entrance
+pie shop kitchen
+pie shop storefront
 platform
 platform steps
 platform ticket office
@@ -43,9 +55,14 @@ platform waiting area
 playground
 playground entrance
 police briefing room
+police department lobby
 police interview room
 police records office
+police records room
 police station
+police station corridor
+police station desk
+police station entrance
 police station hallway
 police station lobby
 police station reception
@@ -61,6 +78,7 @@ press briefing room
 press room
 press room entrance
 print shop
+private office doorway
 projection booth
 public concourse
 public library

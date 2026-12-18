@@ -119,7 +119,17 @@ close - the floor
 close detail of
 close on
 close on -
+close on - a folded note
+close on - the edge of the page
+close on - the glass
+close on - the receipt
+close on - the window
 CLOSE ON A
+close on a drop of water
+close on a page of handwriting
+close on a printed date
+close on a slice of pie
+close on a small photograph
 CLOSE ON AN
 close on clock
 CLOSE ON HER
@@ -135,11 +145,13 @@ close on monitor
 CLOSE ON OUR
 CLOSE ON THE
 close on the back of
+close on the blinking display
 CLOSE ON THE BUTTON
 close on the car window
 CLOSE ON THE CLOCK
 close on the clock face
 close on the closed door
+close on the corner of the photo
 close on the desk lamp
 close on the dial
 CLOSE ON THE DOOR
@@ -153,23 +165,34 @@ close on the folded note
 CLOSE ON THE HAND
 close on the handle
 CLOSE ON THE HANDS
+close on the handwritten address
+close on the label of the jar
+close on the last line
 CLOSE ON THE LETTER
 close on the listener
 close on the lit screen
 close on the lock
 close on the locker handle
+close on the loose page
 CLOSE ON THE MONITOR
 CLOSE ON THE NOTE
 close on the notebook
 CLOSE ON THE OBJECT
 close on the open door
+close on the open folder
+close on the open ledger
 close on the page
+close on the page as it turns
 CLOSE ON THE PHONE
 close on the phone display
 close on the phone screen
 close on the photograph
+close on the photograph in the frame
+close on the pie crust
+close on the printed headline
 close on the reflection
 close on the reflection in
+close on the reflection in the glass
 CLOSE ON THE ROOM
 close on the scoreboard
 CLOSE ON THE SCREEN
@@ -191,11 +214,15 @@ close on: the page
 close on: the screen
 close shot
 close up
+close up - the hands
+close up - the pocket watch
 close up of
 CLOSE UP ON
+close up on a small detail
 close up on the clock
 close up on the message
 close up on the screen
+close up on the shop window
 close up on:
 close up the
 close up:
@@ -249,11 +276,18 @@ CUTAWAY TO THE
 cutaway:
 
 [shot_framing]
+close on the corner of the photograph
+close on the edge of the counter
+close on the face of the watch
 close on the floor
+close on the handwritten note
+close on the printed words
+close on the reflection in the glass
 close on the stairs
 close shot of
 close shot of the
 close shot on
+close up on the open notebook
 
 [shot_movement]
 camera follows along
@@ -262,17 +296,28 @@ camera lowers to
 camera moves alongside
 camera moves away
 camera moves closer
+camera moves past the hanging flowers
+camera pans across the shelves
+camera pans along the counter
 camera pans back to
 camera pans left
 camera pans right
 camera pulls away from
+camera pulls back from the glass
+camera pulls back to reveal the display
 camera pulls out
+camera pulls out through the window
 camera pushes closer
+camera pushes closer to the photograph
+camera pushes in on the edge of the page
+camera pushes in on the handwritten date
 camera remains on
 camera rises to
 camera settles on
 camera swings around
 camera tilts back to
+camera tilts from the page to the doorway
+camera tracks beside the counter
 camera tracks in
 camera tracks out
 camera tracks past
@@ -281,11 +326,18 @@ camera tracks toward
 [shot_standalone]
 camera reverse
 clock insert
+close on - the photo
+close on - the watch
 closer angle
 closer view
 cutaway
 cutaways
 
 [shot_labels]
+close on
+close up
+close up on
+
+[shot_inline_prefixes]
 close on
 close up on

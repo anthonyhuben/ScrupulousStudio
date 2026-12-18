@@ -206,6 +206,7 @@ you make it sound like
 you may be right
 you may have a point
 you might be right
+you might be right about that
 you must be joking
 you never asked
 you never can tell
@@ -229,6 +230,7 @@ you win
 you'd be surprised
 you'd have to ask
 you'd think so
+you're asking the wrong question
 you're going to be fine
 you're going to have to
 you're missing something
@@ -241,6 +243,7 @@ you've got me there
 you've got to be kidding
 
 [dialogue_short_replies]
+yes, it is
 yes, of course
 yes, please
 you and me

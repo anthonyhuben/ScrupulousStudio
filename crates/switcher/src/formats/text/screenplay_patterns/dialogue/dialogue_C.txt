@@ -36,23 +36,30 @@ couldn't you
 
 [dialogue_questions]
 can I
+can I ask how you know
 can I ask you
 can I ask you something
 can I borrow that for a second
 can I come in
 can I come with you
 can I get back to you
+can I get you anything
+can I have a look
 can I have a minute
 can I help
+can I see the other one
 can I talk to you for a minute
 can we do that
 can we do this later
 can we get back to
 can we have a minute
 can we just go home
+can we leave that for later
 can we start over
+can we start with the beginning
 can we talk about
 can we talk about this
+can we talk in private
 can you do me a favor
 can you do that
 can you explain that
@@ -64,15 +71,21 @@ can you hear me
 can you hear me now
 can you help
 can you keep this between us
+can you make out the writing
+can you read the rest
 can you say that again
 can you see me
+can you show me where
 can you tell me
+can you tell me the difference
 can you tell me what happened
 can you tell me why
 can you wait a second
 come again
 could I
 could I talk to you
+could it have been something else
+could that be a coincidence
 could we have a moment
 could we talk somewhere else
 could you be a little more specific
@@ -84,6 +97,7 @@ could you give us some space
 could you help
 could you please
 could you possibly
+could you read that back to me
 could you say that again
 could you tell me
 
@@ -95,6 +109,7 @@ could be worse
 could've been worse
 
 [dialogue_requests]
+call me as soon as you know
 call me back
 call me when you get there
 call when you can
@@ -111,11 +126,13 @@ can you let me finish
 can you put that another way
 can you show me what you mean
 carry on
+check the date on the back
 check the time for me
 come and sit down
 come back here
 come back in
 come back later
+come back to that in a minute
 come back tomorrow
 come back when you're ready
 come here for a second
@@ -150,6 +167,7 @@ check again
 close enough
 come again
 coming right up
+could be
 could be worse
 could do
 couldn't agree more

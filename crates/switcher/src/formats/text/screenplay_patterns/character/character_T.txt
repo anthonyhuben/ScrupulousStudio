@@ -44,13 +44,17 @@ ticket inspector
 ticket office clerk
 ticket seller
 ticket taker
+tour bus driver
+tour guide
 tour leader
 tourist
+tourist at the counter
 track coach
 track official
 track runner
 traffic controller
 traffic officer
+traffic reporter
 train attendant
 train booking clerk
 train conductor
@@ -68,6 +72,7 @@ transport dispatcher
 travel agent
 travel clerk
 traveler
+traveling salesman
 traveller
 trial clerk
 truck driver

@@ -63,6 +63,7 @@ assistant director
 assistant librarian
 assistant manager
 assistant manager on duty
+assistant pastry chef
 assistant principal
 assistant principal's secretary
 assistant stage manager
@@ -75,6 +76,7 @@ attendance secretary
 attendant
 attending physician
 attorney
+auction attendant
 auction clerk
 audio describer
 audio engineer
@@ -116,6 +118,7 @@ at the control panel
 at the counter
 at the desk
 at the dispatch desk
+at the display window
 at the door
 at the elevator
 at the end of the corridor
@@ -139,13 +142,16 @@ at the podium
 at the rear of the room
 at the reception desk
 at the reception window
+at the register
 at the registration table
 at the security desk
 at the service counter
+at the shop window
 at the sideline
 at the sound board
 at the stadium entrance
 at the switchboard
+at the table
 at the team bench
 at the ticket counter
 at the ticket window

@@ -11,6 +11,7 @@ WEEKS LATER
 
 [scene_locations]
 waiting area
+waiting room
 waiting room corridor
 walk-in cooler
 walkway
@@ -24,6 +25,7 @@ warehouse stairwell
 warehouse storage aisle
 washroom
 waterfront
+window display
 wooded trail
 woodland clearing
 woodland path
@@ -32,5 +34,6 @@ woods
 workbench
 workroom
 workshop
+workshop bench
 workshop entrance
 workshop floor

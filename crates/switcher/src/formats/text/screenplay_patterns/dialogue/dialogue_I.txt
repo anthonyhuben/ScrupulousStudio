@@ -411,6 +411,7 @@ it's too
 I’m
 
 [dialogue_questions]
+is anyone at the counter
 is anyone else coming
 is anyone there
 is everybody okay
@@ -437,11 +438,16 @@ is that what happened
 is that what you mean
 is that what you meant
 is that what you think
+is that what you were going to say
 is that why you called
+is that your handwriting
 is there a reason
+is there another explanation
 is there any way
 is there anything else
+is there anything on the back
 is there more to it
+is there some reason
 is there something
 is there something wrong
 is there somewhere we can talk
@@ -451,6 +457,8 @@ is this about what happened
 is this going to take long
 is this really
 is this seat taken
+is this supposed to be funny
+is this the one you meant
 is this the right place
 is this what you meant
 is this what you wanted
@@ -485,8 +493,10 @@ I can't stay here
 I can't stay long
 I can't tell the difference
 I could be wrong
+I couldn't tell you
 I didn't ask you
 I didn't ask you to
+I didn't catch that
 I didn't do that
 I didn't expect that
 I didn't have time
@@ -496,7 +506,9 @@ I didn't know you were
 I didn't know you were here
 I didn't mean it
 I didn't mean to
+I didn't quite follow
 I didn't realize
+I didn't realize you knew
 I didn't say that
 I didn't say you were
 I didn't see anything
@@ -521,6 +533,7 @@ I don't know either
 I don't know how it works
 I don't know if I can
 I don't know if we can
+I don't know that for sure
 I don't know what happened
 I don't know what to do
 I don't know what to say
@@ -536,12 +549,15 @@ I don't remember saying
 I don't see anything
 I don't see how
 I don't see why
+I don't suppose it matters
 I don't suppose you
 I don't think it is
 I don't think it was
 I don't think so either
+I don't think that's right
 I don't think we should
 I don't think you should
+I don't understand the question
 I don't understand why
 I don't want to go
 I don't want to hear
@@ -555,7 +571,9 @@ I doubt that
 I figured you'd ask
 I forgot to tell you
 I guess we could
+I had a feeling you'd ask
 I had no idea
+I had nothing to do with it
 I had to make sure
 I had to see you
 I hadn't thought of that
@@ -569,17 +587,21 @@ I have to go now
 I have to talk to you
 I have to tell you
 I have to tell you something
+I haven't the faintest idea
 I hope we can
 I hope you didn't
 I hope you understand
 I hope you're right
+I just remembered something
 I just thought you should know
 I just wanted to know
 I knew something was wrong
 I know how you feel
 I know it's not
+I know what it looks like
 I know what you mean
 I know, I know
+I may be mistaken
 I may be wrong
 I mean it
 I mean, I don't
@@ -593,7 +615,9 @@ I might be wrong
 I never meant to
 I never said that
 I never thought of it
+I never thought of that
 I never told you
+I only saw the back
 I only wanted to help
 I remember now
 I said I was sorry
@@ -621,6 +645,7 @@ I thought you knew
 I thought you meant
 I thought you said
 I thought you were
+I thought you were joking
 I want to go home
 I was going to ask
 I was going to ask you
@@ -629,6 +654,7 @@ I was hoping you
 I was just about to call
 I was just trying to
 I was trying to help
+I wasn't expecting that
 I wish I could
 I wish I knew
 I wish it were
@@ -638,6 +664,7 @@ I wouldn't count on it
 I wouldn't go that far
 I wouldn't know
 I wouldn't put it that way
+I wouldn't read too much into
 I wouldn't say that
 I'd like to know
 I'd rather not say
@@ -655,6 +682,7 @@ I'm afraid I can't
 I'm afraid so
 I'm afraid that
 I'm beginning to think
+I'm beginning to understand
 I'm glad you said that
 I'm glad you're here
 I'm good
@@ -662,8 +690,10 @@ I'm just saying
 I'm just saying that
 I'm just trying to
 I'm not asking you
+I'm not entirely certain
 I'm not going anywhere
 I'm not going to
+I'm not sure I understand
 I'm not sure what
 I'm not sure what you mean
 I'm not talking about
@@ -676,6 +706,7 @@ I'm on my way
 I'm pretty sure that
 I'm sorry about that
 I'm sorry about this
+I'm sorry to interrupt
 I'm sorry, but
 I'm sorry, I thought
 I'm sure of it
@@ -686,8 +717,10 @@ I've already told you
 I've been waiting for
 I've got a question
 I've got to go
+I've never heard of it
 I've never seen
 I've never seen anything
+I've seen that before
 if I remember correctly
 if it were up to me
 if that's the case
@@ -707,20 +740,24 @@ in the same boat
 it comes down to
 it could be worse
 it could have been
+it could mean anything
 it depends on
 it doesn't add up
 it doesn't follow
 it doesn't have to be
+it doesn't look familiar
 it doesn't look that way
 it doesn't make any sense
 it doesn't matter to me
 it doesn't seem like
+it doesn't seem likely
 it doesn't seem right
 it doesn't sound right
 it doesn't work
 it doesn't work that way
 it feels like
 it figures
+it had to be somewhere
 it had to happen
 it hardly matters
 it has to be
@@ -733,6 +770,7 @@ it makes no difference
 it makes sense
 it might as well be
 it might be better
+it must have been there
 it never occurred to me
 it ought to be
 it really is
@@ -740,13 +778,17 @@ it remains to be seen
 it should have been
 it sounds like you
 it sounds to me like
+it takes some getting used to
 it turns out that
+it was worth a try
 it wasn't supposed to happen
 it would appear
 it would be better
+it's a little complicated
 it's a long story
 it's a start
 it's all I can do
+it's all I can remember
 it's all right now
 it's all we've got
 it's been a long time
@@ -754,6 +796,7 @@ it's been a while
 it's getting late
 it's going to be okay
 it's gone
+it's hard to say
 it's me
 it's nice
 it's not a big deal
@@ -778,6 +821,7 @@ it's okay
 it's okay with me
 it's over
 it's probably nothing
+it's the only explanation
 it's the only way
 it's the other way around
 it's time to go
@@ -792,6 +836,7 @@ if it's not too much trouble
 if you don't mind
 
 [dialogue_short_replies]
+I beg to differ
 I beg your pardon
 I bet
 I doubt it
@@ -844,6 +889,9 @@ is it really
 is that all
 is that so
 isn't that so
+it did
+it does
+it would
 it's all right
 it's enough
 it's fine

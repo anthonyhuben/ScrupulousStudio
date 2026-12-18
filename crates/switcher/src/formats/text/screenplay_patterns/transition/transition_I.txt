@@ -33,6 +33,7 @@ intercut the two ends of the conversation
 intercut the two locations
 intercut the two sides of the call
 intercut throughout the call
+intercut with the earlier scene
 intercut with the next scene
 intercut with the other end of the call
 intercut with the previous scene

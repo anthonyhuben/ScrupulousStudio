@@ -6,4 +6,5 @@ audio bridge to
 audio dissolve to
 
 [transition_variants]
+a quick cut to black
 audio continues over black

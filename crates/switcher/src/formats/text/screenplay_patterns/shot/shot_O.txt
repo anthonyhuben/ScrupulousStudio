@@ -5,7 +5,10 @@
 objective shot
 on black
 ON BLACK:
+on screen - the handwritten note
+on screen - the photograph
 ON SCREEN:
+on the screen - a still image
 on-screen graphic:
 onscreen graphic:
 orbit camera around
@@ -72,6 +75,7 @@ over the shoulder toward the door
 over the shoulder toward the screen
 over the shoulder toward the window
 over-the-shoulder shot
+overhead on the worktable
 overhead shot
 overhead view
 

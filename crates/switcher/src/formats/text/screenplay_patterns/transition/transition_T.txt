@@ -5,16 +5,22 @@
 time cut
 time cut to
 time cut to black
+time cut to the following afternoon
 time cut to the next
+time cut to the next morning
 time cut to the next scene
+time cut to the present
 time jump
 time jump to
 time jump to black
 time jump to the next scene
 title up
 titles up
+to black
 
 [transition_variants]
+time cut to a few minutes later
+time cut to the following morning
 time cut to the following scene
 time cut to the next day
 time cut to the next shot

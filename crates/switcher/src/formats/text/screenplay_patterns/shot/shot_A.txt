@@ -8,6 +8,11 @@ above-the-shoulder shot
 aerial shot
 aerial shot:
 angle -
+angle - above the counter
+angle - across the display
+angle - at the doorway
+angle - from the sidewalk
+angle - through the window
 angle a
 ANGLE ACROSS
 angle across the
@@ -23,18 +28,22 @@ angle behind
 angle behind the
 angle behind the desk
 angle behind the door
+angle behind the glass
 angle between
 ANGLE DOWN
 angle down on
+angle down the length of the counter
 ANGLE FROM
 angle from a
 angle from above
 angle from behind
 angle from behind the
+angle from behind the display case
 angle from below
 angle from the
 angle from the doorway
 angle from the hallway
+angle from the opposite sidewalk
 angle from the stairs
 angle from the street
 angle from the window
@@ -43,9 +52,12 @@ angle his pov
 angle in
 angle in their direction
 ANGLE INTO
+angle into the open doorway
 angle on
 ANGLE ON -
 ANGLE ON A
+angle on a handwritten note
+angle on a row of jars
 ANGLE ON AN
 ANGLE ON HER
 angle on her face
@@ -70,7 +82,10 @@ angle on the entrance
 angle on the envelope
 angle on the exit
 ANGLE ON THE FLOOR
+angle on the flower display
+angle on the folded newspaper
 angle on the glass
+angle on the glass jar
 angle on the hallway
 angle on the handle
 angle on the landing
@@ -90,10 +105,12 @@ angle on the reflection
 ANGLE ON THE ROOM
 angle on the scoreboard
 ANGLE ON THE SCREEN
+angle on the shop sign
 angle on the silhouette
 angle on the stairs
 angle on the stairwell
 ANGLE ON THE STREET
+angle on the street corner
 angle on the switch
 ANGLE ON THE TABLE
 ANGLE ON THE WALL
@@ -156,7 +173,24 @@ another angle:
 approach in tracking shot
 
 [shot_framing]
+angle along the display shelf
+angle from behind the counter
+angle from the far side of the room
+angle on the reflection in the window
 angle through the door
+angle through the glass
+angle through the open doorway
 
 [shot_labels]
+angle
+angle on
+
+[shot_standalone]
+angle - a corner
+angle - the counter
+angle - the display
+angle - the doorway
+angle - the window
+
+[shot_inline_prefixes]
 angle on

@@ -33,8 +33,16 @@ fire station bay
 fire station office
 flight departure gate
 floor of the lobby
+florist cooler
+florist display window
+florist preparation room
+florist shop
+florist storefront
+flower market stall
 flower shop
+food counter
 food court
+food preparation area
 football field entrance
 football field sideline
 football practice field
@@ -44,6 +52,8 @@ forest clearing
 front door
 front entrance hall
 front garden
+front of the bakery
+front of the shop
 front office
 front office reception
 front porch
@@ -51,3 +61,14 @@ front seat of the car
 front steps
 front steps of the house
 front yard
+funeral home back room
+funeral home entryway
+funeral home hallway
+funeral home office
+funeral home preparation room
+funeral home reception room
+funeral home viewing room
+funeral home waiting room
+
+[standalone_scene_times]
+five minutes later

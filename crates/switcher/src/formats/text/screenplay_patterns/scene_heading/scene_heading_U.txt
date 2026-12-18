@@ -9,4 +9,5 @@ university office
 university reception
 utility corridor
 utility room
+utility room doorway
 utility stairway

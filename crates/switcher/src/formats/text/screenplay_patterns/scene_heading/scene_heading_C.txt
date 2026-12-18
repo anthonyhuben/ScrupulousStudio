@@ -19,9 +19,18 @@ CONTINUOUS ACTION
 
 [scene_locations]
 cafe
+cafe back room
+cafe counter
+cafe dining area
+cafe entrance
+cafe front window
+cafe kitchen
+cafe patio
+cafe service station
 cafe terrace
 cafeteria
 cafeteria counter
+cafeteria service line
 cafeteria serving line
 campus athletic center
 campus courtyard
@@ -41,6 +50,8 @@ car dashboard
 car door
 car front seat
 car park
+car park entrance
+car park exit
 car passenger compartment
 car passenger seat
 car rear seat
@@ -54,18 +65,32 @@ carriage entrance
 carriage platform
 cash office
 cellar steps
+cemetery entrance
+cemetery footpath
+cemetery gate
+cemetery grounds
+cemetery hillside
+cemetery path
+cemetery walkway
 changing room
 chapel
+chapel corridor
 chapel entrance
+chapel entryway
+chapel pews
+chapel vestibule
 checkout counter
 checkout line
 church
 church basement
+city bus interior
 city hall
 city hall steps
 city library
 city records counter
 city records office
+city square fountain
+city square walkway
 classroom
 classroom back row
 classroom door
@@ -100,6 +125,8 @@ community kitchen
 computer lab
 concession stand
 concourse
+confectionery counter
+confectionery kitchen
 conference anteroom
 conference control booth
 conference lobby
@@ -121,6 +148,7 @@ corridor outside the gym
 corridor outside the locker room
 corridor outside the office
 council chamber
+counter behind the register
 country road
 courier office
 court chambers
@@ -139,6 +167,7 @@ courtyard entrance
 covered walkway
 cross-country trail
 crosswalk
+crosswalk at the corner
 crowded lobby
 custodial office
 customer service counter

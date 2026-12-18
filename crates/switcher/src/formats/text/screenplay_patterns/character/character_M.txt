@@ -26,11 +26,14 @@ man in hall
 man on phone
 man on radio
 manager
+market stall holder
 market trader
+market vendor
 masked figure
 medic
 medical assistant
 medical examiner
+medical examiner's assistant
 medical intern
 medical office assistant
 medical orderly
@@ -48,14 +51,20 @@ middle aged woman
 middle-aged man
 middle-aged woman
 mom
+morgue attendant
+morgue receptionist
 mother
 muffled voice
 museum assistant
 museum attendant
 museum curator
 museum docent
+museum docent on duty
+museum guide
 museum registrar
 museum security officer
+museum shop clerk
+museum visitor
 music instructor
 music librarian
 musician
@@ -63,3 +72,4 @@ musician
 [role_modifiers]
 middle-aged
 muffled
+museum

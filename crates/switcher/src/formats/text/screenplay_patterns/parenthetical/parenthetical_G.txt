@@ -17,3 +17,7 @@ giving in
 giving in a little
 glances around
 growing quieter
+
+[delivery_variants]
+glancing at the watch
+glancing toward the counter

@@ -27,10 +27,16 @@ office reception counter
 office stair landing
 office stairwell
 office supply room
+office trailer
+office waiting area
 office waiting room
 office wing
 operating room
 operating theater corridor
+orchard entrance
+orchard footpath
+orchard row
+orchard service road
 outdoor cafe
 outdoor pool
 outside the building

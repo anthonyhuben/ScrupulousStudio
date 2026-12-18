@@ -62,6 +62,7 @@ hotel front desk
 hotel hallway
 hotel kitchen
 hotel lobby
+hotel lobby entrance
 hotel pool
 hotel reception area
 hotel reception desk
@@ -69,6 +70,7 @@ hotel reception hall
 hotel restaurant
 hotel room
 hotel service corridor
+hotel service elevator
 hotel service entrance
 hotel stairwell
 hotel stairwell landing

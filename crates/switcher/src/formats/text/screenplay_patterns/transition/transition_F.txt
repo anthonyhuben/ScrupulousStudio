@@ -91,6 +91,7 @@ fade from white to the next scene
 fade in after black
 fade in as the room comes into focus
 fade in as the sound fades
+fade in from black
 fade in from black, sound first
 fade in from darkness
 fade in on a new scene
@@ -106,6 +107,7 @@ fade in, then hold
 fade out and hold on black
 fade out into black
 fade out into white
+fade out on the empty room
 fade out on the last frame
 fade out on the motion
 fade out on the scene

@@ -68,6 +68,7 @@ as soon as you
 am I wrong
 any idea when
 any idea why
+are they all the same
 are they going
 are they going to notice
 are they still in there
@@ -88,15 +89,21 @@ are we still
 are we still on for today
 are we supposed to
 are we supposed to be here
+are we supposed to know
+are we talking about the same thing
 are we there yet
+are you asking me or telling me
 are you certain
+are you certain about the time
 are you coming
 are you coming to practice
 are you coming with us
 are you going
 are you going to
 are you going to be there
+are you going to finish that
 are you going to tell me
+are you listening to me
 are you okay
 are you okay with that
 are you out of your mind
@@ -107,6 +114,7 @@ are you still here
 are you still there
 are you suggesting
 are you sure about that
+are you sure that's the right one
 are you sure you saw that
 are you telling me
 are you telling me that
@@ -166,11 +174,13 @@ any day now
 any luck
 any news
 any time
+anything else
 are we good
 are you kidding
 are you sure
 as always
 as far as I know
+as it happens
 as you said
 at last
 

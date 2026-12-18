@@ -40,7 +40,13 @@ floor coordinator
 floor manager
 floor supervisor
 floor usher
+floral designer
+florist
 flower seller
+flower seller at the stall
+flower shop assistant
+flower shop owner
+food server
 food service worker
 food stand vendor
 foreman
@@ -57,6 +63,10 @@ front office assistant
 front office manager
 front office secretary
 funeral director
+funeral director's assistant
+funeral home attendant
+funeral home driver
+funeral home receptionist
 
 [cue_exclusions]
 fade
@@ -86,6 +96,7 @@ front desk
 front office
 front-desk
 full-time
+funeral home
 
 [role_qualifiers]
 from outside

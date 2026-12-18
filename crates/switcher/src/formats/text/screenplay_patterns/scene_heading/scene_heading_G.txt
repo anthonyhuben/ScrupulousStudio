@@ -13,6 +13,7 @@ garage office
 garage service bay
 garage workbench
 garden
+garden footpath
 garden gate
 garden path
 garden shed
@@ -20,7 +21,12 @@ garden tool shed
 gas pump
 gas station
 gatehouse
+graveyard path
 green room
+greenhouse aisle
+greenhouse entrance
+greenhouse work area
+greenhouse workbench
 grocery aisle
 grocery store
 ground floor lobby

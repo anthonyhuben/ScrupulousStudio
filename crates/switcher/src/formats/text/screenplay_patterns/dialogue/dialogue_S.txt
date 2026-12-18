@@ -43,6 +43,8 @@ say what now
 should I
 should I come back
 should I come back later
+should I write it down
+should we take another look
 should we tell someone
 should we wait here
 shouldn't we be
@@ -82,6 +84,8 @@ say no more about it
 say that again
 say that one more time
 say what you mean
+set it down over there
+show me the rest of the page
 show me where it is
 slow down a little
 speak a little louder
@@ -101,6 +105,7 @@ same difference
 same here
 same to you
 say no more
+say something
 see for yourself
 see what I mean
 see you around
@@ -126,6 +131,7 @@ so it is
 so much for that
 so that's that
 so they say
+so to speak
 so what
 so what now
 sorry about that

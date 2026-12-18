@@ -61,6 +61,7 @@ lacrosse team room
 lake
 lake dock
 lakeshore
+lamp room
 landing strip
 large bedroom
 large office
@@ -68,6 +69,7 @@ large room
 laundromat
 laundry counter
 laundry room
+laundry room doorway
 laundry room entrance
 laundry service counter
 lecture hall
@@ -96,6 +98,7 @@ loading dock gate
 loading dock office
 lobby
 lobby elevator bank
+lobby reception desk
 lobby seating area
 lobby stairwell
 locker bank

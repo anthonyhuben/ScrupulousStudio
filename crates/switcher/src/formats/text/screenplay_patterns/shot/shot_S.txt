@@ -37,6 +37,7 @@ split-screen
 
 [shot_movement]
 shift focus to
+slow push toward the photograph
 
 [shot_standalone]
 side profile

@@ -17,8 +17,15 @@ back alley
 back door
 back entrance
 back garden
+back hall
+back of the diner
+back of the restaurant
 back office
+back office of the shop
 back porch
+back room of the bakery
+back room of the diner
+back room of the shop
 back seat of the car
 back service entrance
 back stairwell
@@ -28,10 +35,19 @@ backstage corridor
 backstage dressing area
 backstage entrance
 backyard
+backyard garden gate
 baggage carousel
 baggage claim
 baggage office
 bakery
+bakery dining room
+bakery display counter
+bakery kitchen
+bakery loading entrance
+bakery preparation table
+bakery service corridor
+bakery storefront
+bakery waiting area
 balcony
 bank consultation room
 bank lobby
@@ -41,8 +57,10 @@ banquet hall
 bar
 barbershop
 basement
+basement hallway
 basement landing
 basement service corridor
+basement workroom
 basketball court
 bath
 bathroom
@@ -54,6 +72,7 @@ bedroom
 bedroom door
 bedroom doorway
 bedroom landing
+bedroom window
 bike path
 bleacher aisle
 bleacher steps
@@ -69,15 +88,21 @@ boiler room
 book return
 book return area
 book return chute
+book store
 booking office
 bookshop
 bookshop aisle
+bookshop reading room
+bookshop sales counter
 bookstore
 bookstore aisle
+bookstore checkout
 bookstore counter
 bowling alley
 box office
 break room
+break room doorway
+break room off the kitchen
 bridge
 building entrance
 building hallway
@@ -97,5 +122,6 @@ bus shelter bench
 bus station entrance
 bus station waiting room
 bus stop
+bus stop shelter
 bus terminal
 bus turnaround

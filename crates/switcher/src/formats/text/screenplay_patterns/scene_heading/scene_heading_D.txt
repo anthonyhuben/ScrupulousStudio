@@ -15,12 +15,16 @@ DAY - CONTINUING
 DAY - CONTINUOUS
 DAY - CONTINUOUS ACTION
 DAY - ESTABLISHING
+DAY - FLASHBACK
 DAY - LATER
 DAY - MINUTES LATER
 DAY - MOMENTS LATER
+DAY - PRESENT DAY
 DAY - SAME MOMENT
 DAY - SAME TIME
 DAY - SECONDS LATER
+DAY - SOME TIME LATER
+DAY - YEARS EARLIER
 DAYBREAK
 DAYLIGHT
 DAYS EARLIER
@@ -37,6 +41,8 @@ daycare
 delivery area
 delivery entrance
 delivery loading bay
+delivery van cab
+delivery van interior
 department office
 department store
 departure gate
@@ -45,12 +51,24 @@ detention room
 dimly lit hallway
 dimly lit room
 diner
+diner back room
 diner booth
+diner booths
 diner counter
+diner dining room
+diner entrance
+diner front window
+diner kitchen
+diner parking lot
+diner service window
 dining car
 dining room
+dining room doorway
+dining room of the hotel
+dining room table
 dispatch office
 dispatch room
+display window
 doorway to the hall
 dorm room
 dormitory common room
@@ -59,6 +77,8 @@ dormitory hallway
 dormitory laundry room
 dormitory lounge
 dormitory stairwell
+downtown intersection
+downtown sidewalk
 dressing area
 dressing room corridor
 dressing room mirror

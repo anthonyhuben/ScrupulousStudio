@@ -71,12 +71,14 @@ how are we supposed to
 how are we supposed to know
 how are you doing
 how can I help
+how can you be so sure
 how can you tell
 how could
 how could I possibly
 how could that be
 how could you tell
 how did
+how did it get here
 how did it go
 how did it happen
 how did that happen
@@ -96,12 +98,14 @@ how do we get back
 how do we know
 how do you expect me to
 how do you explain
+how do you explain that
 how do you feel
 how do you feel about
 how do you figure
 how do you figure that
 how do you get there
 how do you know for sure
+how do you know it's the same
 how do you know that
 how do you mean
 how do you plan to
@@ -120,6 +124,7 @@ how is he
 how is she
 how is that possible
 how long ago was
+how long ago was that
 how long do I have
 how long do we have
 how long does it take
@@ -132,8 +137,10 @@ how long have you been waiting
 how long until
 how long will it take
 how many times do I have to
+how many were there
 how much do you know
 how much do you need
+how much do you remember
 how much longer
 how much of it
 how much of that did you hear
@@ -160,6 +167,7 @@ how you doing
 [dialogue_requests]
 hang on a second
 hang on while I
+hang on while I think
 hang on, let me
 have a nice day
 hear me out
@@ -193,6 +201,7 @@ how kind
 how nice
 how so
 how very kind
+how very odd
 how's it going
 how's that
 how's that possible

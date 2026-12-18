@@ -22,6 +22,7 @@ librarian
 librarian at desk
 librarian's aide
 library aide
+library archivist
 library assistant
 library circulation assistant
 library circulation worker

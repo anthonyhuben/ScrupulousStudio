@@ -54,6 +54,7 @@ dissolve to opening titles
 dissolve to the end credits
 dissolve to the following scene
 dissolve to the next location
+dissolve to the present
 dissolve to the previous shot
 dissolve up from black
 dissolve up from white

@@ -3,6 +3,8 @@
 
 [character_roles]
 vehicle inspector
+vending attendant
+vendor
 venue coordinator
 video editor
 video technician
@@ -10,6 +12,7 @@ visiting coach
 visiting player
 visiting team captain
 visitor
+visitor at the counter
 visitor at the desk
 visitor desk attendant
 visitor in the hall

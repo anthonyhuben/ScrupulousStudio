@@ -115,10 +115,12 @@ apartment building laundry
 apartment building roof
 apartment courtyard
 apartment door
+apartment entrance hall
 apartment entryway
 apartment fire escape
 apartment hallway
 apartment kitchen
+apartment kitchen doorway
 apartment landing
 apartment lift landing
 apartment living room

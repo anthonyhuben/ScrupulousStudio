@@ -11,6 +11,7 @@ please don't
 please tell me
 
 [dialogue_responses]
+perhaps I was mistaken
 perhaps you're right
 
 [dialogue_requests]
@@ -50,12 +51,15 @@ please step inside
 please take a seat
 please tell me the truth
 please tell me what happened
+please tell me what it says
 please tell us
 please wait a minute
 please wait here
+put it beside the other one
 
 [dialogue_short_replies]
 pardon me
+perhaps so
 please do
 please go on
 point taken

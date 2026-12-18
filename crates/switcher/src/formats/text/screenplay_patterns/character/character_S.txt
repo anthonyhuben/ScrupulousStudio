@@ -4,6 +4,8 @@
 [character_roles]
 sailor
 sales assistant
+sales associate
+sales attendant
 sales clerk
 sales representative
 salesman
@@ -73,12 +75,17 @@ ship crew
 ship officer
 ship steward
 shop assistant
+shop cashier
 shop clerk
+shop customer
+shop customer at the counter
 shop floor assistant
 shop floor supervisor
 shop owner
+shop sales clerk
 shopkeeper
 show host
+sidewalk vendor
 signal operator
 singer
 sister
@@ -93,6 +100,7 @@ sound booth operator
 sound engineer
 sound recording assistant
 sound technician
+souvenir seller
 special agent
 sports announcer
 sports commentator
@@ -118,10 +126,16 @@ stepmother
 stepsister
 storage attendant
 store clerk
+store customer
+store demonstrator
+store greeter
 store manager
 store owner
+store proprietor
+store security guard
 stranger
 street cleaner
+street performer
 student
 student adviser
 student aide
@@ -172,6 +186,8 @@ second
 security
 senior
 shift
+shop
 short
 stand-in
+store
 switchboard

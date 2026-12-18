@@ -2,6 +2,10 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+clock wipe to
+clock wipe to the following day
+clock wipe to the next scene
+clock wipe to the present
 credits up
 cross cut to
 CROSS DISSOLVE TO
@@ -141,4 +145,5 @@ cut to the next image
 cut to the other end of the call
 cut to the recent past
 cut to the reverse angle
+cut to the same image
 cut to the title card

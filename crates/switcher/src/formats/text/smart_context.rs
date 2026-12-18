@@ -226,6 +226,20 @@ fn uppercase(text: &str) -> bool {
 /// shorter ON form to compact uppercase fragments to avoid prose sentences.
 pub(crate) fn is_shot(text: &str, in_screenplay: bool) -> bool {
     let text = text.trim();
+    // A capitalized camera instruction can run straight into mixed-case action.
+    // Sentence-case prose keeps the stricter checks below.
+    if in_screenplay && text.chars().count() <= 700 {
+        let lower = text.to_ascii_lowercase();
+        if wording::entries("shot_inline_prefixes").any(|prefix| {
+            lower.strip_prefix(prefix).is_some_and(|rest| {
+                rest.starts_with(char::is_whitespace)
+                    && text.get(..prefix.len()).is_some_and(uppercase)
+                    && rest.chars().any(char::is_lowercase)
+            })
+        }) {
+            return true;
+        }
+    }
     // Some imports put a camera label and the following action on one line.
     // Only accept an uppercase label with an explicit separator.
     if in_screenplay
@@ -746,6 +760,25 @@ mod tests {
         assert!(is_shot("FLASH CUT - The hallway is suddenly empty.", true));
         assert!(!is_shot("Back on the field, the players gather.", true));
         assert!(!is_shot("Back on his feet, the player stands.", true));
+        assert!(is_shot(
+            "CLOSE ON the folded note as the page turns in the draft.",
+            true
+        ));
+        assert!(!is_shot("Close on the door as it swings open.", true));
+    }
+
+    #[test]
+    fn expanded_generic_cues_are_available_to_each_element() {
+        assert!(bare_scene_heading("FUNERAL HOME VIEWING ROOM - NIGHT"));
+        assert!(role_cue("pie shop employee"));
+        assert!(narrative_action(
+            "He slides the receipt across the counter."
+        ));
+        assert!(dialogue_wording("Can you make out the writing?"));
+        assert!(delivery_direction("with a look of recognition"));
+        assert!(transition_wording("CLOCK WIPE TO THE NEXT SCENE"));
+        assert!(section_marker("ACT THREE BREAK"));
+        assert!(!transition_wording("ACT THREE BREAK"));
     }
 
     #[test]

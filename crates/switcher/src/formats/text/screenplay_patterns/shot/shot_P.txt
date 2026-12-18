@@ -31,6 +31,8 @@ POINT OF VIEW
 POINT OF VIEW:
 POV
 POV -
+pov - the open doorway
+pov - through the window
 POV FROM
 pov from the
 POV OF
@@ -47,11 +49,16 @@ pull back through the doorway
 PULL BACK TO
 pull back:
 PULL OUT TO
+pull out to include the counter
+pull out to the wider room
 push in
 push in from the doorway
 PUSH IN ON
 push in on the
+push in on the open page
+push in on the reflection
 PUSH IN TO
+push in to the handwritten date
 push in:
 
 [shot_framing]
@@ -81,10 +88,17 @@ pan across to
 pan left to
 pan right to
 pan to reveal
+pull back to include the whole display
 pull back to reveal
 pull out from
+push in through the open doorway
 push in toward
 
 [shot_standalone]
 POV insert
 profile angle
+
+[shot_labels]
+pov
+pull out
+push in

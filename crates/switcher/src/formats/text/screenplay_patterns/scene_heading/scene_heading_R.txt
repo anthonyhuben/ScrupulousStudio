@@ -23,6 +23,7 @@ reception hall
 reception waiting area
 reception waiting hall
 recording studio
+records office counter
 recovery room
 recreation room
 reference room
@@ -36,12 +37,18 @@ rest stop
 restaurant
 restaurant booth
 restaurant counter
+restaurant dining area
 restaurant dining room
 restaurant entrance
 restaurant kitchen
 restaurant patio
 restaurant service corridor
 restaurant service entrance
+restaurant service window
+restaurant table
+retail display aisle
+retail sales floor
+retail stockroom
 river path
 riverbank
 riverside path

@@ -9,6 +9,8 @@ establishing frame
 EXTREME CLOSE ON
 extreme close up
 EXTREME CLOSE UP ON
+extreme close up on the handwriting
+extreme close up on the watch face
 extreme close up:
 extreme close-up
 extreme close-up of
@@ -28,8 +30,16 @@ eye-level reverse
 establishing shot
 establishing view
 extreme close shot
+extreme close up on the date
+extreme close up on the ink
 eye level shot
 eye-level shot
 
 [shot_standalone]
 extreme wide
+
+[shot_labels]
+extreme close up
+
+[shot_inline_prefixes]
+extreme close up on

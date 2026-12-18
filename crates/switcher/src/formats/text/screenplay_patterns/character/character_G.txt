@@ -3,6 +3,7 @@
 
 [character_roles]
 gallery attendant
+gallery curator
 gallery guide
 gallery receptionist
 garage attendant
@@ -11,6 +12,9 @@ garage supervisor
 gardener
 gate attendant
 gate clerk
+gift shop attendant
+gift shop clerk
+gift shop customer
 girl
 graduate student
 granddaughter
@@ -18,6 +22,7 @@ grandfather
 grandmother
 grandparent
 grandson
+greenhouse worker
 ground crew
 ground crew member
 grounds worker

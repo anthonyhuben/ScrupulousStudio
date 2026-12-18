@@ -22,6 +22,7 @@ THE SAME NIGHT
 TWILIGHT
 
 [standalone_scene_times]
+ten minutes later
 THAT DAY
 THAT EVENING
 THAT MORNING
@@ -59,9 +60,11 @@ THE SAME NIGHT
 THE SAME WEEK
 THE SAME YEAR
 THREE DAYS LATER
+three minutes later
 THREE MONTHS LATER
 THREE WEEKS LATER
 THREE YEARS LATER
+twenty minutes later
 TWO DAYS LATER
 TWO MONTHS LATER
 TWO WEEKS LATER
@@ -92,6 +95,10 @@ ticket hall
 ticket window
 ticketing hall
 toll booth
+town square fountain
+town square park
+town square sidewalk
+trailer interior
 train
 train carriage
 train compartment
@@ -100,6 +107,7 @@ train dining car
 train passenger car
 train passenger compartment
 train platform
+train platform entrance
 train station
 train station entrance
 train yard

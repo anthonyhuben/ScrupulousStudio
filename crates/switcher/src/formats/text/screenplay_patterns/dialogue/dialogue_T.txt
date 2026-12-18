@@ -102,9 +102,11 @@ tell me, why
 [dialogue_responses]
 tell me about it
 that can't be right
+that could explain it
 that depends on
 that doesn't follow
 that doesn't make it right
+that doesn't prove anything
 that doesn't sound right
 that doesn't surprise me
 that explains a lot
@@ -112,6 +114,8 @@ that figures
 that has nothing to do with
 that has nothing to do with it
 that isn't what I meant
+that looks familiar
+that makes a certain kind of sense
 that makes more sense
 that makes no sense
 that makes sense
@@ -143,6 +147,7 @@ that's all there is to it
 that's as far as
 that's beside the point
 that's easier said than done
+that's exactly what I meant
 that's good
 that's great
 that's how I feel
@@ -157,6 +162,7 @@ that's nice
 that's not a reason
 that's not fair
 that's not going to work
+that's not how I remember it
 that's not how it works
 that's not much help
 that's not my fault
@@ -189,15 +195,18 @@ that's what I'm saying
 that's what I'm talking about
 that's what it sounds like
 that's what you think
+there has to be another way
 there isn't much
 there you are
 there's a difference
 there's got to be
 there's got to be a way
 there's more to it
+there's more to it than that
 there's no need to
 there's no point
 there's no reason to
+there's no reason to think
 there's no telling
 there's no time
 there's no time to
@@ -233,6 +242,7 @@ take a minute
 take a moment to think
 take all the time you need
 take another look
+take another look at the picture
 take it easy
 take it slow
 take me through it
@@ -263,6 +273,7 @@ tell me what you heard
 tell me what you make of it
 tell me what you mean
 tell me what you need
+tell me what you remember
 tell me what you saw
 tell me what you're doing
 tell me what you're thinking
@@ -296,7 +307,9 @@ thanks for listening
 thanks for waiting
 thanks for your help
 thanks very much
+that depends
 that one
+that would explain it
 that's a thought
 that's all
 that's better
@@ -320,9 +333,11 @@ that's yours
 there goes
 there it is
 there we are
+there you are
 there you go
 they're gone
 they're here
+think so
 this can't be
 this isn't right
 this ought to do

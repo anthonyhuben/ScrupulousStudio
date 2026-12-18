@@ -22,6 +22,7 @@ reverse close-up
 reverse medium shot
 REVERSE ON
 reverse on the
+reverse on the shop entrance
 REVERSE SHOT
 REVERSE SHOT OF
 reverse tracking shot
@@ -36,6 +37,7 @@ reverse angle from behind the desk
 reverse angle from the hallway
 reverse angle from the window
 reverse angle on the doorway
+reverse on the person at the counter
 reverse over-the-shoulder
 reverse shot on
 reverse to
@@ -53,3 +55,6 @@ reverse on the bleachers
 reverse on the classroom door
 reverse on the sideline
 reverse shot
+
+[shot_labels]
+reverse on

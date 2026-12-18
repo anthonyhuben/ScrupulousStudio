@@ -8,6 +8,11 @@ cab passenger
 cable installer
 cable studio operator
 cafe cashier
+cafe customer
+cafe manager
+cafe owner
+cafe patron
+cafe server
 cafeteria cashier
 cafeteria cook
 cafeteria worker
@@ -37,14 +42,20 @@ caretaker's assistant
 cargo clerk
 case worker
 cash office clerk
+cash register operator
 cashier
 cashier at register
 casting assistant
 catalogue librarian
 cataloguing assistant
 cell attendant
+cemetery attendant
+cemetery caretaker
+cemetery groundskeeper
 ceremony host
 chamber clerk
+chapel attendant
+chapel caretaker
 chauffeur
 check-in clerk
 checkout assistant
@@ -75,6 +86,7 @@ clerk
 clerk of court
 clinic receptionist
 clinical receptionist
+clipping archivist
 club receptionist
 club secretary
 club steward
@@ -110,6 +122,8 @@ concessions attendant
 concierge
 concierge assistant
 conductor
+confectioner
+confectionery clerk
 conference attendant
 conference moderator
 conference organizer
@@ -130,6 +144,9 @@ copilot
 coroner
 correspondent
 counselor
+counter attendant
+counter customer
+counter server
 courier
 court administrator
 court attendant

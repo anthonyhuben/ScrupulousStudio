@@ -3,6 +3,8 @@
 
 [section_markers]
 act 1
+act 1 begins
+act 1 break
 act 1 ends
 act 10
 act 10 ends
@@ -11,14 +13,24 @@ act 11 ends
 act 12
 act 12 ends
 act 2
+act 2 begins
+act 2 break
 act 2 ends
 act 3
+act 3 begins
+act 3 break
 act 3 ends
 act 4
+act 4 begins
+act 4 break
 act 4 ends
 act 5
+act 5 begins
+act 5 break
 act 5 ends
 act 6
+act 6 begins
+act 6 break
 act 6 ends
 act 7
 act 7 ends
@@ -27,43 +39,87 @@ act 8 ends
 act 9
 act 9 ends
 act break
+act break 1
+act break 2
+act break 3
+act break 4
+act break 5
+act break 6
 act break begins
 act break ends
+act break five
 act break four
+act break i
+act break ii
+act break iii
+act break iv
 act break one
+act break six
 act break three
 act break two
+act break v
+act break vi
 act eight
 act eight ends
 act eleven
 act eleven ends
 act five
+act five begins
+act five break
 act five ends
 act four
+act four begins
+act four break
 act four ends
 act i
+act i begins
+act i break
+act i ends
 act ii
+act ii begins
+act ii break
+act ii ends
 act iii
+act iii begins
+act iii break
+act iii ends
 act iv
+act iv begins
+act iv break
+act iv ends
 act ix
 act nine
 act nine ends
 act one
+act one begins
+act one break
 act one ends
 act seven
 act seven ends
 act six
+act six begins
+act six break
 act six ends
 act ten
 act ten ends
 act three
+act three begins
+act three break
 act three ends
 act twelve
 act twelve ends
 act two
+act two begins
+act two break
 act two ends
 act v
+act v begins
+act v break
+act v ends
 act vi
+act vi begins
+act vi break
+act vi ends
 act vii
 act viii
 act x

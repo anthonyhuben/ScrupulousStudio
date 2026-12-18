@@ -18,9 +18,12 @@ must we
 
 [dialogue_responses]
 make me
+maybe I missed something
 maybe I was wrong
 maybe not
+maybe that was the point
 maybe we should go
+maybe we should start over
 maybe we should wait
 maybe you're right
 maybe you're right about

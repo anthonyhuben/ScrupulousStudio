@@ -16,6 +16,9 @@ tight close-up on
 tight group shot
 TIGHT ON
 TIGHT ON THE
+tight on the corner of the page
+tight on the handwritten date
+tight on the printed label
 tight on:
 tight two shot
 tight two-shot
@@ -81,6 +84,8 @@ their POV
 three shot of
 three-shot
 tight close-up of
+tight on the handwriting
+tight on the rim of the cup
 top-down view
 two-shot of
 two-shot on
@@ -97,4 +102,11 @@ tracking through
 
 [shot_standalone]
 tight frame
+tight on the photograph
 tighter
+
+[shot_labels]
+tight on
+
+[shot_inline_prefixes]
+tight on

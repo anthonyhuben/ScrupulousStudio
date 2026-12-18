@@ -285,6 +285,7 @@ what are they going to
 what are they saying
 what are we going to do
 what are we looking at
+what are we looking for
 what are we missing
 what are we supposed to
 what are we supposed to do
@@ -298,6 +299,7 @@ what are you getting at
 what are you getting at here
 what are you going to do
 what are you going to tell me
+what are you going to tell them
 what are you implying
 what are you looking at
 what are you making of it
@@ -315,6 +317,7 @@ what brought you here
 what can
 what can I do to help
 what can we do about it
+what can you remember
 what could
 what could possibly
 what did
@@ -324,6 +327,7 @@ what did I do
 what did I miss
 what did I say
 what did I tell you
+what did it look like
 what did it say
 what did she do
 what did she say
@@ -350,6 +354,7 @@ what did you mean
 what did you mean by
 what did you mean by that
 what did you need
+what did you say happened
 what did you see
 what did you think
 what did you think of
@@ -405,6 +410,7 @@ what do you take me for
 what do you think about
 what do you think it means
 what do you think of
+what do you think of this
 what do you think you're doing
 what do you want from
 what do you want from me
@@ -416,11 +422,13 @@ what does
 what does it look like
 what does it matter
 what does it mean
+what does it say
 what does it sound like
 what does that have to do with
 what does that mean for us
 what does that tell you
 what does this have to do with
+what else did you notice
 what else do you
 what else is there
 what happened after that
@@ -430,6 +438,7 @@ what happened to all the
 what happened to it
 what happened to the
 what happened to the others
+what happened to the rest
 what happened to them
 what happened to your
 what happens after that
@@ -447,6 +456,7 @@ what if I say no
 what if I told you
 what if I'm wrong
 what if it doesn't work
+what if it isn't the same
 what if nobody believes us
 what if that happens
 what if there's another
@@ -563,6 +573,7 @@ when did you find out
 when did you get back
 when did you get here
 when did you last
+when did you last see
 when do we get to
 when do we have to
 when do we have to leave
@@ -576,6 +587,7 @@ when should
 when was that
 when was the last time
 when was the last time you
+when was this taken
 when were
 when would
 where are
@@ -594,6 +606,7 @@ where did I put
 where did it go
 where did that come from
 where did they go
+where did this come from
 where did we leave it
 where did you come from
 where did you get that
@@ -609,6 +622,7 @@ where does that go
 where does that leave us
 where have
 where have I heard
+where have I seen that before
 where have they gone
 where have you been
 where have you been hiding
@@ -628,6 +642,7 @@ who are we waiting for
 who are you supposed to be
 who are you talking to
 who can
+who could have sent it
 who did
 who did you talk to
 who did you tell
@@ -637,6 +652,7 @@ who does
 who does he think he is
 who does she think she is
 who does that belong to
+who else did you ask
 who else is coming
 who else knows
 who else knows about this
@@ -649,6 +665,7 @@ who is going to
 who is it
 who is picking you up
 who knows about it
+who put that there
 who said anything about
 who sent you
 who told you that
@@ -670,12 +687,14 @@ why are you asking
 why are you asking me
 why are you here
 why are you so sure
+why are you whispering
 why can't I
 why can't we just
 why can't you just
 why couldn't
 why did I
 why did that happen
+why did you bring it here
 why did you do that
 why did you leave
 why did you say that
@@ -696,6 +715,7 @@ why does
 why does it have to
 why does it have to be
 why does it matter
+why does that sound familiar
 why don't we just
 why don't we try
 why don't you tell me
@@ -710,6 +730,7 @@ why wasn't
 why were
 why would
 why would anyone
+why would anyone do that
 why would he
 why would I do that
 why would she
@@ -723,7 +744,9 @@ would it help if
 would it make a difference
 would you care to
 would you care to explain
+would you like another slice
 would you mind if
+would you mind taking a look
 would you please tell me
 would you rather
 would you say that again
@@ -732,9 +755,11 @@ would you say that again
 wait, what
 we can do that
 we can talk about it
+we can't be certain yet
 we can't stay here
 we didn't have a choice
 we didn't know that
+we don't have all the facts
 we don't have much time
 we don't have time
 we don't have to
@@ -746,6 +771,7 @@ we have to get out of here
 we have to go now
 we have to leave
 we have to make sure
+we might be missing something
 we need to find out
 we need to talk
 we should go now
@@ -770,6 +796,7 @@ well, maybe
 well, maybe you're right
 well, that depends on
 well, that explains it
+well, that is interesting
 well, that makes sense
 well, that's not
 well, yeah
@@ -818,6 +845,7 @@ well, maybe
 well, okay
 well, then
 well, well
+what a coincidence
 what a day
 what a mess
 what a pity
@@ -856,6 +884,7 @@ who's asking
 who's calling
 who's there
 why bother
+why ever not
 why me
 why not
 why now

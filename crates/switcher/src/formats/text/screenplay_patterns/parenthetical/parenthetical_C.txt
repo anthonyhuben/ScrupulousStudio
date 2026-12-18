@@ -20,6 +20,7 @@ cuts in
 cutting in
 
 [delivery_variants]
+catching a breath
 catching her breath
 catching his breath
 catching the last word
@@ -29,6 +30,8 @@ choosing each word
 choosing the next word carefully
 choosing the words slowly
 continuing after a pause
+continuing to read
+continuing without looking up
 cutting the other speaker off
 cutting the sentence short
 

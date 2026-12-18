@@ -5,7 +5,9 @@
 END DREAM
 END FLASHBACK
 end flashback, back to
+end intercut
 END MONTAGE
+end of intercut
 END OF MONTAGE
 END SEQUENCE
 

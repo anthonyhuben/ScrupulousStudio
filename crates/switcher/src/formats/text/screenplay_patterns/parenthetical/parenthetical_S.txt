@@ -45,6 +45,7 @@ swallows
 [delivery_variants]
 saying each word separately
 searching for the words
+shaking their head
 slower now
 sounding out the word
 speaking at the same time
@@ -88,6 +89,7 @@ shaking their head
 she looks up
 sigh
 sighs, then
+sings
 slow
 slow and clear
 small laugh
@@ -107,6 +109,7 @@ stage whisper
 startled
 stiffly
 still listening
+still reading
 still thinking
 strained
 struggling for words

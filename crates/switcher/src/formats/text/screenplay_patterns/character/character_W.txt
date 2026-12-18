@@ -3,10 +3,13 @@
 
 [character_roles]
 waiter
+waiter at the counter
 waiting customer
 waiting room attendant
 waiting room receptionist
 waitress
+waitress at the counter
+waitress in the booth
 ward administrator
 ward admissions clerk
 ward clerk

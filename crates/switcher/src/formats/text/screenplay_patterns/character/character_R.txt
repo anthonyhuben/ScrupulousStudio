@@ -23,6 +23,7 @@ reception desk attendant
 reception desk clerk
 receptionist
 receptionist at desk
+receptionist at the desk
 recorded announcement
 recorded operator
 recorded voice
@@ -52,6 +53,7 @@ resident assistant
 resident doctor
 resident physician
 restaurant cashier
+restaurant customer
 restaurant floor manager
 restaurant host
 restaurant manager
@@ -59,6 +61,7 @@ restaurant owner
 restaurant patron
 restaurant server
 restaurant staff
+retail cashier
 retail clerk
 retail supervisor
 room attendant
@@ -75,3 +78,5 @@ reception
 recorded
 relief
 relief shift
+restaurant
+retail
