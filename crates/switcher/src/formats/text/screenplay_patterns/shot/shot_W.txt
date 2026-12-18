@@ -1,0 +1,52 @@
+# Shot wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+waist up shot
+waist-level shot
+waist-up shot
+WHIP PAN
+WHIP PAN TO
+whip pan:
+whip tilt
+whip-pan
+WIDE ANGLE
+WIDE ANGLE ON
+wide establishing view
+wide group shot
+wide master on
+wide master shot
+WIDE OF
+WIDE ON
+WIDE ON THE
+wide overhead view
+wide shot
+wide shot of the
+wide shot on the
+wide shot:
+wide two shot
+wide two-shot
+wide:
+wider angle
+WIDER ANGLE ON
+wider angle:
+wider master shot
+WIDER ON
+WIDER SHOT
+WIDER SHOT OF
+wider shot:
+wider:
+
+[shot_framing]
+wide angle shot
+wide establishing shot
+wide-angle shot
+
+[shot_standalone]
+what he sees
+what she sees
+what they see
+what we see
+wide frame
+wider
+wider view

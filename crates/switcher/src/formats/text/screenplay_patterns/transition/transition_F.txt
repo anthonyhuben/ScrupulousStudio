@@ -1,0 +1,160 @@
+# Transition wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+fade audio in
+fade audio out
+fade audio to silence
+fade back in
+fade back to
+fade back to black
+fade back to white
+fade down
+fade down on
+fade down to
+fade down to silence
+FADE FROM BLACK
+FADE FROM WHITE
+fade in
+fade in from black
+fade in from black on
+fade in from white
+FADE IN ON
+fade in on black
+fade in slowly
+fade in to
+fade into
+fade out
+FADE OUT ON
+fade out on black
+fade out on white
+fade out slowly
+fade out to
+fade out to the next scene
+FADE THROUGH BLACK
+fade through gray
+fade through grey
+fade through to
+fade through white
+fade to
+fade to and from black
+fade to black
+fade to black and hold
+fade to black on
+fade to black slowly
+fade to black, then
+fade to closing titles
+FADE TO CREDITS
+FADE TO GRAY
+FADE TO GREY
+fade to main titles
+fade to opening titles
+FADE TO RED
+FADE TO THE END
+fade to the end credits
+fade to the next scene
+fade to title
+FADE TO WHITE
+fade to white slowly
+fade to white, then
+fade up
+fade up from
+FADE UP FROM BLACK
+fade up on
+fade up on black
+fade up on the scene
+fade up to
+flash back from
+flash back to
+flash cut to
+flash cut to black
+flash cut to white
+flash dissolve to
+flash forward from
+flash forward to
+flash to
+FLASH TO BLACK
+FLASH TO WHITE
+FLASHBACK TO
+flashforward to
+freeze frame
+
+[transition_variants]
+fade back in on the room
+fade down as the voices recede
+fade down on the last image
+fade down to black
+fade from black to the next scene
+fade from white to the next scene
+fade in after black
+fade in as the sound fades
+fade in from black, sound first
+fade in from darkness
+fade in on a new scene
+fade in on the next scene
+fade in on the sound
+fade in over the sound
+fade in slowly from black
+fade in slowly from white
+fade in to the next scene
+fade in to the scene
+fade in, then fade out
+fade in, then hold
+fade out and hold on black
+fade out into black
+fade out into white
+fade out on the last frame
+fade out on the motion
+fade out on the scene
+fade out on the silence
+fade out on the sound
+fade out to black
+fade out to black, sound continues
+fade out to white
+fade out, hold on black
+fade out, hold, fade in
+fade out, then cut to black
+fade out, then fade in
+fade out, then hold
+fade quickly into black
+fade slowly into black
+fade slowly into white
+fade through to black
+fade through to the next scene
+fade through to white
+fade to black and fade in
+fade to black as the sound continues
+fade to black on the last word
+fade to black on the pause
+fade to black on the sound
+fade to black, credits roll
+fade to black, hold
+fade to black, hold for a beat
+fade to black, hold, then fade in
+fade to black, music continues
+fade to black, sound continues
+fade to black, sound fades
+fade to black, then cut to the next scene
+fade to black, then fade in
+fade to black, then silence
+fade to black, then titles
+fade to end credits
+fade to opening credits
+fade to white and hold
+fade to white, then cut
+fade up from white
+fade up into the next scene
+fade up into the scene
+fade up on the next scene
+flash back to the opening scene
+flash back to the previous scene
+flash cut back to the present
+flash cut back to the scene
+flash cut to the next scene
+flash forward to the next day
+flash forward to the next scene
+flash forward, next morning
+flash to the following scene
+flash to the previous scene
+flashback ends, back to the present
+flashback to the previous scene

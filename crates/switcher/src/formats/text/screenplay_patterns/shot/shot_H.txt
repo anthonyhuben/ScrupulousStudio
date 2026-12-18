@@ -1,0 +1,37 @@
+# Shot wording beginning with H.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+hand-held camera
+hand-held shot
+handheld camera
+handheld shot
+handwritten insert:
+head-on shot
+HIGH ANGLE
+high angle close up
+HIGH ANGLE ON
+high angle tracking shot
+high angle view
+high angle:
+high over-the-shoulder
+high-angle close-up
+high-angle medium shot
+high-angle view
+high-angle view of
+high-angle wide shot
+hold frame:
+
+[shot_framing]
+her POV
+high angle on the landing
+high angle shot
+high-angle shot
+his POV
+
+[shot_movement]
+hold camera on
+hold for a beat on
+hold on
+hold the angle on
+hold the shot on

@@ -1,0 +1,27 @@
+# Scene heading wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+GOLDEN HOUR
+
+[scene_locations]
+garage
+garage bay
+garage inspection bay
+garage office
+garage service bay
+garden
+garden gate
+garden path
+garden shed
+garden tool shed
+gas pump
+gas station
+gatehouse
+green room
+grocery aisle
+grocery store
+ground floor lobby
+gym
+gym office
+gymnasium entrance

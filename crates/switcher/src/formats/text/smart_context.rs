@@ -12,6 +12,20 @@ use std::sync::OnceLock;
 mod wording {
     use super::{BTreeMap, BTreeSet, OnceLock};
 
+    macro_rules! screenplay_pattern_shards {
+        ($folder:literal) => {
+            screenplay_pattern_shards!($folder, [
+                A, B, C, D, E, F, G, H, I, J, K, L, M,
+                N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Other
+            ])
+        };
+        ($folder:literal, [$($letter:ident),*]) => {
+            [$(include_str!(concat!(
+                "screenplay_patterns/", $folder, "/", $folder, "_", stringify!($letter), ".txt"
+            ))),*]
+        };
+    }
+
     fn normalize(text: &str) -> String {
         text.trim()
             .to_lowercase()
@@ -25,19 +39,19 @@ mod wording {
         static SECTIONS: OnceLock<BTreeMap<&'static str, BTreeSet<String>>> = OnceLock::new();
         SECTIONS.get_or_init(|| {
             let mut sections = BTreeMap::<&str, BTreeSet<String>>::new();
-            // Each element has its own editable file. Sections distinguish
-            // different kinds of evidence within an element.
+            // Each element has A–Z and Other files. Sections distinguish
+            // different kinds of evidence within each element.
             let files = [
-                include_str!("screenplay_patterns/action.txt"),
-                include_str!("screenplay_patterns/character.txt"),
-                include_str!("screenplay_patterns/dialogue.txt"),
-                include_str!("screenplay_patterns/parenthetical.txt"),
-                include_str!("screenplay_patterns/scene_heading.txt"),
-                include_str!("screenplay_patterns/section.txt"),
-                include_str!("screenplay_patterns/shot.txt"),
-                include_str!("screenplay_patterns/transition.txt"),
+                screenplay_pattern_shards!("action"),
+                screenplay_pattern_shards!("character"),
+                screenplay_pattern_shards!("dialogue"),
+                screenplay_pattern_shards!("parenthetical"),
+                screenplay_pattern_shards!("scene_heading"),
+                screenplay_pattern_shards!("section"),
+                screenplay_pattern_shards!("shot"),
+                screenplay_pattern_shards!("transition"),
             ];
-            for source in files {
+            for source in files.into_iter().flatten() {
                 let mut section = "";
                 for line in source.lines().map(str::trim) {
                     if line.is_empty() || line.starts_with('#') {

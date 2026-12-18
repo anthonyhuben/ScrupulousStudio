@@ -1,0 +1,23 @@
+# Action wording beginning with U.
+# One phrase per line. Matching is case-insensitive.
+
+[action_openings]
+under the desk
+under the steady hum
+
+[action_verbs]
+unbuttons
+unclasps
+uncurls
+unfastens
+unfold
+unfolds
+unhooks
+unlatches
+unloads
+unlocks
+unpacks
+unrolls
+unscrews
+unwinds
+unzips

@@ -1,0 +1,234 @@
+# Action wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+a
+across
+an
+another
+as
+
+[action_openings]
+a beat
+a beat of quiet
+a beat passes
+a beat, then
+a brief silence
+a car comes to a stop
+a car drives
+a car pulls
+a car pulls up
+a car speeds away
+a car stops
+a door clicks open
+a door closes
+a door opens
+a door opens slowly
+a door slams
+a door slams shut
+a door swings shut
+a few more beats
+a figure appears
+a figure crosses
+a figure disappears
+a figure emerges
+a figure moves
+a figure stands
+a figure steps
+a figure turns
+a hand appears
+a hand closes around
+a hand grabs
+a hand moves
+a hand pulls
+a hand pushes
+a hand reaches
+a hand reaches for
+a hand rests on
+a hand slides
+a hand slips
+a knock at
+a knock interrupts
+a knock on
+a knock sounds
+a light blinks
+a light comes on
+a light flashes
+a light flickers
+a light goes out
+a long beat
+a long pause
+a long silence
+a moment
+a moment later
+a moment of stillness
+a moment passes
+a moment, then
+a pause
+a pause as
+a phone lights up
+a phone rings
+a phone vibrates
+a quiet settles
+a shadow crosses
+a shadow falls
+a shadow flickers
+a shadow moves
+a silence follows
+a silence settles
+a voice breaks
+a voice calls
+a voice calls out
+a voice comes over
+a voice rises
+a voice trails off
+a voice whispers
+across the empty room
+across the room
+after a beat
+after a long silence
+after a moment
+another beat
+another moment
+another pause
+as he
+as he says
+as he takes
+as he turns
+as he walks
+as she
+as she goes
+as she looks
+as she moves
+as she says
+as she takes
+as she walks
+as the
+as the door
+as they
+as they come
+as they head
+as we hear
+at first
+at the edge of the frame
+at the far end
+at the far end of the hall
+at the foot of the staircase
+at the head of the stairs
+at the other end
+
+[action_verbs]
+accelerates
+accompanies
+acquiesces
+adapts
+adjusts
+admits
+aligns
+ambles
+angles
+appears
+approaches
+arches
+arranges
+arrives
+
+[action_expression]
+a breath catches in her throat
+a breath catches in his throat
+a breath catches in their throat
+a crease appears between her eyebrows
+a crease appears between his eyebrows
+a crease appears between their eyebrows
+a crease deepens between her brows
+a crease deepens between his brows
+a crease deepens between their brows
+a crease forms between her brows
+a crease forms between his brows
+a crease forms between their brows
+a faint flush rises in her cheeks
+a faint flush rises in his cheeks
+a faint flush rises in their cheeks
+a faint smile touches her lips
+a faint smile touches his lips
+a faint smile touches their lips
+a flicker of recognition crosses her face
+a flicker of recognition crosses his face
+a flicker of recognition crosses their face
+a flush rises in her cheeks
+a flush rises in his cheeks
+a flush rises in their cheeks
+a laugh catches in her throat
+a laugh catches in his throat
+a laugh catches in their throat
+a look of surprise crosses her face
+a look of surprise crosses his face
+a look of surprise crosses their face
+a muscle jumps beside her mouth
+a muscle jumps beside his mouth
+a muscle jumps beside their mouth
+a muscle jumps in her cheek
+a muscle jumps in his cheek
+a muscle jumps in their cheek
+a slow smile spreads across her face
+a slow smile spreads across his face
+a slow smile spreads across their face
+a smile creeps across her face
+a smile creeps across his face
+a smile creeps across their face
+a tremor runs through her hand
+a tremor runs through his hand
+a tremor runs through their hand
+
+[action_environment]
+a beat of silence passes
+a beat passes before anyone moves
+a beat passes without an answer
+a brief silence follows
+a burst of voices comes from the hall
+a chair scrapes against the floor
+a chair scrapes back
+a chime breaks the silence
+a clock ticks in the silence
+a cup tips onto its side
+a drawer rattles on its runners
+a drop of water hits the counter
+a faint echo comes back
+a figure appears at the window
+a figure moves out of frame
+a figure stands in the doorway
+a footstep sounds on the landing
+a hand moves across the screen
+a hand reaches out
+a hand reaches through the doorway
+a hand rests on the desk
+a knock sounds at the door
+a light flashes in the distance
+a light sweeps across the ceiling
+a line of light appears under the door
+a long pause follows the question
+a long silence follows
+a low hum fills the room
+a moment of silence follows
+a muffled announcement echoes overhead
+a muffled voice carries through the wall
+a page flutters to the floor
+a pause stretches between them
+a phone buzzes inside the bag
+a phone vibrates against the desk
+a reflection appears in the glass
+a ripple passes through the crowd
+a second knock follows
+a second passes in silence
+a shadow crosses the wall
+a shadow falls across the floor
+a shadow falls across the page
+a shadow moves across the wall
+a shadow passes the window
+a soft chime sounds in the distance
+a soft rustle comes from the corner
+a stack of papers slides sideways
+a voice comes from the hall
+a voice speaks softly
+an envelope drops through the slot
+another footstep follows

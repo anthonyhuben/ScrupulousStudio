@@ -1,0 +1,7 @@
+# Action wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+vanishes
+vibrates
+visits

@@ -1,0 +1,128 @@
+# Transition wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+credits up
+cross cut to
+CROSS DISSOLVE TO
+cross dissolve to black
+cross dissolve to white
+cross fade to
+cross-cut to
+cross-cut with
+crosscut between
+crosscut to
+crosscut to the other location
+crosscut with
+crossfade
+crossfade to
+crossfade to black
+crossfade to white
+cut ahead to
+cut ahead to the next scene
+cut audio to silence
+cut away to the next scene
+cut back
+cut back from
+cut back into the scene
+cut back to
+cut back to black
+cut back to the
+cut back to the past
+cut back to the present
+cut back to the scene
+cut directly to
+cut forward to
+cut on the breath
+cut on the look
+cut on the pause
+cut straight back to
+cut straight to
+cut to
+cut to a black screen
+cut to a new angle
+cut to a white screen
+cut to black
+CUT TO BLACK AND WHITE
+cut to black screen
+cut to credits
+cut to end credits
+CUT TO FLASHBACK
+cut to opening titles
+CUT TO PRESENT
+cut to the following scene
+cut to the next scene
+cut to the next shot
+cut to the past
+cut to the present
+cut to the present day
+cut to the previous scene
+cut to the previous shot
+cut to the same scene
+cut to the same time
+CUT TO TITLE
+CUT TO WHITE
+
+[transition_variants]
+cross dissolve to the next scene
+cross fade into the next scene
+cross-dissolve back to present
+cross-dissolve to
+cross-dissolve to black
+cross-dissolve to the next shot
+cross-dissolve to the previous scene
+cross-dissolve to white
+cut as the door closes
+cut as the music begins
+cut as the sound fades
+cut back as the door opens
+cut back on the reply
+cut back on the sound
+cut back to the conversation
+cut back to the hallway
+cut back to the opening shot
+cut back to the original scene
+cut back to the other end
+cut back to the phone call
+cut back to the present scene
+cut back to the room
+cut back to the same scene
+cut back to the wide shot
+cut before the answer
+cut before the reply
+cut directly back to the scene
+cut directly to the next scene
+cut from one end of the call to the other
+cut from one location to the other
+cut from the close-up to the wide
+cut from the previous scene
+cut from the wide to the close-up
+cut immediately to the next scene
+cut in mid-sentence
+cut mid-sentence
+cut on the first word
+cut on the last syllable
+cut on the last word
+cut on the match
+cut on the movement
+cut on the sound
+cut on the turn
+cut straight back to the scene
+cut straight to the next scene
+cut to a blank screen
+cut to a little later
+cut to a moment earlier
+cut to a moment later
+cut to a new scene
+cut to empty frame
+cut to the closing titles
+cut to the credits
+cut to the following morning
+cut to the following night
+cut to the following shot
+cut to the main titles
+cut to the next image
+cut to the other end of the call
+cut to the recent past
+cut to the reverse angle
+cut to the title card

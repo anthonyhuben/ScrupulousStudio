@@ -1,0 +1,88 @@
+# Character wording beginning with T.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+taxi dispatcher
+taxi driver
+taxi passenger
+teacher
+teacher's aide
+teacher's assistant
+teaching assistant
+teammate
+technical assistant
+technical director
+technician
+technician at console
+technologist
+teen
+teen boy
+teen girl
+teenage boy
+teenage girl
+teenage student
+teenager
+telephone interviewer
+telephone receptionist
+television announcer
+television host
+television reporter
+theater attendant
+theatre usher
+therapist
+third voice
+ticket agent
+ticket clerk
+ticket collector
+ticket counter clerk
+ticket hall attendant
+ticket inspector
+ticket office clerk
+ticket seller
+ticket taker
+tour leader
+tourist
+traffic controller
+traffic officer
+train attendant
+train booking clerk
+train conductor
+train conductor on radio
+train driver
+train operator
+train passenger
+trainee
+transit control operator
+transit dispatcher
+transit officer
+transport clerk
+transport dispatcher
+travel agent
+travel clerk
+traveler
+traveller
+trial clerk
+truck driver
+
+[cue_exclusions]
+the
+
+[cue_extensions]
+THROUGH SPEAKER
+THROUGH THE DOOR
+THROUGH THE INTERCOM
+THROUGH THE SPEAKERS
+THROUGH THE WALL
+TOGETHER
+
+[role_modifiers]
+tall
+teenage
+temporary
+third
+ticket office
+
+[role_qualifiers]
+through the door
+through the glass
+through the speaker

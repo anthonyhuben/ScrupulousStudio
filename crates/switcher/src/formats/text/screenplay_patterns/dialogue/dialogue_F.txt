@@ -1,0 +1,40 @@
+# Dialogue wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+fair enough
+for all I know
+for all you know
+for once
+for the record
+for what it's worth
+frankly, I
+frankly, we
+
+[dialogue_responses]
+for all I can tell
+for all I care
+for all we know
+for one thing
+for the most part
+for the time being
+for what
+for who
+forget it
+from where I stand
+funny you should ask
+
+[dialogue_requests]
+forget about it
+forget what I said
+
+[dialogue_short_replies]
+fair enough then
+fair point
+fine by me
+fine with me
+first I've heard
+for now
+for the moment
+forget about it
+from the top

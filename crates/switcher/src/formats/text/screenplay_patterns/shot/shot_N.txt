@@ -1,0 +1,7 @@
+# Shot wording beginning with N.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+NEW ANGLE
+NEW ANGLE ON
+new angle:

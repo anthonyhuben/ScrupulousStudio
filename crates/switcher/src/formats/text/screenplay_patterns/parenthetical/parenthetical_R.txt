@@ -1,0 +1,37 @@
+# Parenthetical wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+re:
+reluctantly
+
+[delivery_variants]
+raising the pitch
+reading from the display
+reading from the envelope
+reading from the note
+reading from the page
+reading from the screen
+reading it back
+reading the last line aloud
+reading under her breath
+reading under his breath
+reading under their breath
+repeating it under the breath
+repeating the last word
+repeating the question slowly
+resuming after a beat
+
+[delivery_fragments]
+reading
+reading again
+reading further
+reading off screen
+reads
+reads off screen
+reads very quickly
+reassuring
+relieved
+resentful
+returning
+rueful

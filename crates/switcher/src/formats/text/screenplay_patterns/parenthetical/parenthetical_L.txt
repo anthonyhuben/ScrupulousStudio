@@ -1,0 +1,54 @@
+# Parenthetical wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+laughing
+laughing nervously
+laughing softly
+laughing through tears
+laughing, then
+laughs
+laughs, then
+long beat
+looking at the others
+looking at the screen
+looking away
+looking back
+looking down
+looking toward the door
+looking up
+
+[delivery_variants]
+letting the last word trail off
+letting the question hang
+looking back at the room
+looking down at the floor
+looking over a shoulder
+looking toward the window
+looking up from the table
+louder now
+lowering her voice to a whisper
+lowering his voice to a whisper
+lowering the pitch of the voice
+lowering the tone
+lowering the volume
+lowering their voice to a whisper
+
+[delivery_fragments]
+looking around
+looking closer
+looking her over
+looks around
+looks at her
+looks at him
+looks at them
+looks away
+looks her over
+looks to ceiling
+looks up
+loud whisper
+louder
+loudly
+low
+low, serious
+lowers voice

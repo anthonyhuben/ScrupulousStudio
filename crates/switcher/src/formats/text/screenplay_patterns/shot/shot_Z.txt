@@ -1,0 +1,17 @@
+# Shot wording beginning with Z.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+zoom in from the doorway
+zoom in toward
+zoom in:
+zoom out from
+zoom out from the close-up
+zoom out from the screen
+zoom out:
+
+[shot_movement]
+zoom back to
+zoom in on
+zoom out to
+zoom through to

@@ -1,0 +1,142 @@
+# Dialogue wording beginning with N.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+never mind
+no
+no idea
+no kidding
+no offense
+no problem
+no thanks
+no way
+no wonder
+no, I
+no, i just
+no, i know
+no, i mean
+no, i think
+no, i'm just
+no, i'm not
+no, it's just
+no, it's not
+no, that's
+no, that's not
+no, we
+no, you
+no, you're not
+not a chance
+not anymore
+not at all
+not exactly
+not if you
+not necessarily
+not now
+not really
+not that I
+not to mention
+not yet
+now that you mention it
+
+[dialogue_responses]
+neither did I
+neither do I
+no chance
+no doubt about it
+no matter what
+no need
+no such luck
+no wonder it
+no wonder you're
+no, I didn't
+no, I didn't mean
+no, I don't
+no, I don't know
+no, I don't think so
+no, I mean it
+no, no
+no, not really
+no, not yet
+no, that's not it
+no, that's not what
+no, you go
+not as far as I know
+not by a long shot
+not for lack of trying
+not if I can help it
+not in a million years
+not in so many words
+not in the least
+not quite
+not so much
+not that I can remember
+not that I can tell
+not that I know of
+not that I remember
+not that I've heard
+not that it matters
+not that you'd notice
+not to my knowledge
+not to speak of
+nothing of the kind
+nothing of the sort
+nothing worth mentioning
+now we're talking
+
+[dialogue_short_replies]
+need a hand
+neither can I
+no big deal
+no chance
+no clue
+no comment
+no doubt
+no harm done
+no hurry
+no kidding
+no matter
+no need for that
+no offense taken
+no one
+no one else
+no problem
+no problem at all
+no rush
+no such thing
+no thank you
+no time
+no time like the present
+no way
+no worries
+no, thank you
+none taken
+not a chance
+not a problem
+not a word
+not again
+not even close
+not exactly
+not far off
+not for long
+not for me
+not for now
+not from here
+not going anywhere
+not just yet
+not my choice
+not my problem
+not now
+not quite
+not really
+not since then
+not so fast
+not to worry
+not yet
+nothing doing
+nothing else
+nothing like it
+nothing much
+nothing new
+nothing to add
+nothing to it
+nothing to report

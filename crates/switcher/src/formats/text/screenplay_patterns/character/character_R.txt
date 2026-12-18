@@ -1,0 +1,77 @@
+# Character wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+radio announcer
+radio control operator
+radio dispatcher
+radio host
+radio operator
+radio presenter
+radio reporter
+radio technician
+radio voice
+rail dispatcher
+rail platform attendant
+railway booking clerk
+railway conductor
+railway porter
+railway ticket clerk
+reading room attendant
+reception assistant
+reception desk attendant
+reception desk clerk
+receptionist
+receptionist at desk
+recorded announcement
+recorded operator
+recorded voice
+recording engineer
+records archivist
+records clerk
+records officer
+recruit
+registration clerk
+registration desk attendant
+rehearsal pianist
+relative
+repair desk technician
+repair technician
+reporter
+reporter on radio
+reporter on television
+reporting officer
+research assistant
+research coordinator
+research coordinator on duty
+research librarian
+research scientist
+researcher
+resident
+resident assistant
+resident doctor
+resident physician
+restaurant cashier
+restaurant floor manager
+restaurant host
+restaurant manager
+restaurant owner
+restaurant patron
+restaurant server
+restaurant staff
+retail clerk
+retail supervisor
+room attendant
+roommate
+roommate in hall
+runner at the door
+
+[cue_exclusions]
+right
+
+[role_modifiers]
+radio
+reception
+recorded
+relief
+relief shift

@@ -1,0 +1,6 @@
+# Section wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+resume after break
+return from commercial break

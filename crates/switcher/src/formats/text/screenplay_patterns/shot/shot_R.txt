@@ -1,0 +1,50 @@
+# Shot wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+rack focus
+rack focus onto
+rack focus onto the doorway
+rack focus onto the page
+rear projection shot
+rear-window shot
+reflection shot
+reverse angle
+REVERSE ANGLE -
+reverse angle of
+REVERSE ANGLE ON
+reverse angle to
+reverse angle:
+reverse close up
+reverse close-up
+reverse medium shot
+REVERSE ON
+reverse on the
+REVERSE SHOT
+REVERSE SHOT OF
+reverse tracking shot
+reverse view of
+reverse wide shot
+reverse:
+
+[shot_framing]
+reverse angle across the table
+reverse angle from
+reverse angle from behind the desk
+reverse angle from the hallway
+reverse angle from the window
+reverse angle on the doorway
+reverse over-the-shoulder
+reverse shot on
+reverse to
+
+[shot_movement]
+rack focus from
+rack focus from the page to the doorway
+rack focus from the window to the room
+rack focus to
+
+[shot_standalone]
+reaction insert
+reaction shot
+reverse shot

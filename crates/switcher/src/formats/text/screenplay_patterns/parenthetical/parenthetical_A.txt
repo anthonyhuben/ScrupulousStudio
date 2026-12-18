@@ -1,0 +1,118 @@
+# Parenthetical wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+a beat
+a beat, then
+a beat, to
+a brief pause
+a long moment
+a long pause
+a moment
+a moment later
+a pause
+a pause, then
+a pause, to
+a short pause
+after a beat
+after a beat, quietly
+after a long beat
+after a long pause
+after a moment
+after a moment, softly
+after a pause
+after a pause, then
+after a short pause
+after hesitating
+after taking a breath
+angrily
+angry
+
+[delivery_variants]
+a beat, then a whisper
+a pause, then more firmly
+a pause, then quietly
+after a beat, softly
+after a beat, then
+after a brief hesitation
+after a brief pause
+after a brief pause, to
+after a little hesitation
+after a long beat, then
+after a long exhale
+after a long silence
+after a moment of silence
+after a moment's hesitation
+after a moment's pause
+after a moment's thought
+after a moment, quietly
+after a moment, to
+after a pause, quietly
+after a pause, softly
+after a sharp intake of breath
+after a short breath
+after a short hesitation
+after a short silence
+after an awkward hesitation
+after an uncomfortable silence
+after another breath
+after the door closes
+after the laughter dies down
+after the line goes quiet
+almost singing the words
+almost to herself
+almost to himself
+almost to themselves
+almost too quietly to hear
+almost without a sound
+as if remembering
+as if testing the words
+as if to herself
+as if to himself
+as if to reassure
+as if to themselves
+as the question sinks in
+as the words sink in
+
+[delivery_fragments]
+a faint smile
+a hesitant smile
+a little breathless
+a little embarrassed
+a little too loudly
+a long beat
+a long exhale
+a look of doubt
+a look of surprise
+a nervous laugh
+a quick breath
+a quick glance
+a quiet breath
+a quiet laugh
+a sharp breath
+a short exhale
+a short pause
+a sideways glance
+a slight nod
+a slow nod
+a small laugh
+a small shrug
+a small sigh
+a small voice
+a soft sigh
+a whisper
+a wry smile
+amused
+an aside
+anxious
+apologetic
+as he goes
+as he goes on
+as he turns away
+as she goes
+as she goes on
+as she turns away
+as they go
+as they go on
+as they turn away
+ashamed

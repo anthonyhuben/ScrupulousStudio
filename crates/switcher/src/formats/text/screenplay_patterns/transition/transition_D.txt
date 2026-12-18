@@ -1,0 +1,55 @@
+# Transition wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+diagonal wipe to
+dip to black
+dip to color
+dip to white
+dissolve from
+dissolve from black
+dissolve from the close-up
+dissolve from the reflection
+dissolve from white
+dissolve through
+DISSOLVE THROUGH BLACK
+dissolve through to
+dissolve through to the present
+dissolve through white
+dissolve to
+DISSOLVE TO BLACK
+dissolve to black and hold
+dissolve to the next scene
+dissolve to the next shot
+dissolve to the present
+dissolve to the previous scene
+dissolve to the same scene
+DISSOLVE TO WHITE
+dissolve up from
+dissolves into
+dissolves to
+
+[transition_variants]
+dissolve back into the scene
+dissolve back to the original scene
+dissolve back to the present
+dissolve backward in time
+dissolve forward in time
+dissolve from one image to the next
+dissolve from the past to the present
+dissolve from the present to the past
+dissolve from the reflection to the room
+dissolve from the wide shot
+dissolve into the next scene
+dissolve into the opening image
+dissolve into the present
+dissolve out on the last frame
+dissolve slowly into the next scene
+dissolve to closing titles
+dissolve to opening titles
+dissolve to the end credits
+dissolve to the following scene
+dissolve to the next location
+dissolve to the previous shot
+dissolve up from black
+dissolve up from white

@@ -1,0 +1,100 @@
+# Character wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+facilities coordinator
+facilities manager
+facility coordinator
+facility manager
+factory foreman
+factory worker
+family
+family member
+farm worker
+father
+federal agent
+female voice
+film clerk
+film editor
+film loader
+film projectionist
+filtered voice
+fire chief
+firefighter
+first child
+first driver
+first guard
+first man
+first officer
+first student
+first voice
+first woman
+flight attendant
+flight crew
+flight instructor
+floor attendant
+floor coordinator
+floor manager
+floor supervisor
+floor usher
+flower seller
+food service worker
+food stand vendor
+foreman
+freight booking clerk
+freight clerk
+freight dispatcher
+friend
+friend on phone
+front desk attendant
+front desk clerk
+front desk receptionist
+front of house manager
+front office assistant
+front office manager
+funeral director
+
+[cue_exclusions]
+fade
+
+[cue_extensions]
+FILTERED
+FROM DOWNSTAIRS
+FROM MONITOR
+FROM OFF-SCREEN
+FROM OFFSCREEN
+FROM OUTSIDE
+FROM RECORDING
+FROM THE HALLWAY
+FROM THE NEXT ROOM
+FROM THE OTHER ROOM
+FROM THE SPEAKER
+FROM THE STAIRWELL
+
+[role_modifiers]
+field
+field office
+fifth
+filtered
+first
+fourth
+front desk
+front office
+front-desk
+full-time
+
+[role_qualifiers]
+from outside
+from the back office
+from the booth
+from the control room
+from the corridor
+from the doorway
+from the front desk
+from the front seat
+from the hall
+from the office
+from the opposite desk
+from the platform
+from the speakers
+from upstairs

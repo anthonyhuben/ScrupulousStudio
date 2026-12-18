@@ -1,0 +1,50 @@
+# Action wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+catches
+chafes
+checks
+chokes
+chuckles
+churns
+circles
+clambers
+clamps
+claps
+clasps
+clatters
+clears
+clenches
+clicks
+climbs
+close
+closes
+clutches
+coils
+collects
+combs
+completes
+continues
+coughs
+covers
+cowers
+cradles
+crashes
+crawls
+creaks
+creases
+creeps
+cries
+crooks
+cross
+crosses
+crouches
+cruises
+crumples
+cups
+
+[action_expression]
+confusion flickers across her face
+confusion flickers across his face
+confusion flickers across their face

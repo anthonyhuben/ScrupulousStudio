@@ -1,0 +1,98 @@
+# Shot wording beginning with T.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+text over black:
+text over picture:
+THREE SHOT
+three shot:
+three-shot from
+three-shot on
+through-the-window shot
+TIGHT CLOSE ON
+tight close up on
+TIGHT CLOSE-UP
+tight close-up on
+tight group shot
+TIGHT ON
+TIGHT ON THE
+tight on:
+tight two shot
+tight two-shot
+TILT DOWN
+tilt down to
+tilt down to the floor
+tilt down to the page
+tilt from the
+tilt from the floor to the ceiling
+tilt to
+tilt to:
+TILT UP
+tilt up to
+tilt up to the doorway
+tilt up to the window
+tilting shot
+time lapse shot
+time-lapse shot
+timelapse shot
+title card -
+title card:
+TITLE OVER BLACK
+top down shot
+top shot of
+top shot on
+top-down shot
+track alongside the
+track around the table
+TRACK BACK
+track back through the doorway
+track from the hall into the room
+TRACK IN
+TRACK ON
+TRACK WITH
+tracking close-up
+tracking from the hallway
+tracking shot
+tracking shot along
+tracking shot behind
+TRACKING SHOT OF
+tracking shot past
+tracking shot through
+tracking shot:
+tracking view of
+tracking wide shot
+TRACKING WITH
+traveling shot
+travelling shot
+truck left to
+truck right to
+two shot
+two shot from
+TWO SHOT OF
+two shot on
+two shot:
+TWO-SHOT
+two-shot:
+
+[shot_framing]
+their POV
+three shot of
+three-shot
+tight close-up of
+top-down view
+two-shot of
+two-shot on
+
+[shot_movement]
+tilt down from
+tilt to reveal
+tilt up from
+track alongside
+track to reveal
+tracking along
+tracking past
+tracking through
+
+[shot_standalone]
+tight frame
+tighter

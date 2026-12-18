@@ -1,0 +1,2 @@
+# Section wording beginning with X.
+# One phrase per line. Matching is case-insensitive.

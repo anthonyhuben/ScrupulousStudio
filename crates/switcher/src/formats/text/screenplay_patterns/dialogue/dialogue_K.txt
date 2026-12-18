@@ -1,0 +1,20 @@
+# Dialogue wording beginning with K.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_responses]
+know what
+
+[dialogue_requests]
+keep a seat for me
+keep an eye on
+keep an open mind
+keep going
+keep it down
+keep it to yourself
+keep me in the loop
+keep me out of this
+keep me posted
+keep quiet
+keep talking
+keep your voice down
+keep your voice low

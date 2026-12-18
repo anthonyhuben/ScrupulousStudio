@@ -1,0 +1,17 @@
+# Action wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+everyone
+
+[action_verbs]
+eases
+edges
+embarrasses
+emerges
+enters
+escapes
+exchanges
+exhales
+exits
+explodes

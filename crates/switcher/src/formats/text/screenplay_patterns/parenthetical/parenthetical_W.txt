@@ -1,0 +1,185 @@
+# Parenthetical wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+whisper
+whispered
+whispering
+whispering to
+whispers
+whispers to
+with a breath
+with a brief pause
+with a chuckle
+with a deep breath
+with a dry laugh
+with a forced smile
+with a gasp
+with a groan
+with a laugh
+with a laugh, to
+with a little laugh
+with a long pause
+with a nervous laugh
+with a nod
+with a note of surprise
+with a note of uncertainty
+with a pause
+with a quiet laugh
+with a quiet sigh
+with a shake of the head
+with a sharp breath
+with a shrug
+with a sigh
+with a sigh of relief
+with a smile
+with a smile, to
+with a weary sigh
+with a wry smile
+with mock seriousness
+with mock surprise
+without hesitation
+without looking at
+without looking at her
+without looking at him
+without looking at them
+without looking away
+without looking up
+without missing a beat
+without turning
+without turning around
+without turning to
+wryly
+
+[delivery_variants]
+waiting for an answer
+with a breath between each word
+with a breath of relief
+with a breathless laugh
+with a brittle laugh
+with a careful pause
+with a catch in her voice
+with a catch in his voice
+with a catch in the voice
+with a catch in their voice
+with a catch on the word
+with a dry chuckle
+with a faint trace of a smile
+with a forced laugh
+with a heavy sigh
+with a hint of amusement
+with a hint of concern
+with a hint of impatience
+with a hint of irony
+with a hint of sadness
+with a laugh in her voice
+with a laugh in his voice
+with a laugh in their voice
+with a lift in the voice
+with a little hesitation
+with a little intake of breath
+with a little upward inflection
+with a long breath
+with a long exhale
+with a low chuckle
+with a nervous chuckle
+with a nervous smile
+with a note of apology
+with a note of confusion
+with a note of disbelief
+with a note of doubt
+with a note of impatience
+with a note of regret
+with a note of relief
+with a note of urgency
+with a note of warning
+with a pause before the last word
+with a puzzled lift in the voice
+with a quick nod
+with a quiet chuckle
+with a quiet exhale
+with a rising note of panic
+with a rueful laugh
+with a shaky breath
+with a sharp exhale
+with a sharp intake of breath
+with a short laugh
+with a short, sharp laugh
+with a slight smile
+with a slow exhale
+with a slow nod
+with a small shrug
+with a small, uncertain smile
+with a strained laugh
+with a strangled laugh
+with a sudden drop in volume
+with a sudden edge to the voice
+with a thin smile
+with a tired sigh
+with a touch of bitterness
+with a touch of regret
+with a touch of sarcasm
+with a touch of warmth
+with a trace of amusement
+with a trace of doubt
+with a trace of fear
+with a trace of impatience
+with a trace of relief
+with a tremor in her voice
+with a tremor in his voice
+with a tremor in their voice
+with a wary glance
+with a weary exhale
+with a weary smile
+with an air of resignation
+with an audible sigh
+with an effort at calm
+with an effort to sound casual
+with an unsteady breath
+with clipped precision
+with deliberate emphasis
+with disbelief in her voice
+with disbelief in his voice
+with disbelief in their voice
+with each word carefully spaced
+with each word distinct
+with exaggerated patience
+with forced cheer
+with growing certainty
+with growing impatience
+with increasing urgency
+with no pause between words
+with studied indifference
+with the effort of staying calm
+with the last syllable whispered
+with the last word drawn out
+with the question still hanging
+with unexpected warmth
+without a pause
+without looking at the others
+without looking back
+without looking down
+without moving the lips
+without pausing for breath
+without quite finishing
+without quite raising the voice
+without raising her voice
+without raising his voice
+without raising the voice
+without raising their voice
+without taking a breath
+without waiting for a reply
+without waiting for an answer
+words catching in the throat
+words coming out in a rush
+words running together
+
+[delivery_fragments]
+warily
+weary
+with affected surprise
+with guarded optimism
+with mock concern
+with quiet urgency
+with urgency
+wryly amused

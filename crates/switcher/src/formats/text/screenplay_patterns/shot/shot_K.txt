@@ -1,0 +1,5 @@
+# Shot wording beginning with K.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+knee-level shot

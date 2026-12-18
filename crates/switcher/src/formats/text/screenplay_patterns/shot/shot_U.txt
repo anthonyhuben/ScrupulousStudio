@@ -1,0 +1,5 @@
+# Shot wording beginning with U.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+undercrank:

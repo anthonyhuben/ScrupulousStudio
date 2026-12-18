@@ -1,0 +1,2 @@
+# Transition wording beginning with U.
+# One phrase per line. Matching is case-insensitive.

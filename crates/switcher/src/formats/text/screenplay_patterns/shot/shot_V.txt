@@ -1,0 +1,19 @@
+# Shot wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+very wide shot
+viewfinder image
+
+[shot_framing]
+view from the back seat
+view from the doorway
+view from the hallway
+view from the passenger seat
+view in the rearview mirror
+view in the side mirror
+view over the desk
+view through the doorway
+view through the glass
+view through the window
+view through the windshield

@@ -1,0 +1,22 @@
+# Character wording beginning with U.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+uncle
+undergraduate
+unidentified voice
+uniformed officer
+unit coordinator
+university administrator
+unknown voice
+unseen caller
+unseen voice
+usher
+usher at the aisle
+usherette
+utility worker
+
+[role_modifiers]
+unidentified
+uniformed
+unseen

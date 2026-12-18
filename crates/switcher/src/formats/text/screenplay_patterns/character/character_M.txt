@@ -1,0 +1,64 @@
+# Character wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+magistrate
+maid
+mail carrier
+mail sorter
+mail sorting clerk
+mailroom clerk
+maintenance desk clerk
+maintenance dispatcher
+maintenance supervisor
+maintenance technician
+maintenance worker
+male voice
+man
+man at counter
+man at desk
+man behind counter
+man in back
+man in car
+man in crowd
+man in doorway
+man in hall
+man on phone
+man on radio
+manager
+market trader
+masked figure
+medic
+medical assistant
+medical examiner
+medical intern
+medical office assistant
+medical receptionist
+medical records clerk
+medical staff
+medical technician
+medical transcriptionist
+meeting organizer
+meeting room attendant
+mess hall attendant
+messenger
+middle aged man
+middle aged woman
+middle-aged man
+middle-aged woman
+mom
+mother
+muffled voice
+museum assistant
+museum attendant
+museum curator
+museum docent
+museum registrar
+museum security officer
+music instructor
+music librarian
+musician
+
+[role_modifiers]
+middle-aged
+muffled

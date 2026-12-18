@@ -1,0 +1,14 @@
+# Character wording beginning with J.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+janitor
+journalist
+judge
+judge's clerk
+juror
+jury foreperson
+jury member
+
+[role_modifiers]
+junior

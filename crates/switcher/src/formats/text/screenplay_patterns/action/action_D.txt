@@ -1,0 +1,27 @@
+# Action wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+dabs
+dangles
+darts
+dawdles
+deflates
+detaches
+dims
+disappears
+disentangles
+dislodges
+disturbs
+dives
+dizzies
+dozes
+drags
+drapes
+dreams
+drifts
+drives
+drops
+drums
+ducks
+dwindles

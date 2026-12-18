@@ -1,0 +1,74 @@
+# Scene heading wording beginning with H.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+HOURS LATER
+
+[standalone_scene_times]
+HOURS LATER
+
+[scene_locations]
+hall
+hall closet
+hall outside the classroom
+hall outside the office
+hallway
+harbor office
+head office
+help desk
+highway
+hillside
+hospital
+hospital admission desk
+hospital admissions
+hospital corridor
+hospital elevator
+hospital entrance
+hospital examination room
+hospital garden
+hospital hallway
+hospital lift
+hospital parking lot
+hospital pharmacy
+hospital reception
+hospital reception area
+hospital reception desk
+hospital room
+hospital service corridor
+hospital service stairs
+hospital stairwell
+hospital visitor lounge
+hospital waiting room
+hospital ward
+hostel lobby
+hotel
+hotel banquet room
+hotel corridor
+hotel dining room
+hotel elevator
+hotel entrance
+hotel front desk
+hotel hallway
+hotel kitchen
+hotel lobby
+hotel pool
+hotel reception area
+hotel reception desk
+hotel reception hall
+hotel restaurant
+hotel room
+hotel service corridor
+hotel service entrance
+hotel stairwell
+hotel stairwell landing
+hotel suite
+house
+house bedroom
+house entrance
+house entrance hall
+house entryway
+house hallway
+house kitchen
+house porch
+house side entrance
+house staircase

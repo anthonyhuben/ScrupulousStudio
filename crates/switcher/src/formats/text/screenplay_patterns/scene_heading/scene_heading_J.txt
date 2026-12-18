@@ -1,0 +1,18 @@
+# Scene heading wording beginning with J.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+just after dawn
+JUST AFTER MIDNIGHT
+JUST AFTER SUNDOWN
+just after sunrise
+just after sunset
+just before dawn
+JUST BEFORE MIDNIGHT
+just before sunrise
+just before sunset
+JUST BEFORE SUNUP
+
+[scene_locations]
+jazz club
+junction

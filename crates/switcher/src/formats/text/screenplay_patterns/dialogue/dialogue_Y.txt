@@ -1,0 +1,265 @@
+# Dialogue wording beginning with Y.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+yeah, and
+yeah, but
+yeah, but you
+yeah, I
+yeah, i just
+yeah, i know
+yeah, i think
+yeah, I'm
+yeah, it's
+yeah, sure
+yeah, that
+yeah, we
+yeah, well
+yeah, you
+yes
+yes i do
+yes, but
+yes, I
+yes, i do
+yes, it
+yes, we
+yes, you
+you all right
+you always
+you and me
+you are
+you are not
+you are so
+you assume
+you can
+you can come
+you can do
+you can't
+you can't be
+you can't do
+you can't do that
+you can't go
+you can't just
+you can't keep
+you could
+you could have
+you did
+you did it
+you did this
+you didn't
+you didn't know
+you didn't see
+you do
+you don't
+you don't get
+you don't have
+you don't know
+you don't need
+you don't remember
+you don't think
+you don't understand
+you don't want
+you figured
+you forgot
+you got
+you got it
+you gotta
+you had
+you had it
+you have
+you have to
+you have to go
+you haven't
+you heard
+you just
+you know
+you know him
+you know how
+you know it
+you know me
+you know that
+you know this
+you know what
+you know,
+you know, i think
+you know, this
+you mean
+you must
+you must be
+you must have
+you need
+you need me
+you need to
+you never
+you noticed
+you ought to
+you realize
+you really
+you really think
+you said
+you said it
+you see,
+you should
+you should be
+you should get
+you should have
+you shouldn't be
+you tell me
+you think
+you think it's
+you think this
+you told
+you told me
+you used to
+you wanna
+you wanna go
+you want
+you want me
+you want to
+you wanted
+you were
+you were going
+you were right
+you weren't
+you will
+you will be
+you would
+you would have
+you wouldn't
+you wouldn't believe
+you'd
+you'd be
+you'd better
+you'd have to
+you'd never
+you'd think
+you'll
+you'll be
+you'll have to
+you'll see
+you're
+you're going
+you're going to
+you're gonna be
+you're here
+you're not here
+you're right
+you're supposed to
+you're sure
+you're telling me
+you're the one
+you're trying
+you're welcome
+you're wrong
+you've
+you've already
+you've been
+you've got
+you've got to be
+you’re not
+
+[dialogue_questions]
+you expecting someone
+you waiting for someone
+
+[dialogue_responses]
+yeah, but I don't
+yeah, I guess so
+yeah, right
+yes, but what if
+yes, I know
+yes, I know that
+yes, I understand
+yes, of course
+you can do it
+you can never tell
+you can say that again
+you can tell me
+you can't be serious
+you can't expect me to
+you can't tell me
+you could be right
+you didn't have to
+you didn't tell me
+you didn't tell us
+you don't have to
+you don't have to go
+you don't have to worry
+you don't know that
+you don't know what
+you don't need to
+you don't say
+you don't think I
+you don't want to
+you got me
+you got that right
+you have a point
+you have my word
+you have no idea
+you have to listen
+you know better
+you know something
+you know what I mean
+you make it sound like
+you may be right
+you may have a point
+you might be right
+you must be joking
+you never asked
+you never can tell
+you never know
+you never said
+you okay
+you ready
+you said a mouthful
+you said it yourself
+you should have known
+you should have said
+you should know
+you sure
+you sure about that
+you too
+you were right about
+you were saying
+you were wrong
+you what
+you win
+you'd be surprised
+you'd have to ask
+you'd think so
+you're going to have to
+you're not alone
+you're not going to
+you're right about that
+you're supposed to be
+you've got a point
+you've got me there
+you've got to be kidding
+
+[dialogue_short_replies]
+yes, of course
+yes, please
+you and me
+you bet
+you first
+you got it
+you got that right
+you heard me
+you heard wrong
+you know me
+you made it
+you read my mind
+you said it
+you tell me
+you'd better not
+you're all set
+you're back
+you're right
+you're too kind
+you're welcome
+you're wrong
+you, too
+your call
+your choice
+your point being
+your turn

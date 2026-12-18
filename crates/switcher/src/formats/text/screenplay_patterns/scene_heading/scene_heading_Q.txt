@@ -1,0 +1,6 @@
+# Scene heading wording beginning with Q.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_locations]
+quiet hallway
+quiet room

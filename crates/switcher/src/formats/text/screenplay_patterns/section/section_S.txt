@@ -1,0 +1,19 @@
+# Section wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+second act
+second act ends
+start of act 1
+start of act 2
+start of act 3
+start of act 4
+start of act 5
+start of act five
+start of act four
+start of act one
+start of act three
+start of act two
+start of cold open
+start of episode
+start of teaser

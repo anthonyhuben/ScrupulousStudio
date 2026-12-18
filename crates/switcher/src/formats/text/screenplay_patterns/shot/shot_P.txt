@@ -1,0 +1,90 @@
+# Shot wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+P.O.V.
+p.o.v. from
+P.O.V. OF
+P.O.V. ON
+P.O.V.:
+PAN ACROSS
+pan across the hallway
+pan across the room
+pan across the screen
+pan across the tabletop
+pan along the
+pan along the line of chairs
+PAN DOWN
+pan down to the floor
+pan from left to right
+pan from right to left
+pan from the window to the door
+PAN OVER
+pan to
+pan to:
+PAN UP
+pan up to the ceiling
+passenger's-eye view
+pedestal down to
+pedestal up to
+POINT OF VIEW
+POINT OF VIEW:
+POV
+POV -
+POV FROM
+pov from the
+POV OF
+pov of the
+POV of the monitor:
+POV ON
+pov over the
+pov through the
+POV:
+pull back
+pull back from
+pull back from the
+pull back through the doorway
+PULL BACK TO
+pull back:
+PULL OUT TO
+push in
+push in from the doorway
+PUSH IN ON
+push in on the
+PUSH IN TO
+push in:
+
+[shot_framing]
+point of view from
+point of view shot
+point-of-view shot
+pov across
+POV at eye level
+pov from inside
+POV from inside the room
+POV from the back seat
+POV from the doorway
+POV from the front seat
+POV from the hallway
+pov shot
+pov shot of
+pov through
+POV through the doorway
+POV through the glass
+POV through the window
+profile shot
+profile two shot
+profile two-shot
+
+[shot_movement]
+pan across to
+pan left to
+pan right to
+pan to reveal
+pull back to reveal
+pull out from
+push in toward
+
+[shot_standalone]
+POV insert
+profile angle

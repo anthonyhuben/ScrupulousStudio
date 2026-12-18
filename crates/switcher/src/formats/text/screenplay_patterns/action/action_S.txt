@@ -1,0 +1,694 @@
+# Action wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+she
+someone
+something
+suddenly
+
+[action_openings]
+she backs away
+she closes the
+she closes the door behind
+she crosses her arms
+she crosses the hallway
+she crosses the room
+she draws a breath
+she folds both arms
+she folds her arms
+she frowns at the screen
+she glances at the phone
+she glances back
+she glances back at the room
+she glances from side to side
+she glances over her shoulder
+she glances toward
+she glances toward the door
+she goes back
+she goes off
+she grabs him
+she hands him
+she hands over the note
+she hangs up the phone
+she holds her breath
+she holds out
+she holds the door open
+she holds up
+she leans against
+she leans against the wall
+she leans back in the chair
+she leans forward
+she leans in
+she leans over the desk
+she lets out
+she lets out a breath
+she lifts the receiver
+she listens at the door
+she looks at him
+she looks at the clock
+she looks at the door
+she looks at the screen
+she looks away
+she looks back
+she looks down
+she looks down at the floor
+she looks out
+she looks over
+she looks over her shoulder
+she looks through the window
+she looks toward the hallway
+she looks up
+she looks up from the table
+she lowers a hand
+she makes her way
+she moves into the room
+she moves off
+she moves out of frame
+she moves to him
+she moves to the window
+she moves toward the door
+she nods at the screen
+she nods once
+she nods toward the door
+she opens the
+she opens the door
+she opens the door slowly
+she pauses at the doorway
+she picks up
+she picks up the letter
+she picks up the note
+she picks up the phone
+she pulls back
+she pulls the chair closer
+she pushes him
+she pushes the chair back
+she puts a hand on the table
+she puts down
+she puts her hand
+she puts the note away
+she raises a hand
+she raises an eyebrow
+she reaches across the table
+she reaches for
+she reaches for the phone
+she reaches into a pocket
+she reaches out
+she reaches toward the switch
+she says it
+she says this
+she sets down
+she sets the letter aside
+she sets the phone down
+she shakes her head
+she shifts in the chair
+she shuts the door
+she sighs and looks away
+she sits at the table
+she slides the window open
+she slips past
+she smiles at the others
+she stands by the window
+she stands in the doorway
+she stares at him
+she stares out the window
+she starts back
+she starts down the hall
+she starts off
+she starts to go
+she starts to head
+she starts to turn away
+she steps aside
+she steps back
+she steps back from the door
+she steps into the doorway
+she steps out of the room
+she steps toward the window
+she stops at the door
+she stops in the hallway
+she stops short
+she takes a breath
+she takes a slow breath
+she takes a step
+she takes off
+she turns and walks
+she turns away
+she turns away from the window
+she turns back
+she turns back to the screen
+she turns to face
+she turns to face the room
+she turns to look
+she turns toward
+she turns toward the doorway
+she waits beside the door
+she walks across the room
+she walks away
+she walks down the hallway
+she walks past the desk
+she walks to
+she watches the screen
+silence
+suddenly
+suddenly, the
+
+[action_verbs]
+says
+scans
+scatters
+scoops
+scoots
+scowls
+scrambles
+scrapes
+scratches
+scrawls
+screams
+screeches
+scuffs
+sees
+seethes
+seizes
+senses
+sets
+settles
+shakes
+shatters
+shifts
+shivers
+shouts
+shrugs
+shudders
+shuffles
+shuts
+sidesteps
+sighs
+signals
+sits
+skids
+skims
+skips
+slackens
+slams
+slants
+sleeps
+slides
+slips
+slouches
+slows
+smears
+smiles
+smirks
+snags
+snaps
+snatches
+sneezes
+sniffs
+snips
+sockets
+spills
+spins
+sprints
+squeaks
+squints
+staggers
+stammers
+stands
+stares
+starts
+steadies
+step
+steps
+sticks
+stirs
+stops
+straddles
+strains
+stretches
+strides
+strikes
+stumbles
+surrenders
+swallows
+sways
+sweeps
+swerves
+swings
+swivels
+
+[action_movement]
+she aligns the corners of the paper
+she aligns the corners of the stack
+she backs into the hallway
+she backs out of the doorway
+she backs toward the open door
+she balances the stack against her hip
+she balances the tray on one palm
+she beckons from the far doorway
+she bends to look under the table
+she bends to pick up the dropped key
+she blinks at the sudden light
+she blinks until the light comes into focus
+she bounces once on the edge of the seat
+she braces herself in the doorway
+she brushes dust from her sleeve
+she bunches the fabric in her fist
+she buttons the coat with one hand
+she caps the pen with a click
+she catches the chair before it tips
+she catches the cup before it slides off
+she checks inside the folded note
+she checks the hallway through the glass
+she checks the label against the note
+she checks the screen for a message
+she checks the time against the wall clock
+she circles the spot with a fingertip
+she clasps both hands in her lap
+she clears her throat
+she closes the door
+she closes the folder with a flat palm
+she continues down the hallway
+she covers the mouthpiece with one hand
+she covers the phone with one hand
+she creases the paper down the middle
+she crumples the note in one hand
+she cups a hand behind her ear
+she cups a hand to her ear
+she cups her hands around the mug
+she cups one hand to her ear
+she dabs at her eyes with a sleeve
+she drags the chair closer
+she drapes the coat over the chair
+she drapes the scarf over the back of the chair
+she draws the curtain across the window
+she drums her fingers on the desk
+she eases onto the arm of the sofa
+she eases out of the seat
+she eases the door closed
+she eases the window up a notch
+she edges along the wall
+she edges away from the opening
+she edges back into the hallway
+she empties the bag onto the desk
+she fans the photographs out on the table
+she feels along the wall for the switch
+she fiddles with the latch
+she fidgets with a loose thread
+she fishes the keys out of a pocket
+she fits the lid back into place
+she flattens the curled corner of the map
+she flattens the receipt with her palm
+she flexes her fingers before taking the pen
+she flicks the switch with her elbow
+she flips back to the previous page
+she folds both arms across her chest
+she folds one hand over the other
+she folds the corner of the page
+she folds the map along its worn creases
+she folds the note in half
+she frowns at the note
+she fumbles for the light switch
+she fumbles for the right key
+she fumbles with the clasp
+she glances at the clock above the door
+she glances back toward the door
+she glances down at the note
+she glances down at the phone
+she glances from one face to the next
+she glances over at the empty chair
+she glances over at the screen
+she glances toward the far end of the hall
+she glances toward the sound
+she hangs the coat on the hook
+she heads toward the stairs
+she hesitates before answering
+she hesitates with a hand on the latch
+she holds a hand halfway to her mouth
+she holds the door a few inches open
+she holds the door ajar
+she holds the folded paper against her chest
+she holds the label up for a closer look
+she holds the line with one finger on the button
+she holds the page steady with one hand
+she holds the phone away from her face
+she holds the photograph up to the light
+she holds up a finger
+she holds up a hand for quiet
+she hooks a finger around the handle
+she hooks a foot around the chair leg
+she hunches down in the seat
+she hunches over the open drawer
+she interlaces her fingers tightly
+she kneels beside the open drawer
+she kneels to pick the paper up
+she latches the case shut
+she lays the papers out side by side
+she leafs through the loose pages
+she leans against the closed door
+she leans around the doorjamb
+she leans around the edge of the doorway
+she leans back against the doorframe
+she leans closer to hear
+she leans closer to the screen
+she leans forward with both hands on the desk
+she leans in to read the display
+she leans out into the hallway
+she leans over the back of the chair
+she leans over the sink
+she leans some of her weight on the counter
+she lets the breath out slowly
+she lets the curtain fall back into place
+she lifts a corner of the blanket
+she lifts a hand to interrupt
+she lifts the blind with two fingers
+she lifts the lid and peers inside
+she lifts the lid off the box
+she lifts the page to the light
+she lifts the receiver from its cradle
+she lifts the receiver halfway to her ear
+she listens for a reply from the other room
+she listens to the silence on the line
+she listens with her ear against the door
+she looks across at the table
+she looks across the room without speaking
+she looks back at the room
+she looks down at her open hand
+she looks from the note to the door
+she looks from the screen to the doorway
+she looks over her shoulder at the empty hall
+she looks through the gap in the curtain
+she looks through the glass
+she looks up at the doorway
+she looks up from the page
+she loosens the collar at her neck
+she loosens the strap around the case
+she lowers a hand from the door
+she lowers her gaze to the floor
+she lowers her voice
+she lowers the book into her lap
+she lowers the window shade
+she makes for the door
+she marks the place with a folded slip
+she motions toward the empty seat
+she moves a little farther down the hall
+she moves across the room
+she moves away from the window
+she moves closer to the door
+she moves closer to the window
+she moves out of the doorway
+she moves to the other side of the desk
+she moves toward the stairs
+she narrows her eyes at the screen
+she nods as if understanding
+she nods once in the direction of the door
+she nods toward the empty chair
+she nudges the chair away with a foot
+she opens her mouth, then closes it
+she opens the folder on her lap
+she opens the window
+she pads across the floor
+she pats each pocket in turn
+she pauses halfway up the stairs
+she pauses on the threshold
+she pauses with one hand on the handle
+she peeks around the doorframe
+she peels the label off the bottle
+she peers over the railing
+she peers through the narrow opening
+she perches on the arm of the chair
+she perches on the edge of the desk
+she perches on the edge of the seat
+she picks a loose thread from her sleeve
+she picks at the corner of the label
+she picks the book up from the floor
+she picks the envelope up by one corner
+she picks the phone up off the desk
+she plants both feet on the floor
+she plucks the note from the board
+she pockets the folded note
+she pockets the loose change
+she pockets the ticket
+she points to the mark on the map
+she pours the last of the water into the glass
+she presses a finger to her lips
+she presses a hand against the glass
+she presses an ear to the door
+she presses an eye to the gap
+she presses her lips together
+she presses her palm to the window
+she presses the button beside the door
+she presses the receiver to her ear
+she props the window open
+she pulls a folded note from her pocket
+she pulls a sheet free of the stack
+she pulls closer the chair
+she pulls the book from the shelf
+she pulls the chair closer to the table
+she pulls the curtain aside
+she pulls the door shut behind her
+she pulls the drawer all the way open
+she pulls the shade halfway down
+she pulls the sleeve back from her wrist
+she punches in the number again
+she pushes back the chair
+she pushes the book back across the table
+she pushes the book back into the gap
+she pushes the chair away from the table
+she pushes the door the rest of the way open
+she pushes the drawer closed
+she pushes the stack of papers aside
+she puts down the note
+she rakes her fingers through her hair
+she reaches around the edge of the door
+she reaches into the drawer
+she recaps the pen and sets it down
+she repositions the lamp on the desk
+she rests a hand on the back of the chair
+she rests a hand on the banister
+she rests a heel on the lower rung
+she rests a shoulder against the frame
+she rests both hands on the counter
+she rests both palms on the edge of the desk
+she rests her chin in her hand
+she rests her forehead against the glass
+she rests one elbow on the table
+she retraces her steps to the doorway
+she retrieves the envelope from the drawer
+she rights the chair with a foot
+she rises a little from the chair
+she rises halfway from the chair
+she rocks back on her heels
+she rocks from heel to toe
+she rocks on her heels
+she rolls one sleeve up to the elbow
+she rolls the paper into a tube
+she rolls the pen between her fingers
+she rolls up the cuff to check the time
+she rubs a hand over her face
+she rubs a thumb over the print
+she rubs her palms together
+she rubs the bridge of her nose
+she rubs the fog from the glass
+she rummages in the bottom of the bag
+she runs a finger along the edge of the table
+she runs a finger down the list
+she runs a finger under the heading
+she runs a hand through her hair
+she runs her thumb along the rim of the cup
+she scans the list from top to bottom
+she scoots over on the bench
+she scratches a word out
+she scribbles a note in the margin
+she scrolls back to the top of the page
+she scrolls through the missed calls
+she sets aside the book
+she sets the bag beside the chair
+she sets the bottle on its side
+she sets the case upright
+she sets the cup down beside the plate
+she sets the cup on its saucer
+she sets the folder on the desk
+she sets the glass back on the table
+she sets the keys on the counter
+she sets the phone face down
+she sets the receiver back in its cradle
+she sets the receiver down gently
+she sets the stack of papers on the chair
+she settles back into the seat
+she shakes her head a fraction
+she shakes her head without a word
+she shakes the empty container
+she shakes the water from her hands
+she shields her eyes from the glare
+she shields her eyes with a hand
+she shifts from one foot to the other
+she shifts her gaze from face to face
+she shifts her weight onto one foot
+she shifts out of the beam of light
+she shifts the stack to the other arm
+she shrugs one shoulder
+she shuffles the pages into order
+she shuffles the papers into a pile
+she sidesteps around the chair
+she sidesteps the open door
+she sidesteps the open drawer
+she sidles along the wall
+she sifts through the papers on the floor
+she sighs and lets the paper fall
+she sighs and rubs her eyes
+she sinks back into the cushions
+she sits back with her arms folded
+she sits down at the end of the table
+she sits down at the table
+she sits forward in the chair
+she sits on the edge of the chair
+she sits with her back to the window
+she skims the first few lines
+she slides a finger down the page
+she slides a hand along the rail
+she slides across the floor
+she slides down in the seat
+she slides the book toward the edge of the desk
+she slides the bookmark between the pages
+she slides the card across the counter
+she slides the chair back
+she slides the chair under the desk
+she slides the envelope under the door
+she slides the key into the lock
+she slides the paper across the table
+she slides the phone across to the other person
+she slides the photograph out of the envelope
+she slips through the gap in the curtains
+she slouches against the wall
+she slouches in the passenger seat
+she smiles without looking up
+she smooths the front of her coat
+she smooths the page against the table
+she smooths the wrinkles out of the sheet
+she sorts the envelopes into two piles
+she squares the stack against the desk
+she squeezes past the chair
+she squints at the faded lettering
+she squints at the reflection in the screen
+she squints at the small print
+she stands at the foot of the stairs
+she stands just inside the doorway
+she stands up from the desk
+she stands with one hand on the door
+she stares at her reflection
+she stares at the blank screen
+she stares down at the table
+she stares through the rain streaked glass
+she starts to speak, then stops
+she steadies herself against the railing
+she steps around the end of the table
+she steps aside to let her pass
+she steps back from the open window
+she steps into the hallway
+she steps into the pool of light
+she steps out of the doorway
+she steps over the threshold
+she steps through the doorway into the hall
+she stops beside the desk
+she stops with one hand on the handle
+she straightens to full height
+she swallows and looks down
+she swallows before continuing
+she swipes the screen with a thumb
+she swipes to the next image
+she swirls the liquid around the glass
+she swivels the chair toward the door
+she taps the corner of the display
+she taps the face of the clock
+she threads a way through the chairs
+she tilts the photograph toward the light
+she tips the contents onto the table
+she tiptoes past the desk
+she traces a line on the fogged glass
+she traces the line of writing with her finger
+she traces the route across the map
+she trails off in the middle of a word
+she tucks the envelope under her arm
+she tucks the note inside the book
+she tugs the cuff down over her wrist
+she tugs the door open a crack
+she turns at the sound of footsteps
+she turns away from the screen
+she turns back before reaching the door
+she turns back toward the window
+she turns back two pages
+she turns her head toward the sound
+she turns the bottle slowly in her hands
+she turns the chair toward the window
+she turns the cup slowly between her hands
+she turns the display toward the light
+she turns the envelope over in her hands
+she turns the envelope so the address faces up
+she turns the handle without opening the door
+she turns the key over twice
+she turns the knob without opening it
+she turns the page with one hand
+she turns the phone over on the desk
+she turns the photo over
+she turns the saucer until the handle faces out
+she turns the screen toward the room
+she turns the watch toward the light
+she uncaps the marker
+she uncaps the pen with one hand
+she unclasps her hands
+she uncurls a finger at a time
+she uncurls her fingers
+she uncurls one finger at a time
+she underlines the last line
+she unfastens the latch
+she unfolds the piece of paper
+she unhooks the keys from the peg
+she unrolls the sheet on the desk
+she unscrews the cap on the bottle
+she unwinds the cord from the base
+she unzips the outer pocket
+she waits for the footsteps to fade
+she waits just inside the door
+she waits outside the room
+she walks along the hall
+she walks around the far side of the table
+she walks from the window to the desk
+she walks past the open doorway
+she walks the length of the hallway
+she walks toward the door
+she watches the street through the glass
+she waves the others through
+she wedges the chair under the handle
+she wipes a clear patch in the fogged glass
+she wipes a fingerprint off the screen
+she wipes a hand across her mouth
+she wipes the ring of water from the table
+she wipes the smudge off the screen
+she works the latch with her thumb
+
+[action_expression]
+she blinks in surprise
+she bows her head
+she closes her eyes
+she draws a slow breath
+she frowns slightly
+she holds a breath
+she lets out a sigh
+she lifts her hand
+she lifts her hands
+she lowers her eyes
+she opens her eyes
+she raises her eyebrows
+she rubs her eyes
+she shakes her hand
+she shrugs once
+she sighs with relief
+she smiles faintly
+she takes a deep breath
+she tilts her head
+she uncrosses her arms
+she unfolds her arms
+
+[action_environment]
+steam fogs the lower pane
+steam rises from the cup

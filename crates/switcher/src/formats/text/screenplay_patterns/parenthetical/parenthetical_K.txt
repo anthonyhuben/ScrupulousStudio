@@ -1,0 +1,2 @@
+# Parenthetical wording beginning with K.
+# One phrase per line. Matching is case-insensitive.

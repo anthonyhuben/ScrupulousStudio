@@ -1,0 +1,23 @@
+# Parenthetical wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+fighting back tears
+firmly
+flatly
+from offscreen
+from the hallway
+
+[delivery_variants]
+falling into a whisper
+fighting back a laugh
+fighting to keep the voice level
+finishing the thought
+forcing the words out
+
+[delivery_fragments]
+faintly amused
+fast
+firm
+flustered
+frowning

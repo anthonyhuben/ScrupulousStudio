@@ -1,0 +1,18 @@
+# Parenthetical wording beginning with Q.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+quickly
+quiet
+quietly
+quietly in
+quietly to
+quietly, to
+
+[delivery_variants]
+quicker now
+quieter now
+
+[delivery_fragments]
+quieter
+quieter voice

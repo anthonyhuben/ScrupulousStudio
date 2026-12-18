@@ -1,0 +1,29 @@
+# Transition wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+whip cut to
+whip pan transition to
+white out
+white-out
+whiteout
+wipe to
+WIPE TO BLACK
+wipe to the next scene
+wipe to the present
+WIPE TO WHITE
+
+[transition_variants]
+whip pan to the next scene
+wipe across to the next scene
+wipe across to the next shot
+wipe back to the present
+wipe back to the scene
+wipe down to the next scene
+wipe from bottom to top
+wipe from left to right
+wipe from right to left
+wipe from top to bottom
+wipe to the next shot
+wipe to the previous scene
+wipe up to the next scene

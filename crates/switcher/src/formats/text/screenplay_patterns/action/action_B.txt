@@ -1,0 +1,38 @@
+# Action wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+behind
+both
+
+[action_openings]
+behind the glass
+behind the half-open door
+below the windowsill
+beside the doorway
+beyond the glass doors
+beyond the open doorway
+
+[action_verbs]
+balances
+beads
+beckons
+begins
+bends
+billows
+blinks
+blows
+blushes
+boards
+bows
+braces
+brakes
+breathes
+bristles
+broods
+brushes
+buckles
+bumps
+bunches
+burns
+buzzes

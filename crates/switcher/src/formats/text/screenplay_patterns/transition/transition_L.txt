@@ -1,0 +1,13 @@
+# Transition wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+l cut to
+l-cut to
+LAP DISSOLVE TO
+LONG DISSOLVE TO
+long dissolve to black
+long dissolve to white
+
+[transition_variants]
+lap dissolve to the next scene

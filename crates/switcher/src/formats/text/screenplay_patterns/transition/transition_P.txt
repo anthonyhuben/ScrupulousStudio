@@ -1,0 +1,6 @@
+# Transition wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+pre-lap into
+prelap into

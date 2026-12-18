@@ -1,0 +1,47 @@
+# Scene heading wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+FADING DAYLIGHT
+FIRST LIGHT
+first light of day
+FIRST THING IN THE MORNING
+
+[scene_locations]
+factory floor
+factory loading bay
+faculty common room
+faculty lounge
+faculty mailroom
+faculty office
+farmhouse kitchen
+ferry boarding ramp
+ferry deck
+ferry passenger deck
+ferry terminal
+field
+field office
+film archive
+film editing room
+film lab
+film screening room
+fire escape
+fire station
+fire station bay
+fire station office
+flight departure gate
+floor of the lobby
+flower shop
+food court
+footbridge
+forest
+forest clearing
+front door
+front entrance hall
+front garden
+front office
+front office reception
+front porch
+front seat of the car
+front steps
+front yard

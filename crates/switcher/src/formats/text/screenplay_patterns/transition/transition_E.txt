@@ -1,0 +1,18 @@
+# Transition wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+END DREAM
+END FLASHBACK
+end flashback, back to
+END MONTAGE
+END OF MONTAGE
+END SEQUENCE
+
+[transition_variants]
+end dream, cut back to the scene
+end flashback, back to the present
+end flashback, return to the scene
+end flashforward, back to the present
+end flashforward, return to the scene
+end intercut, return to the scene

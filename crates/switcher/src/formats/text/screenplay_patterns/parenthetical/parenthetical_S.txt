@@ -1,0 +1,110 @@
+# Parenthetical wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+sadly
+scoffing
+scoffs
+screaming
+screams
+sharply
+shouting
+shouting over
+shouting to
+shouts
+sighing
+sighs
+sighs then
+sighs, then
+slowly
+snorting
+snorts
+softly
+softly in
+softly to
+softly, to
+sotto voce
+stammering
+stammers
+stifling a laugh
+still facing
+still in
+still in a whisper
+still laughing
+still looking at
+still quietly
+still sighing
+still softly
+still whispering
+stuttering
+stutters
+suppressing a laugh
+swallowing
+swallows
+
+[delivery_variants]
+saying each word separately
+searching for the words
+slower now
+sounding out the word
+speaking at the same time
+speaking into the dead line
+speaking into the phone
+speaking into the radio
+speaking into the receiver
+speaking just above a whisper
+speaking more slowly
+speaking more slowly now
+speaking over the announcement
+speaking over the intercom
+speaking over the other voice
+speaking through the door
+speaking toward the door
+speaking under her breath
+speaking under his breath
+speaking very quietly
+speaking with a dry mouth
+spluttering the words out
+still facing the door
+still looking away
+still on the phone
+still speaking softly
+stopping halfway through
+stressing the first word
+stressing the word
+
+[delivery_fragments]
+sarcastic
+sarcastically
+serious
+serious again
+shakes her head
+shakes his head
+shaking her head
+shaking his head
+shaking their head
+sigh
+sighs, then
+slow
+slow and clear
+small laugh
+small voice
+smiling
+smiling calmly
+smiling softly
+smiling to herself
+smiling to himself
+soft
+soft, whispered
+softer
+speaking over her
+speaking over him
+speaking over them
+stage whisper
+startled
+stiffly
+still thinking
+strained
+struggling for words
+suddenly, quietly
+surprised

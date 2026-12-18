@@ -1,0 +1,71 @@
+# Section wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+act 1
+act 1 ends
+act 10
+act 10 ends
+act 11
+act 11 ends
+act 12
+act 12 ends
+act 2
+act 2 ends
+act 3
+act 3 ends
+act 4
+act 4 ends
+act 5
+act 5 ends
+act 6
+act 6 ends
+act 7
+act 7 ends
+act 8
+act 8 ends
+act 9
+act 9 ends
+act break
+act break begins
+act break ends
+act break four
+act break one
+act break three
+act break two
+act eight
+act eight ends
+act eleven
+act eleven ends
+act five
+act five ends
+act four
+act four ends
+act i
+act ii
+act iii
+act iv
+act ix
+act nine
+act nine ends
+act one
+act one ends
+act seven
+act seven ends
+act six
+act six ends
+act ten
+act ten ends
+act three
+act three ends
+act twelve
+act twelve ends
+act two
+act two ends
+act v
+act vi
+act vii
+act viii
+act x
+act xi
+act xii

@@ -1,0 +1,201 @@
+# Section wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+end act 1
+end act 10
+end act 11
+end act 12
+end act 2
+end act 3
+end act 4
+end act 5
+end act 6
+end act 7
+end act 8
+end act 9
+end act eight
+end act eleven
+end act five
+end act four
+end act i
+end act ii
+end act iii
+end act iv
+end act ix
+end act nine
+end act one
+end act seven
+end act six
+end act ten
+end act three
+end act twelve
+end act two
+end act v
+end act vi
+end act vii
+end act viii
+end act x
+end act xi
+end act xii
+end cold open
+end cold open sequence
+end commercial break
+end credits
+end epilogue
+end final act
+end flash forward
+end flashforward
+end intercut
+end of act
+end of act 1
+end of act 10
+end of act 11
+end of act 12
+end of act 2
+end of act 3
+end of act 4
+end of act 5
+end of act 6
+end of act 7
+end of act 8
+end of act 9
+end of act break
+end of act break one
+end of act break three
+end of act break two
+end of act eight
+end of act eleven
+end of act five
+end of act four
+end of act i
+end of act ii
+end of act iii
+end of act iv
+end of act ix
+end of act nine
+end of act one
+end of act seven
+end of act six
+end of act ten
+end of act three
+end of act twelve
+end of act two
+end of act v
+end of act vi
+end of act vii
+end of act viii
+end of act x
+end of act xi
+end of act xii
+end of closing credits
+end of closing montage
+end of closing sequence
+end of cold open
+end of cold open sequence
+end of commercial break
+end of dream sequence
+end of end credits
+end of epilogue
+end of epilogue sequence
+end of episode
+end of fifth act
+end of final act
+end of first act
+end of flashback
+end of flashback sequence
+end of flashforward
+end of fourth act
+end of intercut
+end of intercut sequence
+end of intermission
+end of montage sequence
+end of opening credits
+end of opening montage
+end of opening sequence
+end of opening titles
+end of part
+end of part 1
+end of part 10
+end of part 11
+end of part 12
+end of part 2
+end of part 3
+end of part 4
+end of part 5
+end of part 6
+end of part 7
+end of part 8
+end of part 9
+end of part eight
+end of part eleven
+end of part five
+end of part four
+end of part nine
+end of part one
+end of part seven
+end of part six
+end of part ten
+end of part three
+end of part twelve
+end of part two
+end of pilot
+end of preview
+end of preview sequence
+end of program
+end of programme
+end of prologue
+end of prologue sequence
+end of recap
+end of scene
+end of second act
+end of show
+end of tag
+end of teaser
+end of teaser sequence
+end of the act
+end of the closing sequence
+end of the cold open
+end of the cold open sequence
+end of the dream
+end of the epilogue
+end of the episode
+end of the fifth act
+end of the final act
+end of the final scene
+end of the first act
+end of the first part
+end of the flash forward
+end of the flashback
+end of the fourth act
+end of the intercut
+end of the montage
+end of the opening act
+end of the opening sequence
+end of the opening sequence credits
+end of the opening teaser
+end of the pilot
+end of the program
+end of the prologue
+end of the scene
+end of the second act
+end of the second part
+end of the sequence
+end of the show
+end of the tag
+end of the teaser
+end of the third act
+end of the third part
+end of the title sequence
+end of third act
+end of title sequence
+end of titles
+end pilot
+end prologue
+end scene
+end tag
+end teaser
+end teaser sequence
+end title sequence
+epilogue
+episode end

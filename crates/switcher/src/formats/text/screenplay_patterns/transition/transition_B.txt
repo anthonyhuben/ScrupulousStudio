@@ -1,0 +1,15 @@
+# Transition wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+back to
+BACK TO PRESENT
+black out
+blackout
+
+[transition_variants]
+back to live action
+back to the original scene
+back to the present day
+back to the present time
+back to the previous scene

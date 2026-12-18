@@ -1,0 +1,6 @@
+# Section wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+intermission
+intermission ends

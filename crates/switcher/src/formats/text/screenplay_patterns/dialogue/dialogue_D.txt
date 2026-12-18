@@ -1,0 +1,119 @@
+# Dialogue wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+did he say
+did they say
+did we miss
+did you
+did you do
+did you get
+did you have
+did you hear
+did you just
+did you know
+did you mean
+did you say
+did you see
+didn't we
+do i have
+do they know
+do we
+do we have
+do you
+do you have
+do you hear
+do you know
+do you really think
+do you remember
+do you think
+do you understand
+do you want
+do you want me
+does he
+does he know
+does it matter
+does she
+does she know
+does this mean
+don't be so
+don't do that
+don't let him
+don't say that
+don't take this personally
+don't tell me
+don't we
+don't you have
+don't you see
+don't you think
+don't you want
+
+[dialogue_questions]
+did I
+did you ever think
+did you hear that
+did you just say
+didn't you say
+do I
+do you have any idea
+do you mind
+do you mind if
+do you want me to
+does that make sense
+
+[dialogue_responses]
+did it work
+do what
+don't you
+
+[dialogue_requests]
+do me a favor
+do me a favor and
+do me one favor
+do you mind if I
+do you mind telling me
+don't ask me
+don't be a stranger
+don't be afraid
+don't be ridiculous
+don't be silly
+don't be so sure
+don't change the subject
+don't even think about it
+don't get any ideas
+don't get me wrong
+don't give up
+don't go anywhere
+don't hang up
+don't jump to conclusions
+don't leave yet
+don't let it get to you
+don't let me stop you
+don't look at me
+don't look now
+don't make a sound
+don't mind me
+don't move
+don't put words in my mouth
+don't rush
+don't start without me
+don't take it personally
+don't take this the wrong way
+don't tell anyone
+don't tell me you
+don't touch anything
+don't worry about it
+
+[dialogue_short_replies]
+depends on who
+depends who asks
+didn't think so
+do tell
+doing what
+don't ask
+don't bet on it
+don't bother
+don't count on it
+don't mention it
+don't worry
+done and done

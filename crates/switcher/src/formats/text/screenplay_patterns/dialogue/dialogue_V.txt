@@ -1,0 +1,10 @@
+# Dialogue wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_responses]
+very good
+
+[dialogue_short_replies]
+very funny
+very kind of you
+very well

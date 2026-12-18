@@ -1,0 +1,42 @@
+# Character wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+editing assistant
+editor
+editorial assistant
+elderly man
+elderly parent
+elderly woman
+elevator operator
+emergency admissions clerk
+emergency call handler
+emergency call operator
+emergency dispatcher
+emergency medic
+emergency nurse
+emergency operator
+employee
+employment counselor
+engineer
+equipment manager
+equipment technician
+event attendant
+event coordinator
+event ticket clerk
+everyone
+exam invigilator
+exam proctor
+examiner
+executive assistant
+exercise instructor
+exhibit attendant
+exhibit guide
+exhibition attendant
+exhibition technician
+eyewitness
+
+[role_modifiers]
+elderly
+emergency
+evening shift

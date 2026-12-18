@@ -1,0 +1,47 @@
+# Shot wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+back to a
+back to scene
+BACK TO SCENE:
+BACK TO SHOT
+back to the
+BACK TO THE DOOR
+BACK TO THE HALL
+BACK TO THE MONITOR
+BACK TO THE PHONE
+BACK TO THE ROOM
+BACK TO THE SCENE
+BACK TO THE SCREEN
+BACK TO THE STREET
+BACK TO THE WINDOW
+back to:
+back-to-back two-shot
+body-mounted camera
+boom down to
+boom up to
+bottom-up shot
+
+[shot_fragments]
+back at the
+back inside
+back on a
+back on her
+back on his
+back on the
+back on their
+back outside
+back to her
+back to his
+back to our
+back to that
+back to their
+back to this
+
+[shot_framing]
+backlit profile shot
+behind the foreground object
+beyond the foreground doorframe
+bird's-eye view
+birds-eye view

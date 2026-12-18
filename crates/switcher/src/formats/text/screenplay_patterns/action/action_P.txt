@@ -1,0 +1,33 @@
+# Action wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[action_openings]
+past the line of parked cars
+
+[action_verbs]
+paces
+pads
+pales
+parks
+passes
+pats
+pauses
+peels
+peers
+perches
+perks
+picks
+pivots
+places
+plucks
+plunges
+pockets
+points
+pours
+presses
+pries
+props
+pulls
+purses
+pushes
+puts

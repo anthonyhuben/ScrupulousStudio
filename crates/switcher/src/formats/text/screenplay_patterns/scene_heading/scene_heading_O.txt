@@ -1,0 +1,36 @@
+# Scene heading wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_locations]
+observation booth
+observation deck
+office
+office basement
+office building
+office building entrance
+office building lobby
+office conference room
+office copy room
+office corridor
+office cubicle
+office door
+office doorway
+office elevator
+office entrance
+office hallway
+office kitchen
+office kitchenette
+office lobby
+office reception
+office reception area
+office reception counter
+office stair landing
+office stairwell
+office supply room
+office waiting room
+office wing
+operating room
+operating theater corridor
+outdoor cafe
+outdoor pool
+outside the building

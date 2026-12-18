@@ -1,0 +1,29 @@
+# Parenthetical wording beginning with H.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+hesitant
+hesitantly
+hesitates
+hesitates, then
+hesitating
+holding back a laugh
+holding back tears
+
+[delivery_variants]
+half into the receiver
+half singing
+half to herself
+half to himself
+half to the person beside them
+half to the room
+half to themselves
+half under her breath
+half under his breath
+hardly above a murmur
+hesitating over the word
+
+[delivery_fragments]
+half whisper
+half whispered
+hopeful

@@ -1,0 +1,26 @@
+# Action wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+on
+
+[action_openings]
+on the desk
+on the floor
+on the monitor
+on the other side
+on the screen
+on the table
+on the wall
+out in the corridor
+out of frame
+out of sight
+out on the landing
+over by the window
+
+[action_verbs]
+obscures
+observes
+open
+opens
+overturns

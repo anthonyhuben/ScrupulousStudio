@@ -1,0 +1,77 @@
+# Parenthetical wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+off
+off camera
+off her
+off his
+off mic
+off screen
+off their
+off-camera
+off-screen
+off-screen, to
+offscreen
+offscreen, to
+on phone
+on speaker
+on the intercom
+on the line
+on the line with
+on the loudspeaker
+on the phone
+on the phone to
+on the phone with
+on the radio
+on the radio to
+on the radio with
+on the television
+on the verge of tears
+over the intercom
+over the phone
+over the radio
+over the speaker
+overlapping
+overlaps
+
+[reaction_prefixes]
+off a look
+off her expression
+off her look
+off her reaction
+off her silence
+off his expression
+off his look
+off his reaction
+off his silence
+off that look
+off the exchange
+off the look
+off the reaction
+off their expressions
+off their look
+off their looks
+off their reaction
+off their reactions
+off their silence
+
+[delivery_variants]
+off the phone
+on a quick intake of breath
+on the last syllable
+over the fading laughter
+over the paging system
+over the sound of the room
+overlapping, softly
+
+[delivery_fragments]
+off her nod
+off his nod
+off looks
+off their nod
+offhand
+out of breath
+over her
+over him
+over them

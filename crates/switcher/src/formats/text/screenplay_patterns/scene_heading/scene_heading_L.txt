@@ -1,0 +1,100 @@
+# Scene heading wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+LAST LIGHT
+LAST OF DAYLIGHT
+LATE AFTERNOON
+LATE AFTERNOON - CONTINUOUS
+late afternoon light
+late at night
+LATE DAY
+LATE DUSK
+LATE EVENING
+LATE EVENING - CONTINUOUS
+LATE MORNING
+LATE NIGHT
+LATE NIGHT - CONTINUOUS
+LATER
+LATER - DAY
+LATER - EVENING
+LATER - MORNING
+LATER - NIGHT
+LATER - SAME DAY
+LATER - SAME NIGHT
+LATER - THAT DAY
+LATER - THAT NIGHT
+LATER IN THE AFTERNOON
+LATER IN THE EVENING
+LATER IN THE MORNING
+LATER IN THE NIGHT
+LATER THAT DAY
+LATER THAT EVENING
+LATER THAT MORNING
+LATER THAT NIGHT
+
+[standalone_scene_times]
+LATER THAT AFTERNOON
+LATER THAT DAY
+LATER THAT EVENING
+LATER THAT MONTH
+LATER THAT MORNING
+LATER THAT NIGHT
+LATER THAT WEEK
+LATER THAT YEAR
+LATER THE SAME DAY
+LATER THE SAME EVENING
+LATER THE SAME MORNING
+LATER THE SAME NIGHT
+
+[scene_locations]
+laboratory
+laboratory anteroom
+laboratory entrance
+laboratory prep room
+laboratory storeroom
+lake
+lake dock
+lakeshore
+landing strip
+large bedroom
+large office
+large room
+laundromat
+laundry counter
+laundry room
+laundry room entrance
+laundry service counter
+lecture hall
+lecture theater
+library
+library basement
+library book stacks
+library circulation desk
+library corridor
+library entrance
+library entrance hall
+library information desk
+library reading area
+library reading room
+library reference desk
+library stacks
+library stairwell
+library storeroom
+library study room
+linen closet
+living room
+loading bay
+loading dock entrance
+loading dock gate
+loading dock office
+lobby
+lobby elevator bank
+lobby seating area
+lobby stairwell
+locker room
+locker room entrance
+long hallway
+lookout point
+lounge
+luggage room

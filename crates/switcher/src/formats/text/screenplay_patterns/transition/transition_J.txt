@@ -1,0 +1,11 @@
+# Transition wording beginning with J.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+j cut to
+j-cut to
+jump cut to
+
+[transition_variants]
+jump cut to the following scene
+jump cut to the next shot

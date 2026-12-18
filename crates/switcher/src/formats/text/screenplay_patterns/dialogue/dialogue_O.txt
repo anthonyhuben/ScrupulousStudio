@@ -1,0 +1,100 @@
+# Dialogue wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+of course
+of course I
+of course not
+of course we
+of course you
+oh
+oh my
+oh, come on
+oh, don't
+oh, good
+oh, great
+oh, I
+oh, i know
+oh, i see
+oh, i think
+oh, i'm not
+oh, my goodness
+oh, no
+oh, please
+oh, really
+oh, right
+oh, sure
+oh, that
+oh, that's too
+oh, that's why
+oh, well
+oh, what a
+oh, would you
+oh, yeah
+oh, you
+oh, you know
+OK
+okay
+okay, but
+okay, fine
+okay, I
+okay, let's
+okay, look
+okay, now
+okay, so
+okay, wait
+okay, you know
+on second thought
+one way or another
+
+[dialogue_responses]
+of course I do
+of course it is
+of course we can
+of course you do
+of course you're right
+of what
+oh boy
+oh good
+oh no
+oh yeah
+oh, I didn't know
+oh, I don't know
+oh, I get it
+oh, I see what you mean
+oh, I wouldn't do that
+oh, my
+oh, that's different
+oh, that's right
+on it
+on the contrary
+on the face of it
+on the other hand
+on the whole
+once in a while
+one thing at a time
+one way or the other
+or not
+or so I'm told
+or words to that effect
+over here
+
+[dialogue_short_replies]
+of course not
+oh, I get it
+oh, I know
+oh, I see
+oh, no
+oh, really
+oh, right
+oh, sure
+oh, well
+oh, yeah
+okay then
+on my way
+on second thought
+one more time
+only if you want
+only joking
+only just
+out of the question

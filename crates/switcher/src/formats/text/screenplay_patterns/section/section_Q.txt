@@ -1,0 +1,2 @@
+# Section wording beginning with Q.
+# One phrase per line. Matching is case-insensitive.

@@ -1,0 +1,29 @@
+# Parenthetical wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+mumbles
+mumbling
+murmuring
+murmurs
+muttering
+mutters
+
+[delivery_variants]
+more quietly now
+more to herself than anyone
+more to himself than anyone
+more to the room than anyone
+mostly to herself
+mostly to himself
+mouth close to the microphone
+mouthing the words
+muttering the last words
+
+[delivery_fragments]
+mildly amused
+more gently
+more to himself
+mouth full
+muttering to herself
+muttering to himself

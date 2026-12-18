@@ -1,0 +1,198 @@
+# Parenthetical wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+in a breathless voice
+in a calm voice
+in a cold voice
+in a distant voice
+in a doubtful voice
+in a dry tone
+in a firm voice
+in a flat voice
+in a gentle tone
+in a hushed voice
+in a louder voice
+in a low murmur
+in a low voice
+in a low whisper
+in a lower voice
+in a matter of fact tone
+in a matter-of-fact tone
+in a matter-of-fact voice
+in a normal voice
+in a panic
+in a puzzled tone
+in a quiet voice
+in a quieter voice
+in a rush
+in a rush, then
+in a shaky voice
+in a shaky whisper
+in a sharp tone
+in a small voice
+in a soft voice
+in a softer voice
+in a strained tone
+in a strained voice
+in a tired voice
+in a trembling voice
+in a voice barely audible
+in a voice that trails off
+in a weary voice
+in a whisper
+in a whisper to
+in a whisper, then
+in a whisper, to
+in amusement
+in an amused voice
+in an even voice
+in an undertone
+in anger
+in disbelief
+in disbelief at
+in frustration
+in her head
+in his head
+in shock
+in surprise
+incredulously
+interrupting
+interrupts
+into a microphone
+into a phone
+into camera
+into her
+into her mic
+into her phone
+into her phone, to
+into her radio
+into his
+into his mic
+into his phone
+into his phone, to
+into his radio
+into phone
+into radio
+into the
+into the intercom
+into the microphone
+into the phone
+into the phone, to
+into the radio
+into the radio, to
+into the receiver
+into their phone
+into their phone, to
+
+[delivery_variants]
+in a barely audible whisper
+in a breathless whisper
+in a breathy murmur
+in a bright voice
+in a brisk, clipped tone
+in a calm, low voice
+in a carefully controlled voice
+in a clipped whisper
+in a clipped, even tone
+in a conspiratorial whisper
+in a deliberately calm voice
+in a dry voice
+in a faltering voice
+in a firm, even voice
+in a flat, tired voice
+in a formal tone
+in a half laugh
+in a half whisper
+in a hoarse voice
+in a hollow voice
+in a hush
+in a level voice
+in a lightly teasing tone
+in a low, conversational tone
+in a low, quiet voice
+in a low, steady voice
+in a measured tone
+in a mildly puzzled tone
+in a monotone
+in a much lower voice
+in a mutter
+in a neutral tone
+in a pressed whisper
+in a questioning tone
+in a quick aside
+in a quick, nervous voice
+in a quiet, even voice
+in a rough voice
+in a rush of words
+in a shaky, uncertain voice
+in a small, uncertain voice
+in a soft, gentle voice
+in a stage whisper
+in a strained, quiet voice
+in a thin voice
+in a tight voice
+in a voice barely above a whisper
+in a voice edged with impatience
+in a voice full of doubt
+in a voice full of relief
+in a voice full of surprise
+in a voice hardly above a whisper
+in a voice heavy with fatigue
+in a voice held deliberately level
+in a voice just above a whisper
+in a voice just loud enough to carry
+in a voice low enough for one listener
+in a voice meant only for the listener
+in a voice of forced calm
+in a voice of mock surprise
+in a voice pitched just above a murmur
+in a voice pitched low
+in a voice strained by effort
+in a voice stripped of expression
+in a voice that barely carries
+in a voice that barely reaches the door
+in a voice that breaks
+in a voice that catches
+in a voice that drops at the end
+in a voice that falters
+in a voice that gets louder
+in a voice that grows quieter
+in a voice that is barely audible
+in a voice that rises at the end
+in a voice that sounds tired
+in a voice that trails away
+in a voice that wavers
+in a voice thick with emotion
+in a voice tight with anger
+in a voice too low to hear
+in a whisper to the person beside them
+in an almost inaudible voice
+in an even tone
+in an exaggerated whisper
+in an uncertain tone
+in an unusually soft voice
+in an urgent whisper
+in measured bursts
+in short bursts
+in something close to a whisper
+interrupting again
+interrupting gently
+interrupting sharply
+into the hand microphone
+into the open phone line
+into the phone, after a pause
+into the phone, quietly
+into the radio, softly
+into the receiver again
+into the room's intercom
+into the speaker grille
+
+[delivery_fragments]
+impatient
+in tears
+indignant
+interrupting herself
+interrupting himself
+interrupting themselves
+irritated

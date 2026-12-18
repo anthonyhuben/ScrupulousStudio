@@ -1,0 +1,48 @@
+# Shot wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+map insert:
+MEDIUM CLOSE
+medium close on
+MEDIUM CLOSE UP
+medium close up:
+MEDIUM CLOSE-UP
+medium close-up of
+medium close-up on
+medium close-up:
+medium full shot
+medium long shot
+MEDIUM SHOT
+MEDIUM SHOT OF
+medium shot of the
+MEDIUM SHOT ON
+medium shot on the
+medium shot:
+medium two shot
+medium two-shot
+medium wide two shot
+medium wide view
+medium-long shot
+medium-long view
+medium-wide two-shot
+MID SHOT
+MID SHOT OF
+MID SHOT ON
+mid shot:
+mirror shot
+monitor insert
+moving shot
+moving shot:
+
+[shot_framing]
+medium close shot
+medium close-up shot
+medium closeup
+medium wide shot
+medium-wide shot
+
+[shot_standalone]
+master shot
+medium shot
+medium wide

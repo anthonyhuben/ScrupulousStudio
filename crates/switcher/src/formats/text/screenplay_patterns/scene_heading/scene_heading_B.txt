@@ -1,0 +1,97 @@
+# Scene heading wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+BEFORE DAYBREAK
+BEFORE DUSK
+BEFORE FIRST LIGHT
+BEFORE SUNRISE
+BEFORE SUNSET
+BEFORE SUNUP
+
+[standalone_scene_times]
+BACK IN THE PRESENT
+
+[scene_locations]
+back alley
+back door
+back entrance
+back garden
+back office
+back porch
+back seat of the car
+back service entrance
+back stairwell
+back steps
+back yard
+backstage corridor
+backstage dressing area
+backstage entrance
+backyard
+baggage carousel
+baggage claim
+baggage office
+bakery
+balcony
+bank consultation room
+bank lobby
+bank service counter
+bank teller window
+banquet hall
+bar
+barbershop
+basement
+basement landing
+basement service corridor
+basketball court
+bath
+bathroom
+bathroom stall
+bathroom washbasin
+beach
+beach house
+bedroom
+bedroom door
+bedroom doorway
+bedroom landing
+bike path
+boardroom
+boardwalk
+boat cabin
+boat dock
+boat house
+boathouse
+boiler house
+boiler room
+book return
+book return area
+book return chute
+booking office
+bookshop
+bookshop aisle
+bookstore
+bookstore aisle
+bookstore counter
+bowling alley
+box office
+break room
+bridge
+building entrance
+building hallway
+building lobby
+building reception
+building rooftop
+building stairwell
+bus
+bus depot
+bus dispatch office
+bus interior
+bus lane
+bus passenger compartment
+bus passenger shelter
+bus shelter
+bus shelter bench
+bus station entrance
+bus station waiting room
+bus stop
+bus terminal

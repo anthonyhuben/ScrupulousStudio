@@ -1,0 +1,19 @@
+# Parenthetical wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+gasping
+gasps
+gently
+groaning
+groans
+
+[delivery_fragments]
+gentle
+gets it
+getting it
+getting it now
+giving in
+giving in a little
+glances around
+growing quieter

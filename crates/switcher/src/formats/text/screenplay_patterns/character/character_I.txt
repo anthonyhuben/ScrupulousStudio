@@ -1,0 +1,58 @@
+# Character wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+information counter attendant
+information desk clerk
+inmate
+inspector
+intake assistant
+intake coordinator
+intake nurse
+intercom operator
+intercom voice
+intern
+interpreter
+interview panelist
+interviewee
+interviewer
+interviewer on the phone
+inventory assistant
+inventory clerk
+inventory supervisor
+it technician
+
+[cue_exclusions]
+insert
+
+[cue_extensions]
+IN UNISON
+
+[role_qualifiers]
+in the back
+in the back office
+in the back row
+in the booth
+in the car
+in the control booth
+in the control room
+in the corridor
+in the crowd
+in the doorway
+in the elevator
+in the exam room
+in the examination room
+in the front
+in the front row
+in the hall
+in the hallway
+in the lobby
+in the next booth
+in the next room
+in the operating room
+in the rear seat
+in the room
+in the stairwell
+in the ticket booth
+in the waiting area
+in the waiting room

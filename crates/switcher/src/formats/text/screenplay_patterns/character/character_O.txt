@@ -1,0 +1,146 @@
+# Character wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+office administrator
+office assistant
+office coordinator
+office custodian
+office manager
+office receptionist
+office secretary
+office temp
+office transcriptionist
+officer
+officer on radio
+offscreen voice
+old man
+old woman
+older adult
+older man
+older man at desk
+older sibling
+older woman
+older woman at desk
+on-air announcer
+operating room assistant
+operating room nurse
+operating theater attendant
+operations coordinator
+operator
+operator on the line
+order window clerk
+orderly
+other driver
+other guard
+other officer
+other student
+
+[cue_exclusions]
+off
+oh
+ok
+okay
+on
+
+[cue_extensions]
+O.C
+O.C.
+O.F.
+O.S
+O.S.
+O.S.C.
+O/C
+O/C.
+O/S
+O/S.
+OC
+OF
+OFF
+OFF CAMERA
+OFF SCREEN
+OFF THE PHONE
+OFF THE RADIO
+OFF-CAMERA
+OFF-SCREEN
+OFFCAMERA
+OFFSCREEN
+ON HEADSET
+ON INTERCOM
+ON INTERCOM SPEAKER
+ON MIC
+ON MONITOR
+ON PA SYSTEM
+ON PHONE
+ON RADIO
+ON SPEAKER
+ON SPEAKER PHONE
+ON SPEAKERPHONE
+ON TAPE
+ON THE AIR
+ON THE INTERCOM
+ON THE INTERPHONE
+ON THE LINE
+ON THE LOUDSPEAKER
+ON THE MIC
+ON THE MICROPHONE
+ON THE PA
+ON THE PHONE
+ON THE PHONE LINE
+ON THE RADIO
+ON THE TAPE
+ON THE VOICEMAIL
+ON VOICEMAIL
+OS
+OVER INTERCOM
+OVER PA
+OVER PA SYSTEM
+OVER RADIO
+OVER SPEAKERPHONE
+OVER THE LOUDSPEAKER
+OVER THE PA
+OVER THE PAGING SYSTEM
+OVER THE PHONE
+OVER THE RADIO
+
+[role_modifiers]
+off duty
+off-camera
+off-duty
+office
+offscreen
+offstage
+old
+older
+on call
+on duty
+on-air
+on-call
+on-duty
+on-duty desk
+other
+
+[role_qualifiers]
+on phone
+on radio
+on the bus
+on the elevator
+on the headset
+on the intercom
+on the monitor
+on the other line
+on the paging system
+on the phone
+on the platform
+on the radio
+on the recording
+on the screen
+on the speaker
+on the speakerphone
+on the train
+over the headset
+over the intercom
+over the monitor
+over the phone
+over the radio
+over the speakers

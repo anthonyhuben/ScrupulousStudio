@@ -1,0 +1,2 @@
+# Dialogue wording beginning with Other.
+# One phrase per line. Matching is case-insensitive.

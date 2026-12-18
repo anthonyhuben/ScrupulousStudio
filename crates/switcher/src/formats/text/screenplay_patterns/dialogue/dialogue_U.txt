@@ -1,0 +1,12 @@
+# Dialogue wording beginning with U.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_responses]
+uh huh
+uh oh
+uh-huh
+uh-oh
+
+[dialogue_short_replies]
+understood
+up to you

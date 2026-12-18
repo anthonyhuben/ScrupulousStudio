@@ -1,0 +1,154 @@
+# Dialogue wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+let her go
+let me
+let me get
+let me go
+let me just
+let me know
+let me make sure
+let me see
+let me see that
+let me tell you
+let us
+let's
+let's do it
+let's get
+let's get out
+let's go
+let's just
+let's not
+let's see
+listen
+listen to me
+listen to what
+listen, I
+listen, I just
+listen, we
+listen, you
+look
+look at
+look at me
+look at that
+look at them
+look at this
+look at you
+look, I
+look, I just
+look, i know
+look, i'm sorry
+look, we
+look, you
+
+[dialogue_responses]
+let's put it this way
+like I was saying
+like it or not
+like what
+little bit
+long story
+
+[dialogue_requests]
+leave a message
+leave it where it is
+leave me alone
+leave me out of it
+leave the door open
+leave the light on
+let go
+let go of me
+let me ask you something
+let me ask you this
+let me be clear
+let me be sure I understand
+let me call you back
+let me explain
+let me finish
+let me finish this
+let me get this right
+let me get this straight
+let me have a look
+let me help you
+let me know if
+let me put it another way
+let me put it this way
+let me say one thing
+let me start over
+let me tell you something
+let me think
+let me think about it
+let me through
+let me try again
+let us know
+let's be clear
+let's be honest
+let's be reasonable
+let's find out
+let's get back to it
+let's get on with it
+let's get out of here
+let's get this over with
+let's get this straight
+let's get to work
+let's give it a try
+let's go back
+let's go back over it
+let's go over it again
+let's go somewhere else
+let's hear it
+let's hear the rest
+let's hear what happened
+let's just wait
+let's keep it simple
+let's leave it at that
+let's leave it there
+let's not get ahead of ourselves
+let's not jump to conclusions
+let's not make this worse
+let's see if we can
+let's start again
+let's start at the beginning
+let's take a look
+let's take a minute
+let's take it from the top
+let's take it one step at a time
+let's take this slowly
+let's talk for a minute
+let's talk it through
+let's try again
+let's try something else
+let's try that again
+let's wait a bit
+let's wait and see
+let's wait until
+let's work this out
+listen to the whole thing
+listen to this
+listen to what I'm saying
+listen very carefully
+listen, I know
+listen, you have to
+look at it from my side
+look at it this way
+look at me when
+look at the time
+look out
+look, I understand
+look, I'm trying to
+look, just
+lower your voice
+
+[dialogue_short_replies]
+last I heard
+leave it there
+leave it to me
+let's hope so
+like I said
+long time no see
+look who's here
+loud and clear
+lucky me
+lucky us
+lucky you

@@ -1,0 +1,40 @@
+# Transition wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+intercut
+intercut between
+intercut with
+intercut with the other location
+invisible cut to
+IRIS IN
+iris in from black
+IRIS IN ON
+IRIS OUT
+IRIS OUT ON
+iris out to black
+iris to black
+iris to white
+iris wipe to
+
+[transition_variants]
+intercut as needed
+intercut as the conversation continues
+intercut between both ends of the call
+intercut between both speakers
+intercut between locations
+intercut between phone lines
+intercut between scenes
+intercut between the rooms
+intercut between the two ends
+intercut between the two scenes
+intercut the two ends of the conversation
+intercut the two locations
+intercut the two sides of the call
+intercut throughout the call
+intercut with the next scene
+intercut with the other end of the call
+intercut with the previous scene
+iris in from white
+iris in on the scene
+iris out on black

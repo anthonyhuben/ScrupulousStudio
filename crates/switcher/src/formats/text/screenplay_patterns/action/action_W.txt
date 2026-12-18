@@ -1,0 +1,53 @@
+# Action wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+with
+
+[action_openings]
+we follow
+we hear
+we move
+we now see
+we pan
+we pull back
+we push in
+we see
+we see now
+we see that
+with a faint smile
+with a last look
+with a quick glance
+with a shake of the head
+with a shrug
+with no reply
+without a word
+without looking up
+without turning
+
+[action_verbs]
+wades
+waits
+wakes
+walk
+walks
+wanders
+washes
+watches
+wavers
+waves
+wedges
+wets
+whirls
+whispers
+winds
+winks
+wipes
+withdraws
+wobbles
+wonders
+wraps
+wriggles
+
+[action_environment]
+water runs down the window

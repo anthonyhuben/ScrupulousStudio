@@ -1,0 +1,12 @@
+# Transition wording beginning with Q.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+quick dissolve to
+quick fade in
+quick fade out
+quick fade to black
+
+[transition_variants]
+quick dissolve to black
+quick dissolve to the next scene

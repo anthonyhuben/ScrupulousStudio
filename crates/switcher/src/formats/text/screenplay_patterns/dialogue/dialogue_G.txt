@@ -1,0 +1,80 @@
+# Dialogue wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_questions]
+got a minute
+got a second
+
+[dialogue_responses]
+get away from me
+get down
+get in
+get off
+get off me
+get out
+glad to hear it
+go away
+good idea
+good morning
+good thinking
+got it
+guess not
+
+[dialogue_requests]
+get a grip
+get away from her
+get back
+get back here
+get back to me
+get out of here
+get out of my way
+give it a minute
+give it a rest
+give it another try
+give me a break
+give me a chance
+give me a chance to explain
+give me a hand
+give me a little room
+give me a little time
+give me a minute
+give me a moment to think
+give me a second
+give me a straight answer
+give me an answer
+give me another chance
+give me some idea
+give me some time
+give me something to go on
+give me the details
+give me the short version
+give my regards
+give this a try
+give us a minute
+give us a moment
+go ahead
+go back
+go back to what
+go on
+go on, I'm listening
+good night
+
+[dialogue_short_replies]
+give or take
+glad you asked
+go ahead
+go figure
+go on then
+good call
+good for them
+good for you
+good going
+good question
+good to hear
+good to know
+got no idea
+got that
+got you
+got your message
+gotcha
+guess again

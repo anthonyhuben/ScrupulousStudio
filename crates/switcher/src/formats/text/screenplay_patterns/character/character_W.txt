@@ -1,0 +1,50 @@
+# Character wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+waiter
+waiting customer
+waiting room attendant
+waiting room receptionist
+waitress
+ward administrator
+ward admissions clerk
+ward clerk
+ward orderly
+ward receptionist
+warehouse clerk
+warehouse dispatch clerk
+warehouse supervisor
+watch attendant
+watchman
+watchwoman
+wife
+window attendant
+window cleaner
+window clerk
+witness
+woman
+woman at counter
+woman at desk
+woman behind counter
+woman in back
+woman in car
+woman in crowd
+woman in doorway
+woman in hall
+woman on phone
+woman on radio
+work study student
+workshop instructor
+workshop supervisor
+workshop technician
+
+[cue_exclusions]
+wait
+well
+what
+why
+wide
+
+[role_modifiers]
+weekend

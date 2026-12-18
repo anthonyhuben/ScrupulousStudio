@@ -1,0 +1,45 @@
+# Shot wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+screen caption:
+screen text:
+short zoom in
+shoulder-level shot
+side tracking shot
+side-on shot
+sign insert:
+slo-mo:
+slow motion insert
+slow zoom out
+slow-motion insert
+snap pan
+snap zoom
+split diopter shot
+split-screen shot
+static close-up
+static frame
+static wide shot
+steadicam shot
+subjective camera
+subjective shot
+super:
+superimpose:
+superimposed caption:
+SUPERIMPOSED:
+surveillance camera view
+swish pan
+
+[shot_framing]
+side profile shot
+split screen
+split-screen
+
+[shot_movement]
+shift focus to
+
+[shot_standalone]
+side profile
+split diopter
+split screen insert
+static camera

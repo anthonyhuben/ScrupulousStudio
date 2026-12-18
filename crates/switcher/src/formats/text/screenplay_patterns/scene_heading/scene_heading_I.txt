@@ -1,0 +1,33 @@
+# Scene heading wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_prefixes]
+I./E
+I./E.
+I/E
+I/E.
+INT
+INT-EXT.
+INT.
+INT. / EXT.
+INT./ EXT.
+INT./EXT
+INT./EXT.
+INT/EXT
+INT/EXT.
+INTERIOR.
+
+[scene_locations]
+indoor pool
+infirmary
+information booth
+information counter
+information counter lobby
+information desk
+inside the car
+inspection bay
+interior courtyard
+interior landing
+interior stairwell
+intersection
+interview booth

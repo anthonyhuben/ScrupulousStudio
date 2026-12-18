@@ -1,0 +1,13 @@
+# Section wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+fifth act
+fifth act ends
+fin
+final act
+final curtain
+first act
+first act ends
+fourth act
+fourth act ends

@@ -1,0 +1,32 @@
+# Shot wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+in-camera zoom
+INSERT -
+insert close up
+insert close-up
+insert detail
+INSERT OF
+INSERT ON
+INSERT SHOT
+INSERT SHOT OF
+insert shot:
+insert:
+
+[shot_framing]
+in profile
+in the background, in focus
+in the foreground, out of focus
+in the reflection of the mirror
+in the reflection of the window
+insert of the clock
+insert of the empty chair
+insert of the note
+insert of the photograph
+insert of the screen
+insert shot from
+insert shot on
+
+[shot_standalone]
+insert shot

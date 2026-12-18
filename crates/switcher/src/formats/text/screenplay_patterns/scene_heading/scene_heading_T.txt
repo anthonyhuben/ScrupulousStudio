@@ -1,0 +1,104 @@
+# Scene heading wording beginning with T.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+THAT AFTERNOON
+THAT DAY
+THAT EVENING
+THAT MORNING
+THAT NIGHT
+THE FOLLOWING DAY
+THE FOLLOWING MORNING
+THE FOLLOWING NIGHT
+THE FOLLOWING WEEK
+THE NEXT DAY
+THE NEXT MORNING
+THE NEXT NIGHT
+THE PREVIOUS DAY
+THE PREVIOUS MORNING
+THE PREVIOUS NIGHT
+THE SAME DAY
+THE SAME NIGHT
+TWILIGHT
+
+[standalone_scene_times]
+THAT DAY
+THAT EVENING
+THAT MORNING
+THAT NIGHT
+THE FOLLOWING AFTERNOON
+THE FOLLOWING DAY
+THE FOLLOWING DAYBREAK
+THE FOLLOWING EVENING
+THE FOLLOWING MONTH
+THE FOLLOWING MORNING
+THE FOLLOWING NIGHT
+THE FOLLOWING YEAR
+THE NEXT AFTERNOON
+THE NEXT DAY
+THE NEXT EVENING
+THE NEXT MONTH
+THE NEXT MORNING
+THE NEXT NIGHT
+THE NEXT WEEK
+THE NEXT YEAR
+THE PREVIOUS AFTERNOON
+THE PREVIOUS DAY
+THE PREVIOUS EVENING
+THE PREVIOUS MONTH
+THE PREVIOUS MORNING
+THE PREVIOUS NIGHT
+THE PREVIOUS WEEK
+THE PREVIOUS YEAR
+THE SAME AFTERNOON
+THE SAME DAY
+THE SAME EVENING
+THE SAME MONTH
+THE SAME MORNING
+THE SAME NIGHT
+THE SAME WEEK
+THE SAME YEAR
+THREE DAYS LATER
+THREE MONTHS LATER
+THREE WEEKS LATER
+THREE YEARS LATER
+TWO DAYS LATER
+TWO MONTHS LATER
+TWO WEEKS LATER
+TWO YEARS LATER
+
+[scene_locations]
+taxi stand
+teacher's office
+teachers lounge
+telephone exchange
+tennis court
+terminal entrance
+theater
+theater balcony
+theater dressing room
+theater lobby
+theater stage door
+theatre
+theatre box office
+theatre lobby
+ticket booth
+ticket hall
+ticket window
+ticketing hall
+toll booth
+train
+train carriage
+train compartment
+train depot
+train dining car
+train passenger car
+train passenger compartment
+train platform
+train station
+train station entrance
+train yard
+tram stop
+transit center
+truck
+turnstiles

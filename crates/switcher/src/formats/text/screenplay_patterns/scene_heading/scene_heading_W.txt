@@ -1,0 +1,34 @@
+# Scene heading wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+WEE HOURS
+WEEKS EARLIER
+WEEKS LATER
+
+[standalone_scene_times]
+WEEKS LATER
+
+[scene_locations]
+waiting area
+waiting room corridor
+walk-in cooler
+walkway
+ward desk
+ward reception desk
+warehouse
+warehouse loading bay
+warehouse loading dock
+warehouse office
+warehouse stairwell
+warehouse storage aisle
+washroom
+waterfront
+wooded trail
+woodland path
+woods
+workbench
+workroom
+workshop
+workshop entrance
+workshop floor

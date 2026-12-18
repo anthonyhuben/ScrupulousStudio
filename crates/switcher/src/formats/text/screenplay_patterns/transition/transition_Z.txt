@@ -1,0 +1,2 @@
+# Transition wording beginning with Z.
+# One phrase per line. Matching is case-insensitive.

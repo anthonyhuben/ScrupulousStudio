@@ -1,0 +1,187 @@
+# Dialogue wording beginning with H.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+hadn't you
+hang in there
+hang on
+hang on a second
+has he
+have you
+have you been
+haven't we
+haven't you
+he can't be
+he didn't say
+he said it
+he'd better
+here we go
+here you go
+here's
+here's the thing
+here's what
+hey
+hey, did you
+hey, i'm not
+hey, if you
+hey, just a second
+hey, listen
+hey, look
+hey, wait
+hey, you okay
+hold it
+hold on
+hold on a minute
+honestly, I
+honestly, we
+how about
+how about we
+how about you
+how are
+how are we
+how are you
+how can
+how can you
+how can you say
+how come
+how could you
+how did you
+how did you know
+how do we
+how do you
+how do you know
+how far
+how long
+how long have
+how many
+how much
+how much time
+how was I
+how would you
+how's
+
+[dialogue_questions]
+have you got a minute
+haven't we met before
+haven't you heard
+how about now
+how about we try
+how am I supposed to
+how are we supposed to
+how are you doing
+how can I help
+how can you tell
+how could
+how could I possibly
+how could that be
+how could you tell
+how did
+how did it go
+how did it happen
+how did that happen
+how did that sound
+how did we get here
+how did you come by
+how did you do that
+how did you find out
+how did you find that out
+how did you get here
+how did you know that
+how do
+how do I do it
+how do they do it
+how do we know
+how do you expect me to
+how do you explain
+how do you feel
+how do you feel about
+how do you figure
+how do you figure that
+how do you get there
+how do you know for sure
+how do you know that
+how do you mean
+how do you plan to
+how do you propose
+how do you tell the difference
+how do you want to handle it
+how does it feel
+how does it get there
+how does it work
+how does that help
+how does that sound
+how does that sound to you
+how does that work
+how is
+how is he
+how is she
+how is that possible
+how long ago was
+how long do I have
+how long do we have
+how long has it been
+how long has that been going on
+how long have we got
+how long have you
+how long have you been
+how long have you been waiting
+how long until
+how long will it take
+how much do you know
+how much do you need
+how much longer
+how much of it
+how much of that did you hear
+how much time do we have
+how should
+how so
+how was
+how will
+how would I know
+how would I know that
+how would you explain it
+how would you know
+how's she doing
+
+[dialogue_responses]
+hard to say
+hard to tell
+he's gone
+he's here
+help me
+how you doing
+
+[dialogue_requests]
+hang on while I
+hang on, let me
+have a nice day
+hear me out
+hear me out first
+hear me out on this
+help me understand
+hold on a moment
+hold on a second
+hold on, I need to
+hold on, what happened
+hold that thought
+hold the line
+
+[dialogue_short_replies]
+half past
+half right
+hang in there
+happy to help
+have it your way
+he's gone
+hear you loud and clear
+here it is
+here you go
+how about it
+how come
+how kind
+how nice
+how so
+how very kind
+how's it going
+how's that
+how's that possible

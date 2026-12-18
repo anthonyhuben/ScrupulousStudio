@@ -1,0 +1,58 @@
+# Action wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+from
+
+[action_openings]
+footsteps approach
+footsteps echo
+footsteps stop
+for a beat
+for a long moment
+for a moment
+for the first time
+from farther down the street
+from high above
+from inside the
+from just beyond
+from just inside
+from somewhere nearby
+from the doorway
+from the far end of the hall
+
+[action_verbs]
+fades
+falls
+fans
+ferries
+fidgets
+filters
+finishes
+flares
+flashes
+flattens
+flicker
+flickers
+flies
+flinches
+flips
+floods
+flops
+flutters
+fold
+folds
+follows
+freezes
+frowns
+fumbles
+
+[action_environment]
+footsteps approach from the stairwell
+footsteps echo up the stairs
+footsteps fade down the hall
+footsteps pass the closed door
+footsteps recede down the stairs
+footsteps stop at the door
+for a long moment nobody moves
+for a moment neither moves

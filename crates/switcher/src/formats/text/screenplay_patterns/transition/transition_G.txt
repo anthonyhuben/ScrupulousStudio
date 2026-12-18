@@ -1,0 +1,5 @@
+# Transition wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+graphic match to

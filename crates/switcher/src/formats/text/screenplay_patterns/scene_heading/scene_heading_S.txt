@@ -1,0 +1,156 @@
+# Scene heading wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+SAME MOMENT
+SAME TIME
+SAME TIME - DAY
+SAME TIME - NIGHT
+SECONDS LATER
+SMALL HOURS
+SUNRISE
+SUNSET
+
+[standalone_scene_times]
+SECONDS LATER
+SEVERAL DAYS LATER
+SEVERAL MONTHS LATER
+SEVERAL WEEKS LATER
+SEVERAL YEARS LATER
+SOME TIME LATER
+
+[scene_locations]
+school
+school administration office
+school assembly hall
+school attendance office
+school auditorium
+school cafeteria
+school classroom
+school corridor
+school corridor landing
+school courtyard
+school entrance
+school entrance hall
+school gym
+school gymnasium
+school hall
+school hallway
+school health office
+school library
+school library entrance
+school office
+school parking lot
+school playing field
+school reception
+school reception desk
+school stairwell
+screening room
+sea wall
+security booth
+security camera booth
+security camera room
+security checkpoint
+security control room
+security gate
+security office
+security reception desk
+seminar hall
+seminar room
+server room
+service corridor
+service counter
+service counter window
+service door
+service driveway
+service elevator
+service hatch
+service lift
+service lift landing
+service stair landing
+service stairwell
+service station
+shop
+shop counter
+shop entrance
+shop floor
+shop stockroom
+shopping center entrance
+shopping mall
+shore
+side corridor
+side door
+side entrance
+side landing
+side street
+side yard
+sidewalk
+small bedroom
+small house
+small kitchen
+small office
+small room
+sound booth
+sound mixing booth
+sound recording booth
+soundstage
+soundstage entrance
+sports center
+stage
+stage door
+stage door entrance
+stage entrance
+stage lighting booth
+stage wings
+staircase landing
+stairwell
+station entrance
+station forecourt
+station hallway
+station lobby
+station office
+station platform
+station ticket counter
+station ticket hall
+station waiting room
+station walkway
+stockroom
+storage bay
+storage closet
+storage locker
+storage room
+store aisle
+store counter
+store entrance
+store stockroom
+store window
+street
+street corner
+street crossing
+street curb
+street entrance
+street intersection
+studio
+studio booth
+studio control booth
+studio corridor
+studio editing room
+studio lobby
+studio lot
+studio office
+studio recording floor
+suburban street
+subway car
+subway entrance
+subway mezzanine
+subway platform
+subway station
+subway ticket booth
+subway ticket hall
+subway tunnel
+supermarket aisle
+supermarket checkout
+supply closet
+supply room
+supply room entrance
+switchboard room

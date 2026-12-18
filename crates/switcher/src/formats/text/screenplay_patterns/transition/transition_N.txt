@@ -1,0 +1,2 @@
+# Transition wording beginning with N.
+# One phrase per line. Matching is case-insensitive.

@@ -1,0 +1,28 @@
+# Action wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+meanwhile
+
+[action_openings]
+meanwhile
+meanwhile, in
+moments later
+
+[action_verbs]
+marches
+meets
+mimes
+mists
+mixes
+moans
+mops
+move
+moves
+muffles
+mumbles
+murmurs
+mutters
+
+[action_environment]
+music leaks through the wall

@@ -1,0 +1,78 @@
+# Scene heading wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_prefixes]
+EST
+EST.
+EXT
+EXT-INT.
+EXT.
+EXT. / INT.
+EXT./ INT.
+EXT./INT
+EXT./INT.
+EXT/INT
+EXT/INT.
+EXTERIOR.
+
+[scene_times]
+EARLIER
+EARLIER IN THE DAY
+EARLIER IN THE EVENING
+EARLY AFTERNOON
+EARLY DAWN
+EARLY DAY
+EARLY DAYLIGHT
+EARLY EVENING
+early hours
+early hours of the morning
+EARLY MORNING
+EARLY MORNING - CONTINUOUS
+early morning light
+EARLY NIGHT
+ESTABLISHING
+EVENING
+EVENING - CONTINUOUS ACTION
+EVENING - MOMENTS LATER
+
+[standalone_scene_times]
+EARLIER THAT AFTERNOON
+EARLIER THAT DAY
+EARLIER THAT EVENING
+EARLIER THAT MONTH
+EARLIER THAT MORNING
+EARLIER THAT NIGHT
+EARLIER THAT WEEK
+EARLIER THAT YEAR
+EARLIER THE SAME DAY
+EARLIER THE SAME NIGHT
+
+[scene_locations]
+editing suite
+elevator
+elevator car
+elevator control panel
+elevator landing
+elevator shaft
+elevator vestibule
+emergency admissions desk
+emergency call center
+emergency department corridor
+emergency entrance
+emergency reception area
+emergency waiting room
+empty bedroom
+empty classroom
+empty hallway
+empty kitchen
+empty lobby
+empty office
+empty room
+entrance
+equipment room
+equipment storage room
+exam room
+examination room
+exhibit gallery
+exhibition hall
+exterior walkway

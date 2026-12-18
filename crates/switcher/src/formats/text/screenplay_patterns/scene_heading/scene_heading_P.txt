@@ -1,0 +1,67 @@
+# Scene heading wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+PRE-DAWN
+PREDAWN
+
+[scene_locations]
+park
+park bench
+park entrance
+park shelter
+parking booth
+parking garage
+parking garage elevator
+parking garage entrance
+parking garage exit
+parking garage level
+parking garage ramp
+parking garage stairwell
+parking level
+parking lot
+parking lot corner
+parking lot entrance
+parking lot exit
+parking ramp
+parking structure
+passageway
+patient intake
+patient room
+patient waiting area
+pedestrian bridge
+pedestrian tunnel
+pharmacy counter
+phone booth
+phone service desk
+photo lab
+picnic area
+platform
+platform steps
+platform ticket office
+platform waiting area
+playground
+playground entrance
+police briefing room
+police interview room
+police records office
+police station
+police station hallway
+police station lobby
+police station reception
+police station waiting room
+pool deck
+pool office
+porch
+post office counter
+post office lobby
+postal sorting room
+press box
+press briefing room
+press room
+press room entrance
+print shop
+projection booth
+public concourse
+public library
+public records counter

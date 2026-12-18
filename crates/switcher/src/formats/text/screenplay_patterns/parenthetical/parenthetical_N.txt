@@ -1,0 +1,17 @@
+# Parenthetical wording beginning with N.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+nervously
+
+[delivery_variants]
+nearly inaudible
+
+[delivery_fragments]
+nervous
+no answer
+nodding
+nodding to herself
+not angry
+not convinced
+not getting it

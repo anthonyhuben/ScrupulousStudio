@@ -1,0 +1,15 @@
+# Parenthetical wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+deliberately
+dryly
+
+[delivery_fragments]
+deadpan
+disappointed
+disbelief
+does a take
+dry
+dry amusement
+dryly amused

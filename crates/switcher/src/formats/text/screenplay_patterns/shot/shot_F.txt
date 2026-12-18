@@ -1,0 +1,59 @@
+# Shot wording beginning with F.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+fast zoom out
+focus racks between
+focus racks from
+focus racks to
+follow focus on
+follow shot
+following shot
+foreground detail
+foreground insert
+forward tracking shot
+freeze frame
+freeze on:
+freeze-frame
+from the camera:
+FROM THE POINT OF VIEW OF
+FROM THE POV OF
+full length shot
+full-length shot
+
+[shot_framing]
+frame within a frame
+framed against the light
+framed against the sky
+framed against the wall
+framed by the doorway
+framed by the window
+framed in the doorway
+framed in the window
+framed through the glass
+framed through the opening
+from above
+from behind
+from below
+from the doorway
+from the hallway
+from the side
+from the window
+
+[shot_movement]
+focus from background to foreground
+focus from foreground to background
+focus on
+focus pulls from the screen to the doorway
+focus pulls to
+focus shifts from
+focus shifts from background to foreground
+focus shifts from foreground to background
+focus shifts to
+focus travels from
+frame opens up to
+frame settles on
+frame shifts to
+
+[shot_standalone]
+full shot

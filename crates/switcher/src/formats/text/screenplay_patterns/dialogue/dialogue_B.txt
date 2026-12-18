@@ -1,0 +1,62 @@
+# Dialogue wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+because I
+because I don't
+because we
+because we don't
+because you
+because you don't
+before I forget
+before you ask
+believe me
+between you and me
+but I
+but I haven't
+but i know
+but I still
+but I thought
+but I wasn't
+but I wouldn't
+but i'm not
+but if you
+but it's
+but it's not
+but that's
+but that's not
+but we
+but we didn't
+but we're not
+but you
+but you did
+but you have
+but you said
+but you're not
+but you're right
+but, listen
+by any chance
+by the way
+
+[dialogue_responses]
+back off
+beats me
+believe it or not
+by the same token
+by the way, did
+
+[dialogue_requests]
+bear in mind
+bear with me
+bear with me for a moment
+before you say anything
+
+[dialogue_short_replies]
+back in a minute
+be right there
+been there
+behind you
+better not
+both of us
+brilliant
+by all means

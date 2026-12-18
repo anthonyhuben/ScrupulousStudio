@@ -1,0 +1,41 @@
+# Shot wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+dashboard camera
+detail shot of
+detail shot on
+dolly across the room
+dolly around the table
+DOLLY BACK
+dolly back through
+dolly back to a wide shot
+dolly in
+DOLLY IN ON
+dolly in:
+dolly out
+dolly out from
+DOLLY OUT TO
+dolly out:
+dolly past the window
+dolly shot
+dolly sideways past
+dolly zoom
+drift the camera
+driver's-eye view
+dutch angle shot
+dutch tilt
+dutch-angle shot
+
+[shot_framing]
+detail of the display
+detail of the handle
+detail of the page
+
+[shot_movement]
+dolly back from
+dolly in toward
+dolly toward
+
+[shot_standalone]
+detail insert

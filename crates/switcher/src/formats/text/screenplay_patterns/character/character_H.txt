@@ -1,0 +1,54 @@
+# Character wording beginning with H.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+hall attendant
+hall monitor
+harbor clerk
+head librarian
+head nurse
+head teacher
+head waiter
+help desk analyst
+help desk technician
+help line operator
+home health aide
+homicide detective
+hooded figure
+hospital admission clerk
+hospital intake clerk
+hospital orderly
+hospital patient
+hospital porter
+hospital receptionist
+hospital staff
+hospital transport aide
+hospital transport dispatcher
+host
+hostess
+hotel bellhop
+hotel clerk
+hotel concierge
+hotel desk clerk
+hotel employee
+hotel guest
+hotel housekeeper
+hotel manager
+hotel porter
+hotel receptionist
+hotel reservations clerk
+house manager
+housekeeper
+housekeeping supervisor
+housing officer
+husband
+
+[cue_exclusions]
+hello
+hey
+how
+
+[role_modifiers]
+head
+hospital
+hospital intake

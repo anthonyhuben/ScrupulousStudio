@@ -1,0 +1,9 @@
+# Action wording beginning with K.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+keeps
+kicks
+kneels
+knits
+knocks

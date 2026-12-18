@@ -1,0 +1,79 @@
+# Shot wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+objective shot
+on black
+ON BLACK:
+ON SCREEN:
+on-screen graphic:
+onscreen graphic:
+orbit camera around
+OTS ON
+OTS:
+over black
+OVER SHOULDER
+OVER THE SHOULDER
+over the shoulder close-up
+over the shoulder medium shot
+over the shoulder view
+over the shoulder:
+OVER-THE-SHOULDER
+over-the-shoulder close-up
+over-the-shoulder medium shot
+over-the-shoulder view
+over-the-shoulder:
+overcrank:
+overhead angle on
+overhead camera
+overhead close up
+overhead close-up
+overhead establishing shot
+overhead medium shot
+overhead view of
+overhead wide shot
+overhead:
+
+[shot_fragments]
+on a close up
+on dawn
+on her eyes
+on her face
+on her hands
+on his eyes
+on his face
+on his hands
+on the clock
+on the door
+on the empty
+on the first
+on the floor
+on the last
+on the monitor
+on the phone
+on the screen
+on the table
+on the window
+on the word
+on their eyes
+on their faces
+on their hands
+
+[shot_framing]
+our POV
+over the shoulder back to the door
+over the shoulder from
+over the shoulder into the room
+over the shoulder of
+over the shoulder on
+over the shoulder shot
+over the shoulder toward the door
+over the shoulder toward the screen
+over the shoulder toward the window
+over-the-shoulder shot
+overhead shot
+overhead view
+
+[shot_standalone]
+overhead angle
+overhead pov

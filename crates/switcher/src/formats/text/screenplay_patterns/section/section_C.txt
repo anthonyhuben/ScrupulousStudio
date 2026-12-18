@@ -1,0 +1,16 @@
+# Section wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+closing act
+closing credits
+closing titles
+cold open
+cold open begins
+cold open ends
+commercial break
+commercial break begins
+commercial break ends
+credits
+curtain down
+curtain up

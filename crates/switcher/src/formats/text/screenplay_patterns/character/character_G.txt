@@ -1,0 +1,32 @@
+# Character wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+gallery attendant
+gallery guide
+gallery receptionist
+garage attendant
+garage mechanic
+garage supervisor
+gardener
+gate attendant
+gate clerk
+girl
+graduate student
+granddaughter
+grandfather
+grandmother
+grandparent
+grandson
+ground crew
+ground crew member
+grounds worker
+guard
+guest relations agent
+guest services agent
+guest services clerk
+gym attendant
+gym receptionist
+
+[role_modifiers]
+graveyard shift

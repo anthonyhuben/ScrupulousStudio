@@ -1,0 +1,61 @@
+# Dialogue wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+pardon me
+perhaps I
+perhaps we should
+perhaps you
+please
+please don't
+please tell me
+
+[dialogue_responses]
+perhaps you're right
+
+[dialogue_requests]
+please be careful
+please bear with me
+please come in
+please come through
+please come with me
+please don't get upset
+please don't go
+please don't interrupt
+please don't make me
+please don't say that
+please don't take this the wrong way
+please don't tell me
+please explain what you mean
+please give me a moment
+please give me a second
+please have a look
+please hear me out
+please hold for a moment
+please hold the line
+please keep your voice down
+please let me explain
+please let me finish
+please let me know
+please listen to me
+please make room
+please say that again
+please sit down
+please speak a little slower
+please speak up
+please stay here
+please step inside
+please take a seat
+please tell me what happened
+please tell us
+please wait a minute
+please wait here
+
+[dialogue_short_replies]
+pardon me
+please do
+please go on
+point taken
+poor thing
+pretty close
+pretty much

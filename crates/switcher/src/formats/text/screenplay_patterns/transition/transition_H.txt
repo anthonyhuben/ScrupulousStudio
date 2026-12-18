@@ -1,0 +1,22 @@
+# Transition wording beginning with H.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+hard cut on
+hard cut to
+HARD CUT TO BLACK
+hard cut to the next scene
+HARD CUT TO WHITE
+horizontal wipe to
+
+[transition_variants]
+hard cut back to the scene
+hard cut on the beat
+hard cut on the last word
+hard cut on the sound
+hard cut to credits
+hard cut to the next shot
+hard cut to the present
+hold on black, then fade in
+hold on white, then cut
+hold over black

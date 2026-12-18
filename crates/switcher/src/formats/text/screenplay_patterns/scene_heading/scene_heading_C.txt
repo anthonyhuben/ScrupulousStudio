@@ -1,0 +1,129 @@
+# Scene heading wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+CONT
+CONT'D
+CONT.
+CONTINUED
+CONTINUED ACTION
+CONTINUOUS
+CONTINUOUS - DAWN
+CONTINUOUS - DAY
+CONTINUOUS - DUSK
+CONTINUOUS - EVENING
+CONTINUOUS - LATER
+CONTINUOUS - MORNING
+CONTINUOUS - NIGHT
+CONTINUOUS ACTION
+
+[scene_locations]
+cafe
+cafe terrace
+cafeteria
+cafeteria counter
+cafeteria serving line
+campus courtyard
+campus entrance
+campus mailroom
+campus parking lot
+campus radio station
+campus residence entrance
+campus residence hall
+campus security office
+campus walkway
+car
+car back seat
+car dashboard
+car door
+car front seat
+car park
+car passenger seat
+car rear seat
+car rental counter
+car rental office
+car rental parking lot
+car wash
+car window
+carriage entrance
+carriage platform
+cash office
+cellar steps
+chapel
+chapel entrance
+checkout counter
+checkout line
+church
+church basement
+city hall
+city hall steps
+city library
+city records counter
+city records office
+classroom
+classroom door
+classroom doorway
+classroom entrance hall
+classroom interior
+cliff path
+clinic
+clinic reception area
+clinic treatment room
+coat check
+coat room
+coffee shop
+coffee shop counter
+coffee shop entrance
+coffee shop table
+college admissions hall
+college dormitory
+college hall
+college office
+college residence hall
+community center
+community center gym
+community center lobby
+community hall
+community kitchen
+computer lab
+concession stand
+concourse
+conference anteroom
+conference control booth
+conference lobby
+conference reception area
+conference room
+conference waiting area
+construction office
+control booth
+control center
+control desk
+control room entrance
+control room gallery
+copy room
+corner store
+corporate lobby
+corridor
+corridor outside the office
+council chamber
+country road
+courier office
+court chambers
+court clerk's office
+court records room
+courthouse corridor
+courthouse lobby
+courthouse steps
+courthouse waiting area
+courtroom corridor
+courtroom entrance
+courtroom gallery
+courtroom waiting area
+courtyard
+courtyard entrance
+covered walkway
+crosswalk
+crowded lobby
+custodial office
+customer service counter
+customer service desk

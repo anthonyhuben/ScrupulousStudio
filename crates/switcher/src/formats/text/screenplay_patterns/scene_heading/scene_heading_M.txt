@@ -1,0 +1,76 @@
+# Scene heading wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+mid afternoon
+mid evening
+mid morning
+MID-AFTERNOON
+MID-EVENING
+MID-MORNING
+MIDDAY
+middle of the day
+middle of the night
+MIDNIGHT
+MINUTES LATER
+MOMENTS LATER
+MONTHS EARLIER
+MONTHS LATER
+MORNING
+MORNING - CONTINUOUS ACTION
+MORNING - MOMENTS LATER
+MORNING - SAME TIME
+
+[standalone_scene_times]
+MANY YEARS LATER
+MINUTES LATER
+MONTHS LATER
+
+[scene_locations]
+mail sorting office
+mail sorting room
+mailroom
+main entrance
+main hall
+main office
+main staircase
+main street
+maintenance bay
+maintenance closet
+maintenance office
+maintenance room
+maintenance storage room
+maintenance workshop
+mall corridor
+marina
+marina office
+market
+market checkout
+market checkout aisle
+market entrance
+mechanical room
+media room
+medical intake room
+medical laboratory
+medical office
+medical reception area
+medical records office
+meeting hall
+meeting lobby
+meeting room
+meeting room corridor
+meeting room entrance
+motel
+motel parking lot
+motel reception
+motel room
+multipurpose room
+municipal building
+museum atrium
+museum entrance
+museum entrance hall
+museum gallery
+museum lobby
+museum storeroom
+museum ticket desk
+music practice room

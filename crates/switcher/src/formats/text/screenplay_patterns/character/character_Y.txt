@@ -1,0 +1,21 @@
+# Character wording beginning with Y.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+yard supervisor
+young adult
+young boy
+young child
+young girl
+young man
+young man at desk
+young woman
+young woman at desk
+younger sibling
+
+[cue_exclusions]
+yes
+
+[role_modifiers]
+young
+younger

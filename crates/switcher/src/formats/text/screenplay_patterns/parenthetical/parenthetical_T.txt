@@ -1,0 +1,161 @@
+# Parenthetical wording beginning with T.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+then quietly
+then softly
+then to
+then to her
+then to him
+then to the
+then to them
+then, quietly
+then, softly
+through a mouthful
+through a smile
+through clenched teeth
+through gritted teeth
+through tears
+through tears of
+through the door
+through the phone
+to a student
+to camera
+to each other
+to each other, softly
+to her
+to herself
+to herself, quietly
+to him
+to himself
+to himself, quietly
+to me
+to no one
+to no one in particular
+to one another
+to the
+to the camera
+to the crowd
+to the doctor
+to the driver
+to the guard
+to the nurse
+to the officer
+to the other
+to the other person
+to the phone
+to the room
+to the room, louder
+to the room, softly
+to the student
+to the teacher
+to them
+to themselves
+to you
+trying not to laugh
+trying to be heard
+trying to breathe
+trying to explain
+trying to hold back tears
+trying to laugh
+trying to remember
+trying to sound casual
+trying to stay calm
+turning away
+turning back to
+turning back to her
+turning back to him
+turning back to them
+turning to
+turning to her
+turning to him
+turning to the room
+turning to them
+turning toward the door
+
+[delivery_variants]
+taking a moment to find the words
+the last word spoken softly
+the last word whispered
+the last words trailing off
+the words barely audible
+the words coming fast
+then, a little louder
+then, after a pause
+then, more quietly
+then, to the room
+through a closed door
+through a half smile
+through a laugh
+through a receiver
+through an open doorway
+through the headset
+through the wall
+to the caller on the line
+to the group at the table
+to the listening room
+to the others
+to the person beside them
+to the person on the phone
+to the radio
+to the room at large
+to the speaker at the door
+tripping over the words
+trying to find the words
+trying to keep a straight face
+trying to keep calm
+trying to keep her voice steady
+trying to keep his voice steady
+trying to keep their voice steady
+trying to sound calm
+trying to sound certain
+trying to sound cheerful
+trying to sound convincing
+turning away from the phone
+turning back to the screen
+turning to face the door
+turning to the window
+
+[delivery_fragments]
+takes a step back
+talking fast
+teary
+tender
+tentative
+then, amused
+then, apologetic
+then, coughing
+then, deadpan
+then, hesitant
+then, incredulous
+then, laughing
+then, more firmly
+then, nodding
+then, reading
+then, signaling
+then, smiling
+then, to herself
+then, to himself
+then, whispering
+thinking it through
+thinking of herself
+thinking of himself
+thinking of themselves
+thinks a moment
+thinks about it
+thinks better of it
+thinks, then
+through her teeth
+through his teeth
+through their teeth
+tighter
+tired
+too bright
+trailing off
+trying again
+trying it on
+trying not to smile
+turns a page
+turns away
+turns to her
+turns to him

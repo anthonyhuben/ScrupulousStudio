@@ -1,0 +1,35 @@
+# Shot wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+ECU
+ECU -
+ECU ON
+establishing frame
+EXTREME CLOSE ON
+extreme close up
+EXTREME CLOSE UP ON
+extreme close up:
+extreme close-up
+extreme close-up of
+EXTREME CLOSE-UP ON
+extreme close-up:
+EXTREME CLOSEUP
+EXTREME CLOSEUP ON
+extreme long shot
+extreme overhead shot
+extreme wide angle
+extreme wide shot
+eye-level close-up
+eye-level medium shot
+eye-level reverse
+
+[shot_framing]
+establishing shot
+establishing view
+extreme close shot
+eye level shot
+eye-level shot
+
+[shot_standalone]
+extreme wide

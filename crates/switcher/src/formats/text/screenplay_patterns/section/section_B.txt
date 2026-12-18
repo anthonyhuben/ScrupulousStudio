@@ -1,0 +1,42 @@
+# Section wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+begin act 1
+begin act 10
+begin act 11
+begin act 12
+begin act 2
+begin act 3
+begin act 4
+begin act 5
+begin act 6
+begin act 7
+begin act 8
+begin act 9
+begin act eight
+begin act eleven
+begin act five
+begin act four
+begin act nine
+begin act one
+begin act seven
+begin act six
+begin act ten
+begin act three
+begin act twelve
+begin act two
+begin cold open
+begin episode
+begin prologue
+begin teaser
+beginning of act 1
+beginning of act 2
+beginning of act 3
+beginning of act 4
+beginning of act 5
+beginning of act five
+beginning of act four
+beginning of act one
+beginning of act three
+beginning of act two

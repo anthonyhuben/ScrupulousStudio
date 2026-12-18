@@ -1,0 +1,11 @@
+# Shot wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+graphic overlay:
+GRAPHIC:
+ground level shot
+ground-level shot
+
+[shot_framing]
+group shot

@@ -1,0 +1,11 @@
+# Parenthetical wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_variants]
+emphasizing the last word
+
+[delivery_fragments]
+each word slowly
+embarrassed
+exasperated
+eyes on the door

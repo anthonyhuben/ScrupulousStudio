@@ -1,0 +1,318 @@
+# Dialogue wording beginning with T.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+thank you
+thanks
+that can't
+that could
+that could be
+that doesn't
+that is
+that is not
+that is so
+that isn't
+that sounds
+that wasn't
+that would
+that would be
+that'd be
+that's
+that's a good
+that's all
+that's all right
+that's because
+that's enough
+that's funny
+that's gotta
+that's how
+that's not
+that's not it
+that's right
+that's the one
+that's the point
+that's what
+that's what I
+that's what we
+that's what you
+that's why
+the last thing
+the last thing I
+the long answer is
+the more I
+the only thing I
+the point is
+the problem is
+the reason is
+the short answer is
+the sooner we
+the thing is
+the truth is
+the way I see it
+the way you see it
+then how
+then I
+then we
+then why
+then why are you
+then you
+then you know
+there are
+there aren't
+there has to be
+there is
+there is one
+there isn't
+there must be
+there was
+there wasn't
+there were
+there will be
+there you go
+there'd be
+there's
+there's a
+there's a reason
+there's been
+there's no
+there's nothing
+there's something
+there's still
+they told me
+they'd better
+this can't be
+this could
+this could be
+this is
+this is gonna be
+this is it
+this is just
+this is not
+this is so
+this isn't
+this might
+this wasn't
+to be honest
+to make a long story short
+to tell you the truth
+
+[dialogue_questions]
+tell me, why
+
+[dialogue_responses]
+tell me about it
+that can't be right
+that depends on
+that doesn't follow
+that doesn't make it right
+that doesn't sound right
+that figures
+that has nothing to do with
+that makes no sense
+that makes sense
+that may be so
+that must be it
+that remains to be seen
+that right
+that sounds about right
+that was different
+that was you
+that would be fine
+that would explain it
+that would make sense
+that'll do
+that'll have to do
+that's a fair question
+that's a good idea
+that's a good point
+that's a little different
+that's a relief
+that's a separate issue
+that's all I can say
+that's all I know
+that's all I meant
+that's all I wanted
+that's all there is to it
+that's as far as
+that's beside the point
+that's easier said than done
+that's good
+that's great
+that's how it goes
+that's it
+that's just it
+that's just the point
+that's just what I mean
+that's my understanding
+that's news to me
+that's nice
+that's not a reason
+that's not fair
+that's not how it works
+that's not much help
+that's not my fault
+that's not necessarily true
+that's not the answer
+that's not the issue
+that's not the point
+that's not the problem
+that's not the question
+that's not the same thing
+that's not the way
+that's not the way out
+that's not true
+that's not what I mean
+that's not what I meant
+that's not what I said
+that's not what you said
+that's okay
+that's out of my hands
+that's out of the question
+that's the way I see it
+that's true
+that's what I mean
+that's what I thought
+that's what I was afraid of
+that's what I was going to say
+that's what I'm saying
+that's what I'm talking about
+that's what it sounds like
+that's what you think
+there isn't much
+there you are
+there's a difference
+there's got to be
+there's got to be a way
+there's more to it
+there's no need to
+there's no point
+there's no reason to
+there's no telling
+there's no time
+there's no time to
+there's no way
+there's no way of knowing
+there's no way to
+there's nothing I can do
+there's nothing you can do
+there's only one way
+there's something about it
+there's something else
+there's something I need
+there's something to that
+there's something wrong
+there's that
+this could be important
+this is getting serious
+this is going to be great
+this is going to work
+this is not the time
+this is the last thing
+this isn't what I meant
+this way
+to be perfectly honest
+
+[dialogue_requests]
+take a closer look
+take a deep breath
+take a look
+take a minute
+take a moment to think
+take all the time you need
+take another look
+take it easy
+take it slow
+take me through it
+take my word for it
+take your time
+tell me again
+tell me all about it
+tell me as much as you can
+tell me everything
+tell me everything you remember
+tell me exactly what
+tell me from the beginning
+tell me how it happened
+tell me how it went
+tell me how you found out
+tell me how you know
+tell me if I'm wrong
+tell me one more time
+tell me one thing
+tell me straight
+tell me the truth
+tell me this
+tell me what happened
+tell me what to do
+tell me what to say
+tell me what you heard
+tell me what you make of it
+tell me what you mean
+tell me what you need
+tell me what you saw
+tell me what you're doing
+tell me what you're thinking
+tell me when to stop
+tell me when you're ready
+tell me where it is
+tell me where to start
+tell me where you were
+tell me who to ask
+tell me you're joking
+think about it
+think about what I said
+think for a minute
+think it over
+think it through
+try it again
+try to be specific
+try to calm down
+try to get some rest
+try to get some sleep
+try to remember
+try to see it my way
+try to understand
+
+[dialogue_short_replies]
+take care
+tell me
+tell you later
+thanks anyway
+thanks for listening
+thanks for waiting
+thanks for your help
+thanks very much
+that one
+that's a thought
+that's all
+that's better
+that's different
+that's enough
+that's fine
+that's good news
+that's it
+that's mine
+that's more like it
+that's new
+that's odd
+that's right
+that's the idea
+that's the point
+that's the spirit
+that's the trouble
+that's up to you
+that's yours
+there goes
+there it is
+there we are
+there you go
+they're gone
+they're here
+this can't be
+this isn't right
+this ought to do
+too bad
+too easy
+too much
+too soon
+try again

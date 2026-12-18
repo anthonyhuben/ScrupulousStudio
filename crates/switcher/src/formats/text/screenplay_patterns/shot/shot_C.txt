@@ -1,0 +1,269 @@
+# Shot wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+camera arcs around
+camera backs down
+camera circles around
+camera cranes down
+camera cranes toward
+camera cranes up
+camera descends toward
+camera dips below
+camera dollies back
+camera dollies toward
+camera drifts along
+CAMERA FOLLOWS
+camera follows as
+camera follows:
+camera glides over
+camera holds on the empty doorway
+camera holds the doorway in frame
+camera holds the empty frame
+camera holds the frame
+camera holds the shot
+camera jibs up
+camera moves across
+camera moves along the counter
+camera moves around the chair
+camera moves closer to
+CAMERA MOVES IN
+camera moves into the hallway
+camera moves past
+camera moves past the window
+camera moves through
+CAMERA MOVES TO
+camera moves:
+CAMERA PANS ACROSS
+camera pans across the
+camera pans across the faces
+camera pans across the room
+camera pans down the wall
+camera pans from
+CAMERA PANS OVER
+camera pans past
+camera pans to
+camera pans up the stairs
+camera pans:
+camera pivots toward
+camera POV:
+CAMERA PULLS AWAY
+camera pulls back
+camera pulls back from
+camera pulls back from the page
+camera pulls back through the doorway
+camera pulls back to include the room
+camera pulls focus from
+camera pulls focus onto
+camera pulls focus to
+camera pulls up
+camera pushes closer to the screen
+camera pushes in
+camera pushes toward the doorway
+camera racks focus from
+camera racks focus to
+camera racks focus to the background
+camera remains fixed
+camera rises above
+camera settles behind
+camera settles into a wide shot
+camera settles on the reflection
+camera shifts focus to the foreground
+camera slides past
+camera slides toward
+camera stays with the movement
+camera swings to
+camera tilts along
+camera tilts back up
+CAMERA TILTS DOWN
+camera tilts down the stairwell
+camera tilts down to
+camera tilts down to the floor
+camera tilts from
+camera tilts to
+CAMERA TILTS UP
+camera tilts up to
+camera tilts up to the ceiling
+camera tilts:
+CAMERA TRACKS
+camera tracks alongside
+camera tracks alongside the counter
+camera tracks around the table
+camera tracks back along the hall
+camera tracks backward
+camera tracks from
+camera tracks past the doorway
+camera tracks through the doorway
+camera trucks left
+camera trucks right
+camera turns toward
+camera whips across
+camera winds through
+camera zooms in
+camera zooms out
+camera:
+canted angle
+canted shot
+caption over:
+chyron:
+close -
+close - the floor
+close detail of
+close on
+close on -
+CLOSE ON A
+CLOSE ON AN
+close on clock
+CLOSE ON HER
+close on her eyes
+close on her face
+close on her hands
+CLOSE ON HIS
+close on his eyes
+close on his face
+close on his hands
+close on interior of
+close on monitor
+CLOSE ON OUR
+CLOSE ON THE
+close on the back of
+CLOSE ON THE BUTTON
+CLOSE ON THE CLOCK
+close on the clock face
+close on the closed door
+close on the desk lamp
+close on the dial
+CLOSE ON THE DOOR
+close on the doorway
+close on the edge of
+CLOSE ON THE EYES
+CLOSE ON THE FACE
+close on the face of
+CLOSE ON THE HAND
+close on the handle
+CLOSE ON THE HANDS
+CLOSE ON THE LETTER
+close on the listener
+close on the lit screen
+close on the lock
+CLOSE ON THE MONITOR
+CLOSE ON THE NOTE
+CLOSE ON THE OBJECT
+close on the open door
+close on the page
+CLOSE ON THE PHONE
+close on the phone screen
+close on the photograph
+close on the reflection
+close on the reflection in
+CLOSE ON THE ROOM
+CLOSE ON THE SCREEN
+close on the speaker
+close on the surface of
+close on the switch
+CLOSE ON THE WINDOW
+close on the window latch
+CLOSE ON THEIR
+close on their eyes
+close on their faces
+close on their hands
+close on:
+close on: her hand
+close on: his hand
+close on: the clock
+close on: the door
+close on: the page
+close on: the screen
+close shot
+close up
+close up of
+CLOSE UP ON
+close up on:
+close up the
+close up:
+close view of
+close-on
+close-on -
+close-on:
+close-up
+close-up detail
+close-up insert
+close-up of
+CLOSE-UP ON
+close-up:
+close:
+CLOSER ON
+closer on the car
+closer on the doorway
+closer on the screen
+CLOSER TO
+closeup
+closeup of
+CLOSEUP ON
+closeup:
+continuity insert:
+crane down to
+crane shot
+crane up to
+CU -
+CU on
+CU ON THE
+CU:
+cut in on
+cut in to
+CUT TO A CLOSE
+CUT TO A WIDE
+CUT TO ANGLE ON
+CUT TO CLOSE ON
+cut-away shot
+cut-away to
+cut-in of
+cut-in on
+CUTAWAY
+cutaway from
+cutaway of
+CUTAWAY ON
+cutaway shot of
+cutaway shot on
+cutaway through
+CUTAWAY TO
+CUTAWAY TO THE
+cutaway:
+
+[shot_framing]
+close on the floor
+close on the stairs
+close shot of
+close shot of the
+close shot on
+
+[shot_movement]
+camera follows along
+camera holds on
+camera lowers to
+camera moves alongside
+camera moves away
+camera moves closer
+camera pans back to
+camera pans left
+camera pans right
+camera pulls away from
+camera pulls out
+camera pushes closer
+camera remains on
+camera rises to
+camera settles on
+camera swings around
+camera tilts back to
+camera tracks in
+camera tracks out
+camera tracks past
+camera tracks toward
+
+[shot_standalone]
+camera reverse
+clock insert
+closer angle
+closer view
+cutaway
+cutaways

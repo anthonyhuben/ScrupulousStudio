@@ -1,0 +1,6 @@
+# Parenthetical wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_fragments]
+voice dropping
+voice shaking

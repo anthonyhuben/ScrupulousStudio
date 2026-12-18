@@ -1,0 +1,139 @@
+# Character wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+access desk attendant
+accessibility coordinator
+accession clerk
+accompanist
+accountant
+accounting clerk
+accreditation officer
+acoustics technician
+administrator
+admissions assistant
+admissions coordinator
+admissions officer
+admissions registrar
+adult
+adviser
+after-school supervisor
+agent
+agent in charge
+air traffic controller
+airfield attendant
+airline gate agent
+airline representative
+airport attendant
+airport information agent
+airport shuttle driver
+airport worker
+all
+all voices
+ambulance attendant
+ambulance driver
+analyst
+anchor
+animal control officer
+announcement voice
+announcer
+announcer on the monitor
+announcer on the radio
+apartment manager
+apartment superintendent
+apprentice
+arcade attendant
+archive assistant
+archive clerk
+archive conservator
+archive technician
+archivist
+archivist at desk
+arena usher
+armed guard
+assistant
+assistant archivist
+assistant coach
+assistant conductor
+assistant curator
+assistant director
+assistant librarian
+assistant manager
+assistant manager on duty
+assistant principal
+assistant principal's secretary
+assistant stage manager
+assistant stationmaster
+assistant teacher
+attendance officer
+attendant
+attending physician
+attorney
+auction clerk
+audio describer
+audio engineer
+audio mixer
+audio operator
+audition coordinator
+audition reader
+aunt
+automated operator
+automated voice
+
+[cue_exclusions]
+a
+ah
+an
+angle
+
+[role_modifiers]
+acting
+adult
+afternoon shift
+another
+assistant
+automated
+
+[role_qualifiers]
+at desk
+at the admission desk
+at the back of the room
+at the baggage desk
+at the booth
+at the bottom of the stairs
+at the box office
+at the checkout
+at the console
+at the control panel
+at the counter
+at the desk
+at the dispatch desk
+at the door
+at the elevator
+at the end of the corridor
+at the far end of the hall
+at the front desk
+at the front of the room
+at the gate
+at the information desk
+at the loading dock
+at the microphone
+at the nurse's station
+at the nurses station
+at the nurses' station
+at the opposite window
+at the other desk
+at the other end
+at the other end of the line
+at the podium
+at the rear of the room
+at the reception desk
+at the reception window
+at the registration table
+at the security desk
+at the service counter
+at the sound board
+at the switchboard
+at the ticket counter
+at the ticket window
+at the top of the stairs

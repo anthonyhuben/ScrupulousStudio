@@ -1,0 +1,45 @@
+# Parenthetical wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+calling from
+calling out
+calling to
+calls out
+calmly
+carefully
+choking up
+chuckles
+chuckling
+coldly
+continues
+continuing
+coughing
+coughs
+cuts in
+cutting in
+
+[delivery_variants]
+catching her breath
+catching his breath
+catching the last word
+catching their breath
+choking back a laugh
+choosing each word
+choosing the next word carefully
+choosing the words slowly
+continuing after a pause
+cutting the other speaker off
+cutting the sentence short
+
+[delivery_fragments]
+calm
+calm anger
+can't find the words
+carefully
+cold
+confusion
+cutting her off
+cutting him off
+cutting in
+cutting them off

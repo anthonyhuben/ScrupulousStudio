@@ -1,0 +1,149 @@
+# Scene heading wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+A BEAT LATER
+a day later
+A FEW BEATS LATER
+A FEW DAYS EARLIER
+A FEW HOURS EARLIER
+a few hours later
+a few minutes later
+A FEW MOMENTS LATER
+a few seconds later
+A LITTLE LATER
+A MINUTE EARLIER
+A MOMENT EARLIER
+A MOMENT LATER
+A MONTH EARLIER
+A WEEK EARLIER
+A YEAR EARLIER
+AFTER DARK
+AFTER DUSK
+AFTER MIDNIGHT
+AFTER SUNRISE
+AFTERNOON
+AFTERNOON - CONTINUOUS ACTION
+AFTERNOON - MOMENTS LATER
+AN HOUR EARLIER
+AT THE SAME MOMENT
+
+[standalone_scene_times]
+A BEAT BEFORE
+A BEAT LATER
+A COUPLE OF MINUTES LATER
+A FEW DAYS BEFORE
+A FEW DAYS LATER
+A FEW HOURS BEFORE
+A FEW MINUTES BEFORE
+A FEW MINUTES EARLIER
+A FEW MOMENTS EARLIER
+A FEW MOMENTS LATER
+A FEW MONTHS BEFORE
+A FEW MONTHS EARLIER
+A FEW MONTHS LATER
+A FEW SECONDS BEFORE
+A FEW WEEKS BEFORE
+A FEW WEEKS EARLIER
+A FEW WEEKS LATER
+A FEW YEARS BEFORE
+A FEW YEARS EARLIER
+A FEW YEARS LATER
+A FORTNIGHT LATER
+A LITTLE EARLIER
+A LITTLE LATER
+A LITTLE WHILE LATER
+A MINUTE LATER
+A MOMENT BEFORE
+A MOMENT BEFORE THAT
+A MOMENT EARLIER
+A MOMENT LATER
+A MONTH LATER
+A SECOND LATER
+A SHORT TIME BEFORE
+A SHORT TIME LATER
+A SHORT WHILE LATER
+A WEEK LATER
+A YEAR LATER
+AN HOUR LATER
+
+[scene_locations]
+above the stairwell
+access road
+administration building
+administration office
+administration reception
+admissions counter
+admissions office
+admissions waiting area
+air traffic control tower
+airfield hangar
+airline check-in
+airport arrivals corridor
+airport arrivals hall
+airport baggage claim
+airport baggage office
+airport concourse
+airport departure gate
+airport departure lounge
+airport drop-off
+airport gate
+airport lounge
+airport runway
+airport security lane
+airport shuttle
+airport terminal
+airport transfer desk
+alley
+alley doorway
+alley entrance
+alley wall
+ambulance bay
+ambulance interior
+amphitheater
+animal shelter
+apartment
+apartment balcony
+apartment bathroom
+apartment building
+apartment building entrance
+apartment building laundry
+apartment building roof
+apartment courtyard
+apartment door
+apartment entryway
+apartment fire escape
+apartment hallway
+apartment kitchen
+apartment landing
+apartment lift landing
+apartment living room
+apartment lobby
+apartment mailroom
+apartment service stairs
+apartment stairwell
+apartment vestibule
+arcade
+archive conservation room
+archive reading desk
+archive reading room
+archive room
+archive shelves
+arena concourse
+arena entrance
+arena floor
+arena service tunnel
+arrival hall
+art gallery
+assembly hall
+athletic field
+atrium
+attic
+attic landing
+audition room
+audition waiting room
+auditorium
+auditorium balcony
+auditorium entrance
+auditorium projection room
+auditorium wings

@@ -1,0 +1,43 @@
+# Parenthetical wording beginning with B.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+beat
+beat then
+beat, softly
+beat, then
+beat, to
+before answering
+before continuing
+before replying
+before speaking
+brief beat
+briefly
+
+[delivery_variants]
+back to normal
+barely above a murmur
+barely moving her lips
+barely moving his lips
+barely moving their lips
+before either can answer
+before finishing
+before the other can answer
+between short breaths
+blinking back tears
+both at once
+both speaking
+breath catching on the word
+breathing hard between words
+by way of explanation
+
+[delivery_fragments]
+barely a whisper
+before he can answer
+before he replies
+before she can answer
+before she replies
+before they can answer
+before they reply
+bitter
+brightly

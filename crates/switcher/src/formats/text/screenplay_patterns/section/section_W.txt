@@ -1,0 +1,2 @@
+# Section wording beginning with W.
+# One phrase per line. Matching is case-insensitive.

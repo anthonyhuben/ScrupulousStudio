@@ -1,0 +1,137 @@
+# Dialogue wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+seriously, you
+shall we
+she must be
+she told me
+she wants you
+she'd better
+should we
+shouldn't you
+so are you
+so how come
+so how did
+so how do
+so I
+so if you
+so tell me
+so that's
+so we
+so what
+so what do
+so what do you
+so you
+so you just
+so you're
+so, are you
+so, how
+so, if you
+so, let me
+so, we've
+so, what's
+so, you're
+sorry
+speaking of which
+sure
+sure thing
+
+[dialogue_questions]
+say again
+say what now
+should I
+should I come back
+should we wait here
+shouldn't we be
+still there
+
+[dialogue_responses]
+see you tomorrow
+she's good
+she's not here
+since when
+so do i
+so far so good
+so I hear
+so I'm told
+so I've been told
+so I've heard
+so it seems
+so it would seem
+so that's how it is
+so you keep saying
+so you keep telling me
+so you say
+something like that
+sounds about right
+sounds fair
+sounds like a plan
+stop it
+such as
+
+[dialogue_requests]
+say it
+say it a little louder
+say it again
+say no more
+say no more about it
+say that again
+say that one more time
+say what you mean
+slow down a little
+speak a little louder
+speak up
+stay a minute
+stay here
+stay on the line
+stay right there
+stay where you are
+stay with me
+stay with me on this
+stop that
+
+[dialogue_short_replies]
+same as always
+same difference
+same here
+same to you
+say no more
+see for yourself
+see what I mean
+see you around
+see you in a bit
+see you in a minute
+see you soon
+see you then
+seems fair
+seems like it
+seriously now
+shall we
+she's gone
+short version
+should be fine
+should have known
+should I
+so am I
+so did I
+so do I
+so far
+so it is
+so much for that
+so that's that
+so they say
+so what
+so what now
+sorry about that
+sorry I'm late
+sorry to hear it
+sounds familiar
+sounds good
+sounds perfect
+speak of the devil
+still listening
+still waiting
+suit yourself
+sure enough
+sure thing

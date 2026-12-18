@@ -1,0 +1,13 @@
+# Action wording beginning with N.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+nothing
+
+[action_verbs]
+nests
+nods
+nudges
+
+[action_environment]
+not a sound comes from outside

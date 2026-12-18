@@ -1,0 +1,15 @@
+# Dialogue wording beginning with E.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+excuse me
+
+[dialogue_responses]
+everything okay
+
+[dialogue_short_replies]
+either way
+end of story
+every single time
+exactly right
+excuse me

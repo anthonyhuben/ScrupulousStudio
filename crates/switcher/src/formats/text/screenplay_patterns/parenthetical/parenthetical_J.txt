@@ -1,0 +1,5 @@
+# Parenthetical wording beginning with J.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_fragments]
+just a whisper

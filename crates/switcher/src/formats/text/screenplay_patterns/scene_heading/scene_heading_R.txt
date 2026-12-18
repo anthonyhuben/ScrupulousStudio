@@ -1,0 +1,56 @@
+# Scene heading wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_locations]
+radio booth
+radio broadcast booth
+radio control room
+radio newsroom
+radio recording booth
+rail platform
+rail station concourse
+rail yard
+railroad crossing
+railway booking office
+railway carriage
+railway station
+railway station concourse
+railway tracks
+reception
+reception area
+reception counter
+reception hall
+reception waiting area
+reception waiting hall
+recording studio
+recovery room
+recreation room
+reference room
+registration area
+registration desk
+rehearsal room
+repair shop
+research lab
+residential street
+rest stop
+restaurant
+restaurant booth
+restaurant counter
+restaurant dining room
+restaurant entrance
+restaurant kitchen
+restaurant patio
+restaurant service corridor
+restaurant service entrance
+river path
+riverbank
+riverside path
+road
+roadside
+roadside diner
+roof
+roof access
+roof access door
+roof deck
+roof entrance
+room

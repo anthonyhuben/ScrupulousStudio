@@ -1,0 +1,68 @@
+# Character wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+dad
+dance instructor
+daughter
+day care assistant
+day shift dispatcher
+day shift nurse
+daycare worker
+dean
+defense attorney
+delivery dispatcher
+delivery driver
+delivery person
+delivery worker
+department administrator
+department chair
+deputy
+desk attendant
+desk clerk
+desk officer
+desk sergeant
+detective
+detective sergeant
+dialysis nurse
+dialysis technician
+diner
+diner at counter
+diner cook
+dining hall attendant
+dining room manager
+director
+dispatch operator
+dispatcher
+dispatcher on radio
+distant voice
+distorted voice
+district attorney
+dock worker
+doctor
+door attendant
+dormitory attendant
+dormitory resident adviser
+dormitory supervisor
+dressing room attendant
+dressmaker
+driver
+driving instructor
+duty manager
+duty officer
+
+[cue_exclusions]
+day
+
+[cue_extensions]
+DISTANT
+DISTORTED
+
+[role_modifiers]
+day
+deputy
+desk
+desk duty
+dispatch
+distant
+distorted

@@ -1,0 +1,8 @@
+# Scene heading wording beginning with K.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_locations]
+kitchen
+kitchen breakfast nook
+kitchen doorway
+kitchen service entrance

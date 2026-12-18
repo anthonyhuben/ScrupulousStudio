@@ -1,0 +1,55 @@
+# Character wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+vehicle inspector
+venue coordinator
+video editor
+video technician
+visitor
+visitor at the desk
+visitor desk attendant
+visitor in the hall
+visitor services attendant
+voice
+voice actor
+voice from outside
+voice from the crowd
+voice from the doorway
+voice from the hall
+voice in hallway
+voice in the corridor
+voice in the crowd
+voice in the stairwell
+voice on intercom
+voice on phone
+voice on radio
+voice on speakerphone
+voice on the intercom
+voice on the loudspeaker
+voice on the phone
+voice on the radio
+voice over
+voice over phone
+voice over radio
+voice over speaker
+voice over the phone
+voice over the radio
+voice through the door
+voice through the wall
+voices
+
+[cue_extensions]
+V.O
+V.O.
+V/O
+V/O.
+VO
+VOICE OVER
+VOICE-OVER
+VOICEMAIL
+VOICEOVER
+
+[role_modifiers]
+visiting
+volunteer

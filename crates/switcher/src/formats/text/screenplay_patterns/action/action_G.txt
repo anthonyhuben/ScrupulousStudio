@@ -1,0 +1,20 @@
+# Action wording beginning with G.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+gasps
+gathers
+gazes
+gestures
+gesturing
+glances
+glares
+glides
+glows
+goes
+grabs
+grins
+grips
+groans
+gropes
+gulps

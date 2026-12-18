@@ -1,0 +1,6 @@
+# Transition wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+overlap dissolve to
+overlap to

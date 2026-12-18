@@ -1,0 +1,33 @@
+# Transition wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+match cut back to
+match cut to
+MATCH CUT TO BLACK
+match cut to the next scene
+match cut to the next shot
+match cut to the previous scene
+MATCH CUT TO WHITE
+match dissolve to
+match dissolve to black
+match dissolve to white
+match fade to
+match frame to
+MATCH ON ACTION
+match on action to
+
+[transition_variants]
+match cut back to the present
+match cut from one image to the next
+match cut on the change of light
+match cut on the gesture
+match cut on the motion
+match cut on the opening gesture
+match cut on the sound
+match cut on the turn
+match cut on the turn of the page
+match dissolve back to the opening
+match dissolve through black
+match dissolve to the next scene
+music carries over the cut

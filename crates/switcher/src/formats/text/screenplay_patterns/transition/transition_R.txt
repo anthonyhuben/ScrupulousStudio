@@ -1,0 +1,20 @@
+# Transition wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+reverse wipe to
+
+[transition_variants]
+resume the present scene
+resume the previous scene
+return from the dream
+return from the flashback
+return to the earlier scene
+return to the first location
+return to the first scene
+return to the opening location
+return to the original scene
+return to the other end of the call
+return to the present
+return to the previous location
+return to the scene

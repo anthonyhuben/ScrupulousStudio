@@ -1,0 +1,134 @@
+# Dialogue wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+can i come
+can i get
+can i get you
+can i have
+can i help you
+can i just
+can we
+can we get
+can we go
+can you
+can you believe
+can you do
+can you hear
+can you please
+can you see
+can you tell
+can't we
+come back
+come here
+come in
+come on
+come on now
+come on, you
+come to think
+come to think of it
+come with me
+could it be
+could we
+could we try
+could you
+couldn't you
+
+[dialogue_questions]
+can I
+can I ask you
+can I ask you something
+can I come in
+can I have a minute
+can I help
+can we do that
+can we get back to
+can we start over
+can we talk about
+can you do me a favor
+can you do that
+can you explain that
+can you get out
+can you give me a minute
+can you hear me
+can you hear me now
+can you help
+can you say that again
+can you see me
+can you tell me
+can you tell me why
+come again
+could I
+could you be more specific
+could you explain
+could you give me
+could you give me a moment
+could you help
+could you please
+could you possibly
+could you tell me
+
+[dialogue_responses]
+can't argue with that
+can't complain
+could be
+could be worse
+could've been worse
+
+[dialogue_requests]
+call me back
+call when you can
+can I have a word
+can we leave it there
+can we take it from the top
+can we talk about this
+can you back up a little
+can you be more specific
+can you fill me in
+can you give me an example
+can you hear me at all
+can you let me finish
+can you put that another way
+can you show me what you mean
+carry on
+come and sit down
+come back here
+come back in
+come back later
+come back tomorrow
+come here for a second
+come on in
+come on out
+come on, let's go
+come on, you know
+come over and see
+come this way
+come through here
+could I have a minute
+could you do me a favor
+could you give me a straight answer
+could you hold on a moment
+could you say that more slowly
+could you speak up a little
+could you start over
+could you tell me why
+
+[dialogue_short_replies]
+can hardly wait
+can it wait
+can you imagine
+can't be helped
+can't be sure
+can't wait
+catch you later
+certainly not
+check again
+close enough
+come again
+coming right up
+could be worse
+could do
+couldn't agree more
+couldn't be better
+couldn't hurt
+couldn't tell you

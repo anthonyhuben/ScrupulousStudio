@@ -1,0 +1,161 @@
+# Character wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+sailor
+sales assistant
+sales clerk
+sales representative
+salesman
+salesperson
+saleswoman
+school administrator
+school attendance clerk
+school caretaker
+school coach
+school counselor
+school custodian
+school librarian
+school nurse
+school office assistant
+school principal
+school receptionist
+school secretary
+school security officer
+schoolboy
+schoolgirl
+scientist
+screening attendant
+screening officer
+second child
+second driver
+second guard
+second man
+second officer
+second student
+second voice
+second woman
+security
+security control operator
+security control room operator
+security desk clerk
+security dispatcher
+security guard
+security guard at door
+security manager
+security monitor
+security officer
+security personnel
+security staff
+security supervisor
+sergeant
+server
+service attendant
+service counter clerk
+service desk agent
+service desk clerk
+service station clerk
+sheriff
+shift coordinator
+shift dispatcher
+shift manager
+shift supervisor
+ship captain
+ship crew
+ship officer
+ship steward
+shop assistant
+shop clerk
+shop floor assistant
+shop floor supervisor
+shop owner
+shopkeeper
+show host
+signal operator
+singer
+sister
+small boy
+small child
+small girl
+society reporter
+soldier
+son
+sound board operator
+sound booth operator
+sound engineer
+sound recording assistant
+sound technician
+special agent
+sports announcer
+sports reporter
+spouse
+stage door attendant
+stage door keeper
+stage lighting operator
+stage manager
+stagehand
+stagehand on headset
+station attendant
+station clerk
+station dispatcher
+station information clerk
+station manager
+stationmaster
+stepbrother
+stepfather
+stepmother
+stepsister
+storage attendant
+store clerk
+store manager
+store owner
+stranger
+street cleaner
+student
+student adviser
+student aide
+student assistant
+student at desk
+student council president
+student representative
+student services adviser
+student services clerk
+student teacher
+student volunteer
+student worker
+students
+studio assistant
+studio engineer
+studio floor assistant
+studio floor manager
+studio operator
+substitute
+substitute instructor
+substitute teacher
+subway attendant
+subway conductor
+supervisor
+supply clerk
+supply room attendant
+surgeon
+suspect
+switchboard attendant
+switchboard operator
+
+[cue_exclusions]
+stop
+super
+
+[cue_extensions]
+SIMULTANEOUSLY
+
+[role_modifiers]
+school
+school office
+second
+security
+senior
+shift
+short
+stand-in
+switchboard

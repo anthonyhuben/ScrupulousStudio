@@ -1,0 +1,51 @@
+# Character wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+lab assistant
+lab assistant at desk
+lab demonstrator
+lab director
+lab supervisor
+lab technician
+lab worker
+laboratory demonstrator
+landlady
+landlord
+landowner
+late passenger
+laundry attendant
+lawyer
+lead singer
+legal assistant
+librarian
+librarian at desk
+librarian's aide
+library aide
+library assistant
+library circulation assistant
+library circulation worker
+library patron
+lieutenant
+lighting technician
+little boy
+little child
+little girl
+live announcer
+loading dock dispatcher
+loading dock supervisor
+loading dock worker
+loading supervisor
+lobby attendant
+luggage attendant
+
+[cue_exclusions]
+later
+listen
+look
+
+[role_modifiers]
+late shift
+lead
+live
+lobby

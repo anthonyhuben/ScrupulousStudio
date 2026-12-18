@@ -1,0 +1,13 @@
+# Action wording beginning with J.
+# One phrase per line. Matching is case-insensitive.
+
+[action_openings]
+just inside the entrance
+just outside the doorway
+
+[action_verbs]
+jiggles
+joins
+jolts
+jostles
+jumps

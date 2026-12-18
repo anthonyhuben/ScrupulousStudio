@@ -1,0 +1,106 @@
+# Character wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+paramedic
+paramedic on radio
+parent
+parent in crowd
+parking attendant
+parking attendant at booth
+parking clerk
+parking garage attendant
+parking lot attendant
+parking lot cashier
+parking officer
+part-time employee
+partner
+passenger
+passerby
+patient
+patient care assistant
+patient liaison
+patient transporter
+patient's visitor
+patrol officer
+patrolman
+patrolwoman
+patron
+pay station attendant
+payroll clerk
+pedestrian
+people
+personal assistant
+pharmacy assistant
+pharmacy cashier
+pharmacy clerk
+pharmacy technician
+phone answering service operator
+phone operator
+phone receptionist
+photo editor
+photo lab technician
+photographer
+photography assistant
+physician
+pianist
+pilot
+plant operator
+platform announcer
+platform attendant
+platform supervisor
+podcaster
+police
+police chief
+police detective
+police dispatcher
+police officer
+police radio
+police receptionist
+pool attendant
+pool lifeguard
+pool manager
+porter
+post office clerk
+postal clerk
+postal service worker
+postal worker
+presenter
+press assistant
+press officer
+press photographer
+press room attendant
+principal
+principal's assistant
+print shop assistant
+prison guard
+prisoner
+producer
+production assistant
+production coordinator
+production runner
+professor
+project manager
+property caretaker
+property clerk
+property manager
+prosecutor
+public address announcer
+public defender
+public information officer
+public relations officer
+
+[cue_exclusions]
+pov
+
+[cue_extensions]
+PRE-LAP
+PRE-RECORDED
+PRELAP
+PRERECORDED
+
+[role_modifiers]
+part-time
+phone
+plainclothes
+police

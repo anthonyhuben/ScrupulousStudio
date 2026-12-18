@@ -1,0 +1,59 @@
+# Scene heading wording beginning with D.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+DAWN
+DAY
+DAY - A FEW MINUTES LATER
+DAY - A FEW MOMENTS LATER
+DAY - A FEW SECONDS LATER
+DAY - A LITTLE LATER
+DAY - A MOMENT BEFORE
+DAY - A MOMENT LATER
+DAY - CONTINUOUS
+DAY - CONTINUOUS ACTION
+DAY - ESTABLISHING
+DAY - LATER
+DAY - MINUTES LATER
+DAY - MOMENTS LATER
+DAY - SAME TIME
+DAY - SECONDS LATER
+DAYBREAK
+DAYLIGHT
+DAYS EARLIER
+DAYS LATER
+DUSK
+
+[standalone_scene_times]
+DAYS LATER
+
+[scene_locations]
+dark room
+daycare
+delivery area
+delivery entrance
+delivery loading bay
+department office
+department store
+departure gate
+departure hall
+dimly lit hallway
+dimly lit room
+diner
+diner booth
+diner counter
+dining car
+dining room
+dispatch office
+dispatch room
+dorm room
+dormitory common room
+dormitory entrance
+dormitory hallway
+dormitory laundry room
+dormitory lounge
+dormitory stairwell
+dressing room corridor
+dressing room mirror
+drive-through window
+driveway

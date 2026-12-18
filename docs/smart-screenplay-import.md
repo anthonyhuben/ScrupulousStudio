@@ -15,17 +15,22 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 
 ## Element wording files
 
-The detector includes a separate UTF-8 text file for each element in
+The detector includes a separate folder for each element in
 [`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
-The files cover action, character cues, dialogue, parentheticals, scene headings,
-shots and transitions. The separate `section.txt` list holds act breaks, teasers
-and other section markers. The lists contain over 10,000 entries. Each line
-contains one generic phrase. Lines beginning with `#` are comments.
+The folders cover action, character cues, dialogue, parentheticals, scene headings,
+shots and transitions. The `section` folder holds act breaks, teasers and other
+section markers. Each folder contains UTF-8 files from `A` through `Z` and an
+`Other` file for entries beginning with a nonletter. For example,
+`action/action_A.txt` contains action entries beginning with A. Empty files
+are available for letters without entries.
+
+The lists contain over 10,000 entries. Each entry occupies one line. Lines beginning with `#` are comments.
 Bracketed section names identify how the detector uses
 the phrases. For example, action has separate subject, opening and verb lists.
 
-Edit the appropriate file to add wording and rebuild the application to include
-the changes. Keep character entries to generic roles. Speaker identities are
+Edit the file matching the first character of the entry and keep it under the
+appropriate bracketed section. Rebuild the application to include the changes.
+Keep character entries to generic roles. Speaker identities are
 inferred from the current document. Dialogue wording is evidence near a cue.
 The short reply list also covers standalone replies without punctuation.
 Action wording helps prevent descriptive sentences from becoming dialogue.

@@ -1,0 +1,45 @@
+# Character wording beginning with N.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+narrator
+navigator
+neighbor
+neighbor at door
+neighbor on phone
+neighbors
+news anchor
+news correspondent
+news desk assistant
+news photographer
+news presenter
+news reader
+newspaper vendor
+newsreader
+newsreader on radio
+newsreader on television
+night auditor
+night clerk
+night desk attendant
+night desk clerk
+night duty clerk
+night guard
+night manager
+night porter
+night receptionist
+night shift nurse
+night supervisor
+night watchman
+nurse
+nurse at desk
+nurse practitioner
+
+[cue_exclusions]
+night
+no
+
+[role_modifiers]
+new
+newly hired
+night
+night shift

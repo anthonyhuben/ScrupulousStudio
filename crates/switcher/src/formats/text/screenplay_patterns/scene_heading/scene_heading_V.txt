@@ -1,0 +1,10 @@
+# Scene heading wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_locations]
+video booth
+visitor center
+visitor entrance
+visitor parking
+visitor reception area
+visitor waiting area

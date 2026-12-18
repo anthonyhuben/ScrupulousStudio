@@ -1,0 +1,32 @@
+# Section wording beginning with P.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+part 1
+part 10
+part 11
+part 12
+part 2
+part 3
+part 4
+part 5
+part 6
+part 7
+part 8
+part 9
+part eight
+part eleven
+part five
+part four
+part nine
+part one
+part one ends
+part seven
+part six
+part ten
+part three
+part three ends
+part twelve
+part two
+part two ends
+prologue

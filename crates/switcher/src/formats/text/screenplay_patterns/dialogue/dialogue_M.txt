@@ -1,0 +1,55 @@
+# Dialogue wording beginning with M.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+make sense
+makes sense
+maybe I
+maybe i can
+maybe I should
+maybe it's
+maybe we
+maybe we can
+maybe we should
+maybe you
+maybe you should
+might we
+must we
+
+[dialogue_responses]
+make me
+maybe not
+maybe we should go
+maybe we should wait
+maybe you're right
+me neither
+me too
+me, too
+mind if i come in
+mind you
+more to the point
+my point exactly
+my understanding is
+
+[dialogue_requests]
+make it quick
+make room
+make sure you
+make yourself at home
+make yourself clear
+make yourself comfortable
+mind if I ask
+mind telling me
+mind the step
+
+[dialogue_short_replies]
+made it
+may I
+maybe later
+me again
+might as well
+might be
+more or less
+my mistake
+my pleasure
+my turn

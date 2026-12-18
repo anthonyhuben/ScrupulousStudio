@@ -1,0 +1,5 @@
+# Transition wording beginning with V.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+vertical wipe to

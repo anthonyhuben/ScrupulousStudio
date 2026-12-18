@@ -1,0 +1,20 @@
+# Dialogue wording beginning with J.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+just between us
+just let me
+just like that
+just so you know
+just tell me
+
+[dialogue_short_replies]
+just a second
+just asking
+just checking
+just kidding
+just looking
+just saying
+just the opposite
+just this once
+just wondering

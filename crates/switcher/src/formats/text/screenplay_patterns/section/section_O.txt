@@ -1,0 +1,8 @@
+# Section wording beginning with O.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+opening act
+opening credits
+opening teaser
+opening titles

@@ -1,0 +1,13 @@
+# Scene heading wording beginning with Y.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_times]
+YEARS EARLIER
+YEARS LATER
+
+[standalone_scene_times]
+YEARS LATER
+
+[scene_locations]
+yard
+yard entrance

@@ -1,0 +1,36 @@
+# Shot wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[shot_prefixes]
+lateral tracking shot
+locked camera
+locked off shot
+locked-off camera
+locked-off shot
+long lens shot
+long-lens shot
+LOW ANGLE
+low angle close up
+LOW ANGLE ON
+low angle tracking shot
+low angle view
+low angle:
+low over-the-shoulder
+low-angle close-up
+low-angle medium shot
+low-angle view
+low-angle view of
+low-angle wide shot
+lower third:
+lower-third:
+
+[shot_framing]
+low angle on the stairs
+low angle shot
+low-angle shot
+
+[shot_standalone]
+locked frame
+long shot
+loose frame
+low angle pov

@@ -1,0 +1,12 @@
+# Scene heading wording beginning with U.
+# One phrase per line. Matching is case-insensitive.
+
+[scene_locations]
+underpass
+university lecture hall
+university library
+university office
+university reception
+utility corridor
+utility room
+utility stairway

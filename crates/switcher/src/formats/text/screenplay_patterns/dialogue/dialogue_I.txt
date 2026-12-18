@@ -1,0 +1,791 @@
+# Dialogue wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+I always
+I am
+i am not
+i am so
+I asked you
+I assume
+I beg your pardon
+I believe
+i believe it
+i believe you
+I bet
+I can
+I can do
+I can explain
+I can hear
+I can see
+I can tell
+I can wait
+I can't
+i can't be
+I can't believe
+i can't believe it
+i can't believe this
+i can't believe you
+I can't do
+i can't do it
+i can't do this
+i can't get
+i can't go
+I can't help
+I can't let
+I can't remember
+I can't say
+I can't see
+I can't tell
+I cannot
+I could
+I could have
+i could never do
+I couldn't have
+I couldn't tell
+I did
+i did it
+i did not
+I didn't
+i didn't come
+i didn't do
+i didn't get
+i didn't hear
+I didn't know
+I didn't mean
+I didn't say
+I didn't see
+i didn't think
+i didn't want
+I do
+i do have
+i do not
+I don't
+I don't believe
+i don't believe it
+I don't care
+i don't even know
+i don't feel
+i don't get
+I don't get it
+i don't have
+I don't know
+I don't know if
+i don't like this
+I don't mean
+I don't mind
+I don't need
+I don't remember
+I don't see
+I don't suppose
+I don't think
+i don't think so
+i don't think this
+i don't think you
+I don't understand
+I don't want
+I don't want to
+i don't want you
+I figured
+I forgot
+I get
+i get it
+i get that
+I got
+i got it
+i got you
+I gotta
+i gotta go
+I guess
+i guess it
+i guess not
+I guess so
+I guess we
+i guess you
+I had
+I had to
+I have
+I have a feeling
+i have been
+I have no idea
+I have nothing
+I have something
+I have to
+i have to do
+i have to get
+I have to go
+I have to say
+I haven't
+i haven't been
+i hear that
+i hear you
+I heard
+I hope
+I hope not
+I hope so
+i hope you
+I just
+i just don't understand
+i just had
+i just know
+i just need
+i just think
+i just want
+i just want you
+i knew it
+i knew you
+I know
+I know how
+i know how it
+i know how you
+i know it
+I know that
+i know this
+I know we
+I know what
+i know what you
+I know you
+I know, but
+I like
+i like it
+i like that
+i like to think
+i like you
+i may have
+I mean
+I mean it
+I mean you
+i mean, it
+I mean, really
+i mean, you
+I might have
+I must
+I must have
+I need
+I need it
+I need to
+i need to know
+I need you
+I never
+I never meant
+I never said
+I never thought
+I noticed
+I promise
+I realize
+I really
+i really do
+i really need
+i really think
+I remember
+I see
+I see what
+I should
+i should be
+i should go
+I should have
+i shouldn't have
+I still
+i still can't believe
+i still don't get
+i still think
+I suppose
+I swear
+I take it
+I take that back
+I take your point
+I think
+i think it
+I think it's
+I think so
+i think that
+i think this
+I think we
+i think we can
+i think we need
+I think you
+I thought
+i thought it
+I thought so
+i thought this
+I thought we
+I thought you
+I told
+I told you
+I told you so
+I understand
+I used to
+I wanna
+I want
+I want it
+I want to
+i want to be
+I want you
+I wanted
+I was
+I was afraid
+I was going to
+I was hoping
+I was just
+i was so
+I was wondering
+I was wrong
+I wasn't
+i wasn't sure
+I will
+I wish
+I wish I
+I wish we
+I wish you
+I won't
+i won't be
+i won't let you
+I wonder
+I wonder if
+I would
+I would have
+I wouldn't
+I wouldn't have
+I'd
+I'd better
+I'd have to
+I'd just
+I'd like
+I'd like to
+I'd never
+I'd prefer to
+I'd rather
+I'd rather not
+I'd say
+I'd still
+I'll
+I'll be
+i'll be back
+i'll be right
+I'll do
+i'll do it
+I'll get
+i'll get it
+I'll have to
+i'll see you
+i'll show you
+I'll take
+I'll tell
+I'll tell you
+I'm afraid
+i'm all right
+I'm asking
+I'm asking you
+I'm coming
+I'm fine
+I'm glad
+I'm going
+I'm going to
+i'm going to have
+i'm gonna be
+i'm gonna get
+i'm gonna go
+i'm gonna need
+I'm here
+i'm just not
+i'm just so
+I'm leaving
+I'm looking
+I'm looking for
+I'm not
+I'm not going
+I'm not saying
+I'm not sure
+I'm not trying
+I'm on my way
+I'm ready
+i'm really sorry
+i'm right here
+i'm so sorry
+I'm sorry
+i'm sorry, i just
+i'm still not
+I'm sure
+i'm sure you
+I'm talking about
+I'm telling
+I'm telling you
+I'm trying
+I'm worried
+I've
+I've already
+I've been
+I've got
+I've got to
+I've never
+i've never been
+I've seen
+if I
+if I can
+if i had
+if I were
+if I were you
+if I'm being honest
+if it hadn't been
+if it helps
+if it wasn't for
+if it weren't
+if it weren't for
+if only
+if that's any help
+if that's what
+if we
+if we don't
+if we ever
+if you
+if you ask
+if you ask me
+if you don't
+if you have
+if you know what I mean
+if you say so
+if you want
+if you want the truth
+in other words
+is he
+is it
+is it really
+is she
+is something wrong
+is that
+is that it
+is that right
+is that what this
+is that what you
+is there
+is there anything you
+is this
+isn't that
+it can't be
+it could be
+it couldn't be
+it depends
+it doesn't
+it doesn't matter
+it feels like
+it had to
+it has to
+it is
+it is not
+it isn't
+it looks like
+it means
+it might be
+it must be
+it must have
+it seems to me
+it sounds as if
+it sounds like
+it took
+it turns out
+it was
+it was just
+it wasn't
+it would be
+it'd be
+it'd have to
+it'll be
+it's
+it's about
+it's all right
+it's been
+it's going to
+it's gonna be
+it's hard
+it's just
+it's like
+it's not
+it's not just
+it's not like that
+it's not that
+it's not you
+it's one of
+it's possible
+it's time
+it's too
+I’m
+
+[dialogue_questions]
+is anyone there
+is everything all right
+is it all right if
+is it always like this
+is it always this quiet
+is it bad
+is it just me
+is it okay
+is it supposed to
+is it too late
+is it what I think
+is she all right
+is she okay
+is that all
+is that clear
+is that really necessary
+is that supposed to
+is that what happened
+is that what you mean
+is that what you think
+is there a reason
+is there any way
+is there anything else
+is there more to it
+is there something
+is there something wrong
+is this a bad time
+is this about
+is this really
+is this the right place
+is this what you meant
+isn't it
+isn't that what
+
+[dialogue_responses]
+I can do that
+I can do this myself
+I can handle it
+I can hear what you're saying
+I can hear you
+I can see that
+I can see what you mean
+I can take care of it
+I can tell you that
+I can't be sure
+I can't believe you did
+I can't go back
+I can't hear you
+I can't help it
+I can't let you
+I can't make sense of
+I can't remember where
+I can't see anything
+I can't stay here
+I can't tell the difference
+I could be wrong
+I didn't ask you
+I didn't do that
+I didn't expect that
+I didn't have time
+I didn't hear anything
+I didn't know that
+I didn't know you were
+I didn't mean it
+I didn't mean to
+I didn't realize
+I didn't say that
+I didn't say you were
+I didn't see anything
+I didn't think you would
+I didn't want to
+I don't believe that's
+I don't believe you
+I don't blame you
+I don't buy it
+I don't care if
+I don't care what
+I don't have a choice
+I don't have any idea
+I don't have time
+I don't have to
+I don't know about that
+I don't know anyone
+I don't know anything
+I don't know either
+I don't know how it works
+I don't know if I can
+I don't know if we can
+I don't know what happened
+I don't know what to do
+I don't know what to say
+I don't know what you're
+I don't know what you're talking about
+I don't know where to go
+I don't know why
+I don't know why you
+I don't know yet
+I don't mind if
+I don't see anything
+I don't see how
+I don't see why
+I don't suppose you
+I don't think it is
+I don't think it was
+I don't think so either
+I don't think we should
+I don't think you should
+I don't understand why
+I don't want to go
+I don't want to hear
+I don't want to hear it
+I don't want to know
+I don't want to leave
+I don't want to see
+I don't want you to
+I doubt it
+I doubt that
+I had no idea
+I had to make sure
+I had to see you
+I hadn't thought of that
+I have a question
+I have no choice
+I have nothing to say
+I have to find out
+I have to get going
+I have to go now
+I have to talk to you
+I have to tell you
+I hope we can
+I hope you didn't
+I hope you understand
+I hope you're right
+I know how you feel
+I know it's not
+I know what you mean
+I know, I know
+I may be wrong
+I mean, I don't
+I mean, if you
+I mean, it's not
+I mean, of course
+I mean, that's not
+I mean, what if
+I mean, you can't
+I might be wrong
+I never meant to
+I never said that
+I never thought of it
+I never told you
+I stand corrected
+I suppose not
+I suppose so
+I take it back
+I think it might be
+I think it's better
+I think it's time
+I think that means
+I think we have to
+I think we should
+I think you know
+I think you're right
+I thought as much
+I thought I heard
+I thought it was
+I thought it was you
+I thought we agreed
+I thought we could
+I thought we were
+I thought you knew
+I thought you meant
+I thought you said
+I thought you were
+I want to go home
+I was going to ask
+I was going to say
+I was hoping you
+I was just trying to
+I wish I could
+I wish I knew
+I wish it were
+I wish you could
+I wish you would
+I wouldn't count on it
+I wouldn't go that far
+I wouldn't know
+I wouldn't put it that way
+I wouldn't say that
+I'd like to know
+I'd rather not say
+I'll be okay
+I'll be right back
+I'll do what I can
+I'll go
+I'll let you know
+I'll see you later
+I'll take care of it
+I'll tell you what
+I'll tell you why
+I'll think about it
+I'm afraid I can't
+I'm afraid so
+I'm afraid that
+I'm beginning to think
+I'm glad you said that
+I'm glad you're here
+I'm good
+I'm just saying
+I'm just saying that
+I'm just trying to
+I'm not asking you
+I'm not going anywhere
+I'm not going to
+I'm not sure what
+I'm not talking about
+I'm not the first
+I'm not the only one
+I'm not trying to
+I'm okay
+I'm on it
+I'm sorry about that
+I'm sorry about this
+I'm sorry, but
+I'm sorry, I thought
+I'm sure of it
+I've already told you
+I've got a question
+I've got to go
+I've never seen
+I've never seen anything
+if I remember correctly
+if it were up to me
+if that's the case
+if you don't mind my asking
+if you insist
+if you must
+if you put it that way
+if you want to know
+in a manner of speaking
+in any case
+in my experience
+in that case
+in that sense
+in the first place
+in the meantime
+in the same boat
+it comes down to
+it could be worse
+it could have been
+it depends on
+it doesn't add up
+it doesn't follow
+it doesn't have to be
+it doesn't look that way
+it doesn't make any sense
+it doesn't seem like
+it doesn't seem right
+it doesn't sound right
+it doesn't work
+it doesn't work that way
+it figures
+it had to happen
+it hardly matters
+it has to be
+it just occurred to me
+it just so happens
+it looks that way
+it looks to me like
+it makes no difference
+it makes sense
+it might as well be
+it might be better
+it never occurred to me
+it ought to be
+it really is
+it remains to be seen
+it should have been
+it sounds to me like
+it turns out that
+it would appear
+it would be better
+it's a long story
+it's a start
+it's all I can do
+it's all right now
+it's all we've got
+it's been a long time
+it's been a while
+it's getting late
+it's going to be okay
+it's gone
+it's me
+it's nice
+it's not a big deal
+it's not a problem
+it's not as if
+it's not enough
+it's not going to happen
+it's not my decision
+it's not that bad
+it's not that I
+it's not that simple
+it's not the same
+it's not up to me
+it's not what I expected
+it's not what I meant
+it's not what it looks like
+it's not what you think
+it's not worth it
+it's not your fault
+it's nothing
+it's okay
+it's okay with me
+it's over
+it's the only way
+it's time to go
+it's time we
+it's too late
+it's up to you
+
+[dialogue_requests]
+if it's all right
+if it's not too much trouble
+if you don't mind
+
+[dialogue_short_replies]
+I bet
+I hear you
+I should think so
+I take it so
+I'd do it
+I'll be around
+I'll be right outside
+I'll be there
+I'll get back to you
+I'll go with you
+I'll say
+I'll see you then
+I'm afraid not
+I'm afraid so
+I'm back
+I'm coming
+I'm game
+I'm going
+I'm here
+I'm in
+I'm listening
+I'm not convinced
+I'm not sure
+I'm out
+I'm sorry
+I'm sure
+I'm trying
+I'm with you
+I've got it
+I've got nothing
+I've had enough
+I've heard enough
+if we must
+in a minute
+in a second
+in a sense
+in no time
+in that case
+is it now
+is it really
+is that all
+is that so
+isn't that so
+it's all right
+it's enough
+it's fine
+it's her
+it's him
+it's mine
+it's over
+it's us
+it's yours

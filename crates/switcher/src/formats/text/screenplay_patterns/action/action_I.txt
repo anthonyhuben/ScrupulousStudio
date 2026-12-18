@@ -1,0 +1,29 @@
+# Action wording beginning with I.
+# One phrase per line. Matching is case-insensitive.
+
+[action_subjects]
+in
+it
+its
+
+[action_openings]
+in silence
+in the background
+in the dim light
+in the distance
+in the doorway
+in the doorway behind
+in the foreground
+in the glare
+in the half-light
+in the hallway
+in the quiet
+in the space between
+in the stillness
+
+[action_verbs]
+inches
+inhales
+inspects
+intercepts
+interlaces

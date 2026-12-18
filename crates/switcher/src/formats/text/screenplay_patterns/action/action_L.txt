@@ -1,0 +1,20 @@
+# Action wording beginning with L.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+laces
+laughs
+leads
+leafs
+leans
+leaps
+leaves
+lengthens
+lifts
+lingers
+listens
+locks
+looks
+loops
+lowers
+lurks

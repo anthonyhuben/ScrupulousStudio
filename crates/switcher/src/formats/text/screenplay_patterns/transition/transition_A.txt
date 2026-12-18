@@ -1,0 +1,9 @@
+# Transition wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+audio bridge to
+audio dissolve to
+
+[transition_variants]
+audio continues over black

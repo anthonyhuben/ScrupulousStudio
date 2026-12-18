@@ -1,0 +1,46 @@
+# Action wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[action_verbs]
+raises
+rakes
+rambles
+rattles
+reaches
+recedes
+recoils
+reels
+regroups
+releases
+relishes
+repositions
+rests
+resumes
+retraces
+retreats
+retrieves
+returns
+reveals
+rides
+rings
+rises
+rocks
+rolls
+rouses
+rumbles
+rummages
+run
+runs
+rushes
+rustles
+
+[action_expression]
+recognition dawns on her face
+recognition dawns on his face
+recognition dawns on their face
+relief loosens her shoulders
+relief loosens his shoulders
+relief loosens their shoulders
+
+[action_environment]
+rain streaks the glass

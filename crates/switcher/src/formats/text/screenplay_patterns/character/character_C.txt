@@ -1,0 +1,191 @@
+# Character wording beginning with C.
+# One phrase per line. Matching is case-insensitive.
+
+[character_roles]
+cab dispatcher
+cab driver
+cab passenger
+cable installer
+cable studio operator
+cafe cashier
+cafeteria cashier
+cafeteria cook
+cafeteria worker
+call center agent
+call handler
+camera assistant
+camera operator
+camera technician
+camp counselor
+campus custodian
+campus guide
+campus officer
+campus security
+campus tour coordinator
+campus tour guide
+captain
+car park attendant
+car park cashier
+car passenger
+car rental agent
+car rental attendant
+card dealer
+care home aide
+caretaker
+caretaker's assistant
+cargo clerk
+case worker
+cash office clerk
+cashier
+cashier at register
+casting assistant
+catalogue librarian
+cataloguing assistant
+cell attendant
+ceremony host
+chamber clerk
+chauffeur
+check-in clerk
+checkout assistant
+checkout cashier
+checkroom attendant
+chef
+chief
+chief receptionist
+child
+children
+choir
+choir director
+cinema usher
+circulation clerk
+circulation librarian
+city clerk
+city desk editor
+city records custodian
+claims adjuster
+class monitor
+class president
+class representative
+classmate
+classroom aide
+cleaning supervisor
+clerk
+clerk of court
+clinic receptionist
+clinical receptionist
+club receptionist
+club secretary
+club steward
+co-pilot
+co-worker
+coach
+coast guard dispatcher
+coat check attendant
+coat room attendant
+coffee cart vendor
+colleague
+college administrator
+college admissions clerk
+college bursar
+college professor
+college registrar
+college student
+college tutor
+commentator
+communications dispatcher
+communications officer
+community center worker
+community liaison
+community officer
+commuter
+company receptionist
+computer lab monitor
+computer technician
+computer voice
+concession attendant
+concession worker
+concessions attendant
+concierge
+concierge assistant
+conductor
+conference attendant
+conference moderator
+conference organizer
+conference technician
+conservation technician
+console operator
+constable
+construction supervisor
+construction worker
+control booth operator
+control operator
+control room assistant
+control room operator
+control room technician
+cook
+cook at stove
+copilot
+coroner
+correspondent
+counselor
+courier
+court administrator
+court attendant
+court clerk
+court interpreter
+court officer
+court officer at door
+court official
+court reporter
+court secretary
+court stenographer
+court transcriptionist
+court usher
+courtroom deputy
+courtroom stenographer
+cousin
+coworker
+crew
+crew chief
+crew coordinator
+crew member
+crew member on radio
+crossing guard
+crowd
+crowd marshal
+crowd members
+crowd voice
+curator
+custodial supervisor
+custodial worker
+custodian
+custody officer
+customer
+customer at counter
+customer in line
+customer service agent
+customer support agent
+customer support representative
+
+[cue_exclusions]
+close
+continued
+cut
+
+[cue_extensions]
+CONT
+CONT'D
+CONT'D.
+CONT.
+CONTD
+CONTD.
+CONTINUED
+CONTINUED VOICE
+CONTINUES
+CONTINUING
+
+[role_modifiers]
+campus
+city
+civilian
+clinic

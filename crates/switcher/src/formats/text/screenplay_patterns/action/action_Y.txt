@@ -1,0 +1,11 @@
+# Action wording beginning with Y.
+# One phrase per line. Matching is case-insensitive.
+
+[action_openings]
+you hear the
+you see the
+
+[action_verbs]
+yanks
+yawns
+yells

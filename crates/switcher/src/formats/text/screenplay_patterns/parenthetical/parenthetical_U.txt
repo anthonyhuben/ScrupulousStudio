@@ -1,0 +1,38 @@
+# Parenthetical wording beginning with U.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+under her breath
+under her breath as
+under her breath to
+under her breath, then
+under her breath, to
+under her voice
+under his breath
+under his breath as
+under his breath to
+under his breath, then
+under his breath, to
+under his voice
+under my breath
+under their breath
+under their breath to
+under their breath, to
+under their voices
+urgently
+
+[delivery_variants]
+under her breath, almost inaudible
+under her breath, softly
+under his breath, almost inaudible
+under his breath, softly
+under the breath
+under the breath, then louder
+under the sound of the music
+under their breath, softly
+
+[delivery_fragments]
+under breath
+uneasy
+unimpressed
+unsteady

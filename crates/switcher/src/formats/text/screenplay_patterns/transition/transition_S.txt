@@ -1,0 +1,38 @@
+# Transition wording beginning with S.
+# One phrase per line. Matching is case-insensitive.
+
+[transition_phrases]
+SHORT DISSOLVE TO
+short dissolve to black
+slide transition to
+slow dissolve to
+slow fade in
+slow fade out
+slow fade to black
+slow fade to white
+slow wipe to
+smash cut
+smash cut from
+smash cut to
+SMASH CUT TO BLACK
+smash cut to the next scene
+SMASH CUT TO WHITE
+smash to
+soft cut to
+sound bridge to
+superimposition dissolves to
+swish cut to
+swish pan transition to
+
+[transition_variants]
+slow dissolve into the next scene
+slow dissolve to black
+slow dissolve to white
+smash back to the scene
+smash cut back to the present
+smash to black
+smash to white
+sound bridge into the next scene
+sound carries over the cut
+sound continues over black
+swish pan to the next scene

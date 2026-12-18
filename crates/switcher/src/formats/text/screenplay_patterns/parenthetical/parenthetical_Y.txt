@@ -1,0 +1,8 @@
+# Parenthetical wording beginning with Y.
+# One phrase per line. Matching is case-insensitive.
+
+[delivery_prefixes]
+yelling
+yelling at
+yelling over
+yells

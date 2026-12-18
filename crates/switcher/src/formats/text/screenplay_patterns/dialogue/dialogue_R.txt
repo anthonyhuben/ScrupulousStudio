@@ -1,0 +1,23 @@
+# Dialogue wording beginning with R.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+right
+right now
+right, but
+right, I forgot
+right, so
+
+[dialogue_requests]
+remember what I told you
+remind me again
+
+[dialogue_short_replies]
+rather not
+ready when you are
+right away
+right behind you
+right here
+right on time
+right this way
+right you are

@@ -1,0 +1,9 @@
+# Dialogue wording beginning with Q.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_responses]
+quite the opposite
+
+[dialogue_short_replies]
+quite right
+quite sure

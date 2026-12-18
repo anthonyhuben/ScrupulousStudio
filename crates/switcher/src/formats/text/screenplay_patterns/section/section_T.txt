@@ -1,0 +1,13 @@
+# Section wording beginning with T.
+# One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+tag
+tag scene
+teaser
+teaser begins
+teaser ends
+the end
+the final act
+third act
+third act ends

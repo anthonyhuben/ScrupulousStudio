@@ -1,0 +1,155 @@
+# Dialogue wording beginning with A.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+actually, I
+actually, you
+after all
+ain't that
+all I know
+all I said
+all I want
+all right
+all right, I
+all right, then
+all right, we
+all right, you
+all we need
+all you have to
+am I
+and I
+and i don't have
+and I guess
+and i know
+and I suppose
+and i think
+and i want
+and if you
+and it turns out
+and that would be
+and that's
+and that's why
+and we
+and we know
+and what do
+and what do you
+and you
+and you do
+and you have
+and you know
+and you never
+and you said
+and you say
+and you thought
+and you want
+any minute now
+apparently, I
+apparently, we
+apparently, you
+are there
+are these
+are they
+are those
+are we
+are you
+are you all right
+are you sure
+aren't you
+as a matter of fact
+as far as I
+as far as you
+as it happens
+as long as we
+as long as you
+as soon as we
+as soon as you
+
+[dialogue_questions]
+am I wrong
+any idea when
+any idea why
+are they going
+are they sure
+are we agreed
+are we doing the right thing
+are we going
+are we going to
+are we okay
+are we on the same page
+are we out of time
+are we ready
+are we still
+are we supposed to
+are we there yet
+are you certain
+are you coming
+are you going
+are you going to
+are you okay
+are you out of your mind
+are you ready
+are you still here
+are you still there
+are you suggesting
+are you sure about that
+are you telling me
+are you telling me that
+are you telling me you
+are you trying to
+aren't you supposed to
+
+[dialogue_responses]
+about what
+actually, I was going to
+actually, that's true
+actually, we were
+actually, you might be right
+all I need is
+all I was saying
+all I'm asking
+all I'm saying is
+all that matters is
+alone at last
+and then what
+as far as anyone knows
+as far as I can see
+as far as I can tell
+as far as I know
+as far as I'm concerned
+as far as that goes
+as far as we can tell
+as far as we know
+as I recall
+as I understand it
+as I was saying
+as it turned out
+as things stand
+as you can see
+as you wish
+at any rate
+at least I think so
+at least I tried
+at least that's something
+at the same time
+
+[dialogue_short_replies]
+a what
+absolutely
+absolutely not
+absolutely right
+agreed
+all good
+all right then
+already did
+and so on
+and you are
+any day now
+any luck
+any news
+any time
+are we good
+are you kidding
+are you sure
+as always
+as you said
+at last

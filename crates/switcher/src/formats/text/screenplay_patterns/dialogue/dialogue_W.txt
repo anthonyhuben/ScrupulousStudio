@@ -1,0 +1,828 @@
+# Dialogue wording beginning with W.
+# One phrase per line. Matching is case-insensitive.
+
+[dialogue_openings]
+wait a minute
+wait a second
+wait for me
+wait, are you
+wait, did you
+was it
+was it really
+was that
+wasn't that
+we all have
+we always
+we are
+we can
+we can do
+we can't
+we can't just
+we can't keep
+we could
+we could go
+we could have
+we did
+we didn't
+we didn't know
+we didn't see
+we do
+we don't
+we don't have
+we don't know
+we don't know that
+we don't think
+we figured
+we forgot
+we got
+we gotta
+we gotta get
+we had
+we have
+we have got to
+we have to
+we have to do
+we have to get
+we have to go
+we haven't
+we heard
+we just
+we know
+we know how
+we know that
+we know what
+we must
+we must have
+we need
+we need to
+we need you
+we never
+we noticed
+we ought to
+we really
+we see,
+we should
+we should go
+we should have
+we still
+we still have
+we think
+we think it's
+we used to
+we wanna
+we want
+we want to
+we want you
+we wanted
+we were
+we were going
+we weren't
+we will
+we would
+we would have
+we wouldn't
+we'd
+we'd be
+we'd better
+we'd have to
+we'll
+we'll be
+we'll have to
+we'll see
+we're
+we're going
+we're going to
+we're gonna get
+we're here
+we're not
+we're ready
+we're supposed to
+we're talking about
+we're trying
+we've
+we've already
+we've been
+we've got
+we've got to get
+well
+well then
+well, aren't you
+well, haven't you
+well, how
+well, I
+well, i do
+well, i don't know
+well, i think
+well, I'll
+well, i'm not
+well, if
+well, if you
+well, it's just
+well, it's not
+well, that
+well, that's
+well, there you
+well, we
+well, what do
+well, why
+well, wouldn't
+well, you
+well, you know
+were there
+were they
+were you
+weren't we
+weren't you
+what a
+what a relief
+what a shame
+what a surprise
+what about
+what about the
+what are you
+what can I
+what can i do
+what can i say
+what can we
+what can we do
+what did it
+what did you
+what did you do
+what did you say
+what do we
+what do we know
+what do you
+what do you know
+what do you mean
+what do you need
+what do you see
+what do you think
+what do you want
+what does it
+what does that
+what does that mean
+what happened
+what happened to
+what have you
+what i do
+what I mean is
+what I'm saying is
+what if
+what if I
+what if it
+what if we
+what if you
+what in the world
+what is
+what is it
+what is that
+what is this
+what is wrong
+what kind of
+what makes you
+what on earth
+what should we
+what the
+what time is it
+what was
+what was it
+what was that
+what were you
+what's
+what's going on
+what's happening
+what's left
+what's taking
+what's that
+what's the matter
+what's wrong
+what's your
+when are we
+when did that
+when did you
+when I
+when I was
+when was the
+when we
+when you
+when you were
+when's the
+where are we
+where are you
+where did you
+where do you
+where do you think
+where do you want
+where have you
+where have you been
+where is
+where is it
+where is the
+where were you
+where's
+where's my
+where's the
+where's your
+who am I
+who are you
+who asked
+who cares
+who could
+who did that
+who do you
+who is
+who is that
+who is this
+who knows
+who said
+who said that
+who told you
+who was that
+who would
+who's
+why are you
+why can't we
+why did you
+why didn't you
+why do you
+why do you think
+why don't
+why don't we
+why don't you
+why don't you come
+why don't you just
+why is it
+why not
+why should I
+why was that
+why would I
+why would you
+will you
+will you just
+will you please
+would it be
+would we
+would you
+would you mind
+would you please
+wouldn't you
+
+[dialogue_questions]
+wasn't that what
+weren't you going to
+what about you
+what am
+what am I missing
+what am I supposed to do
+what are
+what are the chances
+what are the chances of that
+what are the odds
+what are the rules
+what are they
+what are they doing
+what are they going to
+what are they saying
+what are we going to do
+what are we looking at
+what are we missing
+what are we supposed to
+what are we waiting for
+what are you asking me
+what are you doing
+what are you doing about it
+what are you doing here
+what are you doing in here
+what are you getting at
+what are you getting at here
+what are you going to do
+what are you going to tell me
+what are you implying
+what are you looking at
+what are you making of it
+what are you not telling me
+what are you saying
+what are you so worried about
+what are you talking about
+what are you talking about now
+what are you thinking
+what are you trying to
+what are you trying to say
+what are you waiting for
+what brought you here
+what can
+what could
+what could possibly
+what did
+what did he do
+what did he say
+what did I do
+what did I miss
+what did I say
+what did I tell you
+what did it say
+what did she do
+what did she say
+what did that sound like
+what did they say
+what did they tell you
+what did we agree
+what did we agree on
+what did we do
+what did you come up with
+what did you expect
+what did you expect me to say
+what did you expect to happen
+what did you find
+what did you find out
+what did you get
+what did you have in mind
+what did you hear
+what did you just say
+what did you make of it
+what did you mean
+what did you mean by
+what did you mean by that
+what did you need
+what did you see
+what did you think
+what did you think of
+what did you think would happen
+what did you want
+what did you want from me
+what did you want to
+what did you want to ask
+what do
+what do I call it
+what do I do
+what do I do with this
+what do I have
+what do I have to do
+what do I know
+what do I mean
+what do I need
+what do I owe you
+what do I tell them
+what do I want
+what do they know
+what do they want
+what do we call this
+what do we do
+what do we do now
+what do we have here
+what do we have to work with
+what do we want
+what do you call
+what do you call that
+what do you care
+what do you do
+what do you expect
+what do you expect me to
+what do you got
+what do you have
+what do you have in mind
+what do you know about
+what do you make of that
+what do you mean by
+what do you mean by that
+what do you mean to do
+what do you need from me
+what do you need me to
+what do you remember
+what do you say
+what do you suggest
+what do you suppose
+what do you suppose happened
+what do you take me for
+what do you think about
+what do you think it means
+what do you think of
+what do you think you're doing
+what do you want from
+what do you want from me
+what do you want me to
+what do you want me to say
+what do you want to hear
+what do you want to know
+what does
+what does it look like
+what does it matter
+what does it mean
+what does it sound like
+what does that have to do with
+what does that mean for us
+what does that tell you
+what does this have to do with
+what else do you
+what else is there
+what happened next
+what happened to all the
+what happened to it
+what happened to the
+what happened to them
+what happened to your
+what happens after that
+what happens from here
+what happens if we're wrong
+what happens in the meantime
+what happens now
+what happens to us
+what happens when we get there
+what has gotten into you
+what have
+what have we got
+what have you done
+what if I say no
+what if I told you
+what if I'm wrong
+what if it doesn't work
+what if that happens
+what if there's another
+what if we can't
+what if we don't
+what if we have to
+what if we tried
+what if you can't
+what if you were wrong
+what if you're wrong
+what is going on
+what is he doing here
+what is it about
+what is it this time
+what is it you're trying to
+what is she doing here
+what is that supposed to prove
+what is the point of
+what is this place
+what is wrong with you
+what makes it so
+what makes it so hard
+what makes that different
+what makes you say that
+what makes you so sure
+what makes you think
+what makes you think that
+what more do you want
+what should I do now
+what should we do now
+what took you so long
+what was I going to say
+what was I supposed to do
+what was I thinking
+what was it you said
+what was that about
+what was the question
+what went wrong
+what were
+what were they doing there
+what were we talking about
+what were you about to say
+what were you doing there
+what would
+what would be the point
+what would happen if
+what would happen then
+what would it take
+what would it take to
+what would make you say that
+what would you call it
+what would you do
+what would you do if
+what would you have done
+what would you have me do
+what would you say to
+what's all this
+what's become of
+what's bothering you
+what's going on here
+what's going on out there
+what's going through your mind
+what's going to happen
+what's he doing
+what's holding us up
+what's in it for you
+what's it got to do with
+what's it supposed to mean
+what's keeping you
+what's left of it
+what's left to do
+what's on your mind
+what's taking so long
+what's taking you so long
+what's that got to do with it
+what's that supposed to
+what's that supposed to mean
+what's that supposed to prove
+what's the difference
+what's the difference between
+what's the hurry
+what's the matter now
+what's the matter with
+what's the point
+what's the point in
+what's the point of that
+what's the problem with
+what's the story with
+what's the word for
+what's the worst that could happen
+what's this
+what's this all about
+what's this got to do with
+what's wrong with it
+what's wrong with me
+what's wrong with that
+what's wrong with you
+what's your excuse
+what's your plan
+what's your point
+what's your reason
+when are you coming back
+when are you going to
+when can
+when could
+when did
+when did that happen
+when did this happen
+when did you find out
+when did you get back
+when did you get here
+when did you last
+when do we get to
+when do we have to
+when do you expect
+when do you have to leave
+when do you think
+when does
+when does it start
+when should
+when was that
+when was the last time
+when was the last time you
+when were
+when would
+where are
+where are they going
+where are we going
+where are you coming from
+where are you going
+where are you headed
+where are you taking me
+where can
+where did
+where did he go
+where did I go
+where did I put
+where did it go
+where did that come from
+where did they go
+where did we leave it
+where did you come from
+where did you get that
+where did you go
+where did you hear
+where did you hear that
+where do
+where do I go
+where do we go from here
+where does it say
+where does that come from
+where does that go
+where does that leave us
+where have
+where have I heard
+where have they gone
+where have you been hiding
+where is he
+where is it now
+where is she
+where should
+where were
+where were we
+which one do you
+which way did
+who are
+who are they
+who are we waiting for
+who are you supposed to be
+who are you talking to
+who can
+who did
+who did you talk to
+who did you tell
+who do you think
+who do you think you are
+who does
+who does he think he is
+who does she think she is
+who does that belong to
+who else is coming
+who else knows
+who else was there
+who gave you
+who gave you that
+who had
+who has
+who is going to
+who is it
+who knows about it
+who said anything about
+who sent you
+who told you that
+who told you to
+who wants to know
+who was that on the phone
+who's been
+who's calling
+who's going to
+who's that
+who's there
+why am I
+why are
+why are they
+why are we doing this
+why are we here
+why are you asking
+why are you so sure
+why can't I
+why can't we just
+why can't you just
+why couldn't
+why did I
+why did that happen
+why did you do that
+why did you leave
+why did you say that
+why didn't
+why didn't you say
+why didn't you say so
+why didn't you tell me
+why do
+why do I have to
+why do we have to
+why do you ask
+why do you have to
+why do you keep
+why do you say that
+why do you think that
+why do you want
+why does
+why does it have to
+why does it have to be
+why don't we just
+why don't we try
+why don't you tell me
+why is everyone
+why is it that
+why not give it a try
+why not just
+why on earth
+why should I believe you
+why wasn't
+why were
+why would
+why would anyone
+why would he
+why would I do that
+why would she
+why would they
+why would you say that
+why would you think
+why would you think that
+would it be all right
+would it help
+would it make a difference
+would you care to
+would you care to explain
+would you mind if
+would you rather
+would you say that again
+
+[dialogue_responses]
+wait, what
+we can do that
+we can talk about it
+we can't stay here
+we didn't know that
+we don't have time
+we don't have to
+we don't know yet
+we don't need to
+we don't think so
+we have to get out of here
+we have to go now
+we have to leave
+we have to make sure
+we need to find out
+we need to talk
+we should go now
+we should have known
+we'd better hurry
+we'd better not
+we'll have to see
+we'll never know
+we'll see about that
+we're not going to
+we're running out of time
+we're supposed to be
+we've got to go
+well, as a matter of fact
+well, for one thing
+well, I don't think
+well, I suppose
+well, I thought you
+well, if you put it that way
+well, maybe
+well, maybe you're right
+well, that explains it
+well, that makes sense
+well, that's not
+well, yeah
+well, you'd know
+what a difference
+what are we gonna do
+what else is new
+what for
+which part
+which way
+will do
+
+[dialogue_requests]
+wait here
+wait just a minute
+wait until I get back
+wait until I'm finished
+wait until I've finished
+wait until you hear this
+wait, I thought
+wait, that's not
+wait, what do you mean
+would you do me a favor
+would you mind speaking up
+would you mind starting again
+would you mind telling me
+
+[dialogue_short_replies]
+wait and see
+want some
+way ahead of you
+we'll manage
+we'll see
+we're back
+we're here
+we're ready
+well done
+well said
+well spotted
+well, all right
+well, maybe
+well, okay
+well, then
+well, well
+what a day
+what a mess
+what a pity
+what a relief
+what a shame
+what a surprise
+what a waste
+what about it
+what difference does it make
+what do you got
+what else
+what for
+what luck
+what next
+what now
+what of it
+what timing
+what was what
+what's next
+what's the catch
+what's the matter
+what's what
+whatever works
+when exactly
+when then
+where else
+where from
+where now
+where to
+who cares
+who else
+who knew
+who says
+who's asking
+who's calling
+who's there
+why bother
+why me
+why not
+why now
+why so soon
+with you
+works for me
+worth a try
+would that help
+wouldn't dream of it
+wouldn't hurt
+wouldn't you know
