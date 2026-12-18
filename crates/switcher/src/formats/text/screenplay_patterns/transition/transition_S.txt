@@ -23,6 +23,8 @@ soft cut to
 sound bridge to
 split dissolve
 sudden cut to
+sudden match cut
+sudden match cut to
 superimposition dissolves to
 swish cut to
 swish pan transition to
@@ -38,4 +40,6 @@ smash to white
 sound bridge into the next scene
 sound carries over the cut
 sound continues over black
+sudden cut back to the doorway
+sudden cut to the empty room
 swish pan to the next scene

@@ -70,13 +70,19 @@ diner service window
 dining car
 dining room
 dining room doorway
+dining room doorway to the hall
 dining room entrance
 dining room of the hotel
+dining room sideboard
 dining room table
+dining room table setting
+dining room threshold
 dining room window
+dining room window seat
 dispatch office
 dispatch room
 display window
+doctor's office waiting room
 doorway to the hall
 dorm room
 dormitory common room
@@ -89,6 +95,7 @@ downtown bus shelter
 downtown bus stop
 downtown crosswalk
 downtown intersection
+downtown office lobby
 downtown sidewalk
 downtown storefront
 downtown street corner

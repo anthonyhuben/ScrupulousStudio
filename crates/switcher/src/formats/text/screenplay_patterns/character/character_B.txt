@@ -109,9 +109,11 @@ by the door
 by the elevator
 by the elevator doors
 by the entrance
+by the open door
 by the rail
 by the school bus
 by the shop door
 by the stairwell
 by the stairwell door
 by the window
+by the window in the hall

@@ -84,6 +84,7 @@ are we going the right way
 are we going to
 are we having this conversation
 are we leaving already
+are we looking at the same thing
 are we okay
 are we on the same page
 are we out of time
@@ -96,11 +97,15 @@ are we supposed to
 are we supposed to be here
 are we supposed to know
 are we supposed to wait here
+are we talking about the same moment
 are we talking about the same thing
 are we there yet
 are you asking me or telling me
+are you asking what I think
 are you certain
 are you certain about the time
+are you certain that's what you saw
+are you certain you saw it
 are you coming
 are you coming to practice
 are you coming with us
@@ -118,11 +123,13 @@ are you okay
 are you okay with that
 are you out of your mind
 are you ready
+are you saying you knew
 are you still at school
 are you still coming
 are you still here
 are you still there
 are you suggesting
+are you suggesting something else
 are you sure about that
 are you sure that's the right one
 are you sure you heard me
@@ -132,7 +139,9 @@ are you telling me
 are you telling me that
 are you telling me the truth
 are you telling me you
+are you telling me you remember
 are you trying to
+are you trying to remember
 are you trying to say
 are you waiting for someone
 aren't you supposed to
@@ -198,12 +207,16 @@ are you kidding
 are you sure
 as always
 as far as I know
+as I thought
 as it happens
 as you said
 at last
 at least for now
 
 [dialogue_requests]
+answer me honestly
+answer only if you feel comfortable
 answer the question
 ask me again
 ask me when we get there
+ask me when you're ready

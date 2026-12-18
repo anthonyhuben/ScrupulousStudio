@@ -95,6 +95,7 @@ in a bright voice
 in a brisk, clipped tone
 in a calm, low voice
 in a carefully controlled voice
+in a carefully measured tone
 in a clipped whisper
 in a clipped, even tone
 in a conspiratorial whisper
@@ -116,12 +117,14 @@ in a level voice
 in a lightly teasing tone
 in a low register
 in a low, conversational tone
+in a low, even register
 in a low, even voice
 in a low, quiet voice
 in a low, steady voice
 in a lower voice
 in a matter-of-fact voice
 in a measured tone
+in a measured voice
 in a mildly puzzled tone
 in a monotone
 in a much lower voice
@@ -133,6 +136,7 @@ in a quick aside
 in a quick, nervous voice
 in a quiet voice
 in a quiet, even voice
+in a restrained tone
 in a rough voice
 in a rush of words
 in a shaky, uncertain voice
@@ -146,6 +150,7 @@ in a tight voice
 in a voice barely above a whisper
 in a voice barely above the room noise
 in a voice edged with impatience
+in a voice edged with surprise
 in a voice full of doubt
 in a voice full of relief
 in a voice full of surprise
@@ -172,6 +177,7 @@ in a voice that gets louder
 in a voice that grows quieter
 in a voice that is barely audible
 in a voice that rises at the end
+in a voice that softens
 in a voice that sounds tired
 in a voice that steadies
 in a voice that trails away
@@ -180,6 +186,8 @@ in a voice that wavers
 in a voice thick with emotion
 in a voice tight with anger
 in a voice too low to hear
+in a voice with a trace of doubt
+in a voice with an edge of concern
 in a voice with little conviction
 in a whisper to the person beside them
 in an almost conversational tone
@@ -193,6 +201,7 @@ in an urgent whisper
 in measured bursts
 in short bursts
 in something close to a whisper
+in the quiet that follows
 in the same breath
 in the same low voice
 interrupting again
@@ -213,6 +222,8 @@ into the speaker grille
 
 [delivery_fragments]
 impatient
+in a measured tone
+in a restrained voice
 in a whisper
 in tears
 indignant

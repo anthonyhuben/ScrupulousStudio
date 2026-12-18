@@ -41,9 +41,12 @@ sure thing
 say again
 say what now
 should I
+should I be concerned
 should I come back
 should I come back later
+should I take that as a yes
 should I write it down
+should we be looking somewhere else
 should we come back later
 should we take another look
 should we tell someone
@@ -83,8 +86,10 @@ say it again
 say no more
 say no more about it
 say that again
+say that in your own words
 say that one more time
 say what you mean
+say whatever comes to mind
 set it down over there
 show me the rest of the page
 show me what you mean

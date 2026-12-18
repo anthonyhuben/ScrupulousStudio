@@ -32,6 +32,7 @@ get back to your seat
 get in here
 get out of here
 get out of my way
+give it a little more thought
 give it a minute
 give it a rest
 give it another look
@@ -40,6 +41,7 @@ give me a break
 give me a chance
 give me a chance to explain
 give me a hand
+give me a little more detail
 give me a little room
 give me a little time
 give me a minute
@@ -79,9 +81,11 @@ go now
 go on then
 good as new
 good call
+good evening
 good for them
 good for you
 good going
+good morning
 good point
 good question
 good to hear

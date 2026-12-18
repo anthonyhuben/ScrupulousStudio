@@ -20,15 +20,20 @@ looking up
 
 [delivery_variants]
 laughing a little
+letting a moment pass
 letting the last word trail off
 letting the question hang
+letting the question settle
 letting the silence stretch
 looking at the monitor
+looking at the open folder
+looking at the reflection
 looking back at the room
 looking back at the screen
 looking back over the shoulder
 looking down at the desk
 looking down at the floor
+looking down at the table
 looking from one to the other
 looking over a shoulder
 looking over her shoulder
@@ -36,6 +41,7 @@ looking over his shoulder
 looking over the seat
 looking over the top of the page
 looking over their shoulder
+looking past the speaker
 looking toward the window
 looking up from the counter
 looking up from the page
@@ -51,13 +57,16 @@ lowering the volume
 lowering their voice to a whisper
 
 [delivery_fragments]
+letting it sink in
 looking around
 looking at her phone
 looking at his phone
+looking away
 looking closer
 looking her in the eye
 looking her over
 looking him in the eye
+looking it over
 looking past the door
 looks around
 looks at her

@@ -13,3 +13,6 @@ end of story
 every single time
 exactly right
 excuse me
+
+[dialogue_requests]
+explain what you mean by that

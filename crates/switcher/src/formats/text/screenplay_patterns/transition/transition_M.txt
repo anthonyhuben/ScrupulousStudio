@@ -18,10 +18,13 @@ match fade to
 match frame to
 MATCH ON ACTION
 match on action to
+match to
 
 [transition_variants]
 match cut back to the present
 match cut from one image to the next
+match cut from the hand to the page
+match cut from the page to the photograph
 match cut from the photograph to the window
 match cut on the change of light
 match cut on the gesture

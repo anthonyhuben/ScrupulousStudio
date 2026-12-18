@@ -40,12 +40,14 @@ A FEW HOURS BEFORE
 a few hours earlier
 A FEW MINUTES BEFORE
 A FEW MINUTES EARLIER
+a few moments after
 A FEW MOMENTS BEFORE
 A FEW MOMENTS EARLIER
 A FEW MOMENTS LATER
 A FEW MONTHS BEFORE
 A FEW MONTHS EARLIER
 A FEW MONTHS LATER
+a few seconds after
 A FEW SECONDS BEFORE
 A FEW SECONDS EARLIER
 a few seconds later
@@ -59,7 +61,12 @@ A FORTNIGHT LATER
 A LITTLE BEFORE
 A LITTLE EARLIER
 A LITTLE LATER
+a little later in the day
+a little later in the evening
+a little later that afternoon
 a little later that day
+a little later that evening
+a little later that morning
 a little while earlier
 A LITTLE WHILE LATER
 a long time later
@@ -76,9 +83,11 @@ A SECOND LATER
 A SHORT TIME BEFORE
 a short time earlier
 A SHORT TIME LATER
+a short while earlier
 A SHORT WHILE LATER
 A WEEK LATER
 A YEAR LATER
+an hour earlier
 AN HOUR LATER
 an instant later
 another few minutes later
@@ -118,32 +127,49 @@ ambulance bay
 ambulance interior
 amphitheater
 animal shelter
+another corridor
+another office
+another room in the house
+another section of the corridor
 apartment
 apartment balcony
 apartment bathroom
 apartment building
+apartment building elevator
 apartment building entrance
+apartment building entryway
 apartment building hallway
 apartment building laundry
 apartment building lobby
 apartment building roof
 apartment building stairs
+apartment building stairwell landing
 apartment courtyard
+apartment dining room
 apartment door
 apartment entrance hall
+apartment entry hall
 apartment entryway
 apartment fire escape
 apartment front door
+apartment front hallway
 apartment hallway
+apartment hallway outside the bedroom
+apartment interior hallway
+apartment interior staircase
 apartment kitchen
 apartment kitchen doorway
+apartment kitchen window
 apartment landing
 apartment laundry room
 apartment lift landing
 apartment living room
 apartment living room doorway
+apartment living room entrance
+apartment living room window
 apartment lobby
 apartment mailroom
+apartment service entrance
 apartment service stairs
 apartment stairwell
 apartment stairwell landing
@@ -161,6 +187,15 @@ arena floor
 arena service tunnel
 arrival hall
 art gallery
+art gallery back room
+art gallery entrance
+art gallery exhibition room
+art gallery main floor
+art gallery stairway
+art gallery viewing area
+art studio doorway
+art studio entrance
+art studio worktable
 assembly hall
 athletic department office
 athletic equipment room
@@ -172,6 +207,7 @@ athletic training room
 atrium
 attic
 attic landing
+attic stairway
 audition room
 audition waiting room
 auditorium

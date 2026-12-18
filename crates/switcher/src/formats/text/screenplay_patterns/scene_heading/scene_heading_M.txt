@@ -30,6 +30,8 @@ MINUTES LATER
 moments after
 MOMENTS AGO
 MOMENTS BEFORE
+moments before this
+moments earlier
 MONTHS LATER
 
 [scene_locations]
@@ -59,13 +61,18 @@ media room
 medical intake room
 medical laboratory
 medical office
+medical office hallway
+medical office reception area
+medical office waiting area
 medical reception area
 medical records office
 meeting hall
 meeting lobby
 meeting room
 meeting room corridor
+meeting room doorway
 meeting room entrance
+meeting room table
 middle of the hallway
 middle of the playground
 middle of the schoolyard
@@ -87,14 +94,18 @@ movie theater lobby
 multipurpose room
 municipal building
 museum atrium
+museum corridor
 museum display hall
 museum display room
 museum entrance
 museum entrance hall
+museum exhibition room
+museum front entrance
 museum gallery
 museum gift shop
 museum lobby
 museum storage room
 museum storeroom
 museum ticket desk
+museum viewing room
 music practice room

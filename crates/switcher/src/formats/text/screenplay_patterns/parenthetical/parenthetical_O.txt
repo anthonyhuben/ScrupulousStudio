@@ -59,19 +59,29 @@ off their silence
 [delivery_variants]
 off a confused look
 off a hesitant nod
+off a long look
 off a long silence
 off a puzzled look
+off a questioning look
+off a silent exchange
 off a surprised look
 off her confused look
+off her silent stare
 off his confused look
+off his silent stare
 off the other person's expression
 off the other person's look
+off the other person's stare
 off the phone
+off the puzzled look
 off the silence
+off the sudden pause
 off the sudden silence
 off the sudden smile
 off the unfinished sentence
 off their puzzled looks
+off their shared look
+off their silent exchange
 on a quick intake of breath
 on a sharp breath
 on a short breath
@@ -89,18 +99,24 @@ over the sound of the room
 overlapping, softly
 
 [delivery_fragments]
+off her confusion
 off her nod
 off her silence
+off his confusion
 off his nod
 off his smile
 off looks
+off that question
 off the look
 off the pause
 off the silence
 off their nod
 off their stares
 offhand
+on a held breath
+on screen
 on the monitor
+on the move
 out of breath
 over her
 over him

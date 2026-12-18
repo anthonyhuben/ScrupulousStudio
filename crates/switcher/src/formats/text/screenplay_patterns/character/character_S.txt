@@ -22,6 +22,7 @@ school counselor on duty
 school custodian
 school district official
 school librarian
+school library aide
 school nurse
 school office aide
 school office assistant
@@ -164,13 +165,16 @@ student worker
 students
 studio assistant
 studio audience
+studio audience member
 studio cameraman
 studio director
 studio engineer
 studio floor assistant
 studio floor manager
 studio guest
+studio host
 studio operator
+studio technician
 substitute
 substitute instructor
 substitute teacher

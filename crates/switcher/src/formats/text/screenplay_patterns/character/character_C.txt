@@ -28,7 +28,9 @@ camera technician
 camp counselor
 campus custodian
 campus guide
+campus librarian
 campus officer
+campus receptionist
 campus safety officer
 campus security
 campus tour coordinator
@@ -90,6 +92,7 @@ classmates
 classroom aide
 classroom assistant
 classroom monitor
+classroom observer
 cleaning supervisor
 clerk
 clerk of court
@@ -111,6 +114,7 @@ college administrator
 college admissions clerk
 college bursar
 college instructor
+college lecturer
 college professor
 college registrar
 college student
@@ -120,6 +124,7 @@ communications dispatcher
 communications officer
 community center worker
 community liaison
+community librarian
 community officer
 commuter
 company receptionist
@@ -135,6 +140,8 @@ conductor
 confectioner
 confectionery clerk
 conference attendant
+conference attendee
+conference host
 conference moderator
 conference organizer
 conference technician
@@ -158,7 +165,9 @@ counter attendant
 counter customer
 counter server
 county clerk
+county librarian
 county official
+county records clerk
 county reporter
 courier
 court administrator
@@ -175,6 +184,7 @@ court transcriptionist
 court usher
 courthouse attendant
 courthouse clerk
+courthouse receptionist
 courtroom deputy
 courtroom stenographer
 cousin
@@ -223,6 +233,7 @@ CONTINUING
 
 [role_modifiers]
 campus
+chief
 city
 civilian
 clinic

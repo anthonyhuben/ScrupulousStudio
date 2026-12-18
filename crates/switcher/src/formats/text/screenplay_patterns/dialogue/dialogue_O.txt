@@ -71,7 +71,9 @@ okay, I see what you mean
 okay, I understand
 okay, let me put it this way
 okay, let me think
+okay, let me think about that
 okay, let's take another look
+okay, let's take it from there
 okay, so what happened
 okay, that makes sense
 okay, that's enough
@@ -93,6 +95,7 @@ or words to that effect
 over here
 
 [dialogue_short_replies]
+of course
 of course not
 oh, come on
 oh, I get it
@@ -105,10 +108,13 @@ oh, sure
 oh, well
 oh, yeah
 okay then
+okay, hold on
 okay, okay
+okay, sorry
 okay, then
 on my way
 on second thought
+on the contrary
 one at a time
 one more time
 only if you want

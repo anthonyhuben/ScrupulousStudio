@@ -13,6 +13,7 @@ news camera operator
 news correspondent
 news desk assistant
 news desk editor
+news editor
 news photographer
 news presenter
 news reader
@@ -52,4 +53,5 @@ night shift
 [role_qualifiers]
 near the counter
 near the front door
+near the reception desk
 near the register

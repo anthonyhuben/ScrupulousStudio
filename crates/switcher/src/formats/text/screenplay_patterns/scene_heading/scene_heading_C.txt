@@ -29,10 +29,13 @@ cafe patio
 cafe service station
 cafe terrace
 cafeteria
+cafeteria back room
 cafeteria counter
 cafeteria dining area
+cafeteria doorway
 cafeteria entrance
 cafeteria lunch line
+cafeteria seating area
 cafeteria service line
 cafeteria serving counter
 cafeteria serving line
@@ -89,6 +92,7 @@ church
 church basement
 city bus interior
 city hall
+city hall entrance
 city hall steps
 city library
 city records counter
@@ -117,9 +121,12 @@ classroom window
 classroom window ledge
 cliff path
 clinic
+clinic entrance hall
 clinic examination room
+clinic examination room doorway
 clinic hallway
 clinic reception area
+clinic reception counter
 clinic treatment room
 clinic waiting room
 coach's office
@@ -134,6 +141,8 @@ college admissions hall
 college classroom
 college dormitory
 college hall
+college lecture hall
+college lecture hall entrance
 college office
 college residence hall
 community center
@@ -155,6 +164,11 @@ conference control booth
 conference lobby
 conference reception area
 conference room
+conference room doorway
+conference room entrance
+conference room hallway
+conference room table
+conference room window
 conference waiting area
 construction office
 control booth
@@ -168,16 +182,26 @@ corner store
 corporate lobby
 corridor
 corridor outside the classroom
+corridor outside the clinic
+corridor outside the conference room
+corridor outside the examination room
 corridor outside the gym
+corridor outside the hospital room
+corridor outside the interview room
+corridor outside the lecture hall
 corridor outside the library
 corridor outside the locker room
 corridor outside the office
+corridor outside the police station
+corridor outside the waiting room
 council chamber
 counter behind the register
 country road
+county courthouse lobby
 county courthouse steps
 county office lobby
 county office waiting room
+county records office
 courier office
 court chambers
 court clerk's office

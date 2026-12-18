@@ -17,8 +17,10 @@ office door
 office doorway
 office elevator
 office entrance
+office entrance corridor
 office entrance hall
 office hallway
+office hallway doorway
 office kitchen
 office kitchenette
 office lobby
@@ -32,6 +34,8 @@ office supply room
 office trailer
 office waiting area
 office waiting room
+office waiting room entrance
+office window
 office wing
 operating room
 operating theater corridor

@@ -32,17 +32,25 @@ angry
 a beat, then a whisper
 a beat, then continues
 a breath, then a reply
+a brief hesitation, then
 a brief silence, then
 a hesitant nod
 a little more quietly
 a long look, then
+a moment of hesitation
+a moment, then a nod
 a pause before answering
+a pause to consider
 a pause, then more firmly
 a pause, then quietly
 a quick glance at the door
 a quick, uncertain laugh
+a quiet intake of air
 a quiet intake of breath
+a quiet look of recognition
+a searching look
 a small, uncertain smile
+a soft exhale
 after a beat of uncertainty
 after a beat, softly
 after a beat, then
@@ -60,6 +68,7 @@ after a look at her watch
 after a look at his watch
 after a look at their watch
 after a moment of silence
+after a moment's consideration
 after a moment's hesitation
 after a moment's pause
 after a moment's silence
@@ -73,6 +82,7 @@ after a short breath
 after a short hesitation
 after a short pause
 after a short silence
+after a thoughtful pause
 after an awkward hesitation
 after an uncomfortable silence
 after another breath
@@ -82,11 +92,13 @@ after the door closes
 after the laughter dies down
 after the line goes quiet
 after the pause
+after the question
 almost a whisper
 almost singing the words
 almost to herself
 almost to himself
 almost to the other person
+almost to the room
 almost to themselves
 almost too quietly to hear
 almost under her breath
@@ -97,8 +109,11 @@ almost without a sound
 as he catches his breath
 as he does
 as he turns away
+as if considering the answer
+as if reluctant to answer
 as if remembering
 as if searching for the words
+as if speaking to the room
 as if testing the words
 as if the answer is obvious
 as if thinking aloud
@@ -108,12 +123,14 @@ as if to himself
 as if to reassure
 as if to the room
 as if to themselves
+as if weighing the words
 as she catches her breath
 as she does
 as she turns away
 as the question sinks in
 as the question trails off
 as the room falls silent
+as the thought settles
 as the words sink in
 as they catch their breath
 as they do
@@ -133,11 +150,13 @@ a long beat
 a long exhale
 a look of doubt
 a look of surprise
+a moment, then
 a nervous laugh
 a quick breath
 a quick glance
 a quiet breath
 a quiet laugh
+a searching look
 a sharp breath
 a short exhale
 a short pause
@@ -153,8 +172,12 @@ a soft sigh
 a startled look
 a whisper
 a wry smile
+after the question
+almost a whisper
+almost inaudible
 amused
 an aside
+an excited whisper
 anxious
 apologetic
 as he goes

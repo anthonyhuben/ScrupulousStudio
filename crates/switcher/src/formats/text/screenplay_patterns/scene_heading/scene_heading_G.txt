@@ -5,6 +5,8 @@
 GOLDEN HOUR
 
 [scene_locations]
+gallery entrance hall
+gallery viewing room
 garage
 garage bay
 garage doorway
@@ -15,14 +17,18 @@ garage service bay
 garage work area
 garage workbench
 garden
+garden entrance path
 garden footpath
 garden gate
 garden path
 garden shed
+garden terrace
 garden tool shed
 gas pump
 gas station
 gatehouse
+glass atrium
+government office lobby
 graveyard path
 green room
 greenhouse aisle

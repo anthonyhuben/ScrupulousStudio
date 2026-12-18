@@ -3,16 +3,22 @@
 
 [delivery_variants]
 emphasizing the last word
+eyes drifting toward the door
+eyes fixed on the table
+eyes lowered
 eyes on the photograph
 eyes still on her hands
 eyes still on his hands
 eyes still on the page
+eyes still on the photograph
 eyes still on their hands
 
 [delivery_fragments]
 each word slowly
 embarrassed
 exasperated
+eyes drifting
+eyes lowered
 eyes on the door
 eyes on the page
 eyes on the screen

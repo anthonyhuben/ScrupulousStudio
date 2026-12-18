@@ -14,19 +14,28 @@ BACK IN THE PRESENT
 
 [scene_locations]
 back alley
+back corridor of the building
+back corridor of the hospital
 back door
 back entrance
+back entrance of the office
 back entrance of the school
 back garden
 back hall
+back hallway of the house
 back of the classroom
 back of the diner
 back of the hospital
+back of the lecture hall
+back of the lecture room
 back of the library
 back of the office
 back of the restaurant
+back of the restaurant dining room
 back of the school bus
 back of the store
+back of the waiting area
+back of the waiting room
 back office
 back office of the shop
 back porch
@@ -66,12 +75,15 @@ banquet hall
 bar
 barbershop
 basement
+basement corridor
 basement door
 basement hallway
 basement landing
+basement landing by the stairs
 basement of the apartment building
 basement of the school
 basement service corridor
+basement stairwell landing
 basement storage room
 basement workroom
 basketball court
@@ -85,10 +97,13 @@ beach house
 bedroom
 bedroom door
 bedroom doorway
+bedroom entrance
+bedroom entryway
 bedroom floor
 bedroom hallway
 bedroom landing
 bedroom window
+bedroom window seat
 bike path
 bleacher aisle
 bleacher steps
@@ -108,6 +123,9 @@ book store
 booking office
 bookshop
 bookshop aisle
+bookshop entrance
+bookshop front window
+bookshop reading area
 bookshop reading room
 bookshop sales counter
 bookstore
@@ -121,11 +139,13 @@ break room doorway
 break room off the kitchen
 bridge
 building entrance
+building entrance hall
 building hallway
 building lobby
 building reception
 building rooftop
 building stairwell
+building stairwell landing
 bus
 bus aisle
 bus depot
@@ -148,4 +168,7 @@ bus stop bench
 bus stop corner
 bus stop shelter
 bus terminal
+bus terminal entrance
+bus terminal waiting area
 bus turnaround
+bus window aisle

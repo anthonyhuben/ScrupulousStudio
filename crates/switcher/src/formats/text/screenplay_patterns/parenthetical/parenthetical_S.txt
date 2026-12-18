@@ -45,6 +45,8 @@ swallows
 [delivery_variants]
 saying each word separately
 screaming from the other room
+searching for a response
+searching for the right word
 searching for the words
 seeing the image on camera
 shakes her head, then
@@ -52,7 +54,11 @@ shakes his head, then
 shaking their head
 she takes a breath
 slower now
+slowly, as if considering it
 soft and calm
+softly, almost to herself
+softly, almost to himself
+softly, almost to themselves
 sounding out the word
 speaking at the same time
 speaking from off camera
@@ -75,11 +81,14 @@ speaking under his breath
 speaking very quietly
 speaking with a dry mouth
 spluttering the words out
+staring into the middle distance
+still considering the question
 still facing the door
 still looking away
 still looking down
 still on the phone
 still speaking softly
+still turning it over
 stopping halfway through
 stressing the first word
 stressing the word
@@ -97,10 +106,12 @@ shaking their head
 she looks up
 sigh
 sighs, then
+simply
 sings
 slow
 slow and clear
 small laugh
+small smile
 small voice
 smiling
 smiling calmly
@@ -120,10 +131,14 @@ stiffly
 still confused
 still listening
 still reading
+still smiling
 still thinking
+still turning it over
 strained
 struggling for words
+sudden thought
 suddenly fine
+suddenly getting it
 suddenly quiet
 suddenly, quietly
 surprised

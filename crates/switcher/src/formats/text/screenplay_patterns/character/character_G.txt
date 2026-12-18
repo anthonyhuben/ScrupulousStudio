@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [character_roles]
+gallery assistant
 gallery attendant
 gallery curator
 gallery guide

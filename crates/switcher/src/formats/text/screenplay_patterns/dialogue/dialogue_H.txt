@@ -83,8 +83,10 @@ how did it get here
 how did it go
 how did it happen
 how did that happen
+how did that make you feel
 how did that sound
 how did we get here
+how did you arrive at that
 how did you come by
 how did you do that
 how did you find out
@@ -100,17 +102,22 @@ how do I know you're telling the truth
 how do they do it
 how do we get back
 how do we know
+how do you account for that
 how do you expect me to
 how do you explain
 how do you explain that
+how do you explain what happened
 how do you feel
 how do you feel about
+how do you feel about that
 how do you figure
 how do you figure that
 how do you get there
 how do you know for sure
+how do you know it wasn't
 how do you know it's the same
 how do you know that
+how do you know what I mean
 how do you know what I was going to say
 how do you mean
 how do you plan to
@@ -130,10 +137,12 @@ how is she
 how is that possible
 how long ago was
 how long ago was that
+how long did you wait
 how long do I have
 how long do we have
 how long does it take
 how long has it been
+how long has it been since
 how long has that been going on
 how long have we got
 how long have you
@@ -147,16 +156,19 @@ how many times do I have to
 how many times do I have to tell you
 how many times have I told you
 how many were there
+how much did you see
 how much do you know
 how much do you need
 how much do you remember
 how much longer
 how much longer is this going to take
 how much of it
+how much of it do you remember
 how much of that did you hear
 how much time do we have
 how should
 how so
+how sure are you about that
 how was
 how was I supposed to find out
 how was I supposed to know
@@ -164,7 +176,9 @@ how was your day
 how will
 how would I know
 how would I know that
+how would you describe it
 how would you explain it
+how would you explain the difference
 how would you know
 how's she doing
 
@@ -186,6 +200,7 @@ hear me out
 hear me out first
 hear me out on this
 help me understand
+help me understand the difference
 hold on a minute
 hold on a moment
 hold on a second
@@ -227,6 +242,7 @@ how about that
 how come
 how kind
 how nice
+how odd
 how so
 how very kind
 how very odd

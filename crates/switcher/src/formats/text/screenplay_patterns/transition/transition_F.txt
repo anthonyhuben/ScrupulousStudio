@@ -33,6 +33,7 @@ fade out on white
 fade out slowly
 fade out to
 fade out to the next scene
+fade through
 FADE THROUGH BLACK
 fade through gray
 fade through grey
@@ -83,6 +84,9 @@ FLASH TO WHITE
 FLASHBACK TO
 flashforward to
 freeze frame
+from black
+from black to the hallway
+from black to the room
 
 [transition_variants]
 fade back in on the room
@@ -129,6 +133,7 @@ fade out, then hold
 fade quickly into black
 fade slowly into black
 fade slowly into white
+fade through black to the next scene
 fade through to black
 fade through to the next scene
 fade through to white
@@ -162,6 +167,7 @@ flash back to the opening scene
 flash back to the previous scene
 flash cut back to the present
 flash cut back to the scene
+flash cut from the page to the window
 flash cut to the next scene
 flash cut to the present
 flash forward to the next day

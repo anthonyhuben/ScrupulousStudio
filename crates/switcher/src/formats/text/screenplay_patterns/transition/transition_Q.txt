@@ -2,11 +2,18 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+quick cut
+quick cut to
 quick dissolve to
 quick fade in
 quick fade out
 quick fade to black
+quick match cut
+quick match cut to
 
 [transition_variants]
+quick cut back to the room
+quick cut from the doorway to the desk
+quick cut to the next image
 quick dissolve to black
 quick dissolve to the next scene

@@ -55,16 +55,21 @@ did anyone hear that
 did anyone see that
 did anyone see you
 did anyone tell you
+did anything about it surprise you
+did anything change after that
 did everyone get the same thing
 did he get the message
 did he mention a name
 did he really say that
 did he say where
 did I
+did I give you that impression
 did I hear that right
 did I hear you correctly
 did I miss something
 did I say something wrong
+did I understand you correctly
+did it seem familiar to you
 did she just say that
 did she say when
 did she tell you anything else
@@ -75,10 +80,13 @@ did they make it to practice
 did they say when
 did you check the schedule
 did you ever think
+did you expect me to say that
+did you find that difficult
 did you follow me here
 did you get any of that
 did you get my message
 did you happen to see
+did you have time to think
 did you hear that
 did you hear the bell
 did you hear what I said
@@ -89,9 +97,12 @@ did you look at the back
 did you make this
 did you mean to say
 did you mean what you said
+did you notice anything unusual
 did you really see that
+did you recognize anything
 did you say something
 did you say we could go
+did you say you were there
 did you see what happened
 did you talk to anyone
 did you tell them everything
@@ -102,11 +113,13 @@ do I
 do I get a say in this
 do I get to ask a question
 do I have that right
+do I have to explain it again
 do I have to go
 do I have to sit here
 do I know you from somewhere
 do I look like I know
 do I look like I'm joking
+do I understand you correctly
 do they know we're here
 do we have enough time
 do we have to do this now
@@ -117,10 +130,12 @@ do we really need to know
 do you expect me to believe that
 do you happen to know
 do you have a better explanation
+do you have a different explanation
 do you have a minute
 do you have any idea
 do you have any idea how
 do you have any idea what time it is
+do you have any reason to think
 do you have the original
 do you know how this works
 do you know what happened
@@ -130,19 +145,26 @@ do you know what I mean
 do you know what that means
 do you know what time it is
 do you know what we're doing
+do you know what you're implying
 do you know where they went
 do you know who sent it
 do you know why
 do you mean right now
 do you mind
 do you mind if
+do you mind if I ask
 do you mind if I sit here
 do you mind telling me
+do you remember feeling that way
 do you remember seeing it
 do you remember the address
 do you remember what
+do you remember what you felt
+do you see a connection
 do you see what I mean
 do you suppose it could be
+do you suppose that's possible
+do you think I had a choice
 do you think it was an accident
 do you think that matters
 do you think this is funny
@@ -162,15 +184,21 @@ does it have to be today
 does it look familiar
 does it make any difference
 does it really matter
+does it remind you of anything
+does that answer your question
 does that make sense
 does that mean we can go
 does that mean we're finished
 does that mean what I think
 does that mean what I think it means
 does that mean you're leaving
+does that mean you've changed your mind
 does that remind you of
+does that seem familiar to you
+does that sound like the same thing
 does that sound right
 does this belong to you
+does this change anything
 does this look right to you
 does this mean we can leave
 
@@ -201,6 +229,7 @@ don't get me wrong
 don't give up
 don't go anywhere
 don't hang up
+don't jump to a conclusion
 don't jump to conclusions
 don't leave anything out
 don't leave yet
@@ -217,6 +246,7 @@ don't move
 don't put it like that
 don't put words in my mouth
 don't read it out loud
+don't read too much into it
 don't rush
 don't say anything yet
 don't start without me
@@ -238,6 +268,7 @@ definitely not
 depends on who
 depends who asks
 did I
+did you now
 didn't think so
 do tell
 do what

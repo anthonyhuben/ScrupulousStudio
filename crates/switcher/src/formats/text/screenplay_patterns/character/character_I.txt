@@ -15,8 +15,13 @@ intercom operator
 intercom voice
 intern
 interpreter
+interview assistant
+interview coordinator
 interview panelist
+interview participant
+interview recorder
 interview subject
+interview witness
 interviewee
 interviewer
 interviewer on the phone
@@ -49,6 +54,7 @@ in green
 in orange
 in purple
 in red
+in the adjacent room
 in the back
 in the back office
 in the back room
@@ -58,6 +64,7 @@ in the booth
 in the car
 in the classroom
 in the classroom doorway
+in the conference room
 in the control booth
 in the control room
 in the corridor
@@ -67,15 +74,21 @@ in the doorway
 in the elevator
 in the exam room
 in the examination room
+in the foreground
 in the front
 in the front of the bus
 in the front row
 in the hall
 in the hallway
+in the hallway outside
+in the hospital hallway
+in the interview room
 in the kitchen
+in the library
 in the lobby
 in the locker room
 in the lunch line
+in the meeting room
 in the morgue
 in the next booth
 in the next room
@@ -93,3 +106,6 @@ in the waiting room
 in the window
 in white
 in yellow
+
+[role_modifiers]
+interim

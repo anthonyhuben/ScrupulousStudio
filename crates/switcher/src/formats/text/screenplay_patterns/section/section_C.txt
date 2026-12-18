@@ -17,6 +17,7 @@ commercial break 3
 commercial break 4
 commercial break begins
 commercial break ends
+commercial break, then return
 credits
 curtain down
 curtain up

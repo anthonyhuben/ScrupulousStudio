@@ -17,13 +17,17 @@ angle a
 ANGLE ACROSS
 angle across the
 angle across the bleachers
+angle across the empty office
+angle across the exhibition room
 angle across the hallway
 angle across the room
 angle across the street
+angle across the waiting room
 angle around
 angle at
 ANGLE AT -
 angle at eye level
+angle at the conference table
 angle at the front door
 angle at:
 ANGLE BACK
@@ -32,6 +36,8 @@ angle behind the
 angle behind the desk
 angle behind the door
 angle behind the glass
+angle behind the open folder
+angle behind the reception desk
 angle behind the shelves
 angle between
 angle by the window
@@ -45,9 +51,13 @@ angle from behind
 angle from behind the
 angle from behind the display case
 angle from behind the door
+angle from behind the glass
 angle from below
+angle from beside the window
 angle from the
 angle from the doorway
+angle from the far end of the hall
+angle from the far side of the desk
 angle from the hallway
 angle from the opposite sidewalk
 angle from the stairs
@@ -56,17 +66,25 @@ angle from the window
 angle her pov
 angle his pov
 angle in
+angle in the dark window
 angle in the doorway
 angle in the mirror
+angle in the window reflection
 angle in their direction
 ANGLE INTO
 angle into the open doorway
 angle on
 ANGLE ON -
 ANGLE ON A
+angle on a handwritten line
 angle on a handwritten note
+angle on a page of notes
+angle on a partial reflection
 angle on a photograph
+angle on a reflected face
+angle on a row of empty chairs
 angle on a row of jars
+angle on a small photograph
 angle on a television
 ANGLE ON AN
 ANGLE ON HER
@@ -83,6 +101,7 @@ angle on the classroom board
 angle on the classroom clock
 angle on the classroom door
 angle on the clock
+angle on the closed folder
 angle on the computer screen
 angle on the crowd
 angle on the dashboard
@@ -91,12 +110,14 @@ angle on the dial
 ANGLE ON THE DOOR
 angle on the doorway
 angle on the empty chair
+angle on the empty doorway
 angle on the empty field
 angle on the empty hallway
 angle on the empty room
 angle on the entrance
 angle on the envelope
 angle on the exit
+angle on the face in the mirror
 ANGLE ON THE FLOOR
 angle on the flower display
 angle on the folded newspaper
@@ -104,6 +125,8 @@ angle on the front door
 angle on the front row
 angle on the glass
 angle on the glass jar
+angle on the glass partition
+angle on the glass surface
 angle on the hallway
 angle on the handle
 angle on the landing
@@ -115,8 +138,10 @@ angle on the mirror
 ANGLE ON THE MONITOR
 angle on the news desk
 angle on the newspaper
+angle on the open notebook
 ANGLE ON THE OTHER
 angle on the page
+angle on the page in the light
 angle on the passenger seat
 ANGLE ON THE PHONE
 angle on the photograph
@@ -125,18 +150,22 @@ angle on the rear seat
 angle on the rear view
 angle on the rearview mirror
 angle on the reflection
+angle on the reflection in the window
 angle on the reporter
 ANGLE ON THE ROOM
 angle on the school sign
 angle on the scoreboard
 ANGLE ON THE SCREEN
+angle on the sheet of paper
 angle on the shop sign
+angle on the side of the room
 angle on the side window
 angle on the silhouette
 angle on the snowy street
 angle on the stairs
 angle on the stairway
 angle on the stairwell
+angle on the stairwell landing
 ANGLE ON THE STREET
 angle on the street corner
 angle on the street sign
@@ -147,6 +176,7 @@ angle on the television announcer
 angle on the television picture
 angle on the television screen
 angle on the television set
+angle on the unoccupied desk
 angle on the video monitor
 angle on the video screen
 ANGLE ON THE WALL
@@ -175,6 +205,9 @@ ANGLE THROUGH
 angle through the
 angle through the doorway
 angle through the glass
+angle through the glass partition
+angle through the office doorway
+angle through the open doorway
 angle through the window
 ANGLE TO
 angle two
@@ -233,6 +266,7 @@ angle on the reflection in the window
 angle through the door
 angle through the front window
 angle through the glass
+angle through the glass partition
 angle through the open doorway
 
 [shot_labels]

@@ -3,6 +3,7 @@
 
 [transition_phrases]
 and cut to
+and onto
 and we cut to
 audio bridge to
 audio dissolve to

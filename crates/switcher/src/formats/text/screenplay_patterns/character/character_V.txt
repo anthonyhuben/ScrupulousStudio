@@ -16,6 +16,7 @@ visitor at the counter
 visitor at the desk
 visitor desk attendant
 visitor in the hall
+visitor in the lobby
 visitor services attendant
 voice
 voice actor
@@ -28,6 +29,7 @@ voice from the television
 voice in hallway
 voice in the corridor
 voice in the crowd
+voice in the hallway
 voice in the stairwell
 voice on intercom
 voice on phone

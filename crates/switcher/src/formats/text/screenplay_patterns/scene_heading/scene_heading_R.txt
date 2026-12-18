@@ -18,7 +18,10 @@ railway station concourse
 railway tracks
 reception
 reception area
+reception area doorway
 reception counter
+reception desk entrance
+reception desk in the lobby
 reception hall
 reception waiting area
 reception waiting hall
@@ -39,13 +42,19 @@ restaurant booth
 restaurant counter
 restaurant dining area
 restaurant dining room
+restaurant dining room entrance
 restaurant entrance
+restaurant entrance hall
+restaurant front entrance
+restaurant front window
 restaurant kitchen
 restaurant patio
 restaurant service corridor
 restaurant service entrance
 restaurant service window
 restaurant table
+restaurant waiting area
+restaurant waiting room
 retail display aisle
 retail sales floor
 retail stockroom

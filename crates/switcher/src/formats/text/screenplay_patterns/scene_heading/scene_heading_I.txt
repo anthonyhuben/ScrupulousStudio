@@ -30,9 +30,19 @@ inside the car
 inspection bay
 interior courtyard
 interior landing
+interior of the apartment building
+interior of the hospital
+interior of the library
+interior of the office
+interior of the restaurant
 interior of the school bus
 interior of the van
 interior stairwell
 intersection
 intersection crosswalk
 interview booth
+interview room doorway
+interview room entrance
+interview room hallway
+interview room table
+interview room window

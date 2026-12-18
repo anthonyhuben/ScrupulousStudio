@@ -47,6 +47,7 @@ dissolve forward in time
 dissolve from day to night
 dissolve from one image to the next
 dissolve from the hallway to the room
+dissolve from the image to the room
 dissolve from the monitor to the room
 dissolve from the past to the present
 dissolve from the present to the past

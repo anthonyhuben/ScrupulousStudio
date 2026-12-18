@@ -13,6 +13,7 @@ office receptionist
 office secretary
 office temp
 office transcriptionist
+office visitor
 office volunteer
 office worker
 officer
@@ -33,6 +34,7 @@ operating room nurse
 operating theater attendant
 operations coordinator
 operator
+operator on duty
 operator on the line
 orchard caretaker
 orchard worker
@@ -99,6 +101,7 @@ ON THE PA
 ON THE PHONE
 ON THE PHONE LINE
 ON THE RADIO
+ON THE ROOM SPEAKER
 ON THE TAPE
 ON THE TELEVISION
 ON THE VIDEO
@@ -117,6 +120,7 @@ OVER THE LOUDSPEAKER
 OVER THE PA
 OVER THE PAGING SYSTEM
 OVER THE PHONE
+OVER THE PUBLIC ADDRESS
 OVER THE RADIO
 
 [role_modifiers]

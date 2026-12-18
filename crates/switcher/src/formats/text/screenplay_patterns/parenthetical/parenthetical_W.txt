@@ -53,10 +53,12 @@ wryly
 
 [delivery_variants]
 waiting for an answer
+with a barely audible sigh
 with a breath between each word
 with a breath of hesitation
 with a breath of relief
 with a breathless laugh
+with a brief glance at the door
 with a brittle laugh
 with a careful pause
 with a catch in her voice
@@ -70,17 +72,20 @@ with a disbelieving laugh
 with a dry chuckle
 with a faint trace of a smile
 with a flat certainty
+with a flicker of recognition
 with a forced laugh
 with a glance at the clock
 with a glance at the door
 with a half-hearted smile
 with a heavy sigh
+with a hesitant inflection
 with a hesitant smile
 with a hint of amusement
 with a hint of concern
 with a hint of impatience
 with a hint of irony
 with a hint of sadness
+with a hint of uncertainty
 with a laugh in her voice
 with a laugh in his voice
 with a laugh in their voice
@@ -94,6 +99,7 @@ with a long exhale
 with a look of disbelief
 with a look of recognition
 with a low chuckle
+with a measured calm
 with a nervous chuckle
 with a nervous smile
 with a note of apology
@@ -114,6 +120,7 @@ with a quiet chuckle
 with a quiet exhale
 with a quiet insistence
 with a quiet laugh
+with a quiet note of doubt
 with a rising note of panic
 with a rueful laugh
 with a shaky breath
@@ -122,9 +129,12 @@ with a sharp intake of breath
 with a short laugh
 with a short, sharp laugh
 with a slight catch in the voice
+with a slight change of tone
+with a slight lift of the voice
 with a slight smile
 with a slow exhale
 with a slow nod
+with a small shake of the head
 with a small shrug
 with a small, uncertain smile
 with a strained brightness
@@ -156,6 +166,7 @@ with an audible sigh
 with an effort at calm
 with an effort to sound casual
 with an unsteady breath
+with barely a pause
 with clipped precision
 with deliberate calm
 with deliberate emphasis
@@ -179,6 +190,7 @@ with the last syllable whispered
 with the last word drawn out
 with the last words almost lost
 with the question still hanging
+with the question unfinished
 with the words trailing off
 with their voice barely audible
 with unexpected warmth
@@ -189,6 +201,7 @@ without looking back
 without looking down
 without looking toward the door
 without looking up
+without meeting the other's eyes
 without moving the lips
 without pausing for breath
 without quite finishing
@@ -197,7 +210,11 @@ without raising her voice
 without raising his voice
 without raising the voice
 without raising their voice
+without shifting position
 without taking a breath
+without taking her eyes off the page
+without taking his eyes off the page
+without taking their eyes off the page
 without waiting for a reply
 without waiting for an answer
 words catching in the throat
@@ -210,9 +227,12 @@ weary
 whispering to herself
 whispering to himself
 with a glance around
+with a questioning look
 with affected surprise
 with guarded optimism
 with mock concern
 with quiet urgency
 with urgency
+without looking
+working it out
 wryly amused

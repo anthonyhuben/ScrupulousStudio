@@ -13,6 +13,7 @@ factory loading bay
 faculty common room
 faculty entrance
 faculty lounge
+faculty lounge doorway
 faculty mailroom
 faculty meeting room
 faculty office
@@ -56,14 +57,20 @@ front door
 front entrance hall
 front entrance of the school
 front garden
+front hall of the apartment
+front hall of the building
 front hall of the house
+front hall of the office
 front of the bakery
 front of the classroom
+front of the library
+front of the restaurant
 front of the school bus
 front of the shop
 front office
 front office reception
 front porch
+front porch of the house
 front porch steps
 front seat of the car
 front steps

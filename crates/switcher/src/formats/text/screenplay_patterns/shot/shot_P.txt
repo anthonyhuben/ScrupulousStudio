@@ -85,13 +85,18 @@ profile two-shot
 
 [shot_movement]
 pan across the classroom
+pan across the empty chairs
+pan across the open notebook
 pan across the row of desks
 pan across to
 pan back across the room
+pan back to the open doorway
 pan back to the television
 pan down to the page
 pan from the doorway to the desk
 pan from the monitor to the room
+pan from the reflection to the room
+pan from the window to the table
 pan in the direction of the sound
 pan left to
 pan over to the window
@@ -102,12 +107,16 @@ pan to the next image
 pan to the teacher's desk
 pan to the television screen
 pan up to the clock
+pull back from the line of writing
+pull back from the reflected image
 pull back to include the whole display
 pull back to reveal
 pull back to show the room
 pull out from
 pull out to the wider view
 push in from the hallway
+push in on the empty chair
+push in on the handwritten line
 push in on the reaction
 push in through the open doorway
 push in toward

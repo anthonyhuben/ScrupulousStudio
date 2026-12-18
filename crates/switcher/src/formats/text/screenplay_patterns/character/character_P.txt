@@ -112,6 +112,7 @@ prosecutor
 public address announcer
 public defender
 public information officer
+public librarian
 public library clerk
 public relations officer
 

@@ -38,6 +38,7 @@ couldn't you
 can everybody hear me
 can I
 can I ask how you know
+can I ask what you noticed
 can I ask you
 can I ask you something
 can I borrow that for a second
@@ -53,6 +54,7 @@ can I see the other one
 can I sit here
 can I talk to you after class
 can I talk to you for a minute
+can I tell you what I noticed
 can somebody tell me why
 can we do that
 can we do this later
@@ -71,6 +73,8 @@ can we start with the beginning
 can we talk about
 can we talk about this
 can we talk in private
+can you account for the difference
+can you describe what you remember
 can you do me a favor
 can you do that
 can you explain that
@@ -89,6 +93,7 @@ can you just tell me what happened
 can you keep this between us
 can you make out the writing
 can you read the rest
+can you remember how it began
 can you say that again
 can you see anything from there
 can you see me
@@ -97,20 +102,29 @@ can you show me where
 can you tell me
 can you tell me how you know
 can you tell me the difference
+can you tell me what changed
 can you tell me what happened
+can you tell me when that happened
+can you tell me where you were
+can you tell me which part
 can you tell me why
+can you think of another reason
 can you turn the volume down
+can you understand why I ask
 can you wait a second
 come again
 could I
 could I talk to you
 could it have been something else
+could it mean something different
 could that be a coincidence
 could we have a moment
 could we talk somewhere else
 could you be a little more specific
 could you be more specific
+could you describe it another way
 could you explain
+could you explain how you know
 could you give me
 could you give me a moment
 could you give us some space
@@ -170,6 +184,8 @@ come over and see
 come this way
 come through here
 come with me for a minute
+consider another possibility
+consider that for a moment
 could I have a minute
 could you do me a favor
 could you give me a straight answer
@@ -184,6 +200,7 @@ can hardly wait
 can it wait
 can we not
 can you imagine
+can you tell
 can't be helped
 can't be sure
 can't wait
@@ -199,6 +216,7 @@ coming right up
 could be
 could be worse
 could do
+could it be
 couldn't agree more
 couldn't be better
 couldn't hurt

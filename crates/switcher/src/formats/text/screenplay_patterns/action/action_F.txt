@@ -11,6 +11,7 @@ footsteps stop
 for a beat
 for a long moment
 for a moment
+for a moment, nothing moves
 for the first time
 from farther down the street
 from high above

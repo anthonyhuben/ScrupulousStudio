@@ -126,6 +126,7 @@ train platform
 train platform entrance
 train station
 train station entrance
+train station entrance hall
 train station platform
 train yard
 training facility

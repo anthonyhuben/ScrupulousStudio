@@ -12,9 +12,11 @@ SUNRISE
 SUNSET
 
 [standalone_scene_times]
+seconds earlier
 SECONDS LATER
 several days earlier
 SEVERAL DAYS LATER
+several hours earlier
 several hours later
 several minutes later
 SEVERAL MONTHS LATER
@@ -32,6 +34,8 @@ school administration office
 school assembly hall
 school attendance office
 school auditorium
+school auditorium aisle
+school auditorium doorway
 school auditorium entrance
 school auditorium stage
 school band room
@@ -52,7 +56,9 @@ school classroom door
 school classroom doorway
 school computer lab
 school corridor
+school corridor doorway
 school corridor landing
+school corridor outside the library
 school counseling office
 school courtyard
 school drop-off lane
@@ -64,6 +70,7 @@ school front sidewalk
 school front steps
 school gym
 school gym bleachers
+school gym doorway
 school gym entrance
 school gym floor
 school gymnasium
@@ -76,12 +83,14 @@ school health room
 school library
 school library desk
 school library entrance
+school library reading area
 school library reading room
 school main entrance
 school main hallway
 school main office
 school main staircase
 school office
+school office entrance
 school office reception area
 school office waiting room
 school parking entrance
@@ -195,7 +204,9 @@ stage lighting booth
 stage wings
 staircase landing
 stairwell
+stairwell by the elevator
 stairwell landing
+stairwell outside the apartment
 stairwell outside the office
 station entrance
 station forecourt
@@ -241,12 +252,16 @@ street vendor stall
 studio
 studio booth
 studio control booth
+studio control desk
+studio control room
 studio corridor
 studio editing room
+studio entrance hall
 studio lobby
 studio lot
 studio office
 studio recording floor
+studio viewing room
 suburban intersection
 suburban sidewalk
 suburban street

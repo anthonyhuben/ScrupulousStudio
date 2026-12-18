@@ -3,6 +3,7 @@
 
 [character_roles]
 academic adviser
+academic interviewer
 access desk attendant
 accessibility coordinator
 accession clerk
@@ -11,6 +12,7 @@ accountant
 accounting clerk
 accreditation officer
 acoustics technician
+administrative assistant
 administrator
 admissions assistant
 admissions coordinator
@@ -54,6 +56,7 @@ another announcer
 another child
 another kid
 another reporter
+apartment caretaker
 apartment manager
 apartment superintendent
 apprentice
@@ -74,12 +77,14 @@ assistant coach on duty
 assistant conductor
 assistant curator
 assistant director
+assistant editor
 assistant librarian
 assistant manager
 assistant manager on duty
 assistant pastry chef
 assistant principal
 assistant principal's secretary
+assistant receptionist
 assistant stage manager
 assistant station manager
 assistant stationmaster
@@ -93,11 +98,13 @@ attending physician
 attorney
 auction attendant
 auction clerk
+audience member
 audio announcer
 audio describer
 audio engineer
 audio mixer
 audio operator
+audio producer
 audio technician
 audition coordinator
 audition reader
@@ -119,6 +126,7 @@ all the
 another
 assistant
 assistant athletic
+assistant to the
 athletic
 automated
 
@@ -131,24 +139,35 @@ at the booth
 at the bottom of the stairs
 at the box office
 at the checkout
+at the conference table
 at the console
 at the control panel
 at the counter
 at the desk
+at the desk in the lobby
 at the dispatch desk
 at the display window
 at the door
 at the elevator
 at the end of the corridor
+at the end of the hall
+at the entrance to the room
 at the far end of the hall
+at the far end of the room
 at the field entrance
 at the front desk
+at the front of the bus
 at the front of the classroom
 at the front of the room
 at the gate
 at the gym door
+at the head of the table
+at the hospital entrance
 at the information desk
+at the interview table
+at the library desk
 at the loading dock
+at the lobby desk
 at the microphone
 at the nurse's station
 at the nurses station
@@ -159,6 +178,7 @@ at the other end
 at the other end of the line
 at the podium
 at the rear of the room
+at the reception counter
 at the reception desk
 at the reception window
 at the register
@@ -167,6 +187,8 @@ at the school entrance
 at the security desk
 at the service counter
 at the shop window
+at the side of the room
+at the side of the table
 at the sideline
 at the sound board
 at the stadium entrance
@@ -176,3 +198,4 @@ at the team bench
 at the ticket counter
 at the ticket window
 at the top of the stairs
+at the waiting room door

@@ -39,12 +39,15 @@ reverse angle from the hallway
 reverse angle from the window
 reverse angle on the doorway
 reverse on the person at the counter
+reverse on the reflection
 reverse over-the-shoulder
 reverse shot on
 reverse to
 
 [shot_movement]
 rack focus from
+rack focus from the glass to the page
+rack focus from the glass to the room
 rack focus from the page to the doorway
 rack focus from the window to the room
 rack focus to

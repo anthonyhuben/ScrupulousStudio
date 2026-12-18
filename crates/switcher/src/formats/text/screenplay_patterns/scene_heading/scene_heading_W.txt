@@ -12,8 +12,14 @@ WEEKS LATER
 [scene_locations]
 waiting area
 waiting room
+waiting room at the clinic
+waiting room chairs
 waiting room corridor
+waiting room doorway
 waiting room entrance
+waiting room entrance hall
+waiting room of the hospital
+waiting room side door
 walk-in cooler
 walkway
 ward desk

@@ -10,8 +10,10 @@ locked-off shot
 long lens shot
 long-lens shot
 LOW ANGLE
+low angle across the tabletop
 low angle close up
 low angle from the bleachers
+low angle from the foot of the stairs
 LOW ANGLE ON
 low angle tracking shot
 low angle view
@@ -26,8 +28,11 @@ lower third:
 lower-third:
 
 [shot_framing]
+low angle from the doorway
+low angle from the landing
 low angle on the stairs
 low angle shot
+low angle toward the ceiling
 low-angle shot
 
 [shot_standalone]

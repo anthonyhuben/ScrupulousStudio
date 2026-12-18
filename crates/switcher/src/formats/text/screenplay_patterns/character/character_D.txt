@@ -20,10 +20,12 @@ delivery person
 delivery worker
 department administrator
 department chair
+department receptionist
 deputy
 desk attendant
 desk clerk
 desk officer
+desk receptionist
 desk sergeant
 detective
 detective sergeant
@@ -39,6 +41,7 @@ diner patron
 diner server
 dining hall attendant
 dining room manager
+dining room server
 director
 dispatch operator
 dispatcher

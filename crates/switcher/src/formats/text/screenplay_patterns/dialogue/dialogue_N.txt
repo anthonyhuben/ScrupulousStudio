@@ -56,6 +56,8 @@ no, I don't
 no, I don't know
 no, I don't think so
 no, I get it
+no, I hadn't considered it
+no, I hadn't considered that
 no, I hadn't thought of that
 no, I mean it
 no, I meant the other one
@@ -67,8 +69,10 @@ no, not really
 no, not yet
 no, that doesn't sound right
 no, that isn't what I said
+no, that wasn't my impression
 no, that's not it
 no, that's not quite it
+no, that's not quite what I mean
 no, that's not what
 no, that's not what happened
 no, that's not what I said
@@ -129,10 +133,13 @@ no time
 no time like the present
 no way
 no worries
+no, he doesn't
 no, he won't
+no, he's not
 no, no, no
 no, thank you
 no, they won't
+no, we can't
 no, you're not
 none taken
 not a chance
@@ -153,6 +160,7 @@ not just yet
 not me
 not my choice
 not my problem
+not necessarily
 not now
 not quite
 not really

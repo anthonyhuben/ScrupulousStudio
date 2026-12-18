@@ -3,6 +3,7 @@
 
 [delivery_fragments]
 very quickly
+very quietly
 very softly
 voice dropping
 voice shaking

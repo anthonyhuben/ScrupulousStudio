@@ -193,12 +193,14 @@ you don't know that
 you don't know what
 you don't need to
 you don't say
+you don't seem surprised
 you don't think I
 you don't understand
 you don't want to
 you got it wrong
 you got me
 you got that right
+you have a different explanation
 you have a point
 you have my word
 you have no idea
@@ -213,6 +215,7 @@ you may have a point
 you might be right
 you might be right about that
 you must be joking
+you must have had a reason
 you never asked
 you never can tell
 you never know
@@ -221,6 +224,8 @@ you okay
 you ready
 you said a mouthful
 you said it yourself
+you seem to be suggesting
+you seem to remember it differently
 you should have known
 you should have said
 you should know
@@ -240,6 +245,7 @@ you'd think so
 you're asking the wrong question
 you're going to be fine
 you're going to have to
+you're making an assumption
 you're missing something
 you're not alone
 you're not going to
@@ -254,8 +260,10 @@ yeah, that one
 yes it did
 yes please
 yes, it is
+yes, it would
 yes, of course
 yes, please
+yes, there is
 you and me
 you bet
 you first
@@ -265,6 +273,7 @@ you heard me
 you heard wrong
 you know me
 you made it
+you may be right
 you never know
 you read my mind
 you said it
@@ -273,6 +282,7 @@ you'd better not
 you're all set
 you're back
 you're kidding
+you're not wrong
 you're right
 you're too kind
 you're up

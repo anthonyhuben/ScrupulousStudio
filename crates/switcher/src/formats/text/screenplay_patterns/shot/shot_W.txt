@@ -40,6 +40,11 @@ wider:
 [shot_framing]
 wide angle shot
 wide establishing shot
+wide from the far doorway
+wide on the empty corridor
+wide on the empty lobby
+wide shot from the stairwell
+wide shot of the waiting area
 wide-angle shot
 
 [shot_standalone]

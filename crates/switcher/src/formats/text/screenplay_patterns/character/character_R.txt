@@ -19,6 +19,7 @@ railway porter
 railway ticket clerk
 reading room attendant
 reception assistant
+reception attendant
 reception desk attendant
 reception desk clerk
 receptionist
@@ -29,7 +30,9 @@ recorded operator
 recorded voice
 recording engineer
 records archivist
+records assistant
 records clerk
+records office assistant
 records officer
 recruit
 registration clerk

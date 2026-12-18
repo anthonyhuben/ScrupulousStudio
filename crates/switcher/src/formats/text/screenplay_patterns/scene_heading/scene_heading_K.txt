@@ -13,6 +13,7 @@ kitchen counter by the door
 kitchen counter by the sink
 kitchen delivery door
 kitchen doorway
+kitchen doorway to the hall
 kitchen of the diner
 kitchen of the restaurant
 kitchen service entrance

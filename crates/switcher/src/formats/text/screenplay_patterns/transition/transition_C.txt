@@ -114,18 +114,22 @@ cut from one location to the other
 cut from the close-up to the wide
 cut from the field to the stands
 cut from the hallway to the classroom
+cut from the page to the window
 cut from the phone to the other room
 cut from the previous scene
+cut from the reflection to the room
 cut from the wide to the close-up
 cut immediately to the next scene
 cut in mid-sentence
 cut mid-sentence
 cut on the closing door
+cut on the final word
 cut on the first word
 cut on the last syllable
 cut on the last word
 cut on the match
 cut on the movement
+cut on the pause
 cut on the sound
 cut on the turn
 cut straight back to the scene

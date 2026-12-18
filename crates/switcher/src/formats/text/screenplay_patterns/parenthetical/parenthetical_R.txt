@@ -16,7 +16,9 @@ reading from the screen
 reading it back
 reading off the page
 reading off the paper
+reading the expression
 reading the label aloud
+reading the last line again
 reading the last line aloud
 reading the message aloud
 reading under her breath
@@ -35,6 +37,7 @@ reading aloud
 reading further
 reading it back
 reading off screen
+reading the expression
 reads
 reads off screen
 reads very quickly

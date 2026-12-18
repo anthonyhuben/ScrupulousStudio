@@ -4,6 +4,7 @@
 [character_roles]
 editing assistant
 editor
+editor on duty
 editorial assistant
 elderly man
 elderly parent
@@ -33,6 +34,7 @@ evidence clerk
 evidence technician
 exam invigilator
 exam proctor
+exam room attendant
 examiner
 executive assistant
 exercise instructor

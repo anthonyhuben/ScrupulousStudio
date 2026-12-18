@@ -6,8 +6,10 @@ tag
 tag scene
 teaser
 teaser and opening credits
+teaser and opening sequence
 teaser begins
 teaser ends
+the commercial
 the end
 the final act
 third act

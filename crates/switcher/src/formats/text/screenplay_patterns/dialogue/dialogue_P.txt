@@ -11,11 +11,14 @@ please don't
 please tell me
 
 [dialogue_responses]
+perhaps I read it differently
+perhaps I was looking at it differently
 perhaps I was mistaken
 perhaps you're right
 
 [dialogue_requests]
 please be careful
+please be more specific
 please be quiet for a minute
 please bear with me
 please come in
@@ -24,15 +27,19 @@ please come with me
 please don't get upset
 please don't go
 please don't interrupt
+please don't leave anything out
 please don't make me
 please don't say that
 please don't take this the wrong way
 please don't tell anyone
 please don't tell me
+please explain it in your own words
 please explain what you mean
 please give me a chance
 please give me a moment
 please give me a second
+please go back to the beginning
+please go on
 please have a look
 please hear me out
 please hold for a moment
@@ -52,6 +59,7 @@ please stay here
 please step inside
 please stop talking
 please take a seat
+please take your time
 please tell me the truth
 please tell me what happened
 please tell me what it says
@@ -62,6 +70,7 @@ put it beside the other one
 
 [dialogue_short_replies]
 pardon me
+perhaps not
 perhaps so
 please do
 please go on

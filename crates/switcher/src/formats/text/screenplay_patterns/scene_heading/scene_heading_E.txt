@@ -48,6 +48,8 @@ EARLIER THAT NIGHT
 EARLIER THAT WEEK
 EARLIER THAT YEAR
 EARLIER THE SAME DAY
+earlier the same evening
+earlier the same morning
 EARLIER THE SAME NIGHT
 
 [scene_locations]
@@ -63,9 +65,12 @@ elevator
 elevator car
 elevator control panel
 elevator doorway
+elevator entrance hall
 elevator interior
 elevator landing
+elevator lobby
 elevator shaft
+elevator shaft entrance
 elevator vestibule
 emergency admissions desk
 emergency call center
@@ -91,6 +96,12 @@ equipment storage room
 exam room
 examination room
 exhibit gallery
+exhibition gallery floor
 exhibition hall
 exterior of the apartment building
+exterior of the clinic
+exterior of the courthouse
+exterior of the library
+exterior of the restaurant
+exterior of the station
 exterior walkway

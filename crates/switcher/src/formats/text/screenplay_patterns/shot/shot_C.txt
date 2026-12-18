@@ -125,9 +125,15 @@ close on - the glass
 close on - the receipt
 close on - the window
 CLOSE ON A
+close on a crease in the page
+close on a detail of the photograph
 close on a drop of water
+close on a faint reflection
+close on a folded letter
+close on a line of writing
 close on a page of handwriting
 close on a printed date
+close on a reflection in the glass
 close on a slice of pie
 close on a small photograph
 CLOSE ON AN
@@ -151,6 +157,7 @@ close on the car window
 CLOSE ON THE CLOCK
 close on the clock face
 close on the closed door
+close on the corner of the frame
 close on the corner of the photo
 close on the desk lamp
 close on the dial
@@ -159,14 +166,20 @@ close on the door latch
 close on the doorway
 close on the edge of
 close on the edge of the page
+close on the edge of the photograph
+close on the edge of the table
+close on the empty chair
 CLOSE ON THE EYES
 CLOSE ON THE FACE
 close on the face of
 close on the folded note
 CLOSE ON THE HAND
+close on the hand at the window
 close on the handle
 CLOSE ON THE HANDS
 close on the handwritten address
+close on the handwritten date
+close on the ink in the margin
 close on the label of the jar
 close on the last line
 CLOSE ON THE LETTER
@@ -185,6 +198,8 @@ close on the open folder
 close on the open ledger
 close on the page
 close on the page as it turns
+close on the page of notes
+close on the paper at the desk
 CLOSE ON THE PHONE
 close on the phone display
 close on the phone screen
@@ -193,18 +208,23 @@ close on the photograph in the frame
 close on the pie crust
 close on the printed headline
 close on the printed message
+close on the printed words
 close on the reflection
 close on the reflection in
 close on the reflection in the glass
+close on the rim of the glass
 CLOSE ON THE ROOM
 close on the scoreboard
 CLOSE ON THE SCREEN
+close on the sheet of paper
 close on the speaker
 close on the surface of
 close on the switch
 close on the television screen
+close on the watch face
 CLOSE ON THE WINDOW
 close on the window latch
+close on the window reflection
 CLOSE ON THEIR
 close on their eyes
 close on their faces
@@ -252,7 +272,9 @@ close:
 CLOSER ON
 closer on the car
 closer on the doorway
+closer on the image
 closer on the monitor
+closer on the reflection
 closer on the screen
 CLOSER TO
 closeup
@@ -289,6 +311,7 @@ CUTAWAY TO THE
 cutaway:
 
 [shot_framing]
+close on a detail in the frame
 close on the corner of the photograph
 close on the edge of the counter
 close on the face of the watch
@@ -301,25 +324,34 @@ close shot of
 close shot of the
 close shot on
 close up on the open notebook
+close up on the reflected face
 close up the face
 close up the hands
 close up the screen
 
 [shot_movement]
+camera drifts past the open door
 camera follows along
+camera follows the line of the table
 camera holds on
 camera lowers to
 camera moves alongside
 camera moves away
 camera moves closer
+camera moves from the page to the window
 camera moves past the hanging flowers
+camera moves past the open folder
 camera pans across the shelves
 camera pans along the counter
 camera pans back to
+camera pans from the chair to the door
+camera pans from the window to the chair
 camera pans left
 camera pans right
 camera pulls away from
 camera pulls back from the glass
+camera pulls back from the reflection
+camera pulls back to include the doorway
 camera pulls back to reveal the display
 camera pulls out
 camera pulls out through the window
@@ -328,11 +360,17 @@ camera pushes closer to the photograph
 camera pushes in on the edge of the page
 camera pushes in on the handwritten date
 camera remains on
+camera rises along the stairwell
 camera rises to
 camera settles on
+camera settles on the empty seat
 camera swings around
 camera tilts back to
+camera tilts down to the page
+camera tilts from the hands to the face
 camera tilts from the page to the doorway
+camera tracks across the conference table
+camera tracks along the wall
 camera tracks beside the counter
 camera tracks in
 camera tracks out

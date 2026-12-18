@@ -96,6 +96,7 @@ tilt down from
 tilt down to the floor
 tilt to reveal
 tilt up from
+tilt up from the tabletop
 tilt up toward the window
 track along the row of desks
 track alongside

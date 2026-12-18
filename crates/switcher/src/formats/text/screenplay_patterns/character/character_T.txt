@@ -28,10 +28,12 @@ teenage girl
 teenage student
 teenager
 telephone interviewer
+telephone operator
 telephone receptionist
 television announcer
 television camera operator
 television host
+television producer
 television reporter
 television viewer
 the adults
@@ -48,6 +50,7 @@ theatre usher
 therapist
 third voice
 ticket agent
+ticket attendant
 ticket clerk
 ticket collector
 ticket counter clerk

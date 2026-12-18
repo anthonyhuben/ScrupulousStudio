@@ -76,7 +76,9 @@ turning toward the door
 [delivery_variants]
 taking a moment
 taking a moment before answering
+taking a moment to answer
 taking a moment to find the words
+taking a steadying breath
 the last word spoken softly
 the last word whispered
 the last words trailing off
@@ -91,13 +93,16 @@ thinking to herself
 thinking to himself
 thinking to themselves
 through a closed door
+through a faint smile
 through a forced smile
 through a half smile
+through a held breath
 through a laugh
 through a long sigh
 through a nervous laugh
 through a quiet laugh
 through a receiver
+through a slow exhale
 through an open doorway
 through the headset
 through the intercom
@@ -112,6 +117,7 @@ to the kids
 to the listening room
 to the other students
 to the others
+to the person across the table
 to the person at the counter
 to the person behind them
 to the person beside them
@@ -161,10 +167,13 @@ then, nodding
 then, reading
 then, signaling
 then, smiling
+then, softly
 then, to herself
 then, to himself
+then, to the phone
 then, whispering
 thinking aloud
+thinking it over
 thinking it through
 thinking of herself
 thinking of himself
@@ -196,6 +205,7 @@ trying again
 trying it on
 trying not to smile
 trying to whisper
+turning back
 turns a page
 turns away
 turns to her

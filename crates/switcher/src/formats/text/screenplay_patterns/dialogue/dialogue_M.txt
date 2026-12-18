@@ -18,11 +18,15 @@ must we
 
 [dialogue_responses]
 make me
+maybe I haven't made myself clear
 maybe I missed something
+maybe I should have said that
 maybe I should start over
 maybe I was wrong
 maybe not
 maybe that was the point
+maybe there was another reason
+maybe there's another explanation
 maybe we can ask later
 maybe we ought to ask first
 maybe we should go

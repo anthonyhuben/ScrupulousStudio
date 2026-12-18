@@ -94,6 +94,7 @@ field office
 fifth
 filtered
 first
+former
 fourth
 front desk
 front office
@@ -112,8 +113,10 @@ from the doorway
 from the front desk
 from the front seat
 from the hall
+from the next room
 from the office
 from the opposite desk
 from the platform
 from the speakers
+from the waiting room
 from upstairs

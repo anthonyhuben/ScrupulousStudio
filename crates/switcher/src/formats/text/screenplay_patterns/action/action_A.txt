@@ -12,10 +12,12 @@ as
 a beat
 a beat of quiet
 a beat of silence follows
+a beat of silence follows the reply
 a beat passes
 a beat, then
 a brief pause follows the question
 a brief silence
+a brief silence hangs between them
 a car comes to a stop
 a car drives
 a car pulls
@@ -30,6 +32,7 @@ a door slams
 a door slams shut
 a door swings shut
 a few more beats
+a few seconds pass before anyone moves
 a figure appears
 a figure crosses
 a figure disappears
@@ -59,10 +62,12 @@ a light flashes
 a light flickers
 a light goes out
 a long beat
+a long moment passes
 a long pause
 a long pause before the answer
 a long silence
 a moment
+a moment goes by
 a moment later
 a moment of stillness
 a moment passes
@@ -70,10 +75,12 @@ a moment passes in silence
 a moment, then
 a pause
 a pause as
+a pause, then
 a phone lights up
 a phone rings
 a phone vibrates
 a quiet beat, then
+a quiet moment passes
 a quiet settles
 a shadow crosses
 a shadow falls
@@ -95,8 +102,10 @@ after a beat
 after a long silence
 after a moment
 after a moment of silence
+after a moment, the room settles
 after the bell rings
 after the last student leaves
+after the pause, the conversation resumes
 after the room settles
 and just then
 another beat
@@ -117,6 +126,9 @@ as she walks
 as the
 as the door
 as the door swings open
+as the last word fades
+as the light shifts across the room
+as the room comes into focus
 as the screen comes into focus
 as the sound fades
 as they
@@ -226,6 +238,7 @@ a drop of rain runs down the window
 a drop of water gathers on the rim of the glass
 a drop of water hits the counter
 a faint echo comes back
+a faint hum fills the empty room
 a faint reflection moves across the glass
 a figure appears at the window
 a figure moves out of frame
@@ -243,7 +256,9 @@ a light sweeps across the ceiling
 a line forms outside the door
 a line of children moves toward the door
 a line of light appears under the door
+a line of light falls across the closed book
 a long pause follows the question
+a long shadow stretches across the floor
 a long silence follows
 a loose corner of the photograph curls up
 a loose sheet of paper skitters across the floor
@@ -252,6 +267,7 @@ a moment of silence follows
 a muffled announcement echoes overhead
 a muffled voice carries through the wall
 a page flutters to the floor
+a page lifts and settles in the draft
 a page lifts in the draft
 a page turns in the draft
 a patch of snow slides from the roof
@@ -260,9 +276,11 @@ a pause stretches between them
 a phone buzzes inside the bag
 a phone vibrates against the desk
 a plate slides across the counter
+a quiet murmur carries down the hall
 a receipt slips from the open folder
 a reflection appears in the glass
 a reflection passes across the glass
+a reflection shimmers on the glass
 a ribbon unfurls across the wrapping paper
 a ripple of laughter runs through the room
 a ripple passes through the crowd
@@ -297,9 +315,11 @@ a street sign sways in the wind
 a strip of light crosses the classroom floor
 a strip of sunlight falls across the counter
 a sudden hush falls over the room
+a sudden silence follows the question
 a television image flickers on the screen
 a thin curl of steam rises from the cup
 a thin layer of dust lifts from the page
+a thin shadow crosses the doorway
 a trail of footprints crosses the snow
 a trail of footprints cuts across the snow
 a tray rattles as it touches the table

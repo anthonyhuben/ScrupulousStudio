@@ -808,6 +808,18 @@ mod tests {
     }
 
     #[test]
+    fn expanded_observation_and_reaction_cues_are_recognized() {
+        assert!(bare_scene_heading("ART GALLERY EXHIBITION ROOM - NIGHT"));
+        assert!(role_cue("conference attendee"));
+        assert!(narrative_action("She shakes her head and looks away."));
+        assert!(delivery_direction("off his silent stare"));
+        assert!(dialogue_wording("How did that make you feel?"));
+        assert!(transition_wording("QUICK MATCH CUT TO:"));
+        assert!(section_marker("END OF THE TEASER SEQUENCE"));
+        assert!(!transition_wording("END OF THE TEASER SEQUENCE"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

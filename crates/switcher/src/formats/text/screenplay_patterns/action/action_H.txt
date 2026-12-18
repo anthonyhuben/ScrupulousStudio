@@ -167,26 +167,34 @@ hurries
 [action_movement]
 he aligns the corners of the paper
 he aligns the corners of the stack
+he allows the door to swing shut behind him
+he answers with a small shake of his head
 he arranges the flowers in the display
 he backs into the hallway
 he backs out of the doorway
 he backs toward the open door
+he balances the closed book on one knee
 he balances the stack against his hip
 he balances the tray on one palm
 he beckons from the far doorway
 he bends to adjust a shoelace
 he bends to look under the table
 he bends to pick up the dropped key
+he bends to pick up the fallen page
+he blinks
 he blinks a few times in quick succession
+he blinks and looks again at the empty chair
 he blinks at the sudden change in light
 he blinks at the sudden light
 he blinks twice at the screen
 he blinks until the light comes into focus
 he bounces once on the edge of the seat
+he bows his head for a moment
 he braces both hands against the desk
 he braces himself in the doorway
 he brushes a bit of snow off his sleeve
 he brushes dust from his sleeve
+he brushes the dust from the edge of the frame
 he brushes the top of the pastry with a little water
 he bunches the fabric in his fist
 he buttons the coat with one hand
@@ -195,7 +203,9 @@ he carries the tray between the tables
 he carries the tray through the doorway
 he catches the chair before it tips
 he catches the cup before it slides off
+he catches the loose page before it falls
 he checks inside the folded note
+he checks the clock, then the door
 he checks the date against the calendar
 he checks the empty shelf above the hooks
 he checks the hallway through the glass
@@ -212,12 +222,14 @@ he clasps both hands in his lap
 he clears his throat
 he clicks the seat belt into place
 he climbs the bleacher steps
+he closes the book and leaves a finger between the pages
 he closes the book around a finger
 he closes the book without marking the page
 he closes the door
 he closes the folder with a flat palm
 he clutches the lunch tray with both hands
 he comes to a stop at the foot of the stairs
+he compares the two faces in the photographs
 he compares the two photographs side by side
 he continues down the hallway
 he counts the change into an open palm
@@ -236,9 +248,11 @@ he dabs at his eyes with a sleeve
 he drags the chair closer
 he drapes the coat over the chair
 he drapes the scarf over the back of the chair
+he draws the chair a little closer
 he draws the curtain across the storefront window
 he draws the curtain across the window
 he dries his hands on the towel
+he drums a finger on the closed notebook
 he drums his fingers on the desk
 he ducks under the open window
 he eases onto the arm of the sofa
@@ -249,7 +263,9 @@ he edges along the wall
 he edges away from the opening
 he edges back into the hallway
 he edges closer to the doorway
+he edges to one side of the doorway
 he empties the bag onto the desk
+he examines the reflection in the dark window
 he exchanges a puzzled look with the person beside him
 he fans the open pages with one hand
 he fans the photographs out on the table
@@ -280,12 +296,18 @@ he folds the newspaper along the crease
 he folds the note in half
 he folds the note into a small square
 he folds the towel into a neat square
+he follows the movement across the room with his eyes
+he frowns
+he frowns at the empty space on the page
 he frowns at the note
 he fumbles for the light switch
 he fumbles for the right key
 he fumbles with the clasp
 he fumbles with the locker combination
+he gestures toward the chair without speaking
+he glances
 he glances at the clock above the door
+he glances at the clock and back at the door
 he glances back toward the door
 he glances down at the note
 he glances down at the phone
@@ -299,6 +321,7 @@ he glances toward the far end of the hall
 he glances toward the sound
 he glances up at the scoreboard
 he glances up from the page at the clock
+he grins
 he hangs the coat on the hook
 he hangs the coat over the banister
 he hangs the jacket inside the locker
@@ -318,6 +341,7 @@ he holds the page steady with one hand
 he holds the paper out at arm's length
 he holds the phone away from his face
 he holds the phone low at his side
+he holds the photograph between both hands
 he holds the photograph up to the light
 he holds the receipt up to the light
 he holds the watch close to his ear
@@ -335,6 +359,7 @@ he jogs along the edge of the track
 he jots a few words in the margin
 he jots a note in the margin
 he jumps at the sound of the bell
+he keeps his eyes on the open page
 he kicks the shoes off by the door
 he kneels beside the open drawer
 he kneels to pick the paper up
@@ -354,18 +379,21 @@ he leans around the doorjamb
 he leans around the edge of the doorway
 he leans away from the phone
 he leans back against the doorframe
+he leans back as the conversation pauses
 he leans closer to hear
 he leans closer to read the handwriting
 he leans closer to the screen
 he leans forward against the railing
 he leans forward with both hands on the desk
 he leans in to read the display
+he leans in, then stops short of the doorway
 he leans out into the hallway
 he leans over the back of the chair
 he leans over the back of the seat
 he leans over the sink
 he leans some of his weight on the counter
 he leans toward the open car window
+he leaves the folder on the empty chair
 he lets the breath out slowly
 he lets the curtain fall back into place
 he lifts a corner of the blanket
@@ -375,12 +403,14 @@ he lifts the blind with two fingers
 he lifts the clock from the shelf
 he lifts the corner of the curtain
 he lifts the corner of the folded letter
+he lifts the corner of the photograph
 he lifts the lid and peers inside
 he lifts the lid from the pie dish
 he lifts the lid off the box
 he lifts the page to the light
 he lifts the receiver from its cradle
 he lifts the receiver halfway to his ear
+he listens
 he listens for a reply from the other room
 he listens for the ticking in the quiet room
 he listens to the silence on the line
@@ -389,12 +419,15 @@ he listens with his ear against the door
 he looks across at the table
 he looks across the empty field
 he looks across the room without speaking
+he looks back at the page before answering
 he looks back at the room
 he looks back through the rear window
 he looks down at his open hand
+he looks down at the note, then back up
 he looks down the row of lockers
 he looks down the stairwell
 he looks from the counter to the doorway
+he looks from the doorway to the empty seat
 he looks from the note to the door
 he looks from the screen to the doorway
 he looks out through the kitchen window
@@ -414,6 +447,7 @@ he lowers his voice
 he lowers his voice to a whisper
 he lowers the book into his lap
 he lowers the page and looks around
+he lowers the paper and looks across the table
 he lowers the window shade
 he makes for the door
 he marks the place with a folded slip
@@ -422,19 +456,25 @@ he mouths the words without speaking
 he moves a little farther down the hall
 he moves across the room
 he moves aside to make room on the bench
+he moves aside without taking a seat
 he moves away from the window
 he moves closer to the door
 he moves closer to the window
+he moves into the patch of light by the window
 he moves out of the doorway
 he moves to the other side of the desk
 he narrows his eyes at the screen
+he nods
 he nods as if understanding
+he nods once and lets the silence linger
 he nods once in the direction of the door
+he nods once, still looking at the floor
 he nods toward the empty chair
 he nods without looking up from the page
 he nudges the chair away with a foot
 he opens his mouth, then closes it
 he opens the file to the first page
+he opens the folder and turns to the first page
 he opens the folder on his lap
 he opens the folder to the marked page
 he opens the refrigerator and looks inside
@@ -442,9 +482,12 @@ he opens the window
 he paces the length of the sideline
 he pads across the floor
 he pats each pocket in turn
+he pauses
+he pauses as if waiting for a reply
 he pauses at the sound of the doorbell
 he pauses halfway up the stairs
 he pauses in the locker room doorway
+he pauses just inside the room
 he pauses on the landing
 he pauses on the threshold
 he pauses with a hand on the doorknob
@@ -452,9 +495,11 @@ he pauses with one hand on the handle
 he pauses with the phone still in hand
 he peeks around the doorframe
 he peels the label off the bottle
+he peers
 he peers around the edge of the door
 he peers into the glass display case
 he peers over the railing
+he peers over the top of the open book
 he peers through the car window
 he peers through the fogged glass
 he peers through the gap in the curtains
@@ -470,6 +515,8 @@ he picks the book up from the floor
 he picks the envelope up by one corner
 he picks the loose paper up off the floor
 he picks the phone up off the desk
+he picks up the folded page and looks it over
+he places the folded note beside the cup
 he plants both feet on the floor
 he plucks the note from the board
 he pockets the folded note
@@ -490,6 +537,7 @@ he presses his lips together before answering
 he presses his palm to the window
 he presses the button beside the door
 he presses the edges of the crust together
+he presses the page flat against the table
 he presses the receiver to his ear
 he props the window open
 he pulls a folded note from his pocket
@@ -502,6 +550,7 @@ he pulls the chair closer to the desk
 he pulls the chair closer to the table
 he pulls the chair out from the desk
 he pulls the curtain aside
+he pulls the door nearly closed
 he pulls the door shut behind him
 he pulls the drawer all the way open
 he pulls the gym door open a crack
@@ -514,6 +563,7 @@ he pushes back the chair
 he pushes the book back across the table
 he pushes the book back into the gap
 he pushes the chair away from the table
+he pushes the chair back from the table
 he pushes the door the rest of the way open
 he pushes the drawer closed
 he pushes the stack of papers aside
@@ -527,6 +577,8 @@ he reaches across the passenger seat
 he reaches across the table for the note
 he reaches around the edge of the door
 he reaches for the door
+he reaches for the door, then stops
+he reaches for the paper without looking down
 he reaches into the drawer
 he recaps the pen and sets it down
 he repositions the lamp on the desk
@@ -543,6 +595,7 @@ he rests both hands on the counter
 he rests both hands on the steering wheel
 he rests both palms on the edge of the desk
 he rests his chin in his hand
+he rests his chin in one hand
 he rests his forehead against the glass
 he rests one elbow on the table
 he retraces his steps to the doorway
@@ -570,6 +623,7 @@ he rubs the fog from the glass
 he rubs the towel over his hair
 he rummages in the bottom of the bag
 he runs a finger along the edge of the table
+he runs a finger along the line of writing
 he runs a finger down the list
 he runs a finger down the printed list
 he runs a finger under the heading
@@ -598,6 +652,7 @@ he sets the empty pie dish on the counter
 he sets the folder beside the photograph
 he sets the folder on the desk
 he sets the glass back on the table
+he sets the glass down beside the folder
 he sets the keys beside the front door
 he sets the keys on the counter
 he sets the notebook beside the open book
@@ -614,6 +669,7 @@ he shakes his head a fraction
 he shakes his head without a word
 he shakes his head without saying a word
 he shakes the empty container
+he shakes his head and looks away
 he shakes the water from his hands
 he shields his eyes from the glare
 he shields his eyes from the sun
@@ -621,14 +677,17 @@ he shields his eyes with a hand
 he shifts from one foot to the other
 he shifts his gaze from face to face
 he shifts his weight onto one foot
+he shifts in the chair and looks away
 he shifts out of the beam of light
 he shifts the stack to the other arm
 he shoulders the bag on the way out
+he shrugs
 he shrugs and looks away
 he shrugs one shoulder
 he shuffles the pages into order
 he shuffles the papers into a pile
 he shuffles the papers on the desk
+he shuts the folder with a flat palm
 he shuts the locker with a flat palm
 he shuts the refrigerator door
 he sidesteps around the chair
@@ -636,6 +695,7 @@ he sidesteps the open door
 he sidesteps the open drawer
 he sidles along the wall
 he sifts through the papers on the floor
+he sighs
 he sighs and lets the paper fall
 he sighs and rubs his eyes
 he sinks back into the cushions
@@ -670,6 +730,7 @@ he slides the phone across to the other person
 he slides the phone into a pocket
 he slides the photograph into the frame
 he slides the photograph out of the envelope
+he slides the picture back across the table
 he slides the receipt across the counter
 he slides the slice onto a clean plate
 he slips the watch back into a pocket
@@ -677,6 +738,7 @@ he slips through the gap in the curtains
 he slouches against the wall
 he slouches in the passenger seat
 he slows to a walk
+he smiles
 he smiles briefly at the reply
 he smiles without looking up
 he smooths the creases out of the note
@@ -689,6 +751,7 @@ he spins the chair toward the door
 he spins the dial on the locker
 he sprinkles sugar over the pastry
 he squares the stack against the desk
+he squares the stack of pages against the desk
 he squeezes past the chair
 he squints across the field
 he squints at the faded lettering
@@ -699,13 +762,16 @@ he squints in the bright daylight
 he stands at the foot of the stairs
 he stands just inside the doorway
 he stands up from the desk
+he stands with one hand on the back of the chair
 he stands with one hand on the door
+he stares
 he stares at his reflection
 he stares at the blank screen
 he stares at the blank television screen
 he stares at the empty seat
 he stares down at the table
 he stares through the rain streaked glass
+he starts to answer, then looks down
 he starts to speak, then stops
 he steadies himself against the railing
 he steps around the edge of the counter
@@ -722,12 +788,16 @@ he steps off the bottom bleacher
 he steps out of the doorway
 he steps over the threshold
 he steps through the doorway into the hall
+he stops
+he stops at the edge of the pool of light
 he stops beside the desk
 he stops halfway through the doorway
+he stops halfway through the sentence
 he stops with one hand on the handle
 he straightens to full height
 he stretches one arm across his chest
 he studies the faded photograph
+he studies the faint reflection in the glass
 he studies the small picture on the screen
 he swallows and looks down
 he swallows before continuing
@@ -769,6 +839,7 @@ he turns at the sound of footsteps
 he turns away from the screen
 he turns back before reaching the door
 he turns back toward the classroom
+he turns back toward the empty room
 he turns back toward the field
 he turns back toward the window
 he turns back two pages
@@ -787,6 +858,7 @@ he turns the knob without opening it
 he turns the mug by its handle
 he turns the page and studies the next picture
 he turns the page with one hand
+he turns the page without looking up
 he turns the phone face up
 he turns the phone over on the desk
 he turns the photo over
@@ -813,11 +885,14 @@ he unscrews the cap on the bottle
 he unscrews the lid of the jar
 he unwinds the cord from the base
 he unzips the outer pocket
+he waits
 he waits for the classroom to empty
 he waits for the footsteps to fade
 he waits for the room to fall quiet
+he waits for the sound in the hall to fade
 he waits just inside the door
 he waits outside the room
+he waits until the footsteps fade
 he walks along the hall
 he walks around the far side of the table
 he walks from the window to the desk
@@ -825,6 +900,7 @@ he walks past the open doorway
 he walks the curve of the track
 he walks the length of the hallway
 he watches the street through the glass
+he waves
 he waves a hand to catch someone's attention
 he waves from the far sideline
 he waves from the rear window of the bus
@@ -868,12 +944,14 @@ he tilts his head
 he turns his head
 he unfolds his arms
 her breath catches
+her breath catches for a moment
 her breath comes a little faster
 her breath comes in short bursts
 her brow draws together
 her brow furrows
 her brow smooths out
 her cheeks flush
+her expression changes as the door opens
 her expression changes to one of surprise
 her expression goes blank
 her expression softens
@@ -884,6 +962,7 @@ her eyebrows lift in surprise
 her eyebrows rise a little
 her eyes adjust to the dark
 her eyes dart to the door
+her eyes drift back to the photograph
 her eyes drift toward the window
 her eyes flick to the scoreboard
 her eyes follow the drifting steam
@@ -891,6 +970,7 @@ her eyes follow the movement across the field
 her eyes move from the door to the screen
 her eyes narrow
 her eyes narrow at the page
+her eyes remain fixed on the page
 her eyes search the room
 her eyes shine in the dim light
 her eyes track the movement
@@ -904,10 +984,12 @@ her fingers hover over the page
 her fingers tighten around the edge of the desk
 her fingers tighten around the handle
 her fingers tighten on the railing
+her fingers trace the edge of the folder
 her fingers unclench
 her gaze drifts toward the window
 her gaze drops to the floor
 her gaze drops to the phone
+her gaze lingers on the empty chair
 her gaze moves from the note to the door
 her gaze returns to the empty chair
 her gaze settles on the empty chair
@@ -919,12 +1001,14 @@ her hand goes still
 her hand hangs at her side
 her hand hovers over the page
 her hand rests on the closed folder
+her head tilts toward the sound
 her head tips to one side
 her jaw shifts as if to speak
 her jaw tightens
 her jaw works for a moment
 her jaw works in silence
 her knees buckle
+her lips move as if forming a reply
 her lips move without making a sound
 her lips part
 her lips part, then close
@@ -947,11 +1031,13 @@ her shoulders rise with a slow breath
 her shoulders sag
 her shoulders sag as the room falls silent
 her shoulders sag in disappointment
+her shoulders settle as the noise fades
 her shoulders tense
 her smile disappears when the bell rings
 her smile fades
 her smile fades as the room falls quiet
 her smile falters
+her smile gives way to a puzzled look
 her smile turns into a frown
 her throat works
 her voice catches
@@ -960,12 +1046,14 @@ her voice drops away
 her voice loses its edge
 her voice trails off
 his breath catches
+his breath catches for a moment
 his breath comes a little faster
 his breath comes in short bursts
 his brow draws together
 his brow furrows
 his brow smooths out
 his cheeks flush
+his expression changes as the door opens
 his expression changes to one of surprise
 his expression goes blank
 his expression softens
@@ -976,6 +1064,7 @@ his eyebrows lift in surprise
 his eyebrows rise a little
 his eyes adjust to the dark
 his eyes dart to the door
+his eyes drift back to the photograph
 his eyes drift toward the window
 his eyes flick to the scoreboard
 his eyes follow the drifting steam
@@ -983,6 +1072,7 @@ his eyes follow the movement across the field
 his eyes move from the door to the screen
 his eyes narrow
 his eyes narrow at the page
+his eyes remain fixed on the page
 his eyes search the room
 his eyes shine in the dim light
 his eyes track the movement
@@ -996,10 +1086,12 @@ his fingers hover over the page
 his fingers tighten around the edge of the desk
 his fingers tighten around the handle
 his fingers tighten on the railing
+his fingers trace the edge of the folder
 his fingers unclench
 his gaze drifts toward the window
 his gaze drops to the floor
 his gaze drops to the phone
+his gaze lingers on the empty chair
 his gaze moves from the note to the door
 his gaze returns to the empty chair
 his gaze settles on the empty chair
@@ -1011,12 +1103,14 @@ his hand goes still
 his hand hangs at his side
 his hand hovers over the page
 his hand rests on the closed folder
+his head tilts toward the sound
 his head tips to one side
 his jaw shifts as if to speak
 his jaw tightens
 his jaw works for a moment
 his jaw works in silence
 his knees buckle
+his lips move as if forming a reply
 his lips move without making a sound
 his lips part
 his lips part, then close
@@ -1039,11 +1133,13 @@ his shoulders rise with a slow breath
 his shoulders sag
 his shoulders sag as the room falls silent
 his shoulders sag in disappointment
+his shoulders settle as the noise fades
 his shoulders tense
 his smile disappears when the bell rings
 his smile fades
 his smile fades as the room falls quiet
 his smile falters
+his smile gives way to a puzzled look
 his smile turns into a frown
 his throat works
 his voice catches

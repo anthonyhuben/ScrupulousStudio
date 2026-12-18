@@ -6,10 +6,12 @@ lab assistant
 lab assistant at desk
 lab demonstrator
 lab director
+lab receptionist
 lab supervisor
 lab technician
 lab worker
 laboratory demonstrator
+laboratory receptionist
 landlady
 landlord
 landowner
@@ -17,6 +19,8 @@ late passenger
 laundry attendant
 lawyer
 lead singer
+lecture attendee
+lecture hall attendant
 legal assistant
 librarian
 librarian at desk
