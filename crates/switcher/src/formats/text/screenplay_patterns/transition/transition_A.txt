@@ -2,6 +2,8 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+and cut to
+and we cut to
 audio bridge to
 audio dissolve to
 

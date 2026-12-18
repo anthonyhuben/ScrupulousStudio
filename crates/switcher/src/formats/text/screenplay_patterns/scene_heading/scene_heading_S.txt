@@ -13,6 +13,7 @@ SUNSET
 
 [standalone_scene_times]
 SECONDS LATER
+several days earlier
 SEVERAL DAYS LATER
 several hours later
 several minutes later
@@ -31,17 +32,21 @@ school administration office
 school assembly hall
 school attendance office
 school auditorium
+school auditorium entrance
 school auditorium stage
 school band room
 school bus aisle
+school bus depot
 school bus drop-off area
 school bus front seat
 school bus rear seat
+school bus rear window
 school bus turnaround
 school cafeteria
 school cafeteria counter
 school cafeteria entrance
 school cafeteria line
+school cafeteria serving area
 school classroom
 school classroom door
 school classroom doorway
@@ -65,17 +70,21 @@ school gymnasium
 school hall
 school hallway
 school hallway lockers
+school hallway stairwell
 school health office
 school health room
 school library
 school library desk
 school library entrance
+school library reading room
 school main entrance
 school main hallway
 school main office
 school main staircase
 school office
+school office reception area
 school office waiting room
+school parking entrance
 school parking lot
 school parking lot entrance
 school playground gate
@@ -87,14 +96,18 @@ school reception desk
 school sports field
 school stadium
 school stadium entrance
+school stairway
 school stairwell
 school stairwell landing
 school television studio
 school track
 school track entrance
+schoolyard entrance
 schoolyard fence
 screening room
 sea wall
+second floor corridor
+second floor stairwell
 security booth
 security camera booth
 security camera room
@@ -140,19 +153,27 @@ side yard
 sidewalk
 sidewalk cafe
 sitting room
+sitting room window
+small apartment kitchen
 small bedroom
+small hospital room
 small house
 small kitchen
 small office
+small office waiting room
 small room
 snow-covered driveway
 snow-covered field
+snow-covered mountain road
 snow-covered playground
+snow-covered schoolyard
 snow-covered sidewalk
 snowy mountain road
+snowy residential street
 snowy roadside
 snowy schoolyard
 snowy sidewalk
+snowy town square
 sound booth
 sound mixing booth
 sound recording booth
@@ -174,6 +195,8 @@ stage lighting booth
 stage wings
 staircase landing
 stairwell
+stairwell landing
+stairwell outside the office
 station entrance
 station forecourt
 station hallway
@@ -210,7 +233,10 @@ street crossing
 street curb
 street entrance
 street intersection
+street outside the hospital
+street outside the school
 street outside the shop
+street outside the station
 street vendor stall
 studio
 studio booth
@@ -224,6 +250,7 @@ studio recording floor
 suburban intersection
 suburban sidewalk
 suburban street
+suburban street corner
 subway car
 subway entrance
 subway mezzanine

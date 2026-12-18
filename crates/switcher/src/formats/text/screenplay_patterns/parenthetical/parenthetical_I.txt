@@ -88,6 +88,7 @@ into their phone, to
 [delivery_variants]
 in a barely audible whisper
 in a breathless rush
+in a breathless voice
 in a breathless whisper
 in a breathy murmur
 in a bright voice
@@ -98,6 +99,7 @@ in a clipped whisper
 in a clipped, even tone
 in a conspiratorial whisper
 in a deliberately calm voice
+in a distant voice
 in a dry voice
 in a faltering voice
 in a firm, even voice
@@ -106,6 +108,7 @@ in a formal tone
 in a half laugh
 in a half whisper
 in a high voice
+in a higher voice
 in a hoarse voice
 in a hollow voice
 in a hush
@@ -116,6 +119,8 @@ in a low, conversational tone
 in a low, even voice
 in a low, quiet voice
 in a low, steady voice
+in a lower voice
+in a matter-of-fact voice
 in a measured tone
 in a mildly puzzled tone
 in a monotone
@@ -126,6 +131,7 @@ in a pressed whisper
 in a questioning tone
 in a quick aside
 in a quick, nervous voice
+in a quiet voice
 in a quiet, even voice
 in a rough voice
 in a rush of words
@@ -169,6 +175,7 @@ in a voice that rises at the end
 in a voice that sounds tired
 in a voice that steadies
 in a voice that trails away
+in a voice that trails off
 in a voice that wavers
 in a voice thick with emotion
 in a voice tight with anger
@@ -198,6 +205,7 @@ into the phone without looking up
 into the phone, after a pause
 into the phone, quietly
 into the radio, softly
+into the receiver
 into the receiver again
 into the receiver, after a pause
 into the room's intercom
@@ -205,6 +213,7 @@ into the speaker grille
 
 [delivery_fragments]
 impatient
+in a whisper
 in tears
 indignant
 interrupting herself

@@ -21,6 +21,7 @@ cutting in
 
 [delivery_variants]
 calling from the hallway
+calling from the next room
 calling over the chatter
 catching a breath
 catching her breath
@@ -34,8 +35,11 @@ choosing the words slowly
 continuing after a pause
 continuing to read
 continuing without looking up
+cutting herself off
+cutting himself off
 cutting the other speaker off
 cutting the sentence short
+cutting themselves off
 
 [delivery_fragments]
 calm

@@ -193,6 +193,10 @@ end of the title sequence
 end of third act
 end of title sequence
 end of titles
+end part four
+end part one
+end part three
+end part two
 end pilot
 end prologue
 end scene

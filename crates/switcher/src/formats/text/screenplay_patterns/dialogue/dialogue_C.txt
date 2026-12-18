@@ -53,13 +53,16 @@ can I see the other one
 can I sit here
 can I talk to you after class
 can I talk to you for a minute
+can somebody tell me why
 can we do that
 can we do this later
 can we get back to
 can we get back to the lesson
 can we get back to the point
+can we go home now
 can we have a minute
 can we have lunch now
+can we have the room for a minute
 can we just go home
 can we just leave now
 can we leave that for later
@@ -75,10 +78,14 @@ can you explain that again
 can you get out
 can you give me a minute
 can you give me a ride
+can you give us a moment
 can you hear me
+can you hear me from there
 can you hear me in the back
 can you hear me now
+can you hear what I'm saying
 can you help
+can you just tell me what happened
 can you keep this between us
 can you make out the writing
 can you read the rest
@@ -88,6 +95,7 @@ can you see me
 can you see the screen
 can you show me where
 can you tell me
+can you tell me how you know
 can you tell me the difference
 can you tell me what happened
 can you tell me why
@@ -110,6 +118,7 @@ could you help
 could you please
 could you possibly
 could you read that back to me
+could you say that a little slower
 could you say that again
 could you speak a little louder
 could you tell me
@@ -142,6 +151,7 @@ carry on
 check the date on the back
 check the time for me
 come and sit down
+come back and listen
 come back here
 come back here for a second
 come back in
@@ -183,6 +193,8 @@ check again
 close enough
 come again
 come on now
+come on, come on
+come on, man
 coming right up
 could be
 could be worse

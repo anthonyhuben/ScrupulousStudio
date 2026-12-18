@@ -6,11 +6,17 @@ nervously
 
 [delivery_variants]
 nearly inaudible
+not looking at the speaker
+not looking up
+not taking her eyes off the screen
+not taking his eyes off the screen
+not taking their eyes off the screen
 
 [delivery_fragments]
 nervous
 no answer
 nodding
+nodding slowly
 nodding to herself
 not angry
 not convinced

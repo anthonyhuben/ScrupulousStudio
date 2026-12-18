@@ -17,6 +17,7 @@ office door
 office doorway
 office elevator
 office entrance
+office entrance hall
 office hallway
 office kitchen
 office kitchenette
@@ -24,6 +25,7 @@ office lobby
 office reception
 office reception area
 office reception counter
+office reception desk
 office stair landing
 office stairwell
 office supply room

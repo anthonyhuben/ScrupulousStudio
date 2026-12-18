@@ -10,6 +10,9 @@ pauses, then
 [delivery_variants]
 pausing between words
 pausing for a response
+pausing to catch her breath
+pausing to catch his breath
+pausing to catch their breath
 pausing to collect the words
 
 [delivery_fragments]

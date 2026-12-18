@@ -11,8 +11,10 @@ as
 [action_openings]
 a beat
 a beat of quiet
+a beat of silence follows
 a beat passes
 a beat, then
+a brief pause follows the question
 a brief silence
 a car comes to a stop
 a car drives
@@ -58,22 +60,26 @@ a light flickers
 a light goes out
 a long beat
 a long pause
+a long pause before the answer
 a long silence
 a moment
 a moment later
 a moment of stillness
 a moment passes
+a moment passes in silence
 a moment, then
 a pause
 a pause as
 a phone lights up
 a phone rings
 a phone vibrates
+a quiet beat, then
 a quiet settles
 a shadow crosses
 a shadow falls
 a shadow flickers
 a shadow moves
+a short pause, then
 a silence follows
 a silence settles
 a voice breaks
@@ -88,6 +94,11 @@ across the room
 after a beat
 after a long silence
 after a moment
+after a moment of silence
+after the bell rings
+after the last student leaves
+after the room settles
+and just then
 another beat
 another moment
 another pause
@@ -105,6 +116,9 @@ as she takes
 as she walks
 as the
 as the door
+as the door swings open
+as the screen comes into focus
+as the sound fades
 as they
 as they come
 as they head
@@ -195,10 +209,12 @@ a brief silence follows
 a bright reflection slides across the display
 a burst of voices comes from the hall
 a bus pulls around the corner
+a bus pulls to a stop outside the school
 a bus rolls to a stop outside
 a chair scrapes against the floor
 a chair scrapes back
 a chime breaks the silence
+a classroom door swings shut
 a clock ticks in the empty room
 a clock ticks in the silence
 a cloud of breath hangs in the air
@@ -210,17 +226,21 @@ a drop of rain runs down the window
 a drop of water gathers on the rim of the glass
 a drop of water hits the counter
 a faint echo comes back
+a faint reflection moves across the glass
 a figure appears at the window
 a figure moves out of frame
 a figure stands in the doorway
 a footstep sounds on the landing
+a gust of wind lifts the loose paper
 a hand moves across the screen
 a hand reaches out
 a hand reaches through the doorway
 a hand rests on the desk
 a knock sounds at the door
 a light flashes in the distance
+a light flickers in the hallway
 a light sweeps across the ceiling
+a line forms outside the door
 a line of children moves toward the door
 a line of light appears under the door
 a long pause follows the question
@@ -233,6 +253,7 @@ a muffled announcement echoes overhead
 a muffled voice carries through the wall
 a page flutters to the floor
 a page lifts in the draft
+a page turns in the draft
 a patch of snow slides from the roof
 a pause opens between the words
 a pause stretches between them
@@ -249,6 +270,8 @@ a row of bottles catches the light
 a row of flowers fills the shop window
 a row of heads turns toward the screen
 a row of lockers rattles in the hallway
+a row of windows catches the morning light
+a school bell rings in the distance
 a second knock follows
 a second passes in silence
 a shadow crosses the display window
@@ -256,9 +279,11 @@ a shadow crosses the wall
 a shadow falls across the floor
 a shadow falls across the page
 a shadow moves across the wall
+a shadow passes across the desk
 a shadow passes the window
 a small figure crosses the snowy field
 a small puff of breath hangs in the cold air
+a soft chime comes from the intercom
 a soft chime comes from the shop entrance
 a soft chime sounds in the distance
 a soft rustle comes from the corner
@@ -271,13 +296,16 @@ a streak of flour runs across the counter
 a street sign sways in the wind
 a strip of light crosses the classroom floor
 a strip of sunlight falls across the counter
+a sudden hush falls over the room
 a television image flickers on the screen
 a thin curl of steam rises from the cup
 a thin layer of dust lifts from the page
+a trail of footprints crosses the snow
 a trail of footprints cuts across the snow
 a tray rattles as it touches the table
 a voice comes from the hall
 a voice speaks softly
+a whistle sounds in the distance
 a window lights up in the dark
 a window rattles in the winter wind
 a yellow bus pulls up to the curb

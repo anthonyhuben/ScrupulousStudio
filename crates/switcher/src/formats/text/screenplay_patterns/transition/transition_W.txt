@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+we cut to
 whip cut to
 whip pan transition to
 white out

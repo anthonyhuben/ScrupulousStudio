@@ -52,6 +52,8 @@ long story
 
 [dialogue_requests]
 leave a message
+leave her alone
+leave him alone
 leave it where it is
 leave me alone
 leave me out of it
@@ -59,6 +61,8 @@ leave the door open
 leave the light on
 let go
 let go of me
+let her finish
+let him finish
 let me ask you something
 let me ask you this
 let me be clear
@@ -91,6 +95,7 @@ let's be reasonable
 let's find out
 let's get back to class
 let's get back to it
+let's get moving
 let's get on with it
 let's get out of here
 let's get this over with
@@ -103,6 +108,7 @@ let's go over it again
 let's go somewhere else
 let's hear it
 let's hear the rest
+let's hear the rest of it
 let's hear what happened
 let's just wait
 let's keep it simple
@@ -155,7 +161,11 @@ last I heard
 leave it there
 leave it to me
 let me see
+let them go
+let's do this
 let's hope so
+let's look around
+let's move
 like I said
 like what
 long time no see

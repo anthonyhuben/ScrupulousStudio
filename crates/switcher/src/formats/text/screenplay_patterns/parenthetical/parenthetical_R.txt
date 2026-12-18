@@ -31,6 +31,7 @@ resuming after a beat
 [delivery_fragments]
 reading
 reading again
+reading aloud
 reading further
 reading it back
 reading off screen

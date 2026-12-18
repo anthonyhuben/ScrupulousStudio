@@ -13,6 +13,7 @@ family member
 farm worker
 father
 federal agent
+female student
 female voice
 field attendant
 field groundskeeper
@@ -60,6 +61,7 @@ front desk attendant
 front desk clerk
 front desk receptionist
 front of house manager
+front office aide
 front office assistant
 front office manager
 front office secretary
@@ -105,6 +107,7 @@ from the back office
 from the booth
 from the control room
 from the corridor
+from the crowd
 from the doorway
 from the front desk
 from the front seat

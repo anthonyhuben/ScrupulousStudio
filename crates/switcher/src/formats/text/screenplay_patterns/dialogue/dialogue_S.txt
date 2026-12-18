@@ -44,6 +44,7 @@ should I
 should I come back
 should I come back later
 should I write it down
+should we come back later
 should we take another look
 should we tell someone
 should we wait here
@@ -86,6 +87,7 @@ say that one more time
 say what you mean
 set it down over there
 show me the rest of the page
+show me what you mean
 show me where it is
 sit down for a minute
 slow down a little
@@ -99,6 +101,7 @@ stay right there
 stay where you are
 stay with me
 stay with me on this
+stop saying that
 stop that
 
 [dialogue_short_replies]
@@ -106,6 +109,7 @@ same as always
 same difference
 same here
 same to you
+say again
 say no more
 say something
 see for yourself
@@ -119,7 +123,11 @@ seems fair
 seems like it
 seriously now
 shall we
+she did
+she does
+she's fine
 she's gone
+she's here
 short version
 should be fine
 should have known
@@ -130,6 +138,7 @@ so do I
 so far
 so I've heard
 so it is
+so it seems
 so much for that
 so that's that
 so they say
@@ -139,6 +148,7 @@ so what now
 sorry about that
 sorry I'm late
 sorry to hear it
+sounds about right
 sounds familiar
 sounds good
 sounds perfect

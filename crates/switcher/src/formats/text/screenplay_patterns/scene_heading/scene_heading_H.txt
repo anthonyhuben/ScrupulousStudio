@@ -12,13 +12,19 @@ HOURS LATER
 hall
 hall closet
 hall outside the classroom
+hall outside the elevator
 hall outside the gym
+hall outside the library
 hall outside the locker room
 hall outside the office
 hall outside the principal's office
 hallway
+hallway outside the bathroom
 hallway outside the classroom
+hallway outside the gym
+hallway outside the hospital room
 hallway outside the office
+hallway outside the principal's office
 harbor office
 head office
 help desk
@@ -34,10 +40,12 @@ hospital
 hospital admission desk
 hospital admissions
 hospital corridor
+hospital corridor entrance
 hospital elevator
 hospital entrance
 hospital examination area
 hospital examination room
+hospital front entrance
 hospital garden
 hospital hallway
 hospital lift
@@ -48,6 +56,7 @@ hospital reception
 hospital reception area
 hospital reception desk
 hospital room
+hospital room doorway
 hospital service corridor
 hospital service stairs
 hospital stairwell
@@ -81,6 +90,8 @@ hotel stairwell
 hotel stairwell landing
 hotel suite
 house
+house attic stairs
+house basement entrance
 house basement stairs
 house bedroom
 house entrance
@@ -91,6 +102,8 @@ house front porch
 house front steps
 house hallway
 house kitchen
+house kitchen doorway
+house living room
 house porch
 house rear entrance
 house side entrance

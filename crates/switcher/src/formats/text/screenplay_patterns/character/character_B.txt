@@ -75,6 +75,7 @@ bus monitor
 bus passenger
 bus route dispatcher
 bus station clerk
+bus stop attendant
 butler
 bystander
 
@@ -97,16 +98,19 @@ behind the front desk
 behind the glass
 behind the glass partition
 behind the microphone
+behind the news desk
 behind the reception counter
 behind the reception desk
 behind the register
 by the bleachers
+by the classroom door
 by the display case
 by the door
 by the elevator
 by the elevator doors
 by the entrance
 by the rail
+by the school bus
 by the shop door
 by the stairwell
 by the stairwell door

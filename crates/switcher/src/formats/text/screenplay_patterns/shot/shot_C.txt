@@ -158,6 +158,7 @@ CLOSE ON THE DOOR
 close on the door latch
 close on the doorway
 close on the edge of
+close on the edge of the page
 CLOSE ON THE EYES
 CLOSE ON THE FACE
 close on the face of
@@ -179,6 +180,7 @@ CLOSE ON THE NOTE
 close on the notebook
 CLOSE ON THE OBJECT
 close on the open door
+close on the open doorway
 close on the open folder
 close on the open ledger
 close on the page
@@ -190,6 +192,7 @@ close on the photograph
 close on the photograph in the frame
 close on the pie crust
 close on the printed headline
+close on the printed message
 close on the reflection
 close on the reflection in
 close on the reflection in the glass
@@ -199,6 +202,7 @@ CLOSE ON THE SCREEN
 close on the speaker
 close on the surface of
 close on the switch
+close on the television screen
 CLOSE ON THE WINDOW
 close on the window latch
 CLOSE ON THEIR
@@ -248,6 +252,7 @@ close:
 CLOSER ON
 closer on the car
 closer on the doorway
+closer on the monitor
 closer on the screen
 CLOSER TO
 closeup
@@ -296,6 +301,9 @@ close shot of
 close shot of the
 close shot on
 close up on the open notebook
+close up the face
+close up the hands
+close up the screen
 
 [shot_movement]
 camera follows along

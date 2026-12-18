@@ -23,6 +23,7 @@ guess not
 [dialogue_requests]
 get a grip
 get away from her
+get away from there
 get back
 get back here
 get back in line
@@ -45,6 +46,7 @@ give me a minute
 give me a minute to think
 give me a moment to think
 give me a second
+give me a second here
 give me a straight answer
 give me an answer
 give me another chance
@@ -67,11 +69,15 @@ go on, I'm listening
 good night
 
 [dialogue_short_replies]
+get up
+give it back
 give or take
 glad you asked
 go ahead
 go figure
+go now
 go on then
+good as new
 good call
 good for them
 good for you
@@ -82,6 +88,7 @@ good to hear
 good to know
 got no idea
 got that
+got that right
 got you
 got your message
 gotcha

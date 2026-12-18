@@ -81,6 +81,7 @@ assistant pastry chef
 assistant principal
 assistant principal's secretary
 assistant stage manager
+assistant station manager
 assistant stationmaster
 assistant teacher
 athletic director
@@ -92,6 +93,7 @@ attending physician
 attorney
 auction attendant
 auction clerk
+audio announcer
 audio describer
 audio engineer
 audio mixer
@@ -141,6 +143,7 @@ at the end of the corridor
 at the far end of the hall
 at the field entrance
 at the front desk
+at the front of the classroom
 at the front of the room
 at the gate
 at the gym door
@@ -160,6 +163,7 @@ at the reception desk
 at the reception window
 at the register
 at the registration table
+at the school entrance
 at the security desk
 at the service counter
 at the shop window

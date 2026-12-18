@@ -85,10 +85,12 @@ transport dispatcher
 travel agent
 travel clerk
 traveler
+traveling clerk
 traveling salesman
 traveller
 trial clerk
 truck driver
+tv news reporter
 tv reporter
 
 [cue_exclusions]

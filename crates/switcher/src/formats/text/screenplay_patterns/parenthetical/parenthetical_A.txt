@@ -30,10 +30,18 @@ angry
 
 [delivery_variants]
 a beat, then a whisper
+a beat, then continues
 a breath, then a reply
+a brief silence, then
+a hesitant nod
+a little more quietly
+a long look, then
+a pause before answering
 a pause, then more firmly
 a pause, then quietly
 a quick glance at the door
+a quick, uncertain laugh
+a quiet intake of breath
 a small, uncertain smile
 after a beat of uncertainty
 after a beat, softly
@@ -48,9 +56,13 @@ after a long beat, then
 after a long exhale
 after a long look
 after a long silence
+after a look at her watch
+after a look at his watch
+after a look at their watch
 after a moment of silence
 after a moment's hesitation
 after a moment's pause
+after a moment's silence
 after a moment's thought
 after a moment, quietly
 after a moment, to
@@ -59,39 +71,51 @@ after a pause, softly
 after a sharp intake of breath
 after a short breath
 after a short hesitation
+after a short pause
 after a short silence
 after an awkward hesitation
 after an uncomfortable silence
 after another breath
+after looking at the page
 after the bell rings
 after the door closes
 after the laughter dies down
 after the line goes quiet
 after the pause
+almost a whisper
 almost singing the words
 almost to herself
 almost to himself
 almost to the other person
 almost to themselves
 almost too quietly to hear
+almost under her breath
+almost under his breath
 almost under the breath
+almost under their breath
 almost without a sound
+as he catches his breath
 as he does
 as he turns away
 as if remembering
 as if searching for the words
 as if testing the words
 as if the answer is obvious
+as if thinking aloud
+as if to a child
 as if to herself
 as if to himself
 as if to reassure
+as if to the room
 as if to themselves
+as she catches her breath
 as she does
 as she turns away
 as the question sinks in
 as the question trails off
 as the room falls silent
 as the words sink in
+as they catch their breath
 as they do
 as they turn away
 aside to the person beside them
@@ -102,6 +126,8 @@ a held look
 a hesitant smile
 a little breathless
 a little embarrassed
+a little louder
+a little quieter
 a little too loudly
 a long beat
 a long exhale
@@ -115,6 +141,7 @@ a quiet laugh
 a sharp breath
 a short exhale
 a short pause
+a short silence
 a sideways glance
 a slight nod
 a slow nod

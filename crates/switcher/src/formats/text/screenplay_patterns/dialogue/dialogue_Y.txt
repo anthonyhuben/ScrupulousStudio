@@ -184,6 +184,7 @@ you didn't have to
 you didn't hear me
 you didn't tell me
 you didn't tell us
+you don't have the whole story
 you don't have to
 you don't have to go
 you don't have to shout
@@ -201,6 +202,7 @@ you got that right
 you have a point
 you have my word
 you have no idea
+you have to be kidding me
 you have to listen
 you know better
 you know something
@@ -224,6 +226,7 @@ you should have said
 you should know
 you sure
 you sure about that
+you sure you're okay
 you too
 you were right about
 you were saying
@@ -248,6 +251,8 @@ you've got to be kidding
 
 [dialogue_short_replies]
 yeah, that one
+yes it did
+yes please
 yes, it is
 yes, of course
 yes, please
@@ -267,8 +272,10 @@ you tell me
 you'd better not
 you're all set
 you're back
+you're kidding
 you're right
 you're too kind
+you're up
 you're welcome
 you're wrong
 you, too

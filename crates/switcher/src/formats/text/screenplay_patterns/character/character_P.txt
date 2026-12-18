@@ -17,6 +17,7 @@ parking officer
 part-time employee
 partner
 passenger
+passenger on the bus
 passerby
 pastry assistant
 pastry chef
@@ -33,6 +34,8 @@ pay station attendant
 payroll clerk
 pedestrian
 people
+person in the crowd
+person on the phone
 personal assistant
 pharmacy assistant
 pharmacy cashier
@@ -69,6 +72,8 @@ police officer
 police radio
 police receptionist
 police records clerk
+police station clerk
+police station receptionist
 pool attendant
 pool lifeguard
 pool manager
@@ -107,6 +112,7 @@ prosecutor
 public address announcer
 public defender
 public information officer
+public library clerk
 public relations officer
 
 [cue_exclusions]

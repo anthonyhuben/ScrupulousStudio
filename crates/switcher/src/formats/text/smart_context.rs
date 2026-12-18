@@ -795,6 +795,19 @@ mod tests {
     }
 
     #[test]
+    fn expanded_import_cues_cover_generic_staging() {
+        assert!(bare_scene_heading("SCHOOL AUDITORIUM ENTRANCE - NIGHT"));
+        assert!(role_cue("news desk editor"));
+        assert!(narrative_action("The visitor moves aside to make room."));
+        assert!(is_shot("ANGLE: THE PENCIL", true));
+        assert!(delivery_direction("off her confused look"));
+        assert!(dialogue_wording("Does this mean we can leave?"));
+        assert!(transition_wording("TIME DISSOLVE TO:"));
+        assert!(section_marker("FIRST COMMERCIAL BREAK"));
+        assert!(!transition_wording("FIRST COMMERCIAL BREAK"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

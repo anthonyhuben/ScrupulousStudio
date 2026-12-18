@@ -91,10 +91,12 @@ how did you find out
 how did you find that out
 how did you get here
 how did you get on the bus
+how did you get that idea
 how did you know that
 how do
 how do I do it
 how do I get there
+how do I know you're telling the truth
 how do they do it
 how do we get back
 how do we know
@@ -137,10 +139,13 @@ how long have we got
 how long have you
 how long have you been
 how long have you been waiting
+how long is that going to take
 how long until
 how long will it take
+how many are there
 how many times do I have to
 how many times do I have to tell you
+how many times have I told you
 how many were there
 how much do you know
 how much do you need
@@ -153,6 +158,7 @@ how much time do we have
 how should
 how so
 how was
+how was I supposed to find out
 how was I supposed to know
 how was your day
 how will
@@ -184,7 +190,9 @@ hold on a minute
 hold on a moment
 hold on a second
 hold on while I check
+hold on, hold on
 hold on, I need to
+hold on, let me finish
 hold on, what happened
 hold that thought
 hold the bus for a second
@@ -195,10 +203,21 @@ half past
 half right
 hang in there
 happy to help
+have a good day
+have a good time
 have it your way
 have you
+have you now
+he did
+he did it
+he does
+he is
 he's gone
+he's new
+he's right
 hear you loud and clear
+here goes
+here it comes
 here it is
 here we go
 here we go again

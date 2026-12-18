@@ -76,7 +76,9 @@ are they sure
 are they waiting for us
 are we agreed
 are we all here
+are we all right
 are we doing the right thing
+are we done with this
 are we going
 are we going the right way
 are we going to
@@ -86,12 +88,14 @@ are we okay
 are we on the same page
 are we out of time
 are we ready
+are we really doing this
 are we still
 are we still on for today
 are we still on the bus
 are we supposed to
 are we supposed to be here
 are we supposed to know
+are we supposed to wait here
 are we talking about the same thing
 are we there yet
 are you asking me or telling me
@@ -101,6 +105,7 @@ are you coming
 are you coming to practice
 are you coming with us
 are you even listening
+are you getting this
 are you going
 are you going to
 are you going to be there
@@ -122,6 +127,7 @@ are you sure about that
 are you sure that's the right one
 are you sure you heard me
 are you sure you saw that
+are you talking to me now
 are you telling me
 are you telling me that
 are you telling me the truth
@@ -170,18 +176,23 @@ a what
 absolutely
 absolutely not
 absolutely right
+actually, no
 agreed
 all good
 all of a sudden
+all of them
 all right then
+all right, all right
 already did
 and so on
+and then what
 and you are
 any day now
 any luck
 any news
 any time
 anything else
+are we done
 are we good
 are you kidding
 are you sure
@@ -190,6 +201,9 @@ as far as I know
 as it happens
 as you said
 at last
+at least for now
 
 [dialogue_requests]
+answer the question
 ask me again
+ask me when we get there

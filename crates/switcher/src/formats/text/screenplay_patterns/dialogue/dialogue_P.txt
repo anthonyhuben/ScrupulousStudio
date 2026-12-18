@@ -50,6 +50,7 @@ please speak a little slower
 please speak up
 please stay here
 please step inside
+please stop talking
 please take a seat
 please tell me the truth
 please tell me what happened

@@ -4,6 +4,8 @@
 [action_openings]
 just inside the entrance
 just outside the doorway
+just then, the door opens
+just then, the phone rings
 
 [action_verbs]
 jiggles

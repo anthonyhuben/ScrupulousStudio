@@ -22,6 +22,7 @@ MORNING - FLASHBACK
 MORNING - MOMENTS BEFORE
 MORNING - MOMENTS LATER
 MORNING - SAME TIME
+MORNING - THE NEXT DAY
 
 [standalone_scene_times]
 MANY YEARS LATER
@@ -65,7 +66,9 @@ meeting lobby
 meeting room
 meeting room corridor
 meeting room entrance
+middle of the hallway
 middle of the playground
+middle of the schoolyard
 morgue corridor
 morgue examination room
 morgue holding room
@@ -77,6 +80,8 @@ motel
 motel parking lot
 motel reception
 motel room
+mountain road bend
+mountain road overlook
 movie theater aisle
 movie theater lobby
 multipurpose room

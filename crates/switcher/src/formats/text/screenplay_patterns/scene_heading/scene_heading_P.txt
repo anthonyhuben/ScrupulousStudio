@@ -17,12 +17,14 @@ parking garage entrance
 parking garage exit
 parking garage level
 parking garage ramp
+parking garage stairway
 parking garage stairwell
 parking level
 parking lot
 parking lot corner
 parking lot entrance
 parking lot exit
+parking lot exit lane
 parking lot of the shop
 parking lot walkway
 parking ramp
@@ -65,6 +67,7 @@ police station
 police station corridor
 police station desk
 police station entrance
+police station front desk
 police station hallway
 police station lobby
 police station reception
@@ -84,4 +87,7 @@ private office doorway
 projection booth
 public concourse
 public library
+public library entrance
+public library reading room
+public library stacks
 public records counter

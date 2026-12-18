@@ -78,16 +78,22 @@ laundry service counter
 lecture hall
 lecture theater
 library
+library aisle
+library back room
 library basement
 library book stacks
+library checkout counter
 library circulation desk
 library corridor
 library entrance
 library entrance hall
+library front desk
 library information desk
 library reading area
 library reading room
+library reading table
 library reference desk
+library shelves
 library stacks
 library stairwell
 library storeroom
@@ -96,6 +102,10 @@ library study room
 linen closet
 living room
 living room doorway
+living room doorway to kitchen
+living room entrance
+living room front window
+living room hallway
 living room sofa
 loading bay
 loading dock entrance
@@ -111,9 +121,12 @@ locker room
 locker room benches
 locker room corridor
 locker room entrance
+locker room entrance hall
 locker room lockers
 locker room showers
+locker room side door
 long hallway
 lookout point
 lounge
+lower level corridor
 luggage room

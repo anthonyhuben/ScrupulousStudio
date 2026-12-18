@@ -60,13 +60,16 @@ A LITTLE BEFORE
 A LITTLE EARLIER
 A LITTLE LATER
 a little later that day
+a little while earlier
 A LITTLE WHILE LATER
+a long time later
 A MINUTE LATER
 a moment after
 A MOMENT BEFORE
 A MOMENT BEFORE THAT
 A MOMENT EARLIER
 A MOMENT LATER
+a moment or so later
 a moment or two later
 A MONTH LATER
 A SECOND LATER
@@ -78,6 +81,7 @@ A WEEK LATER
 A YEAR LATER
 AN HOUR LATER
 an instant later
+another few minutes later
 
 [scene_locations]
 above the stairwell
@@ -119,13 +123,17 @@ apartment balcony
 apartment bathroom
 apartment building
 apartment building entrance
+apartment building hallway
 apartment building laundry
+apartment building lobby
 apartment building roof
+apartment building stairs
 apartment courtyard
 apartment door
 apartment entrance hall
 apartment entryway
 apartment fire escape
+apartment front door
 apartment hallway
 apartment kitchen
 apartment kitchen doorway
@@ -133,11 +141,14 @@ apartment landing
 apartment laundry room
 apartment lift landing
 apartment living room
+apartment living room doorway
 apartment lobby
 apartment mailroom
 apartment service stairs
 apartment stairwell
+apartment stairwell landing
 apartment vestibule
+apartment window
 arcade
 archive conservation room
 archive reading desk

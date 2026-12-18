@@ -283,6 +283,7 @@ what are they
 what are they doing
 what are they going to
 what are they saying
+what are we doing here
 what are we going to do
 what are we looking at
 what are we looking for
@@ -313,6 +314,7 @@ what are you thinking
 what are you trying to
 what are you trying to do
 what are you trying to say
+what are you trying to tell me
 what are you two doing
 what are you waiting for
 what brought you here
@@ -423,23 +425,28 @@ what do you want me to
 what do you want me to say
 what do you want to hear
 what do you want to know
+what do you want us to do
 what does
 what does it look like
 what does it matter
 what does it mean
+what does it mean to you
 what does it say
 what does it sound like
 what does that have to do with
+what does that have to do with anything
 what does that mean anyway
 what does that mean for us
 what does that tell you
 what does this have to do with
 what else are we supposed to do
+what else did you hear
 what else did you notice
 what else do you
 what else is there
 what happened after that
 what happened back there
+what happened in there
 what happened next
 what happened to all the
 what happened to it
@@ -447,6 +454,7 @@ what happened to the
 what happened to the bus
 what happened to the others
 what happened to the rest
+what happened to the rest of it
 what happened to them
 what happened to your
 what happens after that
@@ -468,6 +476,7 @@ what if it isn't the same
 what if nobody believes us
 what if that happens
 what if there's another
+what if they don't believe us
 what if we can't
 what if we can't get there
 what if we don't
@@ -477,6 +486,8 @@ what if you can't
 what if you were wrong
 what if you're wrong
 what is everybody looking at
+what is everybody looking for
+what is everybody talking about
 what is going on
 what is going on here
 what is he doing here
@@ -499,6 +510,7 @@ what makes you say that
 what makes you so sure
 what makes you think
 what makes you think that
+what makes you think you know
 what more do you want
 what should I do now
 what should we do now
@@ -540,17 +552,21 @@ what's going on out there
 what's going through your mind
 what's going to happen
 what's he doing
+what's he talking about
 what's holding us up
 what's in it for you
 what's it got to do with
+what's it say
 what's it supposed to mean
 what's keeping you
 what's left of it
 what's left to do
 what's on your mind
+what's she doing
 what's taking so long
 what's taking you so long
 what's that got to do with it
+what's that mean
 what's that supposed to
 what's that supposed to mean
 what's that supposed to prove
@@ -589,6 +605,7 @@ when did you find out
 when did you get back
 when did you get here
 when did you last
+when did you last hear from
 when did you last see
 when do we get to
 when do we have to
@@ -606,8 +623,10 @@ when was the last time
 when was the last time you
 when was this taken
 when were
+when were you going to tell me
 when would
 where are
+where are the others
 where are they going
 where are we going
 where are we going now
@@ -629,6 +648,7 @@ where did this come from
 where did we leave it
 where did you come from
 where did you get that
+where did you get that from
 where did you go
 where did you hear
 where did you hear that
@@ -673,6 +693,7 @@ who does he think he is
 who does she think she is
 who does that belong to
 who else did you ask
+who else did you talk to
 who else is coming
 who else knows
 who else knows about this
@@ -689,8 +710,10 @@ who put that there
 who said anything about
 who said we could leave
 who sent you
+who told you so
 who told you that
 who told you to
+who told you to do that
 who wants to go first
 who wants to know
 who was that on the phone
@@ -771,6 +794,7 @@ would it make a difference
 would you care to
 would you care to explain
 would you like another slice
+would you mind explaining that
 would you mind if
 would you mind taking a look
 would you please sit down
@@ -783,26 +807,34 @@ wait, what
 we all have to go
 we all heard you
 we can do that
+we can do this
 we can talk about it
 we can talk after class
 we can't be certain yet
+we can't keep going like this
 we can't stay here
+we could do that
 we didn't have a choice
 we didn't know that
 we don't have all the facts
 we don't have much time
 we don't have time
 we don't have to
+we don't know enough yet
 we don't know yet
 we don't need to
 we don't think so
+we have to do something
 we have to figure this out
 we have to get back
 we have to get out of here
+we have to go back
 we have to go now
 we have to leave
 we have to make sure
+we have to start somewhere
 we might be missing something
+we need a little more time
 we need to be quiet
 we need to find out
 we need to talk
@@ -813,6 +845,9 @@ we'd better not
 we'll have to see
 we'll never know
 we'll see about that
+we're going to be okay
+we're not alone
+we're not finished
 we're not going to
 we're running out of time
 we're supposed to be
@@ -831,6 +866,8 @@ well, that depends on
 well, that explains it
 well, that is interesting
 well, that makes sense
+well, that was different
+well, that would explain it
 well, that's not
 well, what did you expect
 well, yeah
@@ -850,6 +887,7 @@ wait for the rest of us
 wait here
 wait here for a minute
 wait just a minute
+wait right there
 wait until I get back
 wait until I'm finished
 wait until I've finished
@@ -858,6 +896,7 @@ wait, I thought
 wait, that's not
 wait, what do you mean
 walk with me for a second
+watch where you're going
 would you do me a favor
 would you mind speaking up
 would you mind starting again
@@ -868,11 +907,18 @@ wait and see
 wait what
 want some
 way ahead of you
+we got it
 we'll manage
 we'll see
 we're back
+we're clear
+we're closed
 we're here
+we're leaving
+we're okay
+we're on it
 we're ready
+we're sorry
 well done
 well said
 well spotted
@@ -889,31 +935,45 @@ what a relief
 what a shame
 what a surprise
 what a waste
+what about her
+what about him
 what about it
+what about that
+what about them
 what difference does it make
 what do you got
 what else
 what for
+what is it now
 what luck
 what next
 what now
 what of it
 what the --
 what timing
+what was that for
 what was what
+what's going on
 what's next
+what's that
 what's the catch
 what's the matter
 what's what
+what's wrong
 whatever works
 when exactly
 when then
+where do we start
 where else
 where from
+where is everyone
 where now
 where to
+where was it
 who cares
+who did this
 who else
+who is that
 who knew
 who knows
 who says

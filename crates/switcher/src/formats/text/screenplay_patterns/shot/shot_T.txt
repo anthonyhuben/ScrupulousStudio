@@ -85,6 +85,7 @@ three shot of
 three-shot
 tight close-up of
 tight on the handwriting
+tight on the reaction
 tight on the rim of the cup
 top-down view
 two-shot of
@@ -92,8 +93,11 @@ two-shot on
 
 [shot_movement]
 tilt down from
+tilt down to the floor
 tilt to reveal
 tilt up from
+tilt up toward the window
+track along the row of desks
 track alongside
 track to reveal
 tracking along

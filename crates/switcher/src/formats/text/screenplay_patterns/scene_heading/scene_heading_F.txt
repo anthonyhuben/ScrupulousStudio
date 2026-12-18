@@ -16,6 +16,7 @@ faculty lounge
 faculty mailroom
 faculty meeting room
 faculty office
+family kitchen
 farmhouse kitchen
 ferry boarding ramp
 ferry deck
@@ -31,6 +32,8 @@ fire escape
 fire station
 fire station bay
 fire station office
+first floor corridor
+first floor stairwell
 flight departure gate
 floor of the lobby
 florist cooler
@@ -51,7 +54,9 @@ forest
 forest clearing
 front door
 front entrance hall
+front entrance of the school
 front garden
+front hall of the house
 front of the bakery
 front of the classroom
 front of the school bus
@@ -59,6 +64,7 @@ front of the shop
 front office
 front office reception
 front porch
+front porch steps
 front seat of the car
 front steps
 front steps of the house

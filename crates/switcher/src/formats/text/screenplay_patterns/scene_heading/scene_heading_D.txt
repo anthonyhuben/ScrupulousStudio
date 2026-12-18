@@ -10,6 +10,7 @@ DAY - A FEW MOMENTS LATER
 DAY - A FEW SECONDS LATER
 DAY - A LITTLE LATER
 DAY - A MOMENT BEFORE
+DAY - A MOMENT EARLIER
 DAY - A MOMENT LATER
 DAY - CONTINUING
 DAY - CONTINUOUS
@@ -24,7 +25,9 @@ DAY - PRESENT DAY
 DAY - SAME MOMENT
 DAY - SAME TIME
 DAY - SECONDS LATER
+DAY - SOME TIME EARLIER
 DAY - SOME TIME LATER
+DAY - THE NEXT DAY
 DAY - YEARS EARLIER
 DAYBREAK
 DAYLIGHT
@@ -60,14 +63,17 @@ diner dining room
 diner entrance
 diner front window
 diner kitchen
+diner parking entrance
 diner parking lot
 diner service counter
 diner service window
 dining car
 dining room
 dining room doorway
+dining room entrance
 dining room of the hotel
 dining room table
+dining room window
 dispatch office
 dispatch room
 display window
@@ -79,13 +85,18 @@ dormitory hallway
 dormitory laundry room
 dormitory lounge
 dormitory stairwell
+downtown bus shelter
 downtown bus stop
+downtown crosswalk
 downtown intersection
 downtown sidewalk
+downtown storefront
 downtown street corner
+downtown traffic intersection
 dressing area
 dressing room corridor
 dressing room mirror
 drive-through window
 driveway
 driveway entrance
+driveway in front of the house

@@ -74,6 +74,7 @@ turning to them
 turning toward the door
 
 [delivery_variants]
+taking a moment
 taking a moment before answering
 taking a moment to find the words
 the last word spoken softly
@@ -85,6 +86,7 @@ then, a little louder
 then, after a pause
 then, more quietly
 then, to the room
+thinking about it
 thinking to herself
 thinking to himself
 thinking to themselves
@@ -131,10 +133,14 @@ trying to sound cheerful
 trying to sound convincing
 turning away from the phone
 turning back to the screen
+turning her attention back to the speaker
+turning his attention back to the speaker
+turning their attention back to the speaker
 turning to face the door
 turning to the window
 
 [delivery_fragments]
+takes a breath
 takes a step back
 taking a look
 talking fast
@@ -158,6 +164,7 @@ then, smiling
 then, to herself
 then, to himself
 then, whispering
+thinking aloud
 thinking it through
 thinking of herself
 thinking of himself
@@ -175,9 +182,14 @@ tired
 to assistant
 to parents
 to the boys
+to the children
 to the class
+to the group
 to the kids
 to the others
+to the parents
+to the room
+to the students
 too bright
 trailing off
 trying again

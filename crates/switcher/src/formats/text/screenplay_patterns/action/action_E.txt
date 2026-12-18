@@ -6,6 +6,7 @@ everyone
 
 [action_verbs]
 eases
+edge
 edges
 embarrasses
 emerges

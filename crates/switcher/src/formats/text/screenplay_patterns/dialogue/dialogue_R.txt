@@ -9,6 +9,7 @@ right, I forgot
 right, so
 
 [dialogue_requests]
+read it back to me
 read it out loud
 read the last line again
 read the question again

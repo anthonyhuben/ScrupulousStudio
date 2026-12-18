@@ -9,23 +9,30 @@ just so you know
 just tell me
 
 [dialogue_short_replies]
+just a minute
+just a moment
 just a second
+just about
 just as I thought
 just asking
 just checking
 just in case
 just kidding
 just looking
+just one
 just saying
 just so
 just the opposite
 just this once
+just what
 just wondering
 
 [dialogue_requests]
 just give me a chance
 just give me a second
+just keep going
 just let me explain
 just listen to me
 just tell me what happened
+just tell me what you know
 just wait a minute

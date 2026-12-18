@@ -20,11 +20,13 @@ beckons
 begins
 bends
 billows
+blink
 blinks
 blows
 blushes
 boards
 bows
+brace
 braces
 brakes
 breathes

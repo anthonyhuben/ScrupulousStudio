@@ -19,13 +19,16 @@ must we
 [dialogue_responses]
 make me
 maybe I missed something
+maybe I should start over
 maybe I was wrong
 maybe not
 maybe that was the point
 maybe we can ask later
+maybe we ought to ask first
 maybe we should go
 maybe we should start over
 maybe we should wait
+maybe you didn't hear me
 maybe you should ask him
 maybe you're right
 maybe you're right about
@@ -53,6 +56,7 @@ mind the step
 made it
 may I
 maybe later
+maybe not
 me again
 might as well
 might be

@@ -13,5 +13,7 @@ zoom out:
 [shot_movement]
 zoom back to
 zoom in on
+zoom in on the television
 zoom out to
+zoom out to the room
 zoom through to

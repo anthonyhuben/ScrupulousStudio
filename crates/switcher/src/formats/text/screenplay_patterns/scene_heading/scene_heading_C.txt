@@ -30,7 +30,11 @@ cafe service station
 cafe terrace
 cafeteria
 cafeteria counter
+cafeteria dining area
+cafeteria entrance
+cafeteria lunch line
 cafeteria service line
+cafeteria serving counter
 cafeteria serving line
 campus athletic center
 campus courtyard
@@ -93,22 +97,31 @@ city square fountain
 city square walkway
 classroom
 classroom back row
+classroom back wall
+classroom coat closet
 classroom coat hooks
 classroom door
 classroom doorway
 classroom entrance
 classroom entrance hall
 classroom front row
+classroom front wall
 classroom interior
+classroom reading area
 classroom reading corner
+classroom side door
 classroom supply closet
 classroom threshold
 classroom wall clock
 classroom window
+classroom window ledge
 cliff path
 clinic
+clinic examination room
+clinic hallway
 clinic reception area
 clinic treatment room
+clinic waiting room
 coach's office
 coat check
 coat room
@@ -118,13 +131,16 @@ coffee shop entrance
 coffee shop table
 college admissions desk
 college admissions hall
+college classroom
 college dormitory
 college hall
 college office
 college residence hall
 community center
 community center gym
+community center hallway
 community center lobby
+community center meeting room
 community hall
 community kitchen
 computer lab
@@ -153,17 +169,22 @@ corporate lobby
 corridor
 corridor outside the classroom
 corridor outside the gym
+corridor outside the library
 corridor outside the locker room
 corridor outside the office
 council chamber
 counter behind the register
 country road
+county courthouse steps
+county office lobby
 county office waiting room
 courier office
 court chambers
 court clerk's office
 court records room
 courthouse corridor
+courthouse entrance
+courthouse hallway
 courthouse lobby
 courthouse steps
 courthouse waiting area

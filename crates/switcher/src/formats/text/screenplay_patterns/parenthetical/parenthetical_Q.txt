@@ -12,11 +12,16 @@ quietly, to
 [delivery_variants]
 quicker now
 quieter now
+quietly, to her companion
 quietly, to herself
 quietly, to himself
+quietly, to his companion
 quietly, to the class
+quietly, to their companion
 quietly, to themselves
 
 [delivery_fragments]
 quieter
 quieter voice
+quietly to herself
+quietly to himself

@@ -27,6 +27,7 @@ THAT DAY
 THAT EVENING
 THAT MORNING
 THAT NIGHT
+the day before
 THE FOLLOWING AFTERNOON
 THE FOLLOWING DAY
 THE FOLLOWING DAYBREAK
@@ -34,6 +35,7 @@ THE FOLLOWING EVENING
 THE FOLLOWING MONTH
 THE FOLLOWING MORNING
 THE FOLLOWING NIGHT
+the following week
 THE FOLLOWING YEAR
 THE NEXT AFTERNOON
 THE NEXT DAY
@@ -81,6 +83,8 @@ team locker room
 team meeting room
 telephone exchange
 television control booth
+television control room
+television news desk
 television newsroom
 television studio entrance
 television studio floor
@@ -95,13 +99,16 @@ theater stage door
 theatre
 theatre box office
 theatre lobby
+third floor hallway
 ticket booth
 ticket hall
 ticket window
 ticketing hall
 toll booth
 town hall entrance
+town hall lobby
 town hall meeting room
+town library entrance
 town square fountain
 town square park
 town square sidewalk

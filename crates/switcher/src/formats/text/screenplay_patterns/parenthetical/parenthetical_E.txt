@@ -4,7 +4,10 @@
 [delivery_variants]
 emphasizing the last word
 eyes on the photograph
+eyes still on her hands
+eyes still on his hands
 eyes still on the page
+eyes still on their hands
 
 [delivery_fragments]
 each word slowly

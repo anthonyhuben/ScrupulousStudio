@@ -57,17 +57,29 @@ off their reactions
 off their silence
 
 [delivery_variants]
+off a confused look
+off a hesitant nod
+off a long silence
+off a puzzled look
+off a surprised look
+off her confused look
+off his confused look
+off the other person's expression
 off the other person's look
 off the phone
 off the silence
+off the sudden silence
 off the sudden smile
 off the unfinished sentence
+off their puzzled looks
 on a quick intake of breath
 on a sharp breath
+on a short breath
 on the last syllable
 opening the envelope
 opening the gift
 over the fading laughter
+over the intercom
 over the last few words
 over the loudspeaker
 over the noise of the bus
@@ -78,12 +90,15 @@ overlapping, softly
 
 [delivery_fragments]
 off her nod
+off her silence
 off his nod
+off his smile
 off looks
 off the look
 off the pause
 off the silence
 off their nod
+off their stares
 offhand
 on the monitor
 out of breath

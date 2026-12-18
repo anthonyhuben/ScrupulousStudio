@@ -23,6 +23,7 @@ voice from outside
 voice from the crowd
 voice from the doorway
 voice from the hall
+voice from the shadows
 voice from the television
 voice in hallway
 voice in the corridor
@@ -42,6 +43,7 @@ voice over radio
 voice over speaker
 voice over the phone
 voice over the radio
+voice over the television
 voice through the door
 voice through the wall
 voices

@@ -17,11 +17,14 @@ angle a
 ANGLE ACROSS
 angle across the
 angle across the bleachers
+angle across the hallway
 angle across the room
+angle across the street
 angle around
 angle at
 ANGLE AT -
 angle at eye level
+angle at the front door
 angle at:
 ANGLE BACK
 angle behind
@@ -29,7 +32,9 @@ angle behind the
 angle behind the desk
 angle behind the door
 angle behind the glass
+angle behind the shelves
 angle between
+angle by the window
 ANGLE DOWN
 angle down on
 angle down the length of the counter
@@ -39,6 +44,7 @@ angle from above
 angle from behind
 angle from behind the
 angle from behind the display case
+angle from behind the door
 angle from below
 angle from the
 angle from the doorway
@@ -50,6 +56,8 @@ angle from the window
 angle her pov
 angle his pov
 angle in
+angle in the doorway
+angle in the mirror
 angle in their direction
 ANGLE INTO
 angle into the open doorway
@@ -57,7 +65,9 @@ angle on
 ANGLE ON -
 ANGLE ON A
 angle on a handwritten note
+angle on a photograph
 angle on a row of jars
+angle on a television
 ANGLE ON AN
 ANGLE ON HER
 angle on her face
@@ -68,6 +78,7 @@ ANGLE ON THE
 angle on the balcony
 angle on the bus window
 angle on the ceiling
+angle on the classroom
 angle on the classroom board
 angle on the classroom clock
 angle on the classroom door
@@ -89,6 +100,7 @@ angle on the exit
 ANGLE ON THE FLOOR
 angle on the flower display
 angle on the folded newspaper
+angle on the front door
 angle on the front row
 angle on the glass
 angle on the glass jar
@@ -102,6 +114,7 @@ angle on the lunch line
 angle on the mirror
 ANGLE ON THE MONITOR
 angle on the news desk
+angle on the newspaper
 ANGLE ON THE OTHER
 angle on the page
 angle on the passenger seat
@@ -122,21 +135,26 @@ angle on the side window
 angle on the silhouette
 angle on the snowy street
 angle on the stairs
+angle on the stairway
 angle on the stairwell
 ANGLE ON THE STREET
 angle on the street corner
+angle on the street sign
 angle on the studio monitor
 angle on the switch
 ANGLE ON THE TABLE
 angle on the television announcer
 angle on the television picture
+angle on the television screen
 angle on the television set
 angle on the video monitor
+angle on the video screen
 ANGLE ON THE WALL
 ANGLE ON THE WINDOW
 ANGLE ON THEIR
 angle on their faces
 angle on their reaction
+angle on tv
 angle on:
 ANGLE OVER
 angle over her shoulder
@@ -172,10 +190,16 @@ angle –
 angle —
 angle:
 angle: a car
+angle: a clock
+angle: a computer screen
 angle: a hand
+angle: a photograph
+angle: a television
 angle: her pov
 angle: his pov
+angle: on the screen
 angle: the book
+angle: the card
 angle: the clock
 angle: the desk
 angle: the door
@@ -184,11 +208,13 @@ angle: the front door
 angle: the hallway
 angle: the keys
 angle: the page
+angle: the pencil
 angle: the phone
 angle: the room
 angle: the screen
 angle: the staircase
 angle: the table
+angle: the television
 angle: the wall
 angle: the window
 angle: their pov
@@ -201,8 +227,11 @@ approach in tracking shot
 angle along the display shelf
 angle from behind the counter
 angle from the far side of the room
+angle from the opposite side
+angle on the reaction
 angle on the reflection in the window
 angle through the door
+angle through the front window
 angle through the glass
 angle through the open doorway
 

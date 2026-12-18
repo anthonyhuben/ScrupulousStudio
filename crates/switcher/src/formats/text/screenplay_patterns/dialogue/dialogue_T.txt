@@ -111,10 +111,12 @@ that doesn't prove anything
 that doesn't sound like you
 that doesn't sound right
 that doesn't surprise me
+that doesn't tell us much
 that explains a lot
 that figures
 that has nothing to do with
 that has nothing to do with it
+that has to be a coincidence
 that isn't what I meant
 that looks familiar
 that makes a certain kind of sense
@@ -128,6 +130,7 @@ that remains to be seen
 that right
 that sounds about right
 that was different
+that was my point
 that was my question
 that was you
 that wasn't what I asked
@@ -136,6 +139,7 @@ that would explain it
 that would make sense
 that'll do
 that'll have to do
+that's a different question
 that's a fair question
 that's a good idea
 that's a good point
@@ -166,6 +170,7 @@ that's nice
 that's not a reason
 that's not fair
 that's not going to work
+that's not good
 that's not how I remember it
 that's not how it works
 that's not much help
@@ -198,6 +203,7 @@ that's what I was afraid of
 that's what I was going to say
 that's what I'm saying
 that's what I'm talking about
+that's what I'm trying to say
 that's what it sounds like
 that's what you think
 there has to be another way
@@ -208,8 +214,10 @@ there's got to be
 there's got to be a way
 there's more to it
 there's more to it than that
+there's no answer
 there's no need to
 there's no point
+there's no point in asking
 there's no reason to
 there's no reason to think
 there's no telling
@@ -225,6 +233,7 @@ there's nothing you can do
 there's only one way
 there's something about it
 there's something else
+there's something I forgot to mention
 there's something I need
 there's something I need to tell you
 there's something to that
@@ -291,7 +300,9 @@ tell me where to start
 tell me where you were
 tell me who to ask
 tell me you're joking
+tell us what happened next
 think about it
+think about it for a minute
 think about what I said
 think for a minute
 think it over
@@ -304,6 +315,7 @@ try to get some sleep
 try to remember
 try to see it my way
 try to understand
+turn around and look
 
 [dialogue_short_replies]
 take care
@@ -318,6 +330,8 @@ that depends
 that one
 that was cool
 that would explain it
+that's a relief
+that's a start
 that's a thought
 that's all
 that's better
@@ -337,14 +351,22 @@ that's the point
 that's the spirit
 that's the trouble
 that's up to you
+that's why I'm here
 that's yours
 there goes
+there he goes
 there it is
+there she is
 there we are
 there you are
 there you go
+they are
+they do
 they're gone
+they're good
 they're here
+they're not here
+think again
 think so
 this can't be
 this isn't right

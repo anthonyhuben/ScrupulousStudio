@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+match cut
 match cut back to
 match cut to
 MATCH CUT TO BLACK
@@ -30,6 +31,7 @@ match cut on the sound
 match cut on the turn
 match cut on the turn of the page
 match dissolve back to the opening
+match dissolve from the picture to the room
 match dissolve through black
 match dissolve to the next scene
 music carries over the cut

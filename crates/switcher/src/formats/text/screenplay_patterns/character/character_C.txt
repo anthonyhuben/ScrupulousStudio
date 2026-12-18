@@ -16,10 +16,12 @@ cafe server
 cafeteria attendant
 cafeteria cashier
 cafeteria cook
+cafeteria server
 cafeteria worker
 call center agent
 call handler
 camera assistant
+camera crew member
 camera guy
 camera operator
 camera technician
@@ -87,6 +89,7 @@ classmate
 classmates
 classroom aide
 classroom assistant
+classroom monitor
 cleaning supervisor
 clerk
 clerk of court
@@ -107,6 +110,7 @@ colleague
 college administrator
 college admissions clerk
 college bursar
+college instructor
 college professor
 college registrar
 college student
@@ -153,6 +157,9 @@ counselor
 counter attendant
 counter customer
 counter server
+county clerk
+county official
+county reporter
 courier
 court administrator
 court attendant
@@ -166,6 +173,8 @@ court secretary
 court stenographer
 court transcriptionist
 court usher
+courthouse attendant
+courthouse clerk
 courtroom deputy
 courtroom stenographer
 cousin
@@ -180,6 +189,7 @@ crossing guard
 crossing guard on duty
 crowd
 crowd marshal
+crowd member
 crowd members
 crowd voice
 curator

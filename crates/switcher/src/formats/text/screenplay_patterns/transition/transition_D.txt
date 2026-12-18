@@ -38,6 +38,7 @@ dissolves to
 
 [transition_variants]
 dissolve back into the scene
+dissolve back to the hallway
 dissolve back to the original scene
 dissolve back to the present
 dissolve back to the room
@@ -56,6 +57,7 @@ dissolve into the opening image
 dissolve into the present
 dissolve out on the last frame
 dissolve slowly into the next scene
+dissolve to a few moments later
 dissolve to closing titles
 dissolve to opening titles
 dissolve to the end credits

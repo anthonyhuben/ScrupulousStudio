@@ -50,6 +50,7 @@ second student
 second voice
 second woman
 security
+security attendant
 security control operator
 security control room operator
 security desk clerk
@@ -118,6 +119,7 @@ stage lighting operator
 stage manager
 stagehand
 stagehand on headset
+station announcer
 station attendant
 station clerk
 station dispatcher
@@ -140,6 +142,7 @@ store security guard
 stranger
 street cleaner
 street performer
+street vendor
 student
 student adviser
 student aide
@@ -147,6 +150,7 @@ student announcer
 student assistant
 student at desk
 student athlete
+student clerk
 student council president
 student counselor
 student journalist

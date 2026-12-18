@@ -4,10 +4,12 @@
 [scene_locations]
 kitchen
 kitchen back door
+kitchen back entrance
 kitchen baking station
 kitchen breakfast nook
 kitchen breakfast table
 kitchen counter
+kitchen counter by the door
 kitchen counter by the sink
 kitchen delivery door
 kitchen doorway
@@ -15,4 +17,5 @@ kitchen of the diner
 kitchen of the restaurant
 kitchen service entrance
 kitchen service window
+kitchen sink area
 kitchen worktable

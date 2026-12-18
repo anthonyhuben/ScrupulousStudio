@@ -34,6 +34,7 @@ reverse:
 reverse angle across the table
 reverse angle from
 reverse angle from behind the desk
+reverse angle from the doorway
 reverse angle from the hallway
 reverse angle from the window
 reverse angle on the doorway

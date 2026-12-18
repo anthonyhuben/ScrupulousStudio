@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+then cut to
 time cut
 time cut to
 time cut to black
@@ -10,6 +11,8 @@ time cut to the next
 time cut to the next morning
 time cut to the next scene
 time cut to the present
+time dissolve
+time dissolve to
 time jump
 time jump to
 time jump to black
@@ -24,6 +27,8 @@ time cut to the following morning
 time cut to the following scene
 time cut to the next day
 time cut to the next shot
+time dissolve to the following day
 time jump to the following scene
 time jump to the next day
+time jump to the next morning
 time jump to the next shot

@@ -23,6 +23,8 @@ in the stillness
 
 [action_verbs]
 inches
+incline
+inclines
 inhales
 inspects
 intercepts

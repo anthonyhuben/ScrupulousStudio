@@ -59,20 +59,25 @@ no, I get it
 no, I hadn't thought of that
 no, I mean it
 no, I meant the other one
+no, I'm not
+no, it's not
 no, it's the other way around
 no, no
 no, not really
 no, not yet
 no, that doesn't sound right
+no, that isn't what I said
 no, that's not it
 no, that's not quite it
 no, that's not what
 no, that's not what happened
 no, that's not what I said
 no, we have time
+no, we haven't got time
 no, you go
 no, you're missing the point
 no, you're right about that
+no, you're thinking of something else
 not as far as I know
 not by a long shot
 not for lack of trying
@@ -109,6 +114,7 @@ no harm done
 no hurry
 no idea
 no kidding
+no luck
 no matter
 no need for that
 no offense taken
@@ -123,14 +129,18 @@ no time
 no time like the present
 no way
 no worries
+no, he won't
 no, no, no
 no, thank you
+no, they won't
+no, you're not
 none taken
 not a chance
 not a problem
 not a word
 not again
 not at all
+not coming
 not even close
 not exactly
 not far off

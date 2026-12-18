@@ -5,6 +5,7 @@
 SHORT DISSOLVE TO
 short dissolve to black
 slide transition to
+slow dissolve
 slow dissolve to
 slow fade in
 slow fade out
@@ -20,6 +21,8 @@ SMASH CUT TO WHITE
 smash to
 soft cut to
 sound bridge to
+split dissolve
+sudden cut to
 superimposition dissolves to
 swish cut to
 swish pan transition to

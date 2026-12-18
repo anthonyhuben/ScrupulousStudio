@@ -36,6 +36,7 @@ EVENING - CONTINUOUS ACTION
 EVENING - FLASHBACK
 EVENING - MOMENTS BEFORE
 EVENING - MOMENTS LATER
+EVENING - THE SAME NIGHT
 
 [standalone_scene_times]
 EARLIER THAT AFTERNOON
@@ -51,12 +52,18 @@ EARLIER THE SAME NIGHT
 
 [scene_locations]
 editing suite
+elementary school cafeteria
 elementary school entrance
+elementary school gym
 elementary school hallway
 elementary school library
+elementary school playground
+elementary school stairwell
 elevator
 elevator car
 elevator control panel
+elevator doorway
+elevator interior
 elevator landing
 elevator shaft
 elevator vestibule
@@ -66,6 +73,7 @@ emergency department corridor
 emergency department waiting area
 emergency entrance
 emergency reception area
+emergency room entrance
 emergency waiting room
 empty bedroom
 empty classroom
@@ -75,10 +83,14 @@ empty lobby
 empty office
 empty room
 entrance
+entrance to the hospital
+entrance to the library
+entrance to the school
 equipment room
 equipment storage room
 exam room
 examination room
 exhibit gallery
 exhibition hall
+exterior of the apartment building
 exterior walkway

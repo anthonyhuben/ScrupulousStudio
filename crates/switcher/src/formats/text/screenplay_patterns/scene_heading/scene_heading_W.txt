@@ -13,6 +13,7 @@ WEEKS LATER
 waiting area
 waiting room
 waiting room corridor
+waiting room entrance
 walk-in cooler
 walkway
 ward desk

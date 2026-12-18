@@ -2,10 +2,13 @@
 # One phrase per line. Matching is case-insensitive.
 
 [delivery_fragments]
+very quickly
+very softly
 voice dropping
 voice shaking
 
 [delivery_variants]
 very distant
 very quickly
+very quietly
 very softly

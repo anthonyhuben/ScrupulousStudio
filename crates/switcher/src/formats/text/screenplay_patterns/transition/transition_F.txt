@@ -68,12 +68,15 @@ fade up on the scene
 fade up to
 flash back from
 flash back to
+flash cut
+flash cut of
 flash cut to
 flash cut to black
 flash cut to white
 flash dissolve to
 flash forward from
 flash forward to
+flash into
 flash to
 FLASH TO BLACK
 FLASH TO WHITE
@@ -154,11 +157,13 @@ fade up from white
 fade up into the next scene
 fade up into the scene
 fade up on the next scene
+fade up on the room
 flash back to the opening scene
 flash back to the previous scene
 flash cut back to the present
 flash cut back to the scene
 flash cut to the next scene
+flash cut to the present
 flash forward to the next day
 flash forward to the next scene
 flash forward, next morning
