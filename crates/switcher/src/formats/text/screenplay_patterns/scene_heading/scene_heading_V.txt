@@ -3,6 +3,8 @@
 
 [scene_locations]
 video booth
+video monitor room
+video studio control room
 visitor center
 visitor entrance
 visitor parking

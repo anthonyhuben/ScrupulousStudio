@@ -6,6 +6,7 @@ paramedic
 paramedic on radio
 parent
 parent in crowd
+parents
 parking attendant
 parking attendant at booth
 parking clerk
@@ -57,6 +58,7 @@ plant operator
 platform announcer
 platform attendant
 platform supervisor
+playground supervisor
 podcaster
 police
 police chief
@@ -83,6 +85,7 @@ press photographer
 press room attendant
 principal
 principal's assistant
+principal's secretary
 print shop assistant
 prison guard
 prisoner

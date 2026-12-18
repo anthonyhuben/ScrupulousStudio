@@ -52,6 +52,7 @@ both voices
 box office attendant
 box office cashier
 boy
+boys
 broadcast engineer
 broadcast producer
 broadcast technician
@@ -65,6 +66,7 @@ building manager
 building receptionist
 building superintendent
 building surveyor
+bus attendant
 bus conductor
 bus depot attendant
 bus dispatcher
@@ -87,6 +89,7 @@ booking
 
 [role_qualifiers]
 behind the booth
+behind the camera
 behind the counter
 behind the desk
 behind the display

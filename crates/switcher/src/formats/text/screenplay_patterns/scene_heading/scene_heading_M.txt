@@ -26,6 +26,7 @@ MORNING - SAME TIME
 [standalone_scene_times]
 MANY YEARS LATER
 MINUTES LATER
+moments after
 MOMENTS AGO
 MOMENTS BEFORE
 MONTHS LATER
@@ -64,6 +65,7 @@ meeting lobby
 meeting room
 meeting room corridor
 meeting room entrance
+middle of the playground
 morgue corridor
 morgue examination room
 morgue holding room
@@ -75,6 +77,8 @@ motel
 motel parking lot
 motel reception
 motel room
+movie theater aisle
+movie theater lobby
 multipurpose room
 municipal building
 museum atrium

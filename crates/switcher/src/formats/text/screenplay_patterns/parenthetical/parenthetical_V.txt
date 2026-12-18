@@ -4,3 +4,8 @@
 [delivery_fragments]
 voice dropping
 voice shaking
+
+[delivery_variants]
+very distant
+very quickly
+very softly

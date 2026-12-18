@@ -80,6 +80,11 @@ team changing room
 team locker room
 team meeting room
 telephone exchange
+television control booth
+television newsroom
+television studio entrance
+television studio floor
+television studio monitor
 tennis court
 terminal entrance
 theater
@@ -95,9 +100,13 @@ ticket hall
 ticket window
 ticketing hall
 toll booth
+town hall entrance
+town hall meeting room
 town square fountain
 town square park
 town square sidewalk
+town square walkway
+toy store counter
 trailer interior
 train
 train carriage
@@ -110,6 +119,7 @@ train platform
 train platform entrance
 train station
 train station entrance
+train station platform
 train yard
 training facility
 training room entrance

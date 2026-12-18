@@ -13,12 +13,14 @@ cafe manager
 cafe owner
 cafe patron
 cafe server
+cafeteria attendant
 cafeteria cashier
 cafeteria cook
 cafeteria worker
 call center agent
 call handler
 camera assistant
+camera guy
 camera operator
 camera technician
 camp counselor
@@ -75,10 +77,14 @@ city clerk
 city desk editor
 city records custodian
 claims adjuster
+class
+class in unison
 class monitor
 class president
 class representative
+class teacher
 classmate
+classmates
 classroom aide
 classroom assistant
 cleaning supervisor

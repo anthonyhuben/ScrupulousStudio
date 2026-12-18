@@ -5,6 +5,24 @@
 second act
 second act break
 second act ends
+start act 1
+start act 2
+start act 3
+start act 4
+start act 5
+start act 6
+start act five
+start act four
+start act i
+start act ii
+start act iii
+start act iv
+start act one
+start act six
+start act three
+start act two
+start act v
+start act vi
 start of act 1
 start of act 2
 start of act 3

@@ -106,6 +106,7 @@ with a note of urgency
 with a note of warning
 with a pause before the last word
 with a puzzled lift in the voice
+with a puzzled look
 with a quick nod
 with a quiet chuckle
 with a quiet exhale
@@ -127,6 +128,7 @@ with a small, uncertain smile
 with a strained brightness
 with a strained laugh
 with a strangled laugh
+with a sudden burst of laughter
 with a sudden drop in volume
 with a sudden edge to the voice
 with a thin smile
@@ -164,6 +166,7 @@ with exaggerated patience
 with forced cheer
 with growing certainty
 with growing impatience
+with hands behind the back
 with increasing urgency
 with no pause between words
 with studied indifference
@@ -176,6 +179,7 @@ with the words trailing off
 with unexpected warmth
 without a pause
 without looking at the others
+without looking away from the screen
 without looking back
 without looking down
 without looking toward the door

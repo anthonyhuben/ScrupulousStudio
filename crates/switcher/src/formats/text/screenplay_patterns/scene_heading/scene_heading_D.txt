@@ -15,6 +15,7 @@ DAY - CONTINUING
 DAY - CONTINUOUS
 DAY - CONTINUOUS ACTION
 DAY - ESTABLISHING
+DAY - FLASH FORWARD
 DAY - FLASHBACK
 DAY - LATER
 DAY - MINUTES LATER
@@ -60,6 +61,7 @@ diner entrance
 diner front window
 diner kitchen
 diner parking lot
+diner service counter
 diner service window
 dining car
 dining room
@@ -77,8 +79,10 @@ dormitory hallway
 dormitory laundry room
 dormitory lounge
 dormitory stairwell
+downtown bus stop
 downtown intersection
 downtown sidewalk
+downtown street corner
 dressing area
 dressing room corridor
 dressing room mirror

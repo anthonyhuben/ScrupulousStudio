@@ -19,13 +19,18 @@ looking toward the door
 looking up
 
 [delivery_variants]
+laughing a little
 letting the last word trail off
 letting the question hang
 letting the silence stretch
+looking at the monitor
 looking back at the room
+looking back at the screen
+looking down at the desk
 looking down at the floor
 looking from one to the other
 looking over a shoulder
+looking over the seat
 looking over the top of the page
 looking toward the window
 looking up from the counter
@@ -61,6 +66,7 @@ loud whisper
 louder
 loudly
 low
+low register
 low, serious
 lowers voice
 lump in throat

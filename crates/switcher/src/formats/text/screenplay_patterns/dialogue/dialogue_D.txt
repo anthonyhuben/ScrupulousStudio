@@ -51,13 +51,19 @@ don't you want
 [dialogue_questions]
 did anyone come by
 did anyone get hurt
+did anyone hear that
+did anyone see that
 did anyone see you
 did anyone tell you
+did everyone get the same thing
 did he mention a name
+did he really say that
 did he say where
 did I
 did I hear you correctly
+did I miss something
 did I say something wrong
+did she just say that
 did she say when
 did she tell you why
 did they leave a message
@@ -70,35 +76,48 @@ did you get my message
 did you happen to see
 did you hear that
 did you hear the bell
+did you hear what I said
+did you just hear that
 did you just say
 did you know about this
 did you look at the back
 did you make this
 did you mean to say
+did you say we could go
 did you see what happened
 did you talk to anyone
 did you tell them everything
+did you tell your parents
 did you write this down
 didn't you say
 do I
+do I get a say in this
 do I have to go
+do I have to sit here
 do I know you from somewhere
 do I look like I know
 do we have enough time
 do we have to do this now
+do we have to leave now
 do we know where
 do we really have to
+do we really need to know
+do you expect me to believe that
 do you happen to know
 do you have a better explanation
 do you have a minute
 do you have any idea
+do you have any idea what time it is
 do you have the original
 do you know how this works
 do you know what happened
+do you know what happened at school
 do you know what that means
+do you know what we're doing
 do you know where they went
 do you know who sent it
 do you know why
+do you mean right now
 do you mind
 do you mind if
 do you mind if I sit here
@@ -113,12 +132,18 @@ do you think this is funny
 do you think we should
 do you want me to
 do you want to talk about it
+does anyone else have a question
 does anyone else know
+does anyone have a question
 does anyone know
+does everybody have one
+does everybody understand
 does it have to be today
 does it look familiar
 does it make any difference
 does that make sense
+does that mean we can go
+does that mean we're finished
 does that mean what I think
 does that mean you're leaving
 does that remind you of
@@ -146,6 +171,7 @@ don't be so sure
 don't blame yourself
 don't change the subject
 don't do anything yet
+don't do that again
 don't even think about it
 don't get any ideas
 don't get me wrong
@@ -161,6 +187,7 @@ don't let them see you
 don't look at me
 don't look now
 don't make a sound
+don't make me ask again
 don't make this harder
 don't mind me
 don't move
@@ -171,9 +198,11 @@ don't say anything yet
 don't start without me
 don't take it personally
 don't take this the wrong way
+don't talk over me
 don't tell anyone
 don't tell me how it ends
 don't tell me you
+don't tell the whole class
 don't touch anything
 don't worry about it
 

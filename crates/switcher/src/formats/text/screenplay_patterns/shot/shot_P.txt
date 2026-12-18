@@ -84,10 +84,19 @@ profile two shot
 profile two-shot
 
 [shot_movement]
+pan across the classroom
+pan across the row of desks
 pan across to
+pan back to the television
+pan down to the page
+pan from the monitor to the room
 pan left to
 pan right to
 pan to reveal
+pan to the bus window
+pan to the teacher's desk
+pan to the television screen
+pan up to the clock
 pull back to include the whole display
 pull back to reveal
 pull out from

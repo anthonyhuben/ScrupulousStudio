@@ -6,10 +6,14 @@ diagonal wipe to
 dip to black
 dip to color
 dip to white
+dissolve back to
+dissolve back to the classroom
+dissolve back to the scene
 dissolve from
 dissolve from black
 dissolve from the close-up
 dissolve from the reflection
+dissolve from the television
 dissolve from white
 dissolve through
 DISSOLVE THROUGH BLACK
@@ -26,6 +30,7 @@ dissolve to the next shot
 dissolve to the present
 dissolve to the previous scene
 dissolve to the same scene
+dissolve to the school
 DISSOLVE TO WHITE
 dissolve up from
 dissolves into
@@ -35,11 +40,13 @@ dissolves to
 dissolve back into the scene
 dissolve back to the original scene
 dissolve back to the present
+dissolve back to the room
 dissolve backward in time
 dissolve forward in time
 dissolve from day to night
 dissolve from one image to the next
 dissolve from the hallway to the room
+dissolve from the monitor to the room
 dissolve from the past to the present
 dissolve from the present to the past
 dissolve from the reflection to the room

@@ -782,6 +782,19 @@ mod tests {
     }
 
     #[test]
+    fn group_and_screen_cues_are_available() {
+        assert!(role_cue("kids in red"));
+        assert!(role_cue("the boys"));
+        assert!(narrative_action("The kids all blink at once."));
+        assert!(is_shot("ANGLE VIDEO SCREEN", true));
+        assert!(delivery_direction("in a high voice"));
+        assert!(dialogue_wording("Can you hear me in the back?"));
+        assert!(transition_wording("DISSOLVE BACK TO:"));
+        assert!(section_marker("ACT THREE START"));
+        assert!(!transition_wording("ACT THREE START"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

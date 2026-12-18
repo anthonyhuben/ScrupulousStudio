@@ -66,13 +66,16 @@ oh, I wouldn't do that
 oh, my
 oh, that's different
 oh, that's right
+okay, everybody listen
 okay, I see what you mean
 okay, I understand
 okay, let me think
 okay, let's take another look
 okay, so what happened
+okay, that makes sense
 okay, that's fair
 okay, what do we do now
+okay, what happened next
 on it
 on the contrary
 on the face of it
@@ -88,6 +91,7 @@ over here
 
 [dialogue_short_replies]
 of course not
+oh, come on
 oh, I get it
 oh, I know
 oh, I see
@@ -98,6 +102,7 @@ oh, sure
 oh, well
 oh, yeah
 okay then
+okay, then
 on my way
 on second thought
 one more time

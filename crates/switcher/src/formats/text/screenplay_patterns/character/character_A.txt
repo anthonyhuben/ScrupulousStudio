@@ -17,6 +17,7 @@ admissions coordinator
 admissions officer
 admissions registrar
 adult
+adults
 adviser
 after-school supervisor
 agent
@@ -30,6 +31,15 @@ airport information agent
 airport shuttle driver
 airport worker
 all
+all the adults
+all the boys
+all the children
+all the class
+all the girls
+all the kids
+all the parents
+all the students
+all the teachers
 all voices
 ambulance attendant
 ambulance driver
@@ -40,6 +50,10 @@ announcement voice
 announcer
 announcer on the monitor
 announcer on the radio
+another announcer
+another child
+another kid
+another reporter
 apartment manager
 apartment superintendent
 apprentice
@@ -82,6 +96,7 @@ audio describer
 audio engineer
 audio mixer
 audio operator
+audio technician
 audition coordinator
 audition reader
 aunt
@@ -98,6 +113,7 @@ angle
 acting
 adult
 afternoon shift
+all the
 another
 assistant
 assistant athletic

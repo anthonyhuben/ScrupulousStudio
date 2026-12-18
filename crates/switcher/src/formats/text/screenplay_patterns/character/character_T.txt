@@ -8,6 +8,7 @@ taxi passenger
 teacher
 teacher's aide
 teacher's assistant
+teachers
 teaching assistant
 team captain
 team manager
@@ -29,8 +30,19 @@ teenager
 telephone interviewer
 telephone receptionist
 television announcer
+television camera operator
 television host
 television reporter
+television viewer
+the adults
+the boys
+the children
+the class
+the girls
+the kids
+the parents
+the students
+the teachers
 theater attendant
 theatre usher
 therapist
@@ -60,6 +72,7 @@ train booking clerk
 train conductor
 train conductor on radio
 train driver
+train guy
 train operator
 train passenger
 trainee
@@ -76,6 +89,7 @@ traveling salesman
 traveller
 trial clerk
 truck driver
+tv reporter
 
 [cue_exclusions]
 the
@@ -92,6 +106,7 @@ TOGETHER
 tall
 teenage
 temporary
+the
 third
 ticket office
 

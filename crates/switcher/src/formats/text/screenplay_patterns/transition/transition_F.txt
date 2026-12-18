@@ -115,6 +115,7 @@ fade out on the silence
 fade out on the sound
 fade out to black
 fade out to black, sound continues
+fade out to the next scene
 fade out to white
 fade out with the sound continuing
 fade out, hold on black

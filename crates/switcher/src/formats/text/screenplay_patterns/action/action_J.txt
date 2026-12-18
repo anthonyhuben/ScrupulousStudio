@@ -11,3 +11,8 @@ joins
 jolts
 jostles
 jumps
+
+[action_environment]
+just then, the bell rings
+just then, the phone rings
+just then, the screen goes dark

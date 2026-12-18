@@ -5,6 +5,7 @@
 HOURS LATER
 
 [standalone_scene_times]
+half an hour later
 HOURS LATER
 
 [scene_locations]
@@ -16,6 +17,8 @@ hall outside the locker room
 hall outside the office
 hall outside the principal's office
 hallway
+hallway outside the classroom
+hallway outside the office
 harbor office
 head office
 help desk
@@ -38,6 +41,7 @@ hospital examination room
 hospital garden
 hospital hallway
 hospital lift
+hospital nurses station
 hospital parking lot
 hospital pharmacy
 hospital reception
@@ -49,6 +53,7 @@ hospital service stairs
 hospital stairwell
 hospital visitor entrance
 hospital visitor lounge
+hospital waiting area
 hospital waiting room
 hospital ward
 hostel lobby
@@ -81,6 +86,8 @@ house bedroom
 house entrance
 house entrance hall
 house entryway
+house front hallway
+house front porch
 house front steps
 house hallway
 house kitchen

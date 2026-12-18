@@ -17,6 +17,7 @@ SEVERAL DAYS LATER
 several hours later
 several minutes later
 SEVERAL MONTHS LATER
+several seconds earlier
 SEVERAL WEEKS LATER
 SEVERAL YEARS LATER
 SOME TIME AGO
@@ -32,10 +33,19 @@ school attendance office
 school auditorium
 school auditorium stage
 school band room
+school bus aisle
+school bus drop-off area
+school bus front seat
+school bus rear seat
+school bus turnaround
 school cafeteria
+school cafeteria counter
 school cafeteria entrance
+school cafeteria line
 school classroom
+school classroom door
 school classroom doorway
+school computer lab
 school corridor
 school corridor landing
 school counseling office
@@ -44,6 +54,8 @@ school drop-off lane
 school entrance
 school entrance hall
 school faculty lounge
+school front office
+school front sidewalk
 school front steps
 school gym
 school gym bleachers
@@ -52,17 +64,22 @@ school gym floor
 school gymnasium
 school hall
 school hallway
+school hallway lockers
 school health office
 school health room
 school library
 school library desk
 school library entrance
 school main entrance
+school main hallway
 school main office
 school main staircase
 school office
+school office waiting room
 school parking lot
 school parking lot entrance
+school playground gate
+school playground steps
 school playing field
 school practice field
 school reception
@@ -71,8 +88,11 @@ school sports field
 school stadium
 school stadium entrance
 school stairwell
+school stairwell landing
+school television studio
 school track
 school track entrance
+schoolyard fence
 screening room
 sea wall
 security booth
@@ -125,6 +145,14 @@ small house
 small kitchen
 small office
 small room
+snow-covered driveway
+snow-covered field
+snow-covered playground
+snow-covered sidewalk
+snowy mountain road
+snowy roadside
+snowy schoolyard
+snowy sidewalk
 sound booth
 sound mixing booth
 sound recording booth

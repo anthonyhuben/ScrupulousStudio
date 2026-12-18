@@ -35,6 +35,20 @@ IN THE OTHER ROOM
 IN UNISON
 
 [role_qualifiers]
+in a blue coat
+in a blue shirt
+in a green coat
+in a green shirt
+in a red coat
+in a red shirt
+in a yellow coat
+in a yellow shirt
+in blue
+in brown
+in green
+in orange
+in purple
+in red
 in the back
 in the back office
 in the back room
@@ -43,6 +57,7 @@ in the bleachers
 in the booth
 in the car
 in the classroom
+in the classroom doorway
 in the control booth
 in the control room
 in the corridor
@@ -59,12 +74,15 @@ in the hallway
 in the kitchen
 in the lobby
 in the locker room
+in the lunch line
 in the morgue
 in the next booth
 in the next room
 in the operating room
+in the playground
 in the rear seat
 in the room
+in the school hallway
 in the shop
 in the stairwell
 in the stands
@@ -72,3 +90,5 @@ in the ticket booth
 in the waiting area
 in the waiting room
 in the window
+in white
+in yellow

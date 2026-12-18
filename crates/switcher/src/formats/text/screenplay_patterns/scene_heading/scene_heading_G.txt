@@ -33,10 +33,13 @@ ground floor lobby
 gym
 gym bleachers
 gym entrance hall
+gym equipment closet
 gym floor
 gym mezzanine
 gym office
 gym storage room
+gymnasium bleachers
 gymnasium doorway
 gymnasium entrance
+gymnasium floor
 gymnasium hallway

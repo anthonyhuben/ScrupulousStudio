@@ -18,6 +18,7 @@ NIGHT - CONTINUING
 NIGHT - CONTINUOUS
 NIGHT - CONTINUOUS ACTION
 NIGHT - ESTABLISHING
+NIGHT - FLASH FORWARD
 NIGHT - FLASHBACK
 NIGHT - LATER
 NIGHT - MINUTES LATER
@@ -33,6 +34,7 @@ NOON
 
 [scene_locations]
 narrow hallway
+neighborhood intersection
 news studio
 newspaper office
 newsstand counter

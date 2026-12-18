@@ -44,11 +44,15 @@ swallows
 
 [delivery_variants]
 saying each word separately
+screaming from the other room
 searching for the words
+seeing the image on camera
 shaking their head
 slower now
+soft and calm
 sounding out the word
 speaking at the same time
+speaking from off camera
 speaking into the dead line
 speaking into the phone
 speaking into the radio
@@ -70,6 +74,7 @@ speaking with a dry mouth
 spluttering the words out
 still facing the door
 still looking away
+still looking down
 still on the phone
 still speaking softly
 stopping halfway through
@@ -100,6 +105,7 @@ smiling softly
 smiling to herself
 smiling to himself
 soft
+soft and calm
 soft, whispered
 softer
 speaking over her

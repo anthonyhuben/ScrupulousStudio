@@ -20,12 +20,14 @@ back garden
 back hall
 back of the diner
 back of the restaurant
+back of the school bus
 back office
 back office of the shop
 back porch
 back room of the bakery
 back room of the diner
 back room of the shop
+back row of the classroom
 back seat of the car
 back service entrance
 back stairwell
@@ -62,6 +64,7 @@ basement landing
 basement service corridor
 basement workroom
 basketball court
+basketball court entrance
 bath
 bathroom
 bathroom stall
@@ -111,17 +114,21 @@ building reception
 building rooftop
 building stairwell
 bus
+bus aisle
 bus depot
 bus dispatch office
 bus interior
 bus lane
 bus passenger compartment
 bus passenger shelter
+bus rear window
 bus shelter
 bus shelter bench
 bus station entrance
 bus station waiting room
 bus stop
+bus stop bench
+bus stop corner
 bus stop shelter
 bus terminal
 bus turnaround

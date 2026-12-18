@@ -37,6 +37,7 @@ flight crew
 flight instructor
 floor attendant
 floor coordinator
+floor director
 floor manager
 floor supervisor
 floor usher

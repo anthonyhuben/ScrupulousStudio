@@ -105,11 +105,13 @@ in a flat, tired voice
 in a formal tone
 in a half laugh
 in a half whisper
+in a high voice
 in a hoarse voice
 in a hollow voice
 in a hush
 in a level voice
 in a lightly teasing tone
+in a low register
 in a low, conversational tone
 in a low, even voice
 in a low, quiet voice
@@ -190,6 +192,7 @@ interrupting again
 interrupting gently
 interrupting sharply
 into the hand microphone
+into the intercom
 into the open phone line
 into the phone without looking up
 into the phone, after a pause

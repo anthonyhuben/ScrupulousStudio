@@ -23,6 +23,7 @@ voice from outside
 voice from the crowd
 voice from the doorway
 voice from the hall
+voice from the television
 voice in hallway
 voice in the corridor
 voice in the crowd
@@ -44,6 +45,7 @@ voice over the radio
 voice through the door
 voice through the wall
 voices
+voices in the crowd
 
 [cue_extensions]
 V.O

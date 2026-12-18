@@ -7,12 +7,15 @@ reluctantly
 
 [delivery_variants]
 raising the pitch
+reading from the board
 reading from the display
 reading from the envelope
 reading from the note
 reading from the page
 reading from the screen
 reading it back
+reading off the page
+reading off the paper
 reading the label aloud
 reading the last line aloud
 reading the message aloud

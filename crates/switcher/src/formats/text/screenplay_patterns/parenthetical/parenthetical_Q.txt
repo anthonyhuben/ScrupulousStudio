@@ -12,6 +12,10 @@ quietly, to
 [delivery_variants]
 quicker now
 quieter now
+quietly, to herself
+quietly, to himself
+quietly, to the class
+quietly, to themselves
 
 [delivery_fragments]
 quieter

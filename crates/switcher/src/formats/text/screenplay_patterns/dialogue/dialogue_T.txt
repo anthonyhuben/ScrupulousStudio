@@ -104,9 +104,11 @@ tell me about it
 that can't be right
 that could explain it
 that depends on
+that does it
 that doesn't follow
 that doesn't make it right
 that doesn't prove anything
+that doesn't sound like you
 that doesn't sound right
 that doesn't surprise me
 that explains a lot
@@ -126,7 +128,9 @@ that remains to be seen
 that right
 that sounds about right
 that was different
+that was my question
 that was you
+that wasn't what I asked
 that would be fine
 that would explain it
 that would make sense
@@ -185,6 +189,7 @@ that's okay
 that's one way to look at it
 that's out of my hands
 that's out of the question
+that's the same thing
 that's the way I see it
 that's true
 that's what I mean
@@ -214,6 +219,7 @@ there's no way
 there's no way of knowing
 there's no way to
 there's no way to know
+there's nobody here
 there's nothing I can do
 there's nothing you can do
 there's only one way
@@ -267,6 +273,7 @@ tell me straight
 tell me the truth
 tell me this
 tell me what happened
+tell me what happened at school
 tell me what to do
 tell me what to say
 tell me what you heard
@@ -309,6 +316,7 @@ thanks for your help
 thanks very much
 that depends
 that one
+that was cool
 that would explain it
 that's a thought
 that's all

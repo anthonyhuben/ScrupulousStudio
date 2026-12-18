@@ -301,6 +301,7 @@ what are you going to do
 what are you going to tell me
 what are you going to tell them
 what are you implying
+what are you laughing at
 what are you looking at
 what are you making of it
 what are you not telling me
@@ -312,6 +313,7 @@ what are you thinking
 what are you trying to
 what are you trying to do
 what are you trying to say
+what are you two doing
 what are you waiting for
 what brought you here
 what can
@@ -333,6 +335,7 @@ what did she do
 what did she say
 what did she tell you
 what did that sound like
+what did the teacher say
 what did they find
 what did they say
 what did they tell you
@@ -380,10 +383,12 @@ what do they know
 what do they want
 what do we call this
 what do we do
+what do we do at lunch
 what do we do now
 what do we have here
 what do we have to work with
 what do we know so far
+what do we need to bring
 what do we want
 what do you call
 what do you call that
@@ -425,9 +430,11 @@ what does it mean
 what does it say
 what does it sound like
 what does that have to do with
+what does that mean anyway
 what does that mean for us
 what does that tell you
 what does this have to do with
+what else are we supposed to do
 what else did you notice
 what else do you
 what else is there
@@ -437,6 +444,7 @@ what happened next
 what happened to all the
 what happened to it
 what happened to the
+what happened to the bus
 what happened to the others
 what happened to the rest
 what happened to them
@@ -468,15 +476,19 @@ what if we tried
 what if you can't
 what if you were wrong
 what if you're wrong
+what is everybody looking at
 what is going on
 what is going on here
 what is he doing here
+what is he talking about
 what is it about
 what is it this time
 what is it you're trying to
 what is she doing here
+what is she talking about
 what is that supposed to mean
 what is that supposed to prove
+what is the big deal
 what is the point of
 what is this place
 what is wrong with you
@@ -496,6 +508,7 @@ what was I supposed to do
 what was I thinking
 what was it you said
 what was that about
+what was that noise
 what was the question
 what went wrong
 what were
@@ -504,6 +517,8 @@ what were we talking about
 what were you about to say
 what were you doing there
 what were you going to say
+what were you saying
+what were you thinking
 what would
 what would be the point
 what would happen if
@@ -562,6 +577,7 @@ what's your excuse
 what's your plan
 what's your point
 what's your reason
+when are we going home
 when are you coming back
 when are you going to
 when can
@@ -582,6 +598,7 @@ when do you have to leave
 when do you think
 when does
 when does it start
+when does the bus get here
 when is practice
 when should
 when was that
@@ -593,6 +610,7 @@ when would
 where are
 where are they going
 where are we going
+where are we going now
 where are we meeting
 where are you coming from
 where are you going
@@ -600,6 +618,7 @@ where are you headed
 where are you taking me
 where can
 where did
+where did everybody go
 where did he go
 where did I go
 where did I put
@@ -627,6 +646,7 @@ where have they gone
 where have you been
 where have you been hiding
 where is everybody
+where is everybody going
 where is he
 where is it now
 where is she
@@ -667,14 +687,17 @@ who is picking you up
 who knows about it
 who put that there
 who said anything about
+who said we could leave
 who sent you
 who told you that
 who told you to
+who wants to go first
 who wants to know
 who was that on the phone
 who's been
 who's calling
 who's going to
+who's paying attention
 who's that
 who's there
 why am I
@@ -686,12 +709,14 @@ why are we still here
 why are you asking
 why are you asking me
 why are you here
+why are you laughing at me
 why are you so sure
 why are you whispering
 why can't I
 why can't we just
 why can't you just
 why couldn't
+why did everybody leave
 why did I
 why did that happen
 why did you bring it here
@@ -716,6 +741,7 @@ why does it have to
 why does it have to be
 why does it matter
 why does that sound familiar
+why don't we ask the teacher
 why don't we just
 why don't we try
 why don't you tell me
@@ -747,14 +773,18 @@ would you care to explain
 would you like another slice
 would you mind if
 would you mind taking a look
+would you please sit down
 would you please tell me
 would you rather
 would you say that again
 
 [dialogue_responses]
 wait, what
+we all have to go
+we all heard you
 we can do that
 we can talk about it
+we can talk after class
 we can't be certain yet
 we can't stay here
 we didn't have a choice
@@ -767,11 +797,13 @@ we don't know yet
 we don't need to
 we don't think so
 we have to figure this out
+we have to get back
 we have to get out of here
 we have to go now
 we have to leave
 we have to make sure
 we might be missing something
+we need to be quiet
 we need to find out
 we need to talk
 we should go now
@@ -787,6 +819,7 @@ we're supposed to be
 we've got to go
 well, as a matter of fact
 well, for one thing
+well, I didn't hear it
 well, I don't think
 well, I suppose
 well, I suppose so
@@ -799,6 +832,7 @@ well, that explains it
 well, that is interesting
 well, that makes sense
 well, that's not
+well, what did you expect
 well, yeah
 well, you could be right
 well, you'd know
@@ -811,6 +845,8 @@ which way
 will do
 
 [dialogue_requests]
+wait for the bell
+wait for the rest of us
 wait here
 wait here for a minute
 wait just a minute
@@ -862,6 +898,7 @@ what luck
 what next
 what now
 what of it
+what the --
 what timing
 what was what
 what's next

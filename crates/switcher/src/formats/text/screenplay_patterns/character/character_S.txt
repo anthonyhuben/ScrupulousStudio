@@ -14,6 +14,7 @@ saleswoman
 school administrator
 school attendance clerk
 school attendance officer
+school bus driver
 school caretaker
 school coach
 school counselor
@@ -22,6 +23,7 @@ school custodian
 school district official
 school librarian
 school nurse
+school office aide
 school office assistant
 school office secretary
 school principal
@@ -31,9 +33,11 @@ school resource officer
 school secretary
 school security officer
 school sports trainer
+school teacher
 school visitor
 schoolboy
 schoolgirl
+schoolteacher
 scientist
 screening attendant
 screening officer
@@ -139,6 +143,7 @@ street performer
 student
 student adviser
 student aide
+student announcer
 student assistant
 student at desk
 student athlete
@@ -154,9 +159,13 @@ student volunteer
 student worker
 students
 studio assistant
+studio audience
+studio cameraman
+studio director
 studio engineer
 studio floor assistant
 studio floor manager
+studio guest
 studio operator
 substitute
 substitute instructor

@@ -78,6 +78,7 @@ how could I possibly
 how could that be
 how could you tell
 how did
+how did everybody get here
 how did it get here
 how did it go
 how did it happen
@@ -89,6 +90,7 @@ how did you do that
 how did you find out
 how did you find that out
 how did you get here
+how did you get on the bus
 how did you know that
 how do
 how do I do it
@@ -107,6 +109,7 @@ how do you get there
 how do you know for sure
 how do you know it's the same
 how do you know that
+how do you know what I was going to say
 how do you mean
 how do you plan to
 how do you propose
@@ -137,17 +140,20 @@ how long have you been waiting
 how long until
 how long will it take
 how many times do I have to
+how many times do I have to tell you
 how many were there
 how much do you know
 how much do you need
 how much do you remember
 how much longer
+how much longer is this going to take
 how much of it
 how much of that did you hear
 how much time do we have
 how should
 how so
 how was
+how was I supposed to know
 how was your day
 how will
 how would I know
@@ -177,9 +183,11 @@ help me understand
 hold on a minute
 hold on a moment
 hold on a second
+hold on while I check
 hold on, I need to
 hold on, what happened
 hold that thought
+hold the bus for a second
 hold the line
 
 [dialogue_short_replies]
@@ -192,6 +200,7 @@ have you
 he's gone
 hear you loud and clear
 here it is
+here we go
 here we go again
 here you go
 how about it

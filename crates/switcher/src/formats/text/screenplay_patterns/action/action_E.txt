@@ -15,3 +15,18 @@ exchanges
 exhales
 exits
 explodes
+
+[action_movement]
+everybody heads for the exit
+everybody looks at one another
+everybody moves out of the way
+everybody starts talking at once
+everyone blinks at once
+everyone looks toward the door
+everyone shifts in their seats
+everyone stops talking at once
+everyone turns at the sound
+
+[action_expression]
+everybody stares at the empty chair
+everyone looks back at the screen

@@ -34,6 +34,9 @@ LATER THAT MORNING
 LATER THAT NIGHT
 
 [standalone_scene_times]
+later in the afternoon
+later in the evening
+later in the morning
 LATER THAT AFTERNOON
 LATER THAT DAY
 LATER THAT EVENING
@@ -92,6 +95,8 @@ library study carrel
 library study room
 linen closet
 living room
+living room doorway
+living room sofa
 loading bay
 loading dock entrance
 loading dock gate

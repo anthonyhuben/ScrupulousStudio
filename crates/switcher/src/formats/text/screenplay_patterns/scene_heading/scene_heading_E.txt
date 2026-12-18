@@ -51,6 +51,9 @@ EARLIER THE SAME NIGHT
 
 [scene_locations]
 editing suite
+elementary school entrance
+elementary school hallway
+elementary school library
 elevator
 elevator car
 elevator control panel

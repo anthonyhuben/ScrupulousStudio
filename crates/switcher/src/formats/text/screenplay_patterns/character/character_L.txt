@@ -41,6 +41,8 @@ lobby attendant
 locker room attendant
 locker room supervisor
 luggage attendant
+lunch lady
+lunch server
 
 [cue_exclusions]
 later

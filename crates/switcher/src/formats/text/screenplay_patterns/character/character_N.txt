@@ -9,11 +9,13 @@ neighbor at door
 neighbor on phone
 neighbors
 news anchor
+news camera operator
 news correspondent
 news desk assistant
 news photographer
 news presenter
 news reader
+news reporter
 newspaper vendor
 newsreader
 newsreader on radio

@@ -415,12 +415,15 @@ is anyone at the counter
 is anyone else coming
 is anyone there
 is everybody okay
+is everybody paying attention
+is everybody ready to go
 is everything all right
 is it all right if
 is it always like this
 is it always this quiet
 is it bad
 is it just me
+is it my turn
 is it okay
 is it really that bad
 is it supposed to
@@ -435,12 +438,14 @@ is that clear
 is that really necessary
 is that supposed to
 is that what happened
+is that what I think it is
 is that what you mean
 is that what you meant
 is that what you think
 is that what you were going to say
 is that why you called
 is that your handwriting
+is the bus still here
 is there a reason
 is there another explanation
 is there any way
@@ -449,6 +454,7 @@ is there anything on the back
 is there more to it
 is there some reason
 is there something
+is there something on the screen
 is there something wrong
 is there somewhere we can talk
 is this a bad time
@@ -459,6 +465,7 @@ is this really
 is this seat taken
 is this supposed to be funny
 is this the one you meant
+is this the right bus
 is this the right place
 is this what you meant
 is this what you wanted
@@ -500,7 +507,9 @@ I didn't catch that
 I didn't do that
 I didn't expect that
 I didn't have time
+I didn't hear a word
 I didn't hear anything
+I didn't hear what you said
 I didn't know that
 I didn't know you were
 I didn't know you were here
@@ -548,11 +557,14 @@ I don't mind if
 I don't remember saying
 I don't see anything
 I don't see how
+I don't see what the problem is
 I don't see why
 I don't suppose it matters
 I don't suppose you
+I don't think he knows
 I don't think it is
 I don't think it was
+I don't think she knows
 I don't think so either
 I don't think that's right
 I don't think we should
@@ -570,6 +582,8 @@ I doubt it
 I doubt that
 I figured you'd ask
 I forgot to tell you
+I guess I can wait
+I guess that makes sense
 I guess we could
 I had a feeling you'd ask
 I had no idea
@@ -592,12 +606,15 @@ I hope we can
 I hope you didn't
 I hope you understand
 I hope you're right
+I just asked a question
+I just got here
 I just remembered something
 I just thought you should know
 I just wanted to know
 I knew something was wrong
 I know how you feel
 I know it's not
+I know what I heard
 I know what it looks like
 I know what you mean
 I know, I know
@@ -614,6 +631,7 @@ I mean, you can't
 I might be wrong
 I never meant to
 I never said that
+I never said you could
 I never thought of it
 I never thought of that
 I never told you
@@ -641,11 +659,13 @@ I thought it was you
 I thought we agreed
 I thought we could
 I thought we were
+I thought we were leaving
 I thought you knew
 I thought you meant
 I thought you said
 I thought you were
 I thought you were joking
+I thought you were listening
 I want to go home
 I was going to ask
 I was going to ask you
@@ -653,6 +673,7 @@ I was going to say
 I was hoping you
 I was just about to call
 I was just trying to
+I was listening to you
 I was trying to help
 I wasn't expecting that
 I wish I could
@@ -693,6 +714,8 @@ I'm not asking you
 I'm not entirely certain
 I'm not going anywhere
 I'm not going to
+I'm not listening to this
+I'm not saying that
 I'm not sure I understand
 I'm not sure what
 I'm not sure what you mean
@@ -712,6 +735,8 @@ I'm sorry, I thought
 I'm sure of it
 I'm telling you
 I'm trying to explain
+I'm trying to pay attention
+I'm trying to tell you
 I've already checked
 I've already told you
 I've been waiting for
@@ -780,7 +805,9 @@ it sounds like you
 it sounds to me like
 it takes some getting used to
 it turns out that
+it was like that before
 it was worth a try
+it wasn't even my idea
 it wasn't supposed to happen
 it would appear
 it would be better
@@ -791,6 +818,7 @@ it's all I can do
 it's all I can remember
 it's all right now
 it's all we've got
+it's almost time to go
 it's been a long time
 it's been a while
 it's getting late
@@ -805,6 +833,7 @@ it's not as if
 it's not enough
 it's not going to happen
 it's not my decision
+it's not my turn
 it's not that bad
 it's not that I
 it's not that simple
@@ -823,6 +852,7 @@ it's over
 it's probably nothing
 it's the only explanation
 it's the only way
+it's the other way
 it's the other way around
 it's time to go
 it's time we
@@ -891,6 +921,7 @@ is that so
 isn't that so
 it did
 it does
+it is
 it would
 it's all right
 it's enough

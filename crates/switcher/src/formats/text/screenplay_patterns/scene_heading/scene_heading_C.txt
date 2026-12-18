@@ -93,12 +93,17 @@ city square fountain
 city square walkway
 classroom
 classroom back row
+classroom coat hooks
 classroom door
 classroom doorway
+classroom entrance
 classroom entrance hall
 classroom front row
 classroom interior
+classroom reading corner
+classroom supply closet
 classroom threshold
+classroom wall clock
 classroom window
 cliff path
 clinic
@@ -123,6 +128,8 @@ community center lobby
 community hall
 community kitchen
 computer lab
+computer lab entrance
+computer lab row
 concession stand
 concourse
 confectionery counter
@@ -140,6 +147,7 @@ control desk
 control room entrance
 control room gallery
 copy room
+corner convenience store
 corner store
 corporate lobby
 corridor
@@ -150,6 +158,7 @@ corridor outside the office
 council chamber
 counter behind the register
 country road
+county office waiting room
 courier office
 court chambers
 court clerk's office

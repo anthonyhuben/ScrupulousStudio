@@ -18,6 +18,7 @@ INT/EXT.
 INTERIOR.
 
 [scene_locations]
+indoor basketball court
 indoor pool
 indoor running track
 infirmary

@@ -51,12 +51,15 @@ no wonder you're
 no, I didn't
 no, I didn't mean
 no, I didn't mean that
+no, I didn't say that
 no, I don't
 no, I don't know
 no, I don't think so
 no, I get it
 no, I hadn't thought of that
 no, I mean it
+no, I meant the other one
+no, it's the other way around
 no, no
 no, not really
 no, not yet
@@ -64,6 +67,7 @@ no, that doesn't sound right
 no, that's not it
 no, that's not quite it
 no, that's not what
+no, that's not what happened
 no, that's not what I said
 no, we have time
 no, you go
@@ -119,6 +123,7 @@ no time
 no time like the present
 no way
 no worries
+no, no, no
 no, thank you
 none taken
 not a chance
@@ -135,6 +140,7 @@ not for now
 not from here
 not going anywhere
 not just yet
+not me
 not my choice
 not my problem
 not now

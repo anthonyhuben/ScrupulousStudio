@@ -25,6 +25,7 @@ older sibling
 older woman
 older woman at desk
 on-air announcer
+onlooker
 operating room assistant
 operating room nurse
 operating theater attendant
@@ -82,6 +83,7 @@ ON SPEAKER
 ON SPEAKER PHONE
 ON SPEAKERPHONE
 ON TAPE
+ON TELEVISION
 ON THE AIR
 ON THE FIELD MIC
 ON THE INTERCOM
@@ -90,12 +92,15 @@ ON THE LINE
 ON THE LOUDSPEAKER
 ON THE MIC
 ON THE MICROPHONE
+ON THE MONITOR
 ON THE PA
 ON THE PHONE
 ON THE PHONE LINE
 ON THE RADIO
 ON THE TAPE
 ON THE VOICEMAIL
+ON TV
+ON VIDEO
 ON VOICEMAIL
 OS
 OVER INTERCOM
@@ -128,6 +133,7 @@ on-duty desk
 other
 
 [role_qualifiers]
+on camera
 on phone
 on radio
 on the bus
@@ -146,6 +152,8 @@ on the screen
 on the sideline
 on the speaker
 on the speakerphone
+on the television
+on the television screen
 on the track
 on the train
 over the headset

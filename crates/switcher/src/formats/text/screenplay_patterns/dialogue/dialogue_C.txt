@@ -35,6 +35,7 @@ could you
 couldn't you
 
 [dialogue_questions]
+can everybody hear me
 can I
 can I ask how you know
 can I ask you
@@ -46,14 +47,21 @@ can I get back to you
 can I get you anything
 can I have a look
 can I have a minute
+can I have my seat back
 can I help
 can I see the other one
+can I sit here
+can I talk to you after class
 can I talk to you for a minute
 can we do that
 can we do this later
 can we get back to
+can we get back to the lesson
+can we get back to the point
 can we have a minute
+can we have lunch now
 can we just go home
+can we just leave now
 can we leave that for later
 can we start over
 can we start with the beginning
@@ -68,18 +76,22 @@ can you get out
 can you give me a minute
 can you give me a ride
 can you hear me
+can you hear me in the back
 can you hear me now
 can you help
 can you keep this between us
 can you make out the writing
 can you read the rest
 can you say that again
+can you see anything from there
 can you see me
+can you see the screen
 can you show me where
 can you tell me
 can you tell me the difference
 can you tell me what happened
 can you tell me why
+can you turn the volume down
 can you wait a second
 come again
 could I
@@ -99,6 +111,7 @@ could you please
 could you possibly
 could you read that back to me
 could you say that again
+could you speak a little louder
 could you tell me
 
 [dialogue_responses]
@@ -130,6 +143,7 @@ check the date on the back
 check the time for me
 come and sit down
 come back here
+come back here for a second
 come back in
 come back later
 come back to that in a minute
@@ -137,8 +151,10 @@ come back tomorrow
 come back when you're ready
 come here for a second
 come on in
+come on in and sit down
 come on out
 come on, let's go
+come on, we're leaving
 come on, you know
 come over and see
 come this way
@@ -166,6 +182,7 @@ certainly not
 check again
 close enough
 come again
+come on now
 coming right up
 could be
 could be worse

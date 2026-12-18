@@ -16,6 +16,7 @@ perhaps you're right
 
 [dialogue_requests]
 please be careful
+please be quiet for a minute
 please bear with me
 please come in
 please come through
@@ -42,6 +43,7 @@ please let me finish
 please let me know
 please listen to me
 please make room
+please pay attention
 please say that again
 please sit down
 please speak a little slower

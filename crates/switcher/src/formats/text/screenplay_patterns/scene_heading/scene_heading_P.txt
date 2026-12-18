@@ -54,6 +54,8 @@ platform ticket office
 platform waiting area
 playground
 playground entrance
+playground fence
+playground steps
 police briefing room
 police department lobby
 police interview room

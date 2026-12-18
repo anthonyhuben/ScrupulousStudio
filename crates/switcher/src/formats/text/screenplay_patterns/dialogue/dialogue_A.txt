@@ -75,6 +75,7 @@ are they still in there
 are they sure
 are they waiting for us
 are we agreed
+are we all here
 are we doing the right thing
 are we going
 are we going the right way
@@ -87,6 +88,7 @@ are we out of time
 are we ready
 are we still
 are we still on for today
+are we still on the bus
 are we supposed to
 are we supposed to be here
 are we supposed to know
@@ -98,12 +100,15 @@ are you certain about the time
 are you coming
 are you coming to practice
 are you coming with us
+are you even listening
 are you going
 are you going to
 are you going to be there
 are you going to finish that
 are you going to tell me
+are you kidding me right now
 are you listening to me
+are you listening to the teacher
 are you okay
 are you okay with that
 are you out of your mind
@@ -115,9 +120,11 @@ are you still there
 are you suggesting
 are you sure about that
 are you sure that's the right one
+are you sure you heard me
 are you sure you saw that
 are you telling me
 are you telling me that
+are you telling me the truth
 are you telling me you
 are you trying to
 are you trying to say
