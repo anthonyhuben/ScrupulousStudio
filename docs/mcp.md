@@ -90,6 +90,9 @@ Ask Claude or ChatGPT to open the Scrupulous screenplay browser. In a host that 
 | `screenplay_pages` | Read actual printed page labels, text lines, and source paragraph IDs. |
 | `screenplay_outline` | Read scene summaries and heading IDs. |
 | `screenplay_scene` | Read typed paragraphs and paragraph IDs for one scene. Set `include_notes` to `true` to read the notes and note IDs attached to those paragraphs. |
+| `screenplay_review_revision` | Inspect paginated before and after records for a proposal without writing files. |
+| `screenplay_diff` | Inspect changes between related drafts sharing native IDs. |
+| `screenplay_export` | Export a version-checked copy into the configured revision directory. |
 | `screenplay_compare` | Compare two configured drafts and get counts and scene IDs for additions, removals, edits, and changes in relative order. |
 | `screenplay_story_plan` | Get the outline and the eight-point Story Embryo template. |
 | `screenplay_scene_plan` | Read scene notes, linked beats, nearby scenes, and the planning template. The draft needs a saved Story Embryo first. |
@@ -209,3 +212,11 @@ printf '%s\n' '{"character":"MAYA"}' | \
 ```
 
 The same commands support `--library`, `--empty`, and `--revision-dir` as applicable. A standalone invocation ends when the tool finishes, so use its returned filename as the input to another CLI invocation. Session copy IDs are available inside running MCP servers. Local calls can return larger results than the MCP transport's response limit.
+
+## Review and export a draft
+
+Pass the same `proposal`, `screenplay_id`, and optional `source_version` to `screenplay_review_revision` and `screenplay_preview_revision`. The review tool accepts `page` so you can inspect changes beyond the preview's first 12 examples. The preview supplies the token for saving. To compare the saved copy with its source, call `screenplay_diff` with `before` and `after` draft IDs and an optional `page`.
+
+Each change includes a kind and before and after values. A null side indicates insertion or removal. Paragraphs, notes, beats, tags, scene mappings and production properties use stable IDs. Schedule rows and scene order use zero-based positions. The Story Embryo is a single record. Use `screenplay_compare` for heading-based matching across independent imports and document-level changes such as title-page edits.
+
+When the user requests an export, read `screenplay_metadata` and pass its `source_version` with `format` and the draft ID to `screenplay_export`. Choose `pdf`, `docx`, `fdx`, `fountain`, `scrupule` or `txt`. The server requires `--revision-dir` and returns a relative filename, byte count and SHA-256 digest. The file lives on the server. A changed source requires a fresh version. Exported files remain outside the session draft list.

@@ -178,6 +178,16 @@ scrupulous-studio-cli screenplay schedule draft.scrupulous
 scrupulous-studio-cli screenplay pages draft.scrupulous
 ```
 
+For shell use, you can supply filters directly in place of the JSON argument file.
+
+```sh
+scrupulous-studio-cli screenplay paragraphs draft.fountain --kind Action --query receiver --limit 10
+scrupulous-studio-cli screenplay dialogue draft.fdx --character MAYA --include-omitted
+scrupulous-studio-cli screenplay notes draft.scrupulous --resolved false --scene-id 12
+scrupulous-studio-cli screenplay paragraphs draft.scrupulous --paragraph-id 42 --text-offset 4000 --text-limit 2000
+scrupulous-studio-cli screenplay pages draft.scrupulous --offset 9 --limit 2
+```
+
 The context commands return `source_version` and stable paragraph or scene IDs where applicable. Follow `next_offset` to retrieve subsequent pages. `screenplay paragraphs` also supports `paragraph_id`, `scene_id`, and `text_page` for individual long paragraphs. `screenplay dialogue` supports `scene_id` and `include_omitted`. `screenplay notes` and `screenplay beats` can filter by `scene_id`. Printed pages use the same layout engine as Studio.
 
 The full set of tool argument contracts is available with `scrupulous-studio-cli mcp tools draft.scrupulous`. Use `mcp call TOOL ARGUMENTS.json|- INPUT` to invoke an MCP tool directly from the terminal. [Tool reference and examples](mcp.md#retrieve-focused-context)

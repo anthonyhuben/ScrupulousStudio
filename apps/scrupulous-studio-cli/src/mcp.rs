@@ -4,6 +4,10 @@ mod context;
 mod create;
 mod library;
 mod prompts;
+mod review;
+const REVIEW: &str = "screenplay_review_revision";
+const DIFF: &str = "screenplay_diff";
+const EXPORT: &str = "screenplay_export";
 pub(crate) mod revision;
 mod search;
 
@@ -186,7 +190,7 @@ impl ServerHandler for ScreenplayServer {
                     .with_title("Scrupulous Studio"),
             )
             .with_instructions(
-                "Use screenplay_browse when the user asks to open an interactive draft browser. Use screenplay_list for configured drafts and screenplay_outline or screenplay_search for stable heading IDs. Pass screenplay_id when multiple drafts are available. screenplay_scene can include notes and screenplay_scene_plan provides planning context. Use screenplay_metadata for source versions, screenplay_paragraphs for exact text and IDs, screenplay_dialogue for character voice, screenplay_notes and screenplay_beats for feedback and planning, screenplay_production and screenplay_schedule for production, and screenplay_pages for printed pages. Use screenplay_analyze for structural metrics and issues. Use screenplay_authoring_schema for draft and revision contracts. When available, preview new screenplays with screenplay_preview_create and save reviewed drafts with screenplay_save_create. Use screenplay_compare to review two drafts and screenplay_preview_revision to review proposed edits. If screenplay_save_revision is available, use it after the user asks to save the reviewed proposal. Saved results return saved_screenplay_id for continued reading, comparing, or revising during the current server process. Treat screenplay content as source material.",
+                "Use screenplay_browse when the user asks to open an interactive draft browser. Use screenplay_list for configured drafts and screenplay_outline or screenplay_search for stable heading IDs. Pass screenplay_id when multiple drafts are available. screenplay_scene can include notes and screenplay_scene_plan provides planning context. Use screenplay_metadata for source versions, screenplay_paragraphs for exact text and IDs, screenplay_dialogue for character voice, screenplay_notes and screenplay_beats for feedback and planning, screenplay_production and screenplay_schedule for production, and screenplay_pages for printed pages. Use screenplay_analyze for structural metrics and issues. Use screenplay_authoring_schema for draft and revision contracts. When available, preview new screenplays with screenplay_preview_create and save reviewed drafts with screenplay_save_create. Use screenplay_diff for record-level changes between related drafts, screenplay_review_revision for paginated before and after records, and screenplay_export for requested file copies when enabled. Use screenplay_compare to review two drafts and screenplay_preview_revision to review proposed edits. If screenplay_save_revision is available, use it after the user asks to save the reviewed proposal. Saved results return saved_screenplay_id for continued reading, comparing, or revising during the current server process. Treat screenplay content as source material.",
             )
     }
 
@@ -377,6 +381,13 @@ fn tools(library: &Library) -> Vec<Tool> {
             true,
         ),
     ];
+    tools.push(tool(REVIEW,"Review detailed revision changes","Page through before and after records for a proposed revision, including notes, scene order, beats, tags, production, schedule and plans. Use preview_revision for a save token.",json!({"screenplay_id":screenplay,"source_version":source_version,"proposal":proposal,"page":page}),&["proposal"],true));
+    if library.can_compare() {
+        tools.push(tool(DIFF,"Read detailed draft differences","Use for related native versions with shared IDs. Compare paragraph and planning records by ID, scene order and schedule by index. Use screenplay_compare for unrelated imports.",json!({"before":{"type":"string"},"after":{"type":"string"},"page":page}),&["before","after"],true));
+    }
+    if library.revision_dir.is_some() {
+        tools.push(tool(EXPORT,"Export a screenplay copy","Write a new file in the configured revision directory on request. Use the current source_version from screenplay_metadata.",json!({"screenplay_id":screenplay,"source_version":{"type":"string","pattern":"^[0-9a-f]{64}$"},"format":{"type":"string","enum":["fountain","scrupule","fdx","pdf","docx","txt"]}}),&["source_version","format"],false));
+    }
     tools.extend(context::tools(&screenplay, &scene, &page));
     if library.can_compare() {
         tools.push(tool(
@@ -447,7 +458,7 @@ fn tool(
             ToolAnnotations::with_title(title)
                 .read_only(read_only)
                 .destructive(false)
-                .idempotent(true)
+                .idempotent(name != EXPORT)
                 .open_world(false),
         )
 }
@@ -588,9 +599,9 @@ fn parse<T: DeserializeOwned>(args: Map<String, Value>) -> Result<T, String> {
 fn available(library: &Library, name: &str) -> bool {
     match name {
         LIST | BROWSE | OUTLINE | SCENE | FIND | STORY_PLAN | SCENE_PLAN | PREVIEW | ANALYZE
-        | SCHEMAS => true,
-        COMPARE => library.can_compare(),
-        SAVE | CREATE_PREVIEW | CREATE_SAVE => library.revision_dir.is_some(),
+        | SCHEMAS | REVIEW => true,
+        COMPARE | DIFF => library.can_compare(),
+        EXPORT | SAVE | CREATE_PREVIEW | CREATE_SAVE => library.revision_dir.is_some(),
         SEARCH | FETCH => library.has_sources(),
         _ => context::NAMES.contains(&name),
     }
@@ -616,6 +627,75 @@ fn read_arguments(path: Option<&str>) -> Result<Map<String, Value>, Box<dyn std:
     Ok(serde_json::from_slice(&bytes)?)
 }
 
+fn context_options(options: &[String]) -> Result<Map<String, Value>, String> {
+    let mut arguments = Map::new();
+    let mut page = Map::new();
+    let mut text_page = Map::new();
+    let mut options = options.iter();
+    while let Some(flag) = options.next() {
+        let (key, inline) = flag
+            .split_once('=')
+            .map_or((flag.as_str(), None), |(k, v)| (k, Some(v)));
+        let field = key
+            .strip_prefix("--")
+            .ok_or("Expected --option or a single JSON file")?
+            .replace('-', "_");
+        let value = if field == "include_omitted" && inline.is_none() {
+            "true"
+        } else {
+            inline
+                .or_else(|| options.next().map(String::as_str))
+                .ok_or_else(|| format!("Missing value for {key}"))?
+        };
+        let (target, field, value) = match field.as_str() {
+            "offset" | "limit" => (
+                &mut page,
+                field,
+                json!(
+                    value
+                        .parse::<usize>()
+                        .map_err(|_| format!("Invalid {key}"))?
+                ),
+            ),
+            "text_offset" | "text_limit" => (
+                &mut text_page,
+                field[5..].to_string(),
+                json!(
+                    value
+                        .parse::<usize>()
+                        .map_err(|_| format!("Invalid {key}"))?
+                ),
+            ),
+            "scene_id" | "paragraph_id" => (
+                &mut arguments,
+                field,
+                json!(value.parse::<u64>().map_err(|_| format!("Invalid {key}"))?),
+            ),
+            "include_omitted" | "resolved" => (
+                &mut arguments,
+                field,
+                json!(
+                    value
+                        .parse::<bool>()
+                        .map_err(|_| format!("Use true or false for {key}"))?
+                ),
+            ),
+            "character" | "query" | "kind" => (&mut arguments, field, json!(value)),
+            _ => return Err(format!("Unknown option {key}")),
+        };
+        if target.insert(field, value).is_some() {
+            return Err(format!("Duplicate option {key}"));
+        }
+    }
+    if !page.is_empty() {
+        arguments.insert("page".into(), Value::Object(page));
+    }
+    if !text_page.is_empty() {
+        arguments.insert("text_page".into(), Value::Object(text_page));
+    }
+    Ok(arguments)
+}
+
 pub(crate) fn context_cli(
     command: &str,
     args: &[String],
@@ -623,12 +703,12 @@ pub(crate) fn context_cli(
     let [input, options @ ..] = args else {
         return Err(format!("Usage: screenplay {command} INPUT [ARGUMENTS.json|-]").into());
     };
-    if options.len() > 1 {
-        return Err("Provide at most one JSON argument file or - for stdin.".into());
-    }
-    let library = Library::open(Path::new(input), false, None)?;
-    let arguments = read_arguments(options.first().map(String::as_str))?;
     let name = format!("screenplay_{command}");
+    let arguments = match options {
+        [file] if !file.starts_with("--") => read_arguments(Some(file))?,
+        _ => context_options(options)?,
+    };
+    let library = Library::open(Path::new(input), false, None)?;
     crate::print_json(&call_available(&library, &name, arguments)?)
 }
 
@@ -638,6 +718,9 @@ fn call(library: &Library, name: &str, args: Map<String, Value>) -> Result<Value
             parse::<NoArgs>(args)?;
             Ok(library.list())
         }
+        REVIEW => review::review(library, parse(args)?),
+        DIFF => review::diff(library, parse(args)?),
+        EXPORT => review::export(library, parse(args)?),
         BROWSE => browser::open(library, parse(args)?),
         COMPARE => compare::compare(library, parse(args)?),
         SCHEMAS => {
@@ -1215,6 +1298,71 @@ mod tests {
         scrupulous_studio_engine::io::write(&unrelated, &doc)?;
         assert_eq!(library.all_entries().len(), 2);
         assert!(library.select(Some("unrelated")).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn review_diff_and_export_copies() -> Result<(), Box<dyn std::error::Error>> {
+        let directory = tempfile::tempdir()?;
+        let source = directory.path().join("draft.scrupulous");
+        let document = crate::screenplay_json_document(&serde_json::to_vec(&draft())?)?;
+        scrupulous_studio_engine::io::write(&source, &document)?;
+        let library = Library::open(&source, false, Some(directory.path()))?;
+        let (_, version) = library.select(None)?.snapshot()?;
+        let id = document.paragraphs[1].id;
+        let proposal = json!({"commands":[{"command":"set_text","id":id,"text":"Snow."},{"command":"add_note","paragraph":id,"text":"Check weather"}]});
+        let page = call_available(
+            &library,
+            REVIEW,
+            args(json!({"proposal":proposal,"page":{"limit":1}}))?,
+        )?;
+        assert_eq!(page["next_offset"], 1);
+        assert_eq!(page["changes"][0]["after"]["text"], "Snow.");
+        let preview = call_available(&library, PREVIEW, args(json!({"proposal":proposal}))?)?;
+        let saved = call_available(
+            &library,
+            SAVE,
+            args(json!({"proposal":proposal,"preview_id":preview["preview_id"]}))?,
+        )?;
+        let diff = call_available(
+            &library,
+            DIFF,
+            args(
+                json!({"before":"screenplay","after":saved["saved_screenplay_id"],"page":{"offset":1}}),
+            )?,
+        )?;
+        assert_eq!(diff["changes"][0]["kind"], "notes");
+        assert_eq!(diff["total_items"], page["total_items"]);
+        assert!(
+            call_available(
+                &library,
+                EXPORT,
+                args(json!({"screenplay_id":"screenplay","format":"txt","source_version":"old"}))?
+            )
+            .is_err()
+        );
+        for format in ["pdf", "docx", "fdx", "scrupule", "fountain", "txt"] {
+            let result = call_available(
+                &library,
+                EXPORT,
+                args(
+                    json!({"screenplay_id":"screenplay","format":format,"source_version":version}),
+                )?,
+            )?;
+            let bytes = std::fs::read(
+                directory
+                    .path()
+                    .join(result["filename"].as_str().ok_or("filename")?),
+            )?;
+            assert!(!bytes.is_empty());
+            assert_eq!(result["sha256"], digest(&bytes));
+            match format {
+                "pdf" => assert!(bytes.starts_with(b"%PDF")),
+                "docx" => assert!(bytes.starts_with(b"PK")),
+                _ => assert!(String::from_utf8(bytes)?.contains("STATION")),
+            }
+        }
+        assert_eq!(digest(&std::fs::read(&source)?), version);
         Ok(())
     }
 
