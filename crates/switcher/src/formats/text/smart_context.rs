@@ -26,7 +26,7 @@ mod wording {
         };
     }
 
-    fn normalize(text: &str) -> String {
+    pub(super) fn normalize(text: &str) -> String {
         text.trim()
             .to_lowercase()
             .replace(['’', '‘', 'ʼ'], "'")
@@ -973,12 +973,67 @@ mod tests {
     }
 }
 
-/// Complete a screenplay element using the same wording lists as the text importer.
-/// Returned values include the existing paragraph text so the editor can replace it
-/// in one undoable edit.
-pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
-    let prose = matches!(kind, Element::Action | Element::Dialogue);
-    let sections: &[&str] = match kind {
+fn action_subject(text: &str) -> Option<(&str, &str)> {
+    let mut end = 0;
+    for word in text.split_whitespace().take(4) {
+        if (end > 0 && action_verb(word))
+            || !word.starts_with(char::is_uppercase)
+            || !word
+                .chars()
+                .all(|c| c.is_alphabetic() || matches!(c, '-' | '’' | '\''))
+        {
+            break;
+        }
+        end += text[end..].len() - text[end..].trim_start().len() + word.len();
+        if text[..end].eq_ignore_ascii_case("she") || text[..end].eq_ignore_ascii_case("he") {
+            return None;
+        }
+    }
+    (end > 0 && end < text.len()).then(|| (&text[..end], text[end..].trim_start()))
+}
+
+/// Match the unfinished sentence, keeping earlier text outside the replacement.
+pub fn completion_fragment(kind: Element, text: &str) -> &str {
+    match kind {
+        Element::Action | Element::Dialogue => {
+            let start = text
+                .char_indices()
+                .rev()
+                .find_map(|(index, ch)| {
+                    let end = index + ch.len_utf8();
+                    (ch == '\n'
+                        || (matches!(ch, '.' | '?' | '!' | '…' | '。' | '！' | '？')
+                            && text[end..]
+                                .trim_start_matches(['”', '"', '’', ')'])
+                                .starts_with(char::is_whitespace)))
+                    .then_some(end)
+                })
+                .unwrap_or(0);
+            text[start..]
+                .trim_start_matches(['”', '"', '’', ')'])
+                .trim_start()
+                .trim_start_matches(['“', '"'])
+        }
+        Element::Parenthetical => text
+            .trim()
+            .trim_start_matches('(')
+            .trim_end_matches(')')
+            .trim_start(),
+        _ => text.trim_start(),
+    }
+}
+
+/// Normalize only the lookup key. A trailing space starts a new word.
+pub fn completion_key(text: &str) -> String {
+    let mut key = wording::normalize(text);
+    if !key.is_empty() && text.ends_with(char::is_whitespace) {
+        key.push(' ');
+    }
+    key
+}
+
+fn completion_sections(kind: Element) -> &'static [&'static str] {
+    match kind {
         Element::Action => &[
             "action_openings",
             "action_movement",
@@ -1009,8 +1064,81 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
         Element::Transition => &["transition_phrases", "transition_variants"],
         Element::Section => &["section_markers"],
         Element::SceneHeading => &["scene_prefixes", "standalone_scene_times"],
+        _ => &[],
+    }
+}
+
+/// Frequency of a word and of its preceding word pair in this element's patterns.
+/// The maps borrow the already-loaded wording and are built once per element.
+pub fn pattern_words(kind: Element, previous: &str, prefix: &str) -> Vec<String> {
+    #[derive(Default)]
+    struct Counts {
+        total: usize,
+        preceding: BTreeMap<&'static str, usize>,
+    }
+    type Frequencies = BTreeMap<&'static str, Counts>;
+    static ACTION: OnceLock<Frequencies> = OnceLock::new();
+    static DIALOGUE: OnceLock<Frequencies> = OnceLock::new();
+    let index = match kind {
+        Element::Action => &ACTION,
+        Element::Dialogue => &DIALOGUE,
         _ => return Vec::new(),
     };
+    let frequencies = index.get_or_init(|| {
+        let mut frequencies = Frequencies::new();
+        for section in completion_sections(kind) {
+            for line in wording::entries(section) {
+                let mut last = "";
+                for token in line
+                    .split(|c: char| !c.is_alphabetic())
+                    .filter(|s| !s.is_empty())
+                {
+                    let counts = frequencies.entry(token).or_default();
+                    counts.total += 1;
+                    *counts.preceding.entry(last).or_default() += 1;
+                    last = token;
+                }
+            }
+        }
+        frequencies
+    });
+    // Rank the entire matching range, including words beyond an alphabetical
+    // dictionary page. The editor applies category filters and the final limit.
+    let mut matches: Vec<_> = frequencies
+        .range(prefix..)
+        .take_while(|(word, _)| word.starts_with(prefix))
+        .map(|(&word, counts)| {
+            let pair = counts.preceding.get(previous).copied().unwrap_or(0);
+            (
+                std::cmp::Reverse((pair, counts.total)),
+                word.chars().count(),
+                word,
+            )
+        })
+        .collect();
+    matches.sort_unstable();
+    matches
+        .into_iter()
+        .map(|(_, _, word)| word.to_owned())
+        .collect()
+}
+
+pub fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
+    ranked_completions(kind, text, &|_| 0)
+}
+
+/// Score matches against the scene before limiting the results. The callback
+/// sees the words being completed, including a partially typed first word.
+pub fn ranked_completions(
+    kind: Element,
+    text: &str,
+    relevance: &dyn Fn(&str) -> usize,
+) -> Vec<String> {
+    let prose = matches!(kind, Element::Action | Element::Dialogue);
+    let sections = completion_sections(kind);
+    if sections.is_empty() {
+        return Vec::new();
+    }
 
     // Scene headings have separate location and time fields.
     if kind == Element::SceneHeading {
@@ -1038,34 +1166,23 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
         }
     }
 
-    let trimmed = text.trim_start();
-    let leading = text.len() - trimmed.len();
-    let (start, typed) = if prose {
-        // Only the current sentence is matched. Earlier sentences stay intact.
-        let boundary = trimmed
-            .char_indices()
-            .rev()
-            .find_map(|(i, ch)| {
-                (matches!(ch, '.' | '?' | '!' | '\n')
-                    && trimmed[i + ch.len_utf8()..].starts_with(char::is_whitespace))
-                .then_some(i + ch.len_utf8())
-            })
-            .unwrap_or(0);
-        let sentence = &trimmed[boundary..];
-        let current = sentence.trim_start();
-        (leading + boundary + sentence.len() - current.len(), current)
-    } else if kind == Element::Parenthetical {
-        let current = trimmed.strip_prefix('(').unwrap_or(trimmed).trim_start();
-        (text.len() - current.len(), current)
+    let text = if kind == Element::Parenthetical {
+        text.strip_suffix(')').unwrap_or(text)
     } else {
-        (leading, trimmed)
+        text
     };
-    if typed.chars().filter(|c| c.is_alphabetic()).count() < 3 {
+    let mut typed = completion_fragment(kind, text);
+    let mut prefix = completion_key(typed);
+    if prefix.chars().filter(|c| c.is_alphabetic()).take(3).count() < 3 {
         return Vec::new();
     }
-    // Match straight and curly apostrophes alike. Pattern entries are normalized
-    // when loaded, while the user's spelling is retained in the replacement.
-    let prefix = typed.to_lowercase().replace(['’', '‘', 'ʼ'], "'");
+    if kind == Element::Parenthetical
+        && sections
+            .iter()
+            .any(|section| wording::exact(section, &prefix))
+    {
+        return Vec::new();
+    }
     // Many importer patterns are sentence openings. Prefer self-contained
     // sentences over entries ending in a determiner or connective.
     let sentence_like = |value: &str| {
@@ -1115,17 +1232,53 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
                     | "has"
             )
     };
-    let mut candidates: Vec<_> = sections
-        .iter()
-        .flat_map(|section| wording::prefix_matches(section, &prefix).take(128))
-        .filter(|value| *value != prefix || prose && sentence_like(value))
-        .collect();
+    let matches = |prefix: &str| -> Vec<&'static str> {
+        sections
+            .iter()
+            .flat_map(|section| wording::prefix_matches(section, prefix))
+            .filter(|value| *value != prefix || prose && sentence_like(value))
+            .collect()
+    };
+    let mut candidates = matches(&prefix);
+    if prose
+        && candidates.is_empty()
+        && let Some((_, clause)) = typed.rsplit_once([',', ';', ':', '—', '–'])
+        && clause
+            .trim_start()
+            .chars()
+            .filter(|c| c.is_alphabetic())
+            .take(3)
+            .count()
+            == 3
+    {
+        typed = clause.trim_start();
+        prefix = completion_key(typed);
+        candidates = matches(&prefix);
+    }
+    // After a lead-in, try the longest matching phrase at the caret.
+    // Keep at least two full words to avoid unrelated one-word guesses.
+    if prose && candidates.is_empty() {
+        let starts: Vec<_> = prefix
+            .rmatch_indices(' ')
+            .skip(2)
+            .take(6)
+            .map(|(i, _)| i + 1)
+            .collect();
+        for start in starts.into_iter().rev() {
+            let suffix = &prefix[start..];
+            let continuations = matches(suffix);
+            if !continuations.is_empty() {
+                candidates = continuations;
+                prefix = suffix.to_owned();
+                break;
+            }
+        }
+    }
+    let start = text.len() - typed.len();
     // A named subject can use the same action wording as a generic pronoun.
     if kind == Element::Action
         && candidates.is_empty()
-        && let Some((subject, predicate)) = typed.split_once(' ')
-        && subject.chars().next().is_some_and(char::is_uppercase)
-        && subject.chars().all(char::is_alphabetic)
+        && let Some((subject, predicate)) = action_subject(typed)
         && !matches!(
             subject.to_lowercase().as_str(),
             "the"
@@ -1146,21 +1299,25 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
     {
         let mut results = Vec::new();
         for pronoun in ["She", "He"] {
-            for suggestion in contextual_completions(kind, &format!("{pronoun} {predicate}")) {
-                if let Some(rest) = suggestion.strip_prefix(pronoun) {
-                    let value = format!("{}{subject}{rest}", &text[..start]);
+            let query = format!("{pronoun} {predicate}");
+            for suggestion in ranked_completions(kind, &query, relevance) {
+                if let Some(suffix) = suggestion.strip_prefix(&query) {
+                    let value = format!("{text}{suffix}");
                     if !results.contains(&value) {
                         results.push(value);
                     }
                 }
             }
         }
+        results.sort_by_cached_key(|value| std::cmp::Reverse(relevance(&value[text.len()..])));
         results.truncate(12);
         return results;
     }
-    candidates.sort_unstable_by_key(|value| {
+    let word_start = prefix.rfind(' ').map_or(0, |i| i + 1);
+    candidates.sort_by_cached_key(|value| {
         (
             prose && !sentence_like(value),
+            std::cmp::Reverse(relevance(&value[word_start..])),
             value.chars().count(),
             *value,
         )
@@ -1169,7 +1326,7 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
     candidates
         .into_iter()
         .filter_map(|value| {
-            let mut suffix: String = value.chars().skip(prefix.chars().count()).collect();
+            let mut suffix = value[prefix.len()..].to_owned();
             if prose
                 && typed
                     .chars()
@@ -1181,11 +1338,11 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
             if suffix.is_empty() && !(prose && sentence_like(value)) {
                 return None;
             }
-            let mut result = format!("{}{}", &text[..start + typed.len()], suffix);
+            let mut result = format!("{text}{suffix}");
             if prose {
                 // The wording index is case-folded. Restore the English pronoun
                 // in generated text without changing what the writer typed.
-                let typed_end = start + typed.len();
+                let typed_end = text.len();
                 let mut restored = String::with_capacity(result.len());
                 let mut chars = result.char_indices().peekable();
                 let mut previous = None;
@@ -1254,6 +1411,22 @@ mod contextual_completion_tests {
                 .contains(&"A pause. Mira opens the door.".to_owned())
         );
         assert!(contextual_completions(Element::Dialogue, "Ho").is_empty());
+        for input in [
+            "Near the staircase she opens the do",
+            "In the hall, Mira Chen opens the do",
+            "Rain.  Ana-María opens the do",
+            "Wait!\nShe  opens the do",
+        ] {
+            assert!(
+                contextual_completions(Element::Action, input).contains(&format!("{input}or.")),
+                "{input}"
+            );
+        }
+        assert!(
+            contextual_completions(Element::Parenthetical, "(quietl)")
+                .contains(&"(quietly)".into())
+        );
+        assert!(contextual_completions(Element::Parenthetical, "(smiling)").is_empty());
         assert!(
             contextual_completions(Element::Action, "SHE OPENS THE DO")
                 .contains(&"SHE OPENS THE DOOR.".to_owned())

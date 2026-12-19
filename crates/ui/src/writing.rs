@@ -2216,9 +2216,11 @@ impl ScriptApp {
                         }
                     }
                     if let Some(value) = completion {
-                        let mut formatted_value = format_completion_text(p.kind, &value);
+                        let mut formatted_value = format_completion_text_with_preferences(
+                            p.kind, &value, &self.session.document.writer_preferences,
+                        );
                         if (enter || tab || matches!(p.kind, Element::Action | Element::Dialogue))
-                            && p.kind != Element::Character
+                            && !matches!(p.kind, Element::Character | Element::Parenthetical)
                             && !formatted_value
                                 .chars()
                                 .last()
@@ -2236,7 +2238,8 @@ impl ScriptApp {
                             state
                                 .cursor
                                 .set_char_range(Some(egui::text::CCursorRange::one(
-                                    egui::text::CCursor::new(formatted_value.chars().count()),
+                                    egui::text::CCursor::new(formatted_value.chars().count()
+                                        .saturating_sub(usize::from(p.kind == Element::Parenthetical))),
                                 )));
                             state.store(ui.ctx(), id);
                         }
@@ -5452,6 +5455,7 @@ fn auto_capitalize_line(input: &str) -> String {
     result
 }
 
+#[cfg(test)]
 pub(crate) fn format_completion_text(kind: Element, value: &str) -> String {
     format_completion_text_with_preferences(
         kind,

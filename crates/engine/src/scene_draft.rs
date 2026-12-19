@@ -1334,7 +1334,7 @@ mod tests {
             v1_record("Parenthetical", "(standing)"),
             v1_record("Dialogue", "Go."),
         ]);
-        let normalized = format_generated_scene(&document, source, true, None).unwrap();
+        let normalized = format_generated_scene(&document, &source, true, None).unwrap();
         let result = scrupulous_switcher::scruple::read(&normalized).unwrap();
         assert_eq!(result.paragraphs[1].text, "LEON, 42.");
         assert_eq!(result.paragraphs[2].kind, Element::Action);

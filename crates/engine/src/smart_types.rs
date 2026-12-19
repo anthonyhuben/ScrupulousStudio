@@ -4,6 +4,9 @@ use scrupulous_studio_doc::{
 };
 use std::collections::{BTreeSet, HashMap};
 
+mod history;
+pub use history::WritingHistory;
+
 fn unique(values: impl IntoIterator<Item = String>) -> Vec<String> {
     let mut seen = std::collections::BTreeSet::new();
     values
@@ -354,8 +357,7 @@ pub fn completions(doc: &Document, id: Id, text: &str) -> Vec<String> {
         values
             .sort_by_key(|name| std::cmp::Reverse(counts.get(name).map_or(0, |stats| stats.cues)));
     }
-    if category == Category::Characters && prefix.trim().is_empty() && settings.auto_guess_character
-    {
+    if category == Category::Characters && settings.auto_guess_character {
         let current_index = doc
             .paragraphs
             .iter()
@@ -365,27 +367,30 @@ pub fn completions(doc: &Document, id: Id, text: &str) -> Vec<String> {
             .iter()
             .rposition(|paragraph| paragraph.kind == Element::SceneHeading)
             .map_or(0, |index| index + 1);
-        let mut previous: Vec<_> = doc.paragraphs[scene_start..current_index]
+        let previous: Vec<_> = doc.paragraphs[scene_start..current_index]
             .iter()
             .rev()
-            .filter(|paragraph| paragraph.kind == Element::Character)
+            .filter(|paragraph| paragraph.kind == Element::Character && !paragraph.omitted)
             .take(6)
-            .map(|paragraph| {
-                paragraph
-                    .text
-                    .split(" (")
-                    .next()
-                    .unwrap_or("")
-                    .to_uppercase()
-            })
+            .map(|paragraph| scrupulous_studio_doc::character_name(&paragraph.text))
             .collect();
-        previous.reverse();
-        if let Some(last) = previous.last()
-            && let Some(guess) = previous.iter().rev().find(|name| *name != last)
-            && let Some(index) = values.iter().position(|name| name == guess)
-        {
-            let guess = values.remove(index);
-            values.insert(0, guess);
+        if prefix.trim().is_empty() {
+            if let Some(last) = previous.first()
+                && let Some(guess) = previous.iter().find(|name| *name != last)
+                && let Some(index) = values.iter().position(|name| name == guess)
+            {
+                let guess = values.remove(index);
+                values.insert(0, guess);
+            }
+        } else if settings.order == SmartOrder::Custom {
+            // Promote recent speakers before applying the popup limit. Preserve
+            // configured order for everyone else.
+            values.sort_by_key(|name| {
+                previous
+                    .iter()
+                    .position(|cue| cue == name)
+                    .unwrap_or(usize::MAX)
+            });
         }
     }
     let prefix = prefix.trim().to_uppercase();

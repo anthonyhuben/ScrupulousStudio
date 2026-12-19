@@ -30,7 +30,7 @@ pub(crate) struct CompletionCache {
     document: Id,
     generation: u64,
     paragraph: Id,
-    kind: Option<Element>,
+    kind: Element,
     proof_dictionary_generation: u64,
     smart_type_matching: bool,
     word_completion_suggestions: bool,
@@ -39,6 +39,8 @@ pub(crate) struct CompletionCache {
     text: String,
     suggestions: Arc<Vec<String>>,
     has_exact_match: bool,
+    history: scrupulous_studio_engine::smart_types::WritingHistory,
+    element_count: usize,
 }
 
 pub(crate) struct SmartTypesEditor {
@@ -85,21 +87,21 @@ impl SmartTypesEditor {
 }
 impl ScriptApp {
     pub(crate) fn completion_suggestions(&mut self, id: Id, text: &str) -> Arc<Vec<String>> {
-        let kind = self.session.document.paragraph(id).map(|p| p.kind);
-        let smart_types = &self.session.document.smart_types;
-        let smart_type_matching = match kind {
-            Some(Element::Character) => smart_types.character_matching,
-            Some(Element::SceneHeading) => smart_types.scene_matching,
-            Some(Element::Transition) => smart_types.transition_matching,
+        let doc = &self.session.document;
+        let Some(at) = doc.index(id) else {
+            return Arc::new(Vec::new());
+        };
+        let element = doc.paragraphs[at].kind;
+        let smart_types = &doc.smart_types;
+        let smart_type_matching = match element {
+            Element::Character => smart_types.character_matching,
+            Element::SceneHeading => smart_types.scene_matching,
+            Element::Transition => smart_types.transition_matching,
             _ => true,
         };
         let proof_dictionary_generation = scrupulous_suggest::dictionary_generation();
-        let word_completion_suggestions = self
-            .session
-            .document
-            .writer_preferences
-            .word_completion_suggestions;
-        let preferences = &self.session.document.writer_preferences;
+        let preferences = &doc.writer_preferences;
+        let word_completion_suggestions = preferences.word_completion_suggestions;
         let completion_mode = if self.session.document.kind.is_screenplay() {
             preferences.screenplay_completion_mode
         } else {
@@ -118,7 +120,7 @@ impl ScriptApp {
             && cache.document == self.active_document
             && cache.generation == self.session.generation
             && cache.paragraph == id
-            && cache.kind == kind
+            && cache.kind == element
             && cache.proof_dictionary_generation == proof_dictionary_generation
             && cache.smart_type_matching == smart_type_matching
             && cache.word_completion_suggestions == word_completion_suggestions
@@ -132,170 +134,176 @@ impl ScriptApp {
         self.completion_selection_by_keyboard = false;
         self.completion_scroll_target = None;
         self.completion_dismissed = false;
-        let is_prose = completion_mode != ScreenplayCompletionMode::Contextual
-            && matches!(kind, Some(Element::Action | Element::Dialogue));
+        let prose = matches!(element, Element::Action | Element::Dialogue);
         let (word_prefix, word_start) = current_word_prefix(text);
-        let has_completion_prefix = word_prefix.chars().take(3).count() >= 3;
-        if is_prose && word_completion_suggestions && has_completion_prefix {
-            let previous_paragraph = self.completion_cache.as_ref().and_then(|cache| {
-                (cache.document == self.active_document)
-                    .then(|| {
-                        cache.kind.map(|kind| {
-                            (cache.generation, cache.paragraph, kind, cache.text.as_str())
-                        })
-                    })
-                    .flatten()
+        let words_enabled = prose
+            && word_completion_suggestions
+            && completion_mode != ScreenplayCompletionMode::Contextual
+            && word_prefix.chars().take(3).count() == 3;
+        let previous = self.completion_cache.take();
+        if words_enabled {
+            let previous_paragraph = previous.as_ref().and_then(|cache| {
+                (cache.document == self.active_document).then_some((
+                    cache.generation,
+                    cache.paragraph,
+                    cache.kind,
+                    cache.text.as_str(),
+                ))
             });
             self.completion_word_index.update(
                 self.active_document,
                 self.session.generation,
                 self.session.last_text_edit,
-                &self.session.document,
+                doc,
                 previous_paragraph,
             );
         }
-        let mut has_exact_match = false;
-        let mut suggestions = if contextual && !is_prose {
-            if !word_completion_suggestions {
-                Vec::new()
-            } else if let Some(kind) = kind {
-                let mut values = if matches!(
-                    kind,
-                    Element::Character | Element::SceneHeading | Element::Transition
-                ) {
-                    scrupulous_studio_engine::smart_types::completions(
-                        &self.session.document,
-                        id,
-                        text,
-                    )
-                } else {
-                    Vec::new()
-                };
-                for value in scrupulous_switcher::text::contextual_completions(kind, text) {
-                    if !values
-                        .iter()
-                        .any(|existing| existing.eq_ignore_ascii_case(&value))
-                    {
-                        values.push(value);
-                    }
-                }
-                values.truncate(12);
-                values
-            } else {
-                Vec::new()
-            }
-        } else if is_prose {
-            if !word_completion_suggestions || !has_completion_prefix {
-                Vec::new()
-            } else {
-                let prefix = word_prefix.to_lowercase();
-                let unchanged_prefix = &text[..word_start];
-                let kind = kind.unwrap_or(Element::Action);
-                self.completion_word_index
-                    .repeated_words(kind, &prefix)
-                    .into_iter()
-                    .filter(|word| completion_options.allows(word))
-                    .inspect(|word| has_exact_match |= word == &prefix)
-                    .map(|word| scrupulous_suggest::format_completion_word(&word))
-                    .map(|word| format!("{unchanged_prefix}{word}"))
-                    .filter(|suggestion| !suggestion.eq_ignore_ascii_case(text))
-                    .collect()
-            }
-        } else {
-            scrupulous_studio_engine::smart_types::completions(&self.session.document, id, text)
-        };
-        if is_prose && word_completion_suggestions {
-            if !has_completion_prefix {
-                suggestions.clear();
-            } else {
-                let prefix = word_prefix.to_lowercase();
-                let prefix_len = word_prefix.chars().count();
-                let unchanged_prefix = &text[..word_start];
-                let mut seen: std::collections::HashSet<String> = suggestions
-                    .iter()
-                    .map(|suggestion| suggestion.to_lowercase())
-                    .collect();
-                let mut additional_count = 0;
-                let script_dictionary = &self.session.document.script_dictionary;
-                let script_start =
-                    script_dictionary.partition_point(|word| word.as_str() < prefix.as_str());
-                let script_words = script_dictionary[script_start..]
-                    .iter()
-                    .take_while(|word| word.starts_with(&prefix))
-                    .cloned();
-                let dictionary_words = self
-                    .session
-                    .document
-                    .writer_preferences
-                    .personal_dictionary
-                    .iter()
-                    .cloned();
-                let dictionary_words = script_words.chain(dictionary_words).chain(
-                    scrupulous_suggest::completion_words_with_options(
-                        &prefix,
-                        24,
-                        completion_options,
-                    ),
-                );
-                for word in dictionary_words {
-                    if additional_count >= 12 && has_exact_match {
-                        break;
-                    }
-                    let word = word.to_lowercase();
-                    let exact_match = word == prefix;
-                    if (additional_count >= 12 && !exact_match)
-                        || !word.starts_with(&prefix)
-                        || self.completion_word_index.is_character_name(&word)
-                        || !completion_options.allows(&word)
-                    {
-                        continue;
-                    }
-                    has_exact_match |= exact_match;
-                    if additional_count >= 12 {
-                        break;
-                    }
-                    let word = scrupulous_suggest::format_completion_word(&word);
-                    let suggestion = format!("{unchanged_prefix}{word}");
-                    if suggestion.eq_ignore_ascii_case(text)
-                        || !seen.insert(suggestion.to_lowercase())
-                    {
-                        continue;
-                    }
-                    suggestions.push(suggestion);
-                    additional_count += 1;
-                }
-                suggestions.sort_by_key(|suggestion| {
-                    suggestion
-                        .strip_prefix(unchanged_prefix)
-                        .unwrap_or(suggestion)
-                        .chars()
-                        .count()
-                        .saturating_sub(prefix_len)
-                });
+
+        // Reuse the indexed prefix while typing in the live paragraph. Undo,
+        // edits earlier in the script, and document changes invalidate it.
+        let mut history = previous
+            .filter(|cache| {
+                cache.document == self.active_document
+                    && (cache.generation == self.session.generation
+                        || (cache.generation.checked_add(1) == Some(self.session.generation)
+                            && self.session.last_text_edit
+                                == Some((self.session.generation, cache.paragraph))
+                            && doc
+                                .paragraphs
+                                .get(cache.history.indexed_len())
+                                .is_some_and(|p| p.id == cache.paragraph)))
+            })
+            .map(|cache| cache.history)
+            .unwrap_or_default();
+
+        let has_fragment = words_enabled
+            || scrupulous_switcher::text::completion_fragment(element, text)
+                .chars()
+                .filter(|c| c.is_alphabetic())
+                .take(3)
+                .count()
+                == 3;
+        let use_history = doc.kind.is_screenplay()
+            && word_completion_suggestions
+            && smart_type_matching
+            && has_fragment
+            && (contextual || words_enabled)
+            && matches!(
+                element,
+                Element::Action
+                    | Element::Dialogue
+                    | Element::Parenthetical
+                    | Element::Shot
+                    | Element::Transition
+            );
+        let mut patterns = Vec::new();
+        let mut suggestions = Vec::new();
+        if !prose && smart_type_matching && (!contextual || word_completion_suggestions) {
+            suggestions = scrupulous_studio_engine::smart_types::completions(doc, id, text);
+        }
+        if use_history {
+            history.advance(&doc.paragraphs[..at]);
+            if contextual {
+                suggestions.extend(history.sentences(doc, element, text));
             }
         }
-        if completion_mode == ScreenplayCompletionMode::Both
-            && is_prose
-            && word_completion_suggestions
-            && let Some(kind) = kind
+        if word_completion_suggestions
+            && smart_type_matching
+            && (contextual || (words_enabled && doc.kind.is_screenplay() && word_start > 0))
         {
-            let mut element_suggestions =
-                scrupulous_switcher::text::contextual_completions(kind, text);
-            if !element_suggestions.is_empty() {
-                // Keep the element suggestions visible even when the word sources
-                // return a full list. Preserve their order and deduplicate words.
-                let mut seen: std::collections::HashSet<_> = element_suggestions
+            let terms = if use_history {
+                history.scene_terms(doc, element, text)
+            } else {
+                Default::default()
+            };
+            patterns = scrupulous_switcher::text::ranked_completions(element, text, &|ending| {
+                ending
+                    .split(|ch: char| !ch.is_alphabetic())
+                    .filter_map(|word| terms.get(word))
+                    .copied()
+                    .max()
+                    .unwrap_or(0)
+            });
+            if contextual {
+                suggestions.extend(patterns.iter().cloned());
+            }
+        }
+        let mut seen = std::collections::HashSet::new();
+        suggestions.retain(|value| seen.insert(scrupulous_switcher::text::completion_key(value)));
+        suggestions.truncate(12);
+        let element_count = suggestions.len();
+        let mut has_exact_match = false;
+        if words_enabled {
+            let prefix = word_prefix.to_lowercase();
+            let before = &text[..word_start];
+            let mut words = Vec::new();
+            if doc.kind.is_screenplay() {
+                words = history.words(doc, element, before, &prefix);
+            }
+            words.extend(
+                preferences
+                    .personal_dictionary
                     .iter()
-                    .map(|value| value.to_lowercase())
-                    .collect();
-                element_suggestions.extend(
-                    suggestions
-                        .into_iter()
-                        .filter(|value| seen.insert(value.to_lowercase()))
-                        .take(12),
+                    .map(|word| word.to_lowercase()),
+            );
+            // Reuse the next word in matching patterns even in word-only mode.
+            for pattern in &patterns {
+                if let Some(rest) = pattern.get(word_start..) {
+                    let word = rest
+                        .split(|c: char| !c.is_alphabetic())
+                        .next()
+                        .unwrap_or("");
+                    words.push(word.to_lowercase());
+                }
+            }
+            words.extend(self.completion_word_index.repeated_words(element, &prefix));
+            let start = doc.script_dictionary.partition_point(|word| word < &prefix);
+            words.extend(
+                doc.script_dictionary[start..]
+                    .iter()
+                    .take_while(|word| word.starts_with(&prefix))
+                    .cloned(),
+            );
+            if doc.kind.is_screenplay() {
+                let preceding = scrupulous_switcher::text::completion_fragment(element, before)
+                    .split_whitespace()
+                    .next_back()
+                    .unwrap_or("")
+                    .to_lowercase();
+                words.extend(scrupulous_switcher::text::pattern_words(
+                    element, &preceding, &prefix,
+                ));
+            }
+            let mut dictionary =
+                scrupulous_suggest::completion_words_with_options(&prefix, 48, completion_options);
+            dictionary.sort_by_cached_key(|word| word.chars().count());
+            words.extend(dictionary);
+            for word in words {
+                if suggestions.len() >= element_count + 12 {
+                    if has_exact_match || element_count > 0 {
+                        break;
+                    }
+                    if word != prefix {
+                        continue;
+                    }
+                }
+                if !word.starts_with(&prefix)
+                    || self.completion_word_index.is_character_name(&word)
+                    || !completion_options.allows(&word)
+                {
+                    continue;
+                }
+                if word == prefix {
+                    has_exact_match = element_count == 0;
+                    continue;
+                }
+                let value = format!(
+                    "{before}{}",
+                    scrupulous_suggest::format_completion_word(&word)
                 );
-                suggestions = element_suggestions;
-                has_exact_match = false;
+                if seen.insert(scrupulous_switcher::text::completion_key(&value)) {
+                    suggestions.push(value);
+                }
             }
         }
         let suggestions = Arc::new(suggestions);
@@ -303,7 +311,7 @@ impl ScriptApp {
             document: self.active_document,
             generation: self.session.generation,
             paragraph: id,
-            kind,
+            kind: element,
             proof_dictionary_generation,
             smart_type_matching,
             word_completion_suggestions,
@@ -312,6 +320,8 @@ impl ScriptApp {
             text: text.to_owned(),
             suggestions: Arc::clone(&suggestions),
             has_exact_match,
+            history,
+            element_count,
         });
         suggestions
     }
@@ -394,18 +404,17 @@ impl ScriptApp {
             self.completion_scroll_target = None;
             return None;
         }
-        // Prose replacements preserve the paragraph up to the current word.
-        let contextual = self.session.document.kind.is_screenplay()
-            && self
-                .session
-                .document
-                .writer_preferences
-                .screenplay_completion_mode
-                != ScreenplayCompletionMode::Words;
-        let display_start = match kind {
-            Some(Element::Action | Element::Dialogue) if !contextual => current_word_prefix(text).1,
+        let element_count = self
+            .completion_cache
+            .as_ref()
+            .map_or(0, |cache| cache.element_count);
+        let sentence_start = match kind {
+            Some(kind @ (Element::Action | Element::Dialogue)) => {
+                text.len() - scrupulous_switcher::text::completion_fragment(kind, text).len()
+            }
             _ => 0,
         };
+        let word_start = current_word_prefix(text).1;
         let p = self.palette();
         let auto_position = self.session.document.smart_types.auto_position;
         let window_color = color(self.session.document.smart_types.color);
@@ -507,6 +516,11 @@ impl ScriptApp {
                         list.show_rows(ui, COMPLETION_ROW_HEIGHT, suggestions.len(), |ui, rows| {
                             for index in rows {
                                 let value = &suggestions[index];
+                                let display_start = if index < element_count {
+                                    sentence_start
+                                } else {
+                                    word_start
+                                };
                                 let (row, response) = ui.allocate_exact_size(
                                     Vec2::new(ui.available_width(), COMPLETION_ROW_HEIGHT),
                                     egui::Sense::click(),
@@ -539,7 +553,7 @@ impl ScriptApp {
                                 ui.painter().text(
                                     row.left_center() + Vec2::new(5.0, 0.0),
                                     egui::Align2::LEFT_CENTER,
-                                    &value[display_start..],
+                                    value.get(display_start..).unwrap_or(value),
                                     font.clone(),
                                     p.paper_ink,
                                 );
@@ -1206,6 +1220,127 @@ mod cache_tests {
             !app.completion_suggestions(1, "How can I he")
                 .contains(&"How can I help?".to_owned())
         );
+    }
+
+    fn screenplay(lines: &[(Element, &str)]) -> ScriptApp {
+        let document = Document {
+            paragraphs: lines
+                .iter()
+                .enumerate()
+                .map(|(i, &(kind, text))| Paragraph::new(i as Id + 1, kind, text))
+                .collect(),
+            next_id: lines.len() as Id + 1,
+            ..Default::default()
+        };
+        ScriptApp::new(Session::new(document).unwrap())
+    }
+
+    #[test]
+    fn prior_dialogue_tracks_the_speaker_across_cue_extensions_and_directions() {
+        let mut app = screenplay(&[
+            (Element::SceneHeading, "EXT. PIER - DAY"),
+            (Element::Character, "MIRA (V.O.)"),
+            (Element::Dialogue, "Wait. We’ll meet at the lighthouse!"),
+            (Element::Character, "LEE"),
+            (Element::Dialogue, "We'll meet at the gate."),
+            (Element::Action, "We'll meet at the station."),
+            (Element::Character, "MIRA"),
+            (Element::Parenthetical, "(softly)"),
+            (Element::Dialogue, ""),
+            (Element::Dialogue, "We'll meet at the jetty."),
+        ]);
+        let suggestions = app.completion_suggestions(9, "Okay.  We'll  meet at the ");
+        assert_eq!(suggestions[0], "Okay.  We'll  meet at the lighthouse!");
+        assert_eq!(suggestions[1], "Okay.  We'll  meet at the gate.");
+        assert!(
+            !suggestions
+                .iter()
+                .any(|line| line.contains("station") || line.contains("jetty"))
+        );
+        app.command(Command::SetText {
+            id: 3,
+            text: "We'll meet at the arcade.".into(),
+        });
+        assert_eq!(
+            app.completion_suggestions(9, "We'll meet at the ")[0],
+            "We'll meet at the arcade."
+        );
+        assert!(app.session.undo());
+        assert_eq!(
+            app.completion_suggestions(9, "We'll meet at the ")[0],
+            "We'll meet at the lighthouse!"
+        );
+    }
+
+    #[test]
+    fn scene_terms_rank_patterns_and_stop_at_the_next_heading() {
+        let mut app = screenplay(&[
+            (Element::SceneHeading, "INT. OFFICE - DAY"),
+            (Element::Action, "A letter slides across the desk."),
+            (Element::Action, ""),
+            (Element::SceneHeading, "INT. HALL - NIGHT"),
+            (Element::Dialogue, "I left my phone here."),
+            (Element::Action, ""),
+        ]);
+        assert_eq!(
+            app.completion_suggestions(3, "She picks up the ")[0],
+            "She picks up the letter."
+        );
+        assert_eq!(
+            app.completion_suggestions(6, "She picks up the ")[0],
+            "She picks up the phone."
+        );
+        assert_eq!(
+            app.completion_suggestions(3, "She picks up the ")[0],
+            "She picks up the letter."
+        );
+    }
+
+    #[test]
+    fn word_ranking_uses_matching_context_scene_and_element_before_length() {
+        let mut app = screenplay(&[
+            (Element::SceneHeading, "EXT. BEACH - DAY"),
+            (Element::Action, "A landmark. Another landmark."),
+            (Element::SceneHeading, "INT. OFFICE - DAY"),
+            (Element::Action, "She packs the lantern."),
+            (Element::Action, "The landscape changes."),
+            (Element::Dialogue, "What language?"),
+            (Element::Action, ""),
+        ]);
+        app.session
+            .document
+            .writer_preferences
+            .screenplay_completion_mode = ScreenplayCompletionMode::Words;
+        let words = app.completion_suggestions(7, "He packs the lan");
+        assert_eq!(words[0].to_lowercase(), "he packs the lantern");
+        let words = app.completion_suggestions(7, "A distant lan");
+        assert_eq!(words[0].to_lowercase(), "a distant landscape");
+        let words = app.completion_suggestions(7, "A landslide. A distant lan");
+        assert_eq!(words[0].to_lowercase(), "a landslide. a distant landslide");
+        assert!(app.completion_suggestions(7, "He packs the la").is_empty());
+    }
+
+    #[test]
+    fn recent_cues_and_parentheticals_follow_scene_and_speaker() {
+        let mut app = screenplay(&[
+            (Element::Character, "MILES"),
+            (Element::SceneHeading, "INT. CAFE - DAY"),
+            (Element::Character, "MIRA (V.O.)"),
+            (Element::Parenthetical, "(behind the counter)"),
+            (Element::Dialogue, "Wait."),
+            (Element::Character, "MILES"),
+            (Element::Parenthetical, "(behind the curtains)"),
+            (Element::Dialogue, "Sure."),
+            (Element::Character, "MIRA"),
+            (Element::Parenthetical, ""),
+        ]);
+        assert_eq!(app.completion_suggestions(6, "MI")[0], "MIRA");
+        assert_eq!(
+            app.completion_suggestions(10, "(behind the c)")[0],
+            "(behind the counter)"
+        );
+        app.session.document.smart_types.character_matching = false;
+        assert!(app.completion_suggestions(6, "ACADEMIC ADV").is_empty());
     }
 
     #[test]
