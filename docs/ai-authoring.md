@@ -160,6 +160,28 @@ scrupulous-studio-cli screenplay scene draft.scrupulous 8 --format scruple
 
 The outline includes scene numbers, headings, synopses, characters, omitted status, and word counts. Scene JSON includes paragraph IDs and formatting, so an agent can target an edit without sending the full screenplay back into context.
 
+## Query focused writing and production context
+
+The following commands expose the same JSON reports as MCP. They accept a native screenplay or a Fountain, Scruple, or Final Draft file. Omit the argument file to use the default view, use a JSON file, or pass `-` to read the argument object from stdin.
+
+```sh
+scrupulous-studio-cli screenplay metadata draft.scrupulous
+printf '%s\n' '{"kind":"Dialogue","query":"signal","page":{"limit":10}}' | \
+  scrupulous-studio-cli screenplay paragraphs draft.scrupulous -
+printf '%s\n' '{"character":"MAYA"}' | \
+  scrupulous-studio-cli screenplay dialogue draft.scrupulous -
+printf '%s\n' '{"resolved":false}' | \
+  scrupulous-studio-cli screenplay notes draft.scrupulous -
+scrupulous-studio-cli screenplay beats draft.scrupulous
+scrupulous-studio-cli screenplay production draft.scrupulous
+scrupulous-studio-cli screenplay schedule draft.scrupulous
+scrupulous-studio-cli screenplay pages draft.scrupulous
+```
+
+The context commands return `source_version` and stable paragraph or scene IDs where applicable. Follow `next_offset` to retrieve subsequent pages. `screenplay paragraphs` also supports `paragraph_id`, `scene_id`, and `text_page` for individual long paragraphs. `screenplay dialogue` supports `scene_id` and `include_omitted`. `screenplay notes` and `screenplay beats` can filter by `scene_id`. Printed pages use the same layout engine as Studio.
+
+The full set of tool argument contracts is available with `scrupulous-studio-cli mcp tools draft.scrupulous`. Use `mcp call TOOL ARGUMENTS.json|- INPUT` to invoke an MCP tool directly from the terminal. [Tool reference and examples](mcp.md#retrieve-focused-context)
+
 ## Plan before drafting a scene
 
 After applying the story-level embryo, ask for a scene plan before asking the model to write screenplay paragraphs. `screenplay plan` gives the model the required Story Embryo, the target scene, its current text and notes, the preceding and following scenes, existing Scene Mapping answers, production details, and linked beats. It also instructs the model to return a plan only and keep the scene consistent with the full story arc. The JSON Schema is available independently with `screenplay plan-schema`.

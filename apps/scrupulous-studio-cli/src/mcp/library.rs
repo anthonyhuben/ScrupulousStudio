@@ -1,7 +1,8 @@
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
+    sync::RwLock,
 };
 
 use scrupulous_studio_doc::{Document, DocumentKind, MAX_FILE_BYTES};
@@ -30,8 +31,10 @@ struct Source {
 pub(super) struct Library {
     pub entries: Vec<Entry>,
     pub revision_dir: Option<PathBuf>,
+    copies: RwLock<BTreeMap<String, Entry>>,
 }
 
+#[derive(Clone)]
 pub(super) struct Entry {
     pub id: String,
     path: PathBuf,
@@ -47,6 +50,7 @@ impl Library {
         Ok(Self {
             entries: Vec::new(),
             revision_dir,
+            copies: RwLock::default(),
         })
     }
 
@@ -100,9 +104,13 @@ impl Library {
                 .path
                 .canonicalize()
                 .map_err(|error| format!("Could not open screenplay '{}': {error}", source.id))?;
-            if scrupulous_switcher::extension(&path) != "scrupulous" || !path.is_file() {
+            if !matches!(
+                scrupulous_switcher::extension(&path).as_str(),
+                "scrupulous" | "fountain" | "scrupule" | "fdx"
+            ) || !path.is_file()
+            {
                 return Err(format!(
-                    "Screenplay '{}' requires a saved .scrupulous file",
+                    "Screenplay '{}' requires a saved .scrupulous, .fountain, .scrupule or .fdx file",
                     source.id
                 )
                 .into());
@@ -136,19 +144,59 @@ impl Library {
         Ok(Self {
             entries,
             revision_dir,
+            copies: RwLock::default(),
         })
     }
 
-    pub fn select(&self, id: Option<&str>) -> Result<&Entry, String> {
+    /// Only files successfully published by this process are added to the session.
+    pub fn register_copy(&self, result: &mut Value) -> Result<(), String> {
+        let directory = self.revision_dir.as_deref().ok_or("Saving is disabled.")?;
+        let filename = result["filename"]
+            .as_str()
+            .ok_or("Missing saved filename.")?;
+        let preview_id = result["preview_id"].as_str().ok_or("Missing preview ID.")?;
+        // The dot distinguishes generated IDs from IDs accepted in manifests.
+        let id = format!("saved.{}", preview_id);
+        let mut copies = self
+            .copies
+            .write()
+            .map_err(|_| "Could not register the saved copy.")?;
+        copies.entry(id.clone()).or_insert_with(|| Entry {
+            id: id.clone(),
+            path: directory.join(filename),
+            source_url: None,
+        });
+        result["saved_screenplay_id"] = json!(id);
+        Ok(())
+    }
+
+    pub fn all_entries(&self) -> Vec<Entry> {
+        let copies = self
+            .copies
+            .read()
+            .unwrap_or_else(|error| error.into_inner());
+        self.entries
+            .iter()
+            .chain(copies.values())
+            .cloned()
+            .collect()
+    }
+
+    pub fn can_compare(&self) -> bool {
+        self.entries.len() > 1 || self.revision_dir.is_some()
+    }
+
+    pub fn select(&self, id: Option<&str>) -> Result<Entry, String> {
+        let mut entries = self.all_entries();
         match id {
-            Some(id) => self
-                .entries
-                .iter()
+            Some(id) => entries
+                .into_iter()
                 .find(|entry| entry.id == id)
                 .ok_or_else(|| {
-                    "Unknown screenplay_id. Call screenplay_list for the configured IDs.".into()
+                    "Unknown screenplay_id. Call screenplay_list for the available IDs.".into()
                 }),
-            None if self.entries.len() == 1 => Ok(&self.entries[0]),
+            None if entries.len() == 1 => Ok(entries.remove(0)),
+            None if entries.is_empty() => Err("No screenplays are available. Create and save a draft or configure an existing file.".into()),
             None => {
                 Err("Provide a screenplay_id from screenplay_list to select a screenplay.".into())
             }
@@ -161,7 +209,7 @@ impl Library {
 
     pub fn list(&self) -> Value {
         let screenplays: Vec<_> = self
-            .entries
+            .all_entries()
             .iter()
             .map(|entry| match entry.load() {
                 Ok(document) => json!({
@@ -170,6 +218,8 @@ impl Library {
                     "scene_count": document.scene_numbers().len(),
                     "source_url": entry.source_url,
                     "available": true,
+                    "format": scrupulous_switcher::extension(&entry.path),
+                    "session_copy": entry.id.starts_with("saved."),
                 }),
                 Err(_) => json!({"screenplay_id": entry.id, "available": false}),
             })
@@ -195,15 +245,17 @@ impl Entry {
     }
 
     fn decode(&self, bytes: &[u8]) -> Result<Document, String> {
-        let document = scrupulous_switcher::decode(&self.path, bytes)
+        use scrupulous_switcher::{ImportFormat, decode, decode_format, extension};
+        let imported = match extension(&self.path).as_str() {
+            "fountain" => decode_format(ImportFormat::Fountain, bytes),
+            "scrupule" => decode_format(ImportFormat::Scruple, bytes),
+            "fdx" => decode_format(ImportFormat::FinalDraft, bytes),
+            _ => decode(&self.path, bytes),
+        };
+        let document = imported
             .ok()
             .filter(|document| document.kind == DocumentKind::Screenplay)
-            .ok_or_else(|| {
-                format!(
-                    "Screenplay '{}' is not a valid saved .scrupulous screenplay.",
-                    self.id
-                )
-            })?;
+            .ok_or_else(|| format!("Screenplay '{}' is not a valid saved screenplay.", self.id))?;
         Ok(document)
     }
 

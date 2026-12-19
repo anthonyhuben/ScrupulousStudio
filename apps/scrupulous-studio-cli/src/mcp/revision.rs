@@ -1,4 +1,9 @@
-use std::{collections::BTreeMap, fs, io::Write, path::Path};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    io::Write,
+    path::Path,
+};
 
 use scrupulous_studio_doc::{Document, MAX_FILE_BYTES, Paragraph};
 use scrupulous_studio_engine::{Command, SceneDraftEdit, SceneDraftFormat, Session, scene_draft};
@@ -21,6 +26,20 @@ const COMMANDS: &[&str] = &[
     "delete",
     "add_note",
     "update_note",
+    "delete_note",
+    "move_scene",
+    "scene_meta",
+    "dual_dialogue",
+    "add_tag",
+    "delete_tag",
+    "set_production",
+    "set_schedule",
+    "add_beat",
+    "update_beat",
+    "delete_beat",
+    "split",
+    "merge_previous",
+    "edit_scene_number",
 ];
 
 #[derive(Deserialize)]
@@ -159,6 +178,24 @@ pub(crate) fn proposal_schema() -> Value {
         screenplay_json_schema()["properties"]["paragraphs"]["items"]["properties"]["kind"].clone();
     let id = json!({"type": "integer", "minimum": 1});
     let text = json!({"type": "string"});
+    let color = json!({"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0, "maximum": 255}});
+    let boolean = json!({"type": "boolean"});
+    let unsigned = json!({"type": "integer", "minimum": 0});
+    let coordinate = json!({"type": "number", "minimum": -100000, "maximum": 100000});
+    let beat = json!({"type": "object", "additionalProperties": false,
+        "required": ["id", "title", "body", "color", "x", "y", "page", "scene"],
+        "properties": {"id": id, "title": text, "body": text, "color": color, "x": coordinate, "y": coordinate,
+            "page": {"type": ["integer", "null"], "minimum": 1}, "scene": {"type": ["integer", "null"], "minimum": 1}}});
+    let production = json!({"type": "object", "additionalProperties": false,
+        "description": "Replaces all production properties for a scene; include existing values that should be retained.",
+        "properties": {"story_day": {"type": "integer", "minimum": 0, "maximum": 100000}, "time_of_day": text, "story_date": text, "studio": boolean,
+            "running_seconds": {"type": "integer", "minimum": 0, "maximum": 86400}, "extras": text, "notes": text, "budget": text, "act": text}});
+    let schedule = json!({"type": "array", "description": "Complete replacement shooting schedule, in order.", "items": {"anyOf": [
+        {"type": "object", "additionalProperties": false, "required": ["type", "scene", "day", "minutes"],
+            "properties": {"type": {"const": "Scene"}, "scene": id, "day": {"type": "integer", "minimum": 0, "maximum": 100000}, "minutes": {"type": "integer", "minimum": 0, "maximum": 1440}}},
+        {"type": "object", "additionalProperties": false, "required": ["type", "label", "day", "minutes"],
+            "properties": {"type": {"const": "Break"}, "label": text, "day": {"type": "integer", "minimum": 0, "maximum": 100000}, "minutes": {"type": "integer", "minimum": 0, "maximum": 1440}}}
+    ]}});
     json!({
         "type": "object",
         "additionalProperties": false,
@@ -173,7 +210,21 @@ pub(crate) fn proposal_schema() -> Value {
                     command_schema("insert", [("after", json!({"type": ["integer", "null"], "minimum": 1})), ("kind", kind), ("text", text.clone())]),
                     command_schema("delete", [("id", id.clone())]),
                     command_schema("add_note", [("paragraph", id.clone()), ("text", text.clone())]),
-                    command_schema("update_note", [("id", id), ("text", text), ("resolved", json!({"type": "boolean"}))]),
+                    command_schema("update_note", [("id", id.clone()), ("text", text.clone()), ("resolved", boolean.clone())]),
+                    command_schema("delete_note", [("id", id.clone())]),
+                    command_schema("move_scene", [("id", id.clone()), ("before", json!({"type": ["integer", "null"], "minimum": 1}))]),
+                    command_schema("scene_meta", [("id", id.clone()), ("synopsis", text.clone()), ("color", color.clone()), ("omitted", boolean.clone())]),
+                    command_schema("dual_dialogue", [("id", id.clone()), ("enabled", boolean)]),
+                    command_schema("add_tag", [("paragraph", id.clone()), ("category", text.clone()), ("item", text.clone())]),
+                    command_schema("delete_tag", [("id", id.clone())]),
+                    command_schema("set_production", [("scene", id.clone()), ("properties", production)]),
+                    command_schema("set_schedule", [("rows", schedule)]),
+                    command_schema("add_beat", [("title", text.clone()), ("body", text.clone()), ("color", color), ("x", coordinate.clone()), ("y", coordinate)]),
+                    command_schema("update_beat", [("beat", beat)]),
+                    command_schema("delete_beat", [("id", id.clone())]),
+                    command_schema("split", [("id", id.clone()), ("offset", unsigned)]),
+                    command_schema("merge_previous", [("id", id.clone())]),
+                    command_schema("edit_scene_number", [("id", id), ("number", json!({"type": ["string", "null"]}))]),
                 ]}
             },
             "story_plan": story,
@@ -207,9 +258,13 @@ fn command_schema<const N: usize>(name: &str, fields: [(&str, Value); N]) -> Val
 pub(super) fn revise(
     entry: &Entry,
     mut proposal: Value,
+    expected_source: Option<&str>,
     save: Option<(&Path, &str)>,
 ) -> Result<Value, String> {
     let (original, source_version) = entry.snapshot()?;
+    if expected_source.is_some_and(|expected| expected != source_version) {
+        return Err("The saved screenplay changed since it was read. Refresh context before proposing edits.".into());
+    }
     proposal.sort_all_objects();
     let key = serde_json::to_vec(&(
         "scrupulous-mcp-revision-v1",
@@ -236,10 +291,12 @@ pub(super) fn revise(
     if let Some((directory, _)) = save {
         save_copy(directory, &filename, &bytes)?;
         return Ok(
-            json!({"screenplay_id": entry.id, "preview_id": preview_id, "filename": filename, "changes": changes}),
+            json!({"screenplay_id": entry.id, "source_version": source_version, "preview_id": preview_id, "filename": filename, "changes": changes}),
         );
     }
-    Ok(json!({"screenplay_id": entry.id, "preview_id": preview_id, "changes": changes}))
+    Ok(
+        json!({"screenplay_id": entry.id, "source_version": source_version, "preview_id": preview_id, "changes": changes}),
+    )
 }
 
 pub(crate) fn apply(original: &Document, value: Value) -> Result<Document, String> {
@@ -256,6 +313,49 @@ pub(crate) fn apply(original: &Document, value: Value) -> Result<Document, Strin
                     "Unsupported editing command at position {}. Use {}.",
                     index + 1,
                     COMMANDS.join(", ")
+                ));
+            }
+            if name == Some("update_beat")
+                && (command["beat"].get("scene").is_none() || command["beat"].get("page").is_none())
+            {
+                return Err(format!(
+                    "Beat update at position {} requires scene and page. Use null for unlinked values.",
+                    index + 1
+                ));
+            }
+            if name == Some("set_production")
+                && command["properties"].as_object().is_some_and(|properties| {
+                    properties.keys().any(|key| {
+                        !matches!(
+                            key.as_str(),
+                            "story_day"
+                                | "time_of_day"
+                                | "story_date"
+                                | "studio"
+                                | "running_seconds"
+                                | "extras"
+                                | "notes"
+                                | "budget"
+                                | "act"
+                        )
+                    })
+                })
+            {
+                return Err(format!(
+                    "Unknown production property at position {}.",
+                    index + 1
+                ));
+            }
+            if name == Some("edit_scene_number") && command.get("number").is_none() {
+                return Err(format!(
+                    "Scene numbering at position {} requires number. Use null to clear the assigned number.",
+                    index + 1
+                ));
+            }
+            if name == Some("move_scene") && command.get("before").is_none() {
+                return Err(format!(
+                    "Scene move at position {} requires before. Use null to move to the end.",
+                    index + 1
                 ));
             }
             if name == Some("insert") && command.get("after").is_none() {
@@ -330,7 +430,26 @@ pub(crate) fn summarize(original: &Document, revised: &Document) -> Value {
             );
         }
     }
+    let original_order: Vec<_> = original.scenes().into_iter().map(|s| s.id).collect();
+    let revised_order: Vec<_> = revised.scenes().into_iter().map(|s| s.id).collect();
+    let before_ids: BTreeSet<_> = original_order.iter().copied().collect();
+    let after_ids: BTreeSet<_> = revised_order.iter().copied().collect();
+    let common_before: Vec<_> = original_order
+        .iter()
+        .filter(|id| after_ids.contains(id))
+        .collect();
+    let common_after: Vec<_> = revised_order
+        .iter()
+        .filter(|id| before_ids.contains(id))
+        .collect();
     json!({
+        "scene_order_changed": common_before != common_after,
+        "scene_count_before": original_order.len(),
+        "scene_count_after": revised_order.len(),
+        "production_changed": original.production != revised.production,
+        "tags_changed": original.tags != revised.tags,
+        "beats_changed": original.beats != revised.beats,
+        "schedule_changed": original.schedule != revised.schedule,
         "paragraphs_added": added,
         "paragraphs_modified": modified,
         "paragraphs_removed": removed,
@@ -343,7 +462,7 @@ pub(crate) fn summarize(original: &Document, revised: &Document) -> Value {
 }
 
 fn paragraph_preview(paragraph: &Paragraph) -> Value {
-    json!({"kind": paragraph.kind, "text": clip(&paragraph.text, 360), "synopsis": clip(&paragraph.synopsis, 360)})
+    json!({"kind": paragraph.kind, "text": clip(&paragraph.text, 360), "synopsis": clip(&paragraph.synopsis, 360), "color": paragraph.color, "scene_number": paragraph.scene_number, "omitted": paragraph.omitted, "dual": paragraph.dual})
 }
 
 pub(super) fn save_copy(directory: &Path, filename: &str, bytes: &[u8]) -> Result<(), String> {

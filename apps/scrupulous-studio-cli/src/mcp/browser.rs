@@ -60,14 +60,14 @@ pub(super) fn open(library: &Library, args: BrowseArgs) -> Result<Value, String>
     } else {
         None
     };
-    if let Some(entry) = entry {
+    if let Some(entry) = &entry {
         let document = entry.load()?;
         if let Some(scene_id) = args.scene_id {
             screenplay_scene_by_id(&document, positive_id(scene_id)?)?;
         }
     }
     let mut result = library.list();
-    result["initial_screenplay_id"] = json!(entry.map(|entry| &entry.id));
+    result["initial_screenplay_id"] = json!(entry.map(|entry| entry.id));
     result["initial_scene_id"] = json!(args.scene_id);
     Ok(result)
 }

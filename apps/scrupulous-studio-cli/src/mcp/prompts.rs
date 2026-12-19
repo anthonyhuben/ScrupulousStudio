@@ -13,6 +13,9 @@ const DRAFT_SCENE: &str = "draft_scene";
 const CREATE_SCRIPT: &str = "create_screenplay";
 const REVIEW_SCENE: &str = "review_scene";
 const REVIEW_CHANGES: &str = "review_draft_changes";
+const REVIEW_VOICE: &str = "review_character_voice";
+const TRIAGE_NOTES: &str = "triage_screenplay_notes";
+const REVIEW_PRODUCTION: &str = "review_production";
 
 pub(super) fn list(library: &Library) -> Vec<Prompt> {
     let argument = |name, description, required| {
@@ -35,7 +38,7 @@ pub(super) fn list(library: &Library) -> Vec<Prompt> {
             .with_title("Create a screenplay"),
         );
     }
-    if library.entries.is_empty() {
+    if library.entries.is_empty() && library.revision_dir.is_none() {
         return prompts;
     }
     prompts.extend([
@@ -46,7 +49,7 @@ pub(super) fn list(library: &Library) -> Vec<Prompt> {
                 argument(
                     "screenplay_id",
                     "A draft ID from screenplay_list",
-                    library.entries.len() > 1,
+                    library.can_compare(),
                 ),
                 argument(
                     "scene_id",
@@ -62,7 +65,7 @@ pub(super) fn list(library: &Library) -> Vec<Prompt> {
             Some(vec![argument(
                 "screenplay_id",
                 "A draft ID from screenplay_list",
-                library.entries.len() > 1,
+                library.can_compare(),
             )]),
         )
         .with_title("Review story structure"),
@@ -73,7 +76,7 @@ pub(super) fn list(library: &Library) -> Vec<Prompt> {
                 argument(
                     "screenplay_id",
                     "A draft ID from screenplay_list",
-                    library.entries.len() > 1,
+                    library.can_compare(),
                 ),
                 argument(
                     "scene_id",
@@ -84,7 +87,42 @@ pub(super) fn list(library: &Library) -> Vec<Prompt> {
         )
         .with_title("Draft a scene"),
     ]);
-    if library.entries.len() > 1 {
+    prompts.extend([
+        Prompt::new(
+            REVIEW_VOICE,
+            Some("Review a character’s dialogue, voice and consistency."),
+            Some(vec![
+                argument(
+                    "screenplay_id",
+                    "A draft ID from screenplay_list",
+                    library.entries.len() > 1,
+                ),
+                argument("character", "Character name", true),
+            ]),
+        )
+        .with_title("Review character voice"),
+        Prompt::new(
+            TRIAGE_NOTES,
+            Some("Prioritize unresolved screenplay notes and identify affected scenes."),
+            Some(vec![argument(
+                "screenplay_id",
+                "A draft ID from screenplay_list",
+                library.entries.len() > 1,
+            )]),
+        )
+        .with_title("Triage screenplay feedback"),
+        Prompt::new(
+            REVIEW_PRODUCTION,
+            Some("Review scene breakdown, tags and shooting schedule."),
+            Some(vec![argument(
+                "screenplay_id",
+                "A draft ID from screenplay_list",
+                library.entries.len() > 1,
+            )]),
+        )
+        .with_title("Review production readiness"),
+    ]);
+    if library.can_compare() {
         prompts.push(Prompt::new(
             REVIEW_CHANGES,
             Some("Compare a revised draft with its baseline and review the largest story changes."),
@@ -115,7 +153,7 @@ pub(super) fn get(
             )
         }
         REVIEW_STRUCTURE | DRAFT_SCENE
-            if !library.entries.is_empty()
+            if (!library.entries.is_empty() || library.revision_dir.is_some())
                 && args.keys().all(|key| {
                     key == "screenplay_id" || (request.name == DRAFT_SCENE && key == "scene_id")
                 }) =>
@@ -168,7 +206,44 @@ pub(super) fn get(
                 entry.id
             )
         }
-        REVIEW_CHANGES if library.entries.len() > 1 && args.len() == 2 => {
+        REVIEW_VOICE | TRIAGE_NOTES | REVIEW_PRODUCTION
+            if args.keys().all(|key| {
+                key == "screenplay_id" || (request.name == REVIEW_VOICE && key == "character")
+            }) =>
+        {
+            let id = args
+                .get("screenplay_id")
+                .map(|value| value.as_str().ok_or("screenplay_id must be a draft ID"))
+                .transpose()
+                .map_err(invalid)?;
+            let entry = library
+                .select(id)
+                .map_err(|message| ErrorData::invalid_params(message, None))?;
+            match request.name.as_str() {
+                REVIEW_VOICE => {
+                    let character = args
+                        .get("character")
+                        .and_then(|value| value.as_str())
+                        .filter(|name| !name.trim().is_empty() && name.chars().count() <= 256)
+                        .ok_or_else(|| {
+                            invalid("Provide a character name of up to 256 characters")
+                        })?;
+                    format!(
+                        "Review the voice of {character} in draft '{}'. Use screenplay_dialogue to collect their lines across scenes, and read relevant scenes for context. Identify patterns in diction, rhythm, subtext and consistency. Cite paragraph and scene IDs, and suggest concrete revisions for review.",
+                        entry.id
+                    )
+                }
+                TRIAGE_NOTES => format!(
+                    "Review unresolved feedback in draft '{}'. Page through screenplay_notes with resolved=false, read affected paragraphs or scenes, and group feedback by priority and related story issue. Cite note and scene IDs. Propose specific edits and resolve notes only after user review.",
+                    entry.id
+                ),
+                _ => format!(
+                    "Review production readiness for draft '{}'. Page through screenplay_production and screenplay_schedule. Check cast, locations, story days, tagged items and scheduling gaps. Distinguish saved production data from judgments and proposed changes. Cite scene IDs and ask the user to review proposed updates before saving.",
+                    entry.id
+                ),
+            }
+        }
+        REVIEW_CHANGES if library.can_compare() && args.len() == 2 => {
             let before = args
                 .get("before")
                 .and_then(|value| value.as_str())

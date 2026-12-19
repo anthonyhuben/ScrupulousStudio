@@ -37,8 +37,8 @@ pub(super) fn compare(library: &Library, args: CompareArgs) -> Result<Value, Str
     let page = args.page.unwrap_or_default().validate()?;
     let before = library.select(Some(&args.before))?;
     let after = library.select(Some(&args.after))?;
-    let original = before.load()?;
-    let revised = after.load()?;
+    let (original, before_version) = before.snapshot()?;
+    let (revised, after_version) = after.snapshot()?;
     let original_scenes = original.scenes();
     let revised_scenes = revised.scenes();
     let original_keys = scene_keys(&original_scenes, args.match_by);
@@ -98,9 +98,30 @@ pub(super) fn compare(library: &Library, args: CompareArgs) -> Result<Value, Str
     }
 
     let range = page.range(changes.len());
+    let document_changes: Vec<_> = [
+        (
+            original.title_page != revised.title_page
+                || original.include_title_page != revised.include_title_page,
+            "title_page",
+        ),
+        (
+            original.story_embryo != revised.story_embryo,
+            "story_embryo",
+        ),
+        (original.notes != revised.notes, "notes"),
+        (original.beats != revised.beats, "beats"),
+        (original.tags != revised.tags, "tags"),
+        (original.production != revised.production, "production"),
+        (original.schedule != revised.schedule, "schedule"),
+        (original.revisions != revised.revisions, "revision_sets"),
+    ]
+    .into_iter()
+    .filter_map(|(changed, field)| changed.then_some(field))
+    .collect();
     let mut result = json!({
-        "before": {"screenplay_id": before.id, "title": clip(before.title(&original), 160)},
-        "after": {"screenplay_id": after.id, "title": clip(after.title(&revised), 160)},
+        "before": {"screenplay_id": before.id, "title": clip(before.title(&original), 160), "source_version": before_version},
+        "after": {"screenplay_id": after.id, "title": clip(after.title(&revised), 160), "source_version": after_version},
+        "document_changes": document_changes,
         "match_by": match args.match_by { MatchBy::Heading => "heading", MatchBy::Id => "id" },
         "summary": {"added": added, "removed": removed, "changed": changed, "unchanged": unchanged},
         "changes": changes[range.clone()],
@@ -157,6 +178,11 @@ fn changed_fields(
             "assigned_scene_number",
         ),
         (before.omitted != after.omitted, "omission"),
+        (before.color != after.color, "color"),
+        (
+            original.production.get(&before.id) != revised.production.get(&after.id),
+            "production",
+        ),
         (
             original.scene_mappings.get(&before.id) != revised.scene_mappings.get(&after.id),
             "scene_mapping",

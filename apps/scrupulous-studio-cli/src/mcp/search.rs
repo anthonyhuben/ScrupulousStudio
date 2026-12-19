@@ -32,8 +32,8 @@ pub(super) fn search(
     }
 
     let entries = match screenplay_id {
-        Some(id) => std::slice::from_ref(library.select(Some(id))?),
-        None => &library.entries,
+        Some(id) => vec![library.select(Some(id))?],
+        None => library.all_entries(),
     };
     let mut hits = Vec::new();
     let mut unavailable = Vec::new();
@@ -42,8 +42,8 @@ pub(super) fn search(
         .iter()
         .filter(|entry| !citations || entry.source_url.is_some())
     {
-        let document = match entry.load() {
-            Ok(document) => document,
+        let (document, source_version) = match entry.snapshot() {
+            Ok(snapshot) => snapshot,
             Err(error) if screenplay_id.is_some() => return Err(error),
             Err(_) => {
                 unavailable.push(&entry.id);
@@ -59,6 +59,7 @@ pub(super) fn search(
                     rank,
                     id: format!("{}:{}", entry.id, scene.id),
                     entry,
+                    source_version: source_version.clone(),
                     title: scene_title(draft_title, &scene),
                     heading: clip(&scene.heading, 160),
                     number: clip(&scene.number, 32),
@@ -97,6 +98,7 @@ struct Hit<'a> {
     rank: u8,
     id: String,
     entry: &'a Entry,
+    source_version: String,
     title: String,
     heading: String,
     number: String,
@@ -114,6 +116,7 @@ impl Hit<'_> {
             "id": self.id,
             "title": self.title,
             "screenplay_id": self.entry.id,
+            "source_version": self.source_version,
             "scene_id": self.scene_id,
             "number": self.number,
             "heading": self.heading,
