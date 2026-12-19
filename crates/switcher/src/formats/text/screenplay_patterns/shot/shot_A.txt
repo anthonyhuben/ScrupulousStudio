@@ -8,10 +8,14 @@ above-the-shoulder shot
 aerial shot
 aerial shot:
 angle -
+angle - a doorway
 angle - above the counter
 angle - across the display
 angle - at the doorway
 angle - from the sidewalk
+angle - the empty corridor
+angle - the open folder
+angle - the window reflection
 angle - through the window
 angle a
 ANGLE ACROSS
@@ -75,6 +79,7 @@ ANGLE INTO
 angle into the open doorway
 angle on
 ANGLE ON -
+angle on - the open page
 ANGLE ON A
 angle on a handwritten line
 angle on a handwritten note
@@ -186,6 +191,7 @@ angle on their faces
 angle on their reaction
 angle on tv
 angle on:
+angle on: the reflected image
 ANGLE OVER
 angle over her shoulder
 angle over his shoulder
@@ -257,10 +263,12 @@ another angle:
 approach in tracking shot
 
 [shot_framing]
+angle across the empty corridor
 angle along the display shelf
 angle from behind the counter
 angle from the far side of the room
 angle from the opposite side
+angle from the stairwell landing
 angle on the reaction
 angle on the reflection in the window
 angle through the door

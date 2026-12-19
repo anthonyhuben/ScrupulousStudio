@@ -26,6 +26,7 @@ match cut from one image to the next
 match cut from the hand to the page
 match cut from the page to the photograph
 match cut from the photograph to the window
+match cut from the reflection to the room
 match cut on the change of light
 match cut on the gesture
 match cut on the motion

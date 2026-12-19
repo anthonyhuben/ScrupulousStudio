@@ -8,6 +8,7 @@ nervously
 nearly inaudible
 not looking at the speaker
 not looking away
+not looking away from the page
 not looking up
 not meeting the other gaze
 not meeting the other person's gaze
@@ -27,3 +28,4 @@ not convinced
 not getting it
 not listening
 not looking up
+not turning around

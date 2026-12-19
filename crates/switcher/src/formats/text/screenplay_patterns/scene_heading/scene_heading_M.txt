@@ -28,6 +28,7 @@ MORNING - THE NEXT DAY
 MANY YEARS LATER
 MINUTES LATER
 moments after
+moments afterward
 MOMENTS AGO
 MOMENTS BEFORE
 moments before this
@@ -50,6 +51,16 @@ maintenance room
 maintenance storage room
 maintenance workshop
 mall corridor
+mall hallway
+mansion bedroom
+mansion entrance vestibule
+mansion garage
+mansion garden
+mansion hallway
+mansion interior staircase
+mansion side entrance
+mansion side room
+mansion upper landing
 marina
 marina office
 market
@@ -84,6 +95,7 @@ morgue reception desk
 morgue records room
 morgue waiting area
 motel
+motel front lobby
 motel parking lot
 motel reception
 motel room
@@ -99,11 +111,17 @@ museum display hall
 museum display room
 museum entrance
 museum entrance hall
+museum exhibition entrance
 museum exhibition room
 museum front entrance
 museum gallery
+museum gallery corridor
 museum gift shop
+museum loading dock
 museum lobby
+museum public entrance hall
+museum room
+museum storage corridor
 museum storage room
 museum storeroom
 museum ticket desk

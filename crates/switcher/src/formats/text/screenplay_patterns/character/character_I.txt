@@ -56,6 +56,7 @@ in purple
 in red
 in the adjacent room
 in the back
+in the back of the room
 in the back office
 in the back room
 in the back row
@@ -77,9 +78,11 @@ in the examination room
 in the foreground
 in the front
 in the front of the bus
+in the front of the room
 in the front row
 in the hall
 in the hallway
+in the hallway by the door
 in the hallway outside
 in the hospital hallway
 in the interview room
@@ -96,6 +99,7 @@ in the operating room
 in the playground
 in the rear seat
 in the room
+in the room next door
 in the school hallway
 in the shop
 in the stairwell

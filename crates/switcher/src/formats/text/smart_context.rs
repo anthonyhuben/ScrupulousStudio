@@ -820,6 +820,20 @@ mod tests {
     }
 
     #[test]
+    fn expanded_conversation_and_reflection_cues_are_recognized() {
+        assert!(bare_scene_heading("MANSION SIDE ROOM - NIGHT"));
+        assert!(role_cue("news announcer"));
+        assert!(role_cue("student in the hallway by the door"));
+        assert!(narrative_action("She looks from one face to the next."));
+        assert!(delivery_direction("off his sudden silence"));
+        assert!(dialogue_wording("How do you remember it?"));
+        assert!(short_dialogue_reply("You're okay?"));
+        assert!(transition_wording("QUICK MATCH CUT TO:"));
+        assert!(section_marker("END OF THE INTERCUT"));
+        assert!(!transition_wording("END OF THE INTERCUT"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

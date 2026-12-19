@@ -66,8 +66,10 @@ as soon as you
 
 [dialogue_questions]
 am I wrong
+and what do you think
 any idea when
 any idea why
+anybody home
 are they all the same
 are they going
 are they going to notice
@@ -93,6 +95,7 @@ are we really doing this
 are we still
 are we still on for today
 are we still on the bus
+are we still talking about that
 are we supposed to
 are we supposed to be here
 are we supposed to know
@@ -131,6 +134,7 @@ are you still there
 are you suggesting
 are you suggesting something else
 are you sure about that
+are you sure of that
 are you sure that's the right one
 are you sure you heard me
 are you sure you saw that
@@ -186,21 +190,29 @@ absolutely
 absolutely not
 absolutely right
 actually, no
+actually, yeah
 agreed
+all alone
+all clear
 all good
 all of a sudden
 all of them
 all right then
 all right, all right
+all right, stop it
+all right, then
+almost there
 already did
 and so on
 and then what
 and you are
+answer it
 any day now
 any luck
 any news
 any time
 anything else
+anywhere but here
 are we done
 are we good
 are you kidding
@@ -208,15 +220,19 @@ are you sure
 as always
 as far as I know
 as I thought
+as if
 as it happens
 as you said
 at last
 at least for now
+at least I think so
 
 [dialogue_requests]
 answer me honestly
+answer me when you're ready
 answer only if you feel comfortable
 answer the question
 ask me again
+ask me something else
 ask me when we get there
 ask me when you're ready

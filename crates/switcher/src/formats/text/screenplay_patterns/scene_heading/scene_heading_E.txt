@@ -39,6 +39,7 @@ EVENING - MOMENTS LATER
 EVENING - THE SAME NIGHT
 
 [standalone_scene_times]
+earlier in the evening
 EARLIER THAT AFTERNOON
 EARLIER THAT DAY
 EARLIER THAT EVENING
@@ -85,6 +86,7 @@ empty classroom
 empty hallway
 empty kitchen
 empty lobby
+empty lot
 empty office
 empty room
 entrance

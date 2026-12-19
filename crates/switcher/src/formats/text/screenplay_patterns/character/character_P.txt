@@ -69,11 +69,13 @@ police desk officer
 police detective
 police dispatcher
 police officer
+police operator voice
 police radio
 police receptionist
 police records clerk
 police station clerk
 police station receptionist
+police voice
 pool attendant
 pool lifeguard
 pool manager

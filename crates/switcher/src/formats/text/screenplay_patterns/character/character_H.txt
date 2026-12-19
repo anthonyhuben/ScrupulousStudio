@@ -21,6 +21,7 @@ hospital administrator
 hospital admission clerk
 hospital admissions nurse
 hospital attendant
+hospital doctor
 hospital intake clerk
 hospital orderly
 hospital patient

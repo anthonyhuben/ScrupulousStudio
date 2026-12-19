@@ -61,14 +61,18 @@ off a confused look
 off a hesitant nod
 off a long look
 off a long silence
+off a puzzled expression
 off a puzzled look
 off a questioning look
+off a quick glance
 off a silent exchange
 off a surprised look
 off her confused look
 off her silent stare
+off her sudden silence
 off his confused look
 off his silent stare
+off his sudden silence
 off the other person's expression
 off the other person's look
 off the other person's stare

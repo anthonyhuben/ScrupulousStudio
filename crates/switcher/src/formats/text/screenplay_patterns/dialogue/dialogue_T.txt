@@ -98,6 +98,7 @@ to tell you the truth
 
 [dialogue_questions]
 tell me, why
+then who did
 
 [dialogue_responses]
 tell me about it
@@ -113,6 +114,7 @@ that doesn't sound familiar
 that doesn't sound like you
 that doesn't sound right
 that doesn't surprise me
+that doesn't tell me much
 that doesn't tell us much
 that explains a lot
 that figures
@@ -128,6 +130,7 @@ that makes a certain kind of sense
 that makes more sense
 that makes no sense
 that makes sense
+that makes sense to me
 that may be so
 that must be it
 that must have been
@@ -180,6 +183,7 @@ that's not fair
 that's not going to work
 that's not good
 that's not how I remember it
+that's not how I see it
 that's not how I would put it
 that's not how it works
 that's not much help
@@ -213,6 +217,7 @@ that's what I mean
 that's what I thought
 that's what I was afraid of
 that's what I was going to say
+that's what I was wondering
 that's what I'm saying
 that's what I'm talking about
 that's what I'm trying to say
@@ -241,6 +246,7 @@ there's no time to
 there's no way
 there's no way of knowing
 there's no way to
+there's no way to be sure
 there's no way to know
 there's nobody here
 there's nothing I can do
@@ -279,6 +285,7 @@ take it slow
 take me through it
 take my word for it
 take your time
+tell him
 tell me again
 tell me all about it
 tell me as much as you can
@@ -310,10 +317,12 @@ tell me what you noticed
 tell me what you remember
 tell me what you remember first
 tell me what you saw
+tell me what you thought
 tell me what you thought at the time
 tell me what you're doing
 tell me what you're thinking
 tell me when to stop
+tell me when you noticed
 tell me when you're ready
 tell me where it is
 tell me where to start
@@ -334,6 +343,7 @@ try to get some rest
 try to get some sleep
 try to put it into words
 try to remember
+try to remember the details
 try to see it my way
 try to understand
 turn around and look
@@ -346,13 +356,16 @@ thanks anyway
 thanks for listening
 thanks for waiting
 thanks for your help
+thanks so much
 thanks very much
 that depends
+that it is
 that one
 that was cool
 that would explain it
 that's a good point
 that's a good sound
+that's a laugh
 that's a relief
 that's a start
 that's a thought
@@ -364,6 +377,7 @@ that's exactly it
 that's fine
 that's funny
 that's good news
+that's him
 that's it
 that's mine
 that's more like it
@@ -374,22 +388,32 @@ that's the idea
 that's the point
 that's the spirit
 that's the trouble
+that's true
 that's up to you
 that's why I'm here
 that's yours
+then again
+then do it
+then sit
 there goes
 there he goes
+there he is
 there it is
 there she is
 there we are
 there you are
 there you go
+there, there
 they are
+they did
 they do
 they know
+they will
+they're coming
 they're gone
 they're good
 they're here
+they're not
 they're not here
 think again
 think so
@@ -402,3 +426,4 @@ too easy
 too much
 too soon
 try again
+turn around

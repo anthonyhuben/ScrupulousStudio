@@ -38,8 +38,10 @@ sure
 sure thing
 
 [dialogue_questions]
+saw what
 say again
 say what now
+see what
 should I
 should I be concerned
 should I come back
@@ -53,6 +55,7 @@ should we tell someone
 should we wait here
 shouldn't we be
 shouldn't we be going
+so what do we do
 still there
 
 [dialogue_responses]
@@ -83,6 +86,7 @@ such as
 say it
 say it a little louder
 say it again
+say it in your own words
 say no more
 say no more about it
 say that again
@@ -106,8 +110,11 @@ stay right there
 stay where you are
 stay with me
 stay with me on this
+stop her
 stop saying that
+stop talking
 stop that
+stop them
 
 [dialogue_short_replies]
 same as always
@@ -137,6 +144,10 @@ short version
 should be fine
 should have known
 should I
+shut the door
+shut up
+shut your mouth
+sign here
 so am I
 so did I
 so do I
@@ -153,6 +164,7 @@ so what now
 sorry about that
 sorry I'm late
 sorry to hear it
+sorry, sorry
 sounds about right
 sounds familiar
 sounds good
@@ -163,4 +175,6 @@ still waiting
 stop who
 suit yourself
 sure enough
+sure is
+sure it is
 sure thing

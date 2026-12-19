@@ -92,6 +92,7 @@ two-shot of
 two-shot on
 
 [shot_movement]
+tilt down along the stairwell
 tilt down from
 tilt down to the floor
 tilt to reveal

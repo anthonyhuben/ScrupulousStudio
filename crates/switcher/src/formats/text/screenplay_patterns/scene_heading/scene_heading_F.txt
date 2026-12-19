@@ -35,6 +35,7 @@ fire station bay
 fire station office
 first floor corridor
 first floor stairwell
+fitness center
 flight departure gate
 floor of the lobby
 florist cooler
@@ -53,6 +54,7 @@ football practice field
 footbridge
 forest
 forest clearing
+fourth floor hospital corridor
 front door
 front entrance hall
 front entrance of the school

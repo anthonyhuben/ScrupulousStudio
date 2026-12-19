@@ -58,6 +58,7 @@ no, I don't think so
 no, I get it
 no, I hadn't considered it
 no, I hadn't considered that
+no, I hadn't thought of it that way
 no, I hadn't thought of that
 no, I mean it
 no, I meant the other one
@@ -73,6 +74,7 @@ no, that wasn't my impression
 no, that's not it
 no, that's not quite it
 no, that's not quite what I mean
+no, that's not quite what I meant
 no, that's not what
 no, that's not what happened
 no, that's not what I said
@@ -109,6 +111,7 @@ now we're talking
 need a hand
 neither can I
 never mind
+no answer
 no big deal
 no chance
 no clue
@@ -136,16 +139,28 @@ no worries
 no, he doesn't
 no, he won't
 no, he's not
+no, I don't
+no, I'm not
+no, it isn't
+no, it's --
+no, it's--
+no, it's—
 no, no, no
+no, really
+no, she won't
 no, thank you
 no, they won't
 no, we can't
+no, you don't
 no, you're not
+no...no
 none taken
 not a chance
 not a problem
 not a word
 not again
+not all of them
+not always
 not at all
 not coming
 not even close

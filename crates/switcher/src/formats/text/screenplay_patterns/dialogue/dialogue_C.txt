@@ -41,6 +41,7 @@ can I ask how you know
 can I ask what you noticed
 can I ask you
 can I ask you something
+can I ask you why
 can I borrow that for a second
 can I come in
 can I come with you
@@ -94,6 +95,7 @@ can you keep this between us
 can you make out the writing
 can you read the rest
 can you remember how it began
+can you remember when
 can you say that again
 can you see anything from there
 can you see me
@@ -101,9 +103,11 @@ can you see the screen
 can you show me where
 can you tell me
 can you tell me how you know
+can you tell me more
 can you tell me the difference
 can you tell me what changed
 can you tell me what happened
+can you tell me what you saw
 can you tell me when that happened
 can you tell me where you were
 can you tell me which part
@@ -134,6 +138,7 @@ could you possibly
 could you read that back to me
 could you say that a little slower
 could you say that again
+could you say that more slowly
 could you speak a little louder
 could you tell me
 
@@ -174,6 +179,7 @@ come back to that in a minute
 come back tomorrow
 come back when you're ready
 come here for a second
+come on
 come on in
 come on in and sit down
 come on out
@@ -197,6 +203,7 @@ could you tell me why
 
 [dialogue_short_replies]
 can hardly wait
+can I help
 can it wait
 can we not
 can you imagine
@@ -213,6 +220,7 @@ come on now
 come on, come on
 come on, man
 coming right up
+coming through
 could be
 could be worse
 could do

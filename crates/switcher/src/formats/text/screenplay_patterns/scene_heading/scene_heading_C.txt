@@ -42,6 +42,8 @@ cafeteria serving line
 campus athletic center
 campus courtyard
 campus entrance
+campus hallway
+campus lecture hall
 campus mailroom
 campus main entrance
 campus parking lot
@@ -51,6 +53,7 @@ campus residence hall
 campus security desk
 campus security office
 campus walkway
+campus woods
 car
 car back seat
 car dashboard
@@ -90,15 +93,27 @@ checkout counter
 checkout line
 church
 church basement
+church courtyard
+church foyer
 city bus interior
 city hall
+city hall conference room
+city hall corridor
 city hall entrance
+city hall entrance steps
+city hall hallway
+city hall lobby
+city hall meeting room
+city hall public gallery
+city hall records office
+city hall roof
 city hall steps
 city library
 city records counter
 city records office
 city square fountain
 city square walkway
+city street
 classroom
 classroom back row
 classroom back wall
@@ -132,6 +147,7 @@ clinic waiting room
 coach's office
 coat check
 coat room
+coffee house
 coffee shop
 coffee shop counter
 coffee shop entrance
@@ -143,6 +159,8 @@ college dormitory
 college hall
 college lecture hall
 college lecture hall entrance
+college medical building
+college medical building hallway
 college office
 college residence hall
 community center
@@ -174,6 +192,7 @@ construction office
 control booth
 control center
 control desk
+control room
 control room entrance
 control room gallery
 copy room
@@ -207,11 +226,15 @@ court chambers
 court clerk's office
 court records room
 courthouse corridor
+courthouse courtroom doorway
 courthouse entrance
+courthouse entrance hall
 courthouse hallway
 courthouse lobby
+courthouse public corridor
 courthouse steps
 courthouse waiting area
+courthouse witness waiting area
 courtroom corridor
 courtroom entrance
 courtroom gallery

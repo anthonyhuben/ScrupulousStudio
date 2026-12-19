@@ -9,8 +9,10 @@ eyes lowered
 eyes on the photograph
 eyes still on her hands
 eyes still on his hands
+eyes still on the book
 eyes still on the page
 eyes still on the photograph
+eyes still on the speaker
 eyes still on their hands
 
 [delivery_fragments]
@@ -19,6 +21,11 @@ embarrassed
 exasperated
 eyes drifting
 eyes lowered
+eyes on the corridor
+eyes on the crowd
 eyes on the door
 eyes on the page
 eyes on the screen
+eyes still closed
+eyes still shut
+eyes wide

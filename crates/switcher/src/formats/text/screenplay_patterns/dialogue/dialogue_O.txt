@@ -72,6 +72,7 @@ okay, I understand
 okay, let me put it this way
 okay, let me think
 okay, let me think about that
+okay, let me try again
 okay, let's take another look
 okay, let's take it from there
 okay, so what happened
@@ -109,6 +110,9 @@ oh, well
 oh, yeah
 okay then
 okay, hold on
+okay, maybe --
+okay, maybe--
+okay, maybe—
 okay, okay
 okay, sorry
 okay, then
@@ -116,9 +120,12 @@ on my way
 on second thought
 on the contrary
 one at a time
+one more
 one more time
 only if you want
 only joking
 only just
+open it
 or maybe not
+or something
 out of the question

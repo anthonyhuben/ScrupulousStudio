@@ -59,6 +59,8 @@ soft and calm
 softly, almost to herself
 softly, almost to himself
 softly, almost to themselves
+softly, as if to herself
+softly, as if to himself
 sounding out the word
 speaking at the same time
 speaking from off camera
@@ -88,6 +90,7 @@ still looking away
 still looking down
 still on the phone
 still speaking softly
+still trying to decide
 still turning it over
 stopping halfway through
 stressing the first word
@@ -130,6 +133,7 @@ startled
 stiffly
 still confused
 still listening
+still nothing
 still reading
 still smiling
 still thinking

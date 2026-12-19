@@ -37,6 +37,7 @@ LATER THAT NIGHT
 later in the afternoon
 later in the evening
 later in the morning
+later in the night
 LATER THAT AFTERNOON
 LATER THAT DAY
 LATER THAT EVENING
@@ -93,19 +94,26 @@ library entrance
 library entrance hall
 library entrance steps
 library front desk
+library hall
 library information desk
 library reading area
 library reading room
+library reading room entrance
 library reading table
 library reference desk
+library reference desk aisle
+library roof
+library rooftop
 library shelves
 library stacks
+library stacks entrance
 library stairway
 library stairwell
 library storeroom
 library study carrel
 library study room
 library study room doorway
+library upper gallery
 linen closet
 living room
 living room doorway
@@ -121,6 +129,7 @@ living room sofa
 living room threshold
 living room window seat
 loading bay
+loading dock
 loading dock entrance
 loading dock gate
 loading dock office

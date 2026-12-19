@@ -30,6 +30,8 @@ woman
 woman at counter
 woman at desk
 woman behind counter
+woman customer
+woman guest
 woman in back
 woman in car
 woman in crowd

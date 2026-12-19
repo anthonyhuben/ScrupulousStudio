@@ -26,6 +26,7 @@ back hallway of the house
 back of the classroom
 back of the diner
 back of the hospital
+back of the hotel
 back of the lecture hall
 back of the lecture room
 back of the library
@@ -68,6 +69,7 @@ bakery storefront
 bakery waiting area
 balcony
 bank consultation room
+bank entrance
 bank lobby
 bank service counter
 bank teller window
@@ -75,6 +77,7 @@ banquet hall
 bar
 barbershop
 basement
+basement apartment
 basement corridor
 basement door
 basement hallway
@@ -138,6 +141,7 @@ break room
 break room doorway
 break room off the kitchen
 bridge
+building basement
 building entrance
 building entrance hall
 building hallway
@@ -160,6 +164,7 @@ bus rear door
 bus rear window
 bus shelter
 bus shelter bench
+bus station
 bus station entrance
 bus station waiting room
 bus stop

@@ -10,6 +10,7 @@ WHIP PAN TO
 whip pan:
 whip tilt
 whip-pan
+wide -- slow motion
 WIDE ANGLE
 WIDE ANGLE ON
 wide establishing view
@@ -27,6 +28,7 @@ wide shot:
 wide two shot
 wide two-shot
 wide:
+wider -- from overhead
 wider angle
 WIDER ANGLE ON
 wider angle:
@@ -43,6 +45,8 @@ wide establishing shot
 wide from the far doorway
 wide on the empty corridor
 wide on the empty lobby
+wide on the empty stairwell
+wide shot across the lobby
 wide shot from the stairwell
 wide shot of the waiting area
 wide-angle shot

@@ -21,6 +21,9 @@ INTERIOR.
 indoor basketball court
 indoor pool
 indoor running track
+industrial building
+industrial garage
+industrial park outside the factory
 infirmary
 information booth
 information counter

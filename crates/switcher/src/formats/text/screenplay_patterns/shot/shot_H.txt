@@ -13,6 +13,7 @@ high angle close up
 high angle from the stairwell
 HIGH ANGLE ON
 high angle over the conference table
+high angle over the empty lobby
 high angle over the field
 high angle tracking shot
 high angle view
@@ -28,6 +29,7 @@ hold frame:
 [shot_framing]
 her POV
 high angle across the room
+high angle from the gallery
 high angle on the landing
 high angle over the desk
 high angle over the reception desk

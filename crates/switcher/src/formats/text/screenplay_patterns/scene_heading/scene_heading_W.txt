@@ -25,6 +25,7 @@ walkway
 ward desk
 ward reception desk
 warehouse
+warehouse alley
 warehouse loading bay
 warehouse loading dock
 warehouse office

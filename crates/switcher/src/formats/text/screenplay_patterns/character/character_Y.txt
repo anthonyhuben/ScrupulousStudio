@@ -6,6 +6,7 @@ yard supervisor
 young adult
 young boy
 young child
+young doctor
 young girl
 young man
 young man at desk

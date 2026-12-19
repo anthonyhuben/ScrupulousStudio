@@ -10,6 +10,7 @@ office building
 office building entrance
 office building lobby
 office conference room
+office conference room entrance
 office copy room
 office corridor
 office cubicle
@@ -26,6 +27,7 @@ office kitchenette
 office lobby
 office reception
 office reception area
+office reception area doorway
 office reception counter
 office reception desk
 office stair landing
@@ -33,9 +35,11 @@ office stairwell
 office supply room
 office trailer
 office waiting area
+office waiting area entrance
 office waiting room
 office waiting room entrance
 office window
+office window alcove
 office wing
 operating room
 operating theater corridor

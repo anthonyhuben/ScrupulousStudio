@@ -13,6 +13,9 @@ maintenance dispatcher
 maintenance supervisor
 maintenance technician
 maintenance worker
+male customer
+male student
+male teacher
 male voice
 man
 man at counter
@@ -23,6 +26,7 @@ man in car
 man in crowd
 man in doorway
 man in hall
+man in the crowd
 man on phone
 man on radio
 manager

@@ -62,6 +62,7 @@ playground entrance
 playground fence
 playground steps
 police briefing room
+police car
 police department lobby
 police interview room
 police records office
@@ -90,6 +91,8 @@ press briefing room
 press room
 press room entrance
 print shop
+private club
+private medical center
 private office doorway
 private office entrance
 projection booth

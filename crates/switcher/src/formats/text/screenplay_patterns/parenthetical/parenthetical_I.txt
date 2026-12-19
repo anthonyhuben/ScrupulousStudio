@@ -204,6 +204,7 @@ in something close to a whisper
 in the quiet that follows
 in the same breath
 in the same low voice
+in the same measured voice
 interrupting again
 interrupting gently
 interrupting sharply
@@ -223,6 +224,7 @@ into the speaker grille
 [delivery_fragments]
 impatient
 in a measured tone
+in a quieter voice
 in a restrained voice
 in a whisper
 in tears

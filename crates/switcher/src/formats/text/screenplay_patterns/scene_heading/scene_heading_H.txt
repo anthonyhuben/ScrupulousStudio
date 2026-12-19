@@ -10,7 +10,10 @@ HOURS LATER
 
 [scene_locations]
 hall
+hall by the gym
 hall closet
+hall near the library
+hall of records
 hall outside the classroom
 hall outside the clinic
 hall outside the conference room
@@ -28,8 +31,10 @@ hall outside the principal's office
 hall outside the restaurant
 hall outside the waiting room
 hallway
+hallway at school
 hallway behind the reception desk
 hallway beside the waiting room
+hallway in city hall
 hallway outside the apartment
 hallway outside the bathroom
 hallway outside the classroom
@@ -37,8 +42,11 @@ hallway outside the conference room
 hallway outside the gym
 hallway outside the hospital
 hallway outside the hospital room
+hallway outside the library
+hallway outside the locker room
 hallway outside the office
 hallway outside the principal's office
+hallway outside the school gym
 hallway outside the school library
 harbor office
 head office
@@ -52,26 +60,32 @@ high school stairwell
 highway
 hillside
 hospital
+hospital administration corridor
 hospital administration hallway
 hospital administration office
 hospital admission desk
 hospital admissions
+hospital changing room
 hospital consultation room
 hospital consultation room entrance
 hospital corridor
 hospital corridor entrance
 hospital elevator
+hospital elevator lobby
 hospital entrance
 hospital entrance hall
 hospital entrance lobby
+hospital exam room
 hospital examination area
 hospital examination room
 hospital front entrance
 hospital garden
 hospital hallway
 hospital lift
+hospital loading dock
 hospital nurses station
 hospital parking lot
+hospital patient room doorway
 hospital pharmacy
 hospital reception
 hospital reception area
@@ -86,6 +100,7 @@ hospital stairwell
 hospital visitor entrance
 hospital visitor lounge
 hospital waiting area
+hospital waiting area entrance
 hospital waiting room
 hospital waiting room doorway
 hospital ward
@@ -101,10 +116,14 @@ hotel elevator lobby
 hotel entrance
 hotel entrance hall
 hotel front desk
+hotel garden
+hotel guest room corridor
 hotel hallway
 hotel kitchen
 hotel lobby
 hotel lobby entrance
+hotel lobby seating area
+hotel office
 hotel pool
 hotel reception area
 hotel reception desk

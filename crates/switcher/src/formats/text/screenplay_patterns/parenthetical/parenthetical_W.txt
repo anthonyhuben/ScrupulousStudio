@@ -234,5 +234,6 @@ with mock concern
 with quiet urgency
 with urgency
 without looking
+without looking up
 working it out
 wryly amused

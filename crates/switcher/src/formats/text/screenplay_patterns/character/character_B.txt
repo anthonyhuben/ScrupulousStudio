@@ -99,6 +99,7 @@ behind the glass
 behind the glass partition
 behind the microphone
 behind the news desk
+behind the open door
 behind the reception counter
 behind the reception desk
 behind the register
@@ -111,6 +112,7 @@ by the elevator doors
 by the entrance
 by the open door
 by the rail
+by the reception desk
 by the school bus
 by the shop door
 by the stairwell

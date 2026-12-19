@@ -86,6 +86,7 @@ television control booth
 television control room
 television news desk
 television newsroom
+television studio
 television studio entrance
 television studio floor
 television studio monitor
@@ -116,8 +117,10 @@ town square walkway
 toy store counter
 trailer interior
 train
+train car
 train carriage
 train compartment
+train crossing
 train depot
 train dining car
 train passenger car
@@ -127,7 +130,10 @@ train platform entrance
 train station
 train station entrance
 train station entrance hall
+train station passenger waiting room
 train station platform
+train station platform entrance
+train station ticket hall
 train yard
 training facility
 training room entrance

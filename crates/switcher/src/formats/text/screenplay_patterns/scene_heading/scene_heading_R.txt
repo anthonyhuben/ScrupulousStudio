@@ -35,6 +35,7 @@ registration desk
 rehearsal room
 repair shop
 research lab
+residential alley
 residential street
 rest stop
 restaurant
@@ -52,6 +53,7 @@ restaurant patio
 restaurant service corridor
 restaurant service entrance
 restaurant service window
+restaurant storage room
 restaurant table
 restaurant waiting area
 restaurant waiting room
@@ -70,3 +72,4 @@ roof access door
 roof deck
 roof entrance
 room
+room under the stairs

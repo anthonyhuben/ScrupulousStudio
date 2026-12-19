@@ -86,12 +86,14 @@ profile two-shot
 [shot_movement]
 pan across the classroom
 pan across the empty chairs
+pan across the open folder
 pan across the open notebook
 pan across the row of desks
 pan across to
 pan back across the room
 pan back to the open doorway
 pan back to the television
+pan back toward the reception desk
 pan down to the page
 pan from the doorway to the desk
 pan from the monitor to the room
@@ -109,6 +111,7 @@ pan to the television screen
 pan up to the clock
 pull back from the line of writing
 pull back from the reflected image
+pull back to include the doorway
 pull back to include the whole display
 pull back to reveal
 pull back to show the room
@@ -120,6 +123,7 @@ push in on the handwritten line
 push in on the reaction
 push in through the open doorway
 push in toward
+push in toward the reflected face
 
 [shot_standalone]
 POV insert

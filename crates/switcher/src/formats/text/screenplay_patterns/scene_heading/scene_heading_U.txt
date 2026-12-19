@@ -3,6 +3,7 @@
 
 [scene_locations]
 underpass
+university hall
 university lecture hall
 university library
 university office

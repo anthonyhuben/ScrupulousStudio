@@ -7,6 +7,7 @@ ECU -
 ECU ON
 establishing frame
 EXTREME CLOSE ON
+extreme close on the edge of the page
 extreme close on the written date
 extreme close on the written line
 extreme close up
@@ -33,6 +34,7 @@ eye-level reverse
 establishing shot
 establishing view
 extreme close on the paper
+extreme close on the printed line
 extreme close shot
 extreme close up on the date
 extreme close up on the ink

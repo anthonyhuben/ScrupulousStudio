@@ -17,6 +17,7 @@ a beat passes
 a beat, then
 a brief pause follows the question
 a brief silence
+a brief silence follows
 a brief silence hangs between them
 a car comes to a stop
 a car drives
@@ -65,12 +66,14 @@ a long beat
 a long moment passes
 a long pause
 a long pause before the answer
+a long pause follows
 a long silence
 a moment
 a moment goes by
 a moment later
 a moment of stillness
 a moment passes
+a moment passes before the reply
 a moment passes in silence
 a moment, then
 a pause
@@ -99,6 +102,7 @@ a voice whispers
 across the empty room
 across the room
 after a beat
+after a brief hesitation
 after a long silence
 after a moment
 after a moment of silence
@@ -127,6 +131,7 @@ as the
 as the door
 as the door swings open
 as the last word fades
+as the last word trails off
 as the light shifts across the room
 as the room comes into focus
 as the screen comes into focus
@@ -232,6 +237,7 @@ a clock ticks in the silence
 a cloud of breath hangs in the air
 a cloud of snow settles on the sidewalk
 a cup tips onto its side
+a door swings slowly open
 a drawer rattles on its runners
 a drop of coffee slides down the side of the mug
 a drop of rain runs down the window
@@ -239,6 +245,7 @@ a drop of water gathers on the rim of the glass
 a drop of water hits the counter
 a faint echo comes back
 a faint hum fills the empty room
+a faint reflection crosses the glass
 a faint reflection moves across the glass
 a figure appears at the window
 a figure moves out of frame
@@ -260,8 +267,10 @@ a line of light falls across the closed book
 a long pause follows the question
 a long shadow stretches across the floor
 a long silence follows
+a long silence follows the question
 a loose corner of the photograph curls up
 a loose sheet of paper skitters across the floor
+a low hum carries through the room
 a low hum fills the room
 a moment of silence follows
 a muffled announcement echoes overhead
@@ -269,6 +278,7 @@ a muffled voice carries through the wall
 a page flutters to the floor
 a page lifts and settles in the draft
 a page lifts in the draft
+a page settles against the open book
 a page turns in the draft
 a patch of snow slides from the roof
 a pause opens between the words
@@ -277,9 +287,11 @@ a phone buzzes inside the bag
 a phone vibrates against the desk
 a plate slides across the counter
 a quiet murmur carries down the hall
+a quiet murmur passes down the corridor
 a receipt slips from the open folder
 a reflection appears in the glass
 a reflection passes across the glass
+a reflection shifts in the window
 a reflection shimmers on the glass
 a ribbon unfurls across the wrapping paper
 a ripple of laughter runs through the room
@@ -297,6 +309,7 @@ a shadow crosses the wall
 a shadow falls across the floor
 a shadow falls across the page
 a shadow moves across the wall
+a shadow moves along the far wall
 a shadow passes across the desk
 a shadow passes the window
 a small figure crosses the snowy field
@@ -305,6 +318,7 @@ a soft chime comes from the intercom
 a soft chime comes from the shop entrance
 a soft chime sounds in the distance
 a soft rustle comes from the corner
+a soft sound comes from the hall
 a spoon clinks against the saucer
 a spoon turns slowly in the cup
 a stack of papers slides sideways
@@ -319,6 +333,7 @@ a sudden silence follows the question
 a television image flickers on the screen
 a thin curl of steam rises from the cup
 a thin layer of dust lifts from the page
+a thin line of light reaches the floor
 a thin shadow crosses the doorway
 a trail of footprints crosses the snow
 a trail of footprints cuts across the snow
@@ -327,6 +342,7 @@ a voice comes from the hall
 a voice speaks softly
 a whistle sounds in the distance
 a window lights up in the dark
+a window rattles in the wind
 a window rattles in the winter wind
 a yellow bus pulls up to the curb
 an envelope drops through the slot

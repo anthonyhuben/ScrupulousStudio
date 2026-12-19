@@ -18,6 +18,7 @@ several days earlier
 SEVERAL DAYS LATER
 several hours earlier
 several hours later
+several minutes before
 several minutes later
 SEVERAL MONTHS LATER
 several seconds earlier
@@ -39,6 +40,8 @@ school auditorium doorway
 school auditorium entrance
 school auditorium stage
 school band room
+school basement
+school bus
 school bus aisle
 school bus depot
 school bus drop-off area
@@ -54,6 +57,7 @@ school cafeteria serving area
 school classroom
 school classroom door
 school classroom doorway
+school classroom entrance hall
 school computer lab
 school corridor
 school corridor doorway
@@ -75,23 +79,29 @@ school gym entrance
 school gym floor
 school gymnasium
 school hall
+school hall outside the library
 school hallway
 school hallway lockers
 school hallway stairwell
 school health office
 school health room
+school kitchen
 school library
 school library desk
 school library entrance
 school library reading area
 school library reading room
+school lounge
+school lounge hall
 school main entrance
 school main hallway
 school main office
 school main staircase
+school main stairwell
 school office
 school office entrance
 school office reception area
+school office waiting area
 school office waiting room
 school parking entrance
 school parking lot
@@ -111,6 +121,7 @@ school stairwell landing
 school television studio
 school track
 school track entrance
+school walkway
 schoolyard entrance
 schoolyard fence
 screening room
@@ -156,8 +167,10 @@ side corridor
 side door
 side entrance
 side landing
+side of the gym
 side room
 side street
+side tunnel
 side yard
 sidewalk
 sidewalk cafe
@@ -165,12 +178,14 @@ sitting room
 sitting room window
 small apartment kitchen
 small bedroom
+small building
 small hospital room
 small house
 small kitchen
 small office
 small office waiting room
 small room
+small theater
 snow-covered driveway
 snow-covered field
 snow-covered mountain road
@@ -202,6 +217,7 @@ stage door entrance
 stage entrance
 stage lighting booth
 stage wings
+stair landing
 staircase landing
 stairwell
 stairwell by the elevator
@@ -238,20 +254,24 @@ store stockroom
 store window
 storefront window
 street
+street by the diner
 street corner
 street corner crosswalk
 street crossing
 street curb
 street entrance
 street intersection
+street near the school
 street outside the hospital
 street outside the school
 street outside the shop
 street outside the station
 street vendor stall
+student store
 studio
 studio booth
 studio control booth
+studio control booth entrance
 studio control desk
 studio control room
 studio corridor
@@ -261,7 +281,11 @@ studio lobby
 studio lot
 studio office
 studio recording floor
+studio recording room entrance
 studio viewing room
+studio viewing room doorway
+suburban basement
+suburban front yard
 suburban intersection
 suburban sidewalk
 suburban street
@@ -273,6 +297,7 @@ subway platform
 subway station
 subway ticket booth
 subway ticket hall
+subway train
 subway tunnel
 supermarket aisle
 supermarket checkout

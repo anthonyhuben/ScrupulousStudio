@@ -18,5 +18,6 @@ zoom in on the reflection
 zoom in on the television
 zoom out from the open page
 zoom out to
+zoom out to reveal the room
 zoom out to the room
 zoom through to

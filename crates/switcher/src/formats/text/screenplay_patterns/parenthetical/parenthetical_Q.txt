@@ -21,6 +21,7 @@ quietly, to the class
 quietly, to their companion
 quietly, to themselves
 quietly, without looking up
+quietly, without turning
 
 [delivery_fragments]
 quieter

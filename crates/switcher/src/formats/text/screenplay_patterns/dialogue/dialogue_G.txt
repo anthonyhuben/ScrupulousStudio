@@ -71,6 +71,8 @@ go on, I'm listening
 good night
 
 [dialogue_short_replies]
+get away
+get it
 get up
 give it back
 give or take

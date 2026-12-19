@@ -155,6 +155,7 @@ student clerk
 student council president
 student counselor
 student journalist
+student on the floor
 student reporter
 student representative
 student services adviser

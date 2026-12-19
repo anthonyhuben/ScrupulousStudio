@@ -8,6 +8,7 @@ ON BLACK:
 on screen - the handwritten note
 on screen - the photograph
 ON SCREEN:
+on the reflected image
 on the screen - a still image
 on-screen graphic:
 onscreen graphic:
@@ -66,6 +67,7 @@ on their hands
 [shot_framing]
 on the television screen
 our POV
+over the shoulder at the open book
 over the shoulder at the open page
 over the shoulder at the photograph
 over the shoulder back to the door

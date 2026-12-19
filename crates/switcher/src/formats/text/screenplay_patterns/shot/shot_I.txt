@@ -28,6 +28,9 @@ insert shot of the scoreboard
 insert shot:
 insert tight on the handwriting
 insert:
+insert: a photograph
+insert: the handwritten note
+insert: the open notebook
 
 [shot_framing]
 in profile

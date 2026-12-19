@@ -268,6 +268,7 @@ would you please
 wouldn't you
 
 [dialogue_questions]
+was that a question
 wasn't that what
 weren't you going to
 what about you
@@ -283,6 +284,7 @@ what are they
 what are they doing
 what are they going to
 what are they saying
+what are we doing
 what are we doing here
 what are we going to do
 what are we looking at
@@ -367,6 +369,7 @@ what did you say happened
 what did you see
 what did you think
 what did you think I meant
+what did you think it meant
 what did you think of
 what did you think when you saw it
 what did you think would happen
@@ -382,6 +385,7 @@ what do I do with this
 what do I have
 what do I have to do
 what do I know
+what do I make of that
 what do I mean
 what do I need
 what do I owe you
@@ -417,6 +421,7 @@ what do you need me to
 what do you recall about it
 what do you remember
 what do you remember about that
+what do you remember first
 what do you say
 what do you suggest
 what do you suppose
@@ -436,6 +441,7 @@ what do you want to hear
 what do you want to know
 what do you want us to do
 what does
+what does he want
 what does it look like
 what does it matter
 what does it mean
@@ -446,6 +452,7 @@ what does that have to do with
 what does that have to do with anything
 what does that mean anyway
 what does that mean for us
+what does that remind you of
 what does that suggest to you
 what does that tell you
 what does this have to do with
@@ -456,6 +463,7 @@ what else did you notice
 what else do you
 what else is there
 what happened after that
+what happened after you left
 what happened back there
 what happened in the meantime
 what happened in there
@@ -510,6 +518,7 @@ what is it that bothers you
 what is it this time
 what is it you want
 what is it you're trying to
+what is it, then
 what is she doing here
 what is she talking about
 what is that supposed to mean
@@ -538,6 +547,7 @@ what was I going to say
 what was I supposed to do
 what was I thinking
 what was it you said
+what was it you wanted
 what was that about
 what was that noise
 what was the question
@@ -573,7 +583,9 @@ what's going on out there
 what's going through your mind
 what's going to happen
 what's he doing
+what's he doing here
 what's he talking about
+what's his name
 what's holding us up
 what's in it for you
 what's it got to do with
@@ -600,17 +612,20 @@ what's the point
 what's the point in
 what's the point of that
 what's the problem with
+what's the story
 what's the story with
 what's the word for
 what's the worst that could happen
 what's this
 what's this all about
 what's this got to do with
+what's up
 what's wrong with it
 what's wrong with me
 what's wrong with that
 what's wrong with you
 what's your excuse
+what's your name
 what's your plan
 what's your point
 what's your reason
@@ -629,6 +644,7 @@ when did you get here
 when did you last
 when did you last hear from
 when did you last see
+when did you last see it
 when did you start to wonder
 when do we get to
 when do we have to
@@ -650,6 +666,7 @@ when were you going to tell me
 when would
 where are
 where are the others
+where are they
 where are they going
 where are we going
 where are we going now
@@ -672,6 +689,7 @@ where did we leave it
 where did you come from
 where did you get that
 where did you get that from
+where did you get that idea
 where did you get that impression
 where did you go
 where did you hear
@@ -693,12 +711,14 @@ where have you been hiding
 where is everybody
 where is everybody going
 where is he
+where is he now
 where is it now
 where is she
 where should
 where were
 where were we
 where were you this morning
+where's he going
 which one do you
 which way did
 who are
@@ -718,10 +738,12 @@ who does
 who does he think he is
 who does she think she is
 who does that belong to
+who doesn't
 who else did you ask
 who else did you talk to
 who else is coming
 who else knows
+who else knows about it
 who else knows about this
 who else was there
 who else was there at the time
@@ -730,6 +752,7 @@ who gave you that
 who had
 who has
 who is going to
+who is he
 who is it
 who is picking you up
 who knows about it
@@ -743,7 +766,9 @@ who told you to
 who told you to do that
 who wants to go first
 who wants to know
+who was it
 who was that on the phone
+who was there with you
 who's been
 who's calling
 who's going to
@@ -773,6 +798,7 @@ why did you bring it here
 why did you do that
 why did you leave
 why did you say that
+why did you think that
 why didn't
 why didn't you say
 why didn't you say so
@@ -797,6 +823,7 @@ why don't we ask the teacher
 why don't we just
 why don't we try
 why don't you tell me
+why him
 why is everyone
 why is everyone staring
 why is it that
@@ -810,8 +837,10 @@ why would
 why would anyone
 why would anyone do that
 why would he
+why would he do that
 why would I do that
 why would she
+why would that matter
 why would they
 why would you remember that
 why would you say that
@@ -831,6 +860,7 @@ would you like another slice
 would you mind explaining that
 would you mind if
 would you mind taking a look
+would you mind telling me why
 would you please sit down
 would you please tell me
 would you rather
@@ -852,6 +882,7 @@ we could do that
 we didn't have a choice
 we didn't know that
 we don't have all the facts
+we don't have enough information
 we don't have much time
 we don't have time
 we don't have to
@@ -885,12 +916,14 @@ we were talking about something else
 we'd better hurry
 we'd better not
 we'll have to see
+we'll have to wait and see
 we'll never know
 we'll see about that
 we're going to be okay
 we're not alone
 we're not finished
 we're not going to
+we're not leaving without it
 we're running out of time
 we're supposed to be
 we've got to go
@@ -904,6 +937,7 @@ well, I thought you
 well, if you put it that way
 well, maybe
 well, maybe you're right
+well, that depends
 well, that depends on
 well, that depends what you mean
 well, that explains it
@@ -950,8 +984,13 @@ would you mind telling me
 wait and see
 wait what
 want some
+watch it
 way ahead of you
+we did
+we do
+we got a problem
 we got it
+we know
 we'll manage
 we'll see
 we're back
@@ -959,6 +998,10 @@ we're clear
 we're closed
 we're here
 we're leaving
+we're not
+we're not --
+we're not--
+we're not—
 we're okay
 we're on it
 we're ready
@@ -969,8 +1012,10 @@ well spotted
 well, all right
 well, maybe
 well, okay
+well, sure
 well, then
 well, well
+well, yes
 what a coincidence
 what a day
 what a mess
@@ -988,6 +1033,9 @@ what difference does it make
 what do you got
 what else
 what for
+what if --
+what if--
+what if—
 what is it now
 what luck
 what makes you ask
@@ -1006,6 +1054,7 @@ what's the catch
 what's the matter
 what's the point
 what's the question
+what's up
 what's what
 what's wrong
 whatever works
@@ -1022,6 +1071,7 @@ where was it
 who cares
 who did this
 who else
+who is it
 who is that
 who knew
 who knows

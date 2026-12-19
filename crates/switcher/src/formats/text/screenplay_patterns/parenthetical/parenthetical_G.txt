@@ -23,6 +23,7 @@ growing quieter
 [delivery_variants]
 glancing at the door, then back
 glancing at the watch
+glancing back at the doorway
 glancing down at her hands
 glancing down at his hands
 glancing down at their hands

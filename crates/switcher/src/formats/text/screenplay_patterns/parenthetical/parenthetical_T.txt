@@ -87,6 +87,7 @@ the words coming fast
 then, a little louder
 then, after a pause
 then, more quietly
+then, to the person beside them
 then, to the room
 thinking about it
 thinking to herself
@@ -139,16 +140,19 @@ trying to sound cheerful
 trying to sound convincing
 turning away from the phone
 turning back to the screen
+turning back to the speaker
 turning her attention back to the speaker
 turning his attention back to the speaker
 turning their attention back to the speaker
 turning to face the door
 turning to the window
+turning toward the doorway
 
 [delivery_fragments]
 takes a breath
 takes a step back
 taking a look
+taking it in
 talking fast
 talking quickly
 teary
@@ -205,6 +209,7 @@ trying again
 trying it on
 trying not to smile
 trying to whisper
+turning away
 turning back
 turns a page
 turns away

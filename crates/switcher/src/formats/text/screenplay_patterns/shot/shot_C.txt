@@ -120,7 +120,9 @@ close detail of
 close on
 close on -
 close on - a folded note
+close on - a handwritten note
 close on - the edge of the page
+close on - the folded page
 close on - the glass
 close on - the receipt
 close on - the window
@@ -165,6 +167,7 @@ CLOSE ON THE DOOR
 close on the door latch
 close on the doorway
 close on the edge of
+close on the edge of the frame
 close on the edge of the page
 close on the edge of the photograph
 close on the edge of the table
@@ -212,6 +215,7 @@ close on the printed words
 close on the reflection
 close on the reflection in
 close on the reflection in the glass
+close on the reflection in the window
 close on the rim of the glass
 CLOSE ON THE ROOM
 close on the scoreboard
@@ -234,8 +238,10 @@ close on: her hand
 close on: his hand
 close on: the clock
 close on: the door
+close on: the open book
 close on: the page
 close on: the screen
+close on: the window reflection
 close shot
 close up
 close up - the hands
@@ -274,6 +280,7 @@ closer on the car
 closer on the doorway
 closer on the image
 closer on the monitor
+closer on the open page
 closer on the reflection
 closer on the screen
 CLOSER TO
@@ -331,6 +338,7 @@ close up the screen
 
 [shot_movement]
 camera drifts past the open door
+camera eases away from the page
 camera follows along
 camera follows the line of the table
 camera holds on
@@ -338,9 +346,11 @@ camera lowers to
 camera moves alongside
 camera moves away
 camera moves closer
+camera moves from the glass to the doorway
 camera moves from the page to the window
 camera moves past the hanging flowers
 camera moves past the open folder
+camera pans across the reflected room
 camera pans across the shelves
 camera pans along the counter
 camera pans back to
@@ -353,6 +363,7 @@ camera pulls back from the glass
 camera pulls back from the reflection
 camera pulls back to include the doorway
 camera pulls back to reveal the display
+camera pulls back to show the whole hallway
 camera pulls out
 camera pulls out through the window
 camera pushes closer
@@ -369,6 +380,7 @@ camera tilts back to
 camera tilts down to the page
 camera tilts from the hands to the face
 camera tilts from the page to the doorway
+camera tilts from the window to the floor
 camera tracks across the conference table
 camera tracks along the wall
 camera tracks beside the counter

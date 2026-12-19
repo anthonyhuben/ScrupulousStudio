@@ -159,8 +159,12 @@ you've got to be
 you’re not
 
 [dialogue_questions]
+yeah, why
 you expecting someone
 you waiting for someone
+you'll what
+you're leaving already
+you're sure you're okay
 
 [dialogue_responses]
 yeah, but I don't
@@ -213,6 +217,7 @@ you make it sound like
 you may be right
 you may have a point
 you might be right
+you might be right about it
 you might be right about that
 you must be joking
 you must have had a reason
@@ -244,6 +249,7 @@ you'd have to ask
 you'd think so
 you're asking the wrong question
 you're going to be fine
+you're going to be okay
 you're going to have to
 you're making an assumption
 you're missing something
@@ -256,10 +262,13 @@ you've got me there
 you've got to be kidding
 
 [dialogue_short_replies]
+yeah, all right
+yeah, okay
 yeah, that one
 yes it did
 yes please
 yes, it is
+yes, it was
 yes, it would
 yes, of course
 yes, please
@@ -278,18 +287,34 @@ you never know
 you read my mind
 you said it
 you tell me
+you were right
 you'd better not
+you'll be fine
+you'll be okay
+you'll do fine
 you're all set
 you're back
+you're home
 you're kidding
+you're nervous
+you're not coming
+you're not going anywhere
 you're not wrong
+you're okay
 you're right
+you're shaking
+you're sure
 you're too kind
 you're up
 you're welcome
 you're wrong
+you've come home
 you, too
 your call
 your choice
+your father
+your hands
+your mother
 your point being
+your sister
 your turn

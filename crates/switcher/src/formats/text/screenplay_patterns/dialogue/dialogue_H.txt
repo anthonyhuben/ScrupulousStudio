@@ -64,6 +64,7 @@ how's
 have you got a minute
 haven't we met before
 haven't you heard
+hear what
 how about now
 how about we try
 how am I supposed to
@@ -122,6 +123,7 @@ how do you know what I was going to say
 how do you mean
 how do you plan to
 how do you propose
+how do you remember it
 how do you tell the difference
 how do you want to handle it
 how does it feel
@@ -137,6 +139,7 @@ how is she
 how is that possible
 how long ago was
 how long ago was that
+how long ago was this
 how long did you wait
 how long do I have
 how long do we have
@@ -206,6 +209,7 @@ hold on a moment
 hold on a second
 hold on while I check
 hold on, hold on
+hold on, I have a question
 hold on, I need to
 hold on, let me finish
 hold on, what happened
@@ -214,21 +218,31 @@ hold the bus for a second
 hold the line
 
 [dialogue_short_replies]
+had to
 half past
 half right
 hang in there
 happy to help
 have a good day
 have a good time
+have a seat
 have it your way
+have to
 have you
 have you now
 he did
 he did it
 he does
+he doesn't know
 he is
+he never said that
+he's coming
+he's fine
 he's gone
+he's here
 he's new
+he's not
+he's not here
 he's right
 hear you loud and clear
 here goes

@@ -34,7 +34,10 @@ fair enough then
 fair point
 fine by me
 fine with me
+fine, thanks
 first I've heard
+five minutes
+five seconds
 for a moment
 for all I know
 for now
@@ -44,3 +47,6 @@ for what reason
 forget about it
 forget it
 from the top
+
+[dialogue_questions]
+feel better

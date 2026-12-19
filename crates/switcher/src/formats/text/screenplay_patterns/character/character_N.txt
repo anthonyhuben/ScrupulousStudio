@@ -9,6 +9,7 @@ neighbor at door
 neighbor on phone
 neighbors
 news anchor
+news announcer
 news camera operator
 news correspondent
 news desk assistant
@@ -31,6 +32,7 @@ night desk clerk
 night duty clerk
 night guard
 night manager
+night officer
 night porter
 night receptionist
 night shift nurse

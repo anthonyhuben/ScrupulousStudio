@@ -11,6 +11,7 @@ reading from the board
 reading from the display
 reading from the envelope
 reading from the note
+reading from the notebook
 reading from the page
 reading from the screen
 reading it back

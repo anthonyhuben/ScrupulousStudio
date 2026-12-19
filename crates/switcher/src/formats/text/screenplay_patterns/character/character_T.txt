@@ -37,14 +37,20 @@ television producer
 television reporter
 television viewer
 the adults
+the bartender
 the boys
 the children
 the class
 the girls
+the host
 the kids
+the man
 the parents
 the students
 the teachers
+the waiter
+the waitress
+the woman
 theater attendant
 theatre usher
 therapist
@@ -118,4 +124,5 @@ ticket office
 [role_qualifiers]
 through the door
 through the glass
+through the open door
 through the speaker

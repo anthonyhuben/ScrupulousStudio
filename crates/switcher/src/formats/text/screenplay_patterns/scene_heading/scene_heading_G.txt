@@ -44,6 +44,7 @@ gym entrance doorway
 gym entrance hall
 gym equipment closet
 gym floor
+gym foyer
 gym mezzanine
 gym office
 gym storage room

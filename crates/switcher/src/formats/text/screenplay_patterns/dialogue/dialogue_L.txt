@@ -63,6 +63,7 @@ let go
 let go of me
 let her finish
 let him finish
+let him go
 let me ask you something
 let me ask you this
 let me be clear
@@ -104,6 +105,7 @@ let's get to work
 let's give it a try
 let's go back
 let's go back over it
+let's go back to the beginning
 let's go over it again
 let's go somewhere else
 let's hear it
@@ -115,6 +117,7 @@ let's keep it simple
 let's leave it at that
 let's leave it there
 let's look at it again
+let's look at it another way
 let's look at the facts again
 let's not do this here
 let's not get ahead of ourselves
@@ -147,6 +150,7 @@ listen to what I'm saying
 listen very carefully
 listen, I know
 listen, you have to
+look again
 look at it from my side
 look at it this way
 look at me for a second
@@ -156,6 +160,7 @@ look at the screen
 look at the time
 look at what I mean
 look out
+look who's talking
 look, I understand
 look, I'm trying to
 look, just
@@ -173,6 +178,7 @@ let's do this
 let's hope so
 let's look around
 let's move
+let's see
 like I said
 like what
 long time no see
