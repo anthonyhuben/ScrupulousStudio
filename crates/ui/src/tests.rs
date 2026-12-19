@@ -13997,3 +13997,65 @@ fn quick_query_settings_download_is_explicit_and_fact_answers_stay_inline() {
     assert_eq!(&*model.questions.lock().unwrap(), &["Who invented the telephone?"]);
     assert_ne!(app.session.selected, 1);
 }
+
+#[test]
+fn screenplay_completion_preference_is_saved_and_restored() {
+    use scrupulous_studio_doc::ScreenplayCompletionMode;
+    let legacy: scrupulous_studio_doc::WriterPreferences = serde_json::from_str("{}").unwrap();
+    assert_eq!(
+        legacy.screenplay_completion_mode,
+        ScreenplayCompletionMode::Words
+    );
+
+    let mut app = ScriptApp::new(Session::sample().unwrap());
+    let ctx = egui::Context::default();
+    ScriptApp::configure(&ctx, false);
+    app.open_writer_preferences();
+    for n in 0..3 {
+        frame(&mut app, &ctx, vec![], n as f64 * 0.05);
+    }
+    tap(&mut app, &ctx, "Preferences Section Screenplay", 0.17);
+    tap(
+        &mut app,
+        &ctx,
+        "Preferences Screenplay Completion Contextual sentences",
+        0.2,
+    );
+    assert_eq!(
+        app.writer_preferences.screenplay_completion_mode,
+        ScreenplayCompletionMode::Contextual
+    );
+    let saved = serde_json::to_string(&app.session.document).unwrap();
+    let reopened: scrupulous_studio_doc::Document = serde_json::from_str(&saved).unwrap();
+    assert_eq!(
+        reopened.writer_preferences.screenplay_completion_mode,
+        ScreenplayCompletionMode::Contextual
+    );
+    tap(&mut app, &ctx, "Preferences Restore Defaults", 0.3);
+    assert_eq!(
+        app.writer_preferences.screenplay_completion_mode,
+        ScreenplayCompletionMode::Words
+    );
+}
+
+#[test]
+fn contextual_sentence_completion_accepts_tab_at_the_paragraph_end() {
+    let text = "She opens the do";
+    let mut document = scrupulous_studio_doc::Document::default();
+    document.paragraphs[0] = scrupulous_studio_doc::Paragraph::new(1, Element::Action, text);
+    document.writer_preferences.screenplay_completion_mode =
+        scrupulous_studio_doc::ScreenplayCompletionMode::Contextual;
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    let ctx = egui::Context::default();
+    ScriptApp::configure(&ctx, false);
+    frame(&mut app, &ctx, vec![], 0.0);
+    app.pending_cursor = Some((1, text.chars().count()));
+    frame(&mut app, &ctx, vec![], 0.05);
+    assert!(app.completion_rect.is_some());
+    frame(&mut app, &ctx, vec![key(Key::Tab)], 0.1);
+    assert_eq!(app.session.document.paragraphs[0].text, "She opens the door. ");
+
+    app.pending_cursor = Some((1, 3));
+    frame(&mut app, &ctx, vec![], 0.15);
+    assert!(app.completion_rect.is_none());
+}

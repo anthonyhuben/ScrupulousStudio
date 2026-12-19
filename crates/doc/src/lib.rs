@@ -35,7 +35,7 @@ pub use templates::DocumentTemplate;
 pub use title::{TitleAlignment, TitleField, TitleFormat, TitleImage, TitleImageAlignment};
 pub use writer_preferences::{
     AutocorrectReplacement, DefaultSaveFormat, DisplayFontWeights, NovelFont, ProofreadingTimer,
-    ScreenplayFont, WriterPreferences,
+    ScreenplayCompletionMode, ScreenplayFont, WriterPreferences,
 };
 
 pub const MAX_FILE_BYTES: usize = 16 * 1024 * 1024;

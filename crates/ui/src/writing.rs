@@ -670,7 +670,14 @@ impl ScriptApp {
                         self.status = "Quick Query cancelled".into();
                         ui.ctx().request_repaint();
                     }
+                    let contextual_completion = self.session.document.kind.is_screenplay()
+                        && self.session.document.writer_preferences.screenplay_completion_mode
+                            == scrupulous_studio_doc::ScreenplayCompletionMode::Contextual;
+                    let contextual_at_end = !contextual_completion
+                        || (cursor == source_len
+                            && range.is_none_or(|r| r.primary.index == r.secondary.index));
                     let completion_count = if focused
+                        && contextual_at_end
                         && !(quick_query_enabled && quick_query::editing_request(&text, cursor))
                         && !picker_open
                         && self.completion_active == Some(p.id)
@@ -2108,6 +2115,9 @@ impl ScriptApp {
                             || tab && p.kind == Element::Transition)
                     {
                         self.keyboard_completion(p.id, &text, enter)
+                    } else if !contextual_at_end {
+                        self.completion_rect = None;
+                        None
                     } else {
                         let completion_cursor = output.cursor_range.and_then(|range| {
                             (range.primary.index == range.secondary.index
@@ -2183,7 +2193,7 @@ impl ScriptApp {
                                 .rsplit_once(char::is_whitespace)
                                 .is_some_and(|(before_word, _)| !before_word.trim().is_empty());
                     if tab
-                        && (p.kind == Element::Character || prose_word_completion)
+                        && (p.kind == Element::Character || prose_word_completion || contextual_completion)
                         && !text.trim().is_empty()
                     {
                         if p.kind == Element::Character

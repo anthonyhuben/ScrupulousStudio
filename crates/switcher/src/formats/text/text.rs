@@ -9,6 +9,11 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 #[path = "smart.rs"]
 pub(crate) mod smart;
 
+/// Element-specific suggestions from the screenplay wording lists.
+pub fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
+    smart::context::contextual_completions(kind, text)
+}
+
 /// Standard screenplay formatting indents in monospace columns (from left margin).
 pub const COL_SCENE_HEADING: usize = 0;
 pub const COL_ACTION: usize = 0;

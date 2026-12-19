@@ -121,6 +121,14 @@ impl ScreenplayFont {
     }
 }
 
+/// Completion source used in screenplay prose and elements.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ScreenplayCompletionMode {
+    #[default]
+    Words,
+    Contextual,
+}
+
 /// Writing and display preferences stored with each document.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -181,6 +189,8 @@ pub struct WriterPreferences {
     pub smart_selection: bool,
     /// Suggest dictionary and repeated prose words while typing.
     pub word_completion_suggestions: bool,
+    /// Select word or element-specific contextual suggestions in screenplays.
+    pub screenplay_completion_mode: ScreenplayCompletionMode,
     /// Include Moby name spellings in word completion suggestions.
     pub completion_names: bool,
     /// Include Moby place spellings in word completion suggestions.
@@ -249,6 +259,7 @@ impl Default for WriterPreferences {
             convert_ellipses: true,
             smart_selection: true,
             word_completion_suggestions: true,
+            screenplay_completion_mode: ScreenplayCompletionMode::default(),
             completion_names: true,
             completion_places: true,
             completion_acronyms: true,

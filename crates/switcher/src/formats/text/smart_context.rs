@@ -83,6 +83,20 @@ mod wording {
             .map(String::as_str)
     }
 
+    pub(super) fn prefix_matches(
+        section: &str,
+        prefix: &str,
+    ) -> impl Iterator<Item = &'static str> {
+        let prefix = prefix.to_owned();
+        let range_start = prefix.clone();
+        sections()
+            .get(section)
+            .into_iter()
+            .flat_map(move |entries| entries.range(range_start.clone()..))
+            .take_while(move |entry| entry.starts_with(&prefix))
+            .map(String::as_str)
+    }
+
     pub(super) fn starts(section: &str, text: &str) -> bool {
         let Some(entries) = sections().get(section) else {
             return false;
@@ -956,5 +970,318 @@ mod tests {
         protected.next_id = 2;
         crate::text::classify_imported_screenplay_preserving(&mut protected, &BTreeSet::from([1]));
         assert_eq!(protected.paragraphs[0].kind, Element::Action);
+    }
+}
+
+/// Complete a screenplay element using the same wording lists as the text importer.
+/// Returned values include the existing paragraph text so the editor can replace it
+/// in one undoable edit.
+pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
+    let prose = matches!(kind, Element::Action | Element::Dialogue);
+    let sections: &[&str] = match kind {
+        Element::Action => &[
+            "action_openings",
+            "action_movement",
+            "action_expression",
+            "action_environment",
+        ],
+        Element::Dialogue => &[
+            "dialogue_openings",
+            "dialogue_questions",
+            "dialogue_responses",
+            "dialogue_requests",
+            "dialogue_short_replies",
+        ],
+        Element::Character => &["character_roles"],
+        Element::Parenthetical => &[
+            "delivery_prefixes",
+            "delivery_variants",
+            "delivery_fragments",
+            "reaction_prefixes",
+        ],
+        Element::Shot => &[
+            "shot_prefixes",
+            "shot_framing",
+            "shot_movement",
+            "shot_standalone",
+            "shot_fragments",
+        ],
+        Element::Transition => &["transition_phrases", "transition_variants"],
+        Element::Section => &["section_markers"],
+        Element::SceneHeading => &["scene_prefixes", "standalone_scene_times"],
+        _ => return Vec::new(),
+    };
+
+    // Scene headings have separate location and time fields.
+    if kind == Element::SceneHeading {
+        let upper = text.to_uppercase();
+        let (head, prefix, field) = if let Some((head, prefix)) = upper.rsplit_once(" - ") {
+            (format!("{head} - "), prefix, "scene_times")
+        } else if let Some((head, prefix)) = upper.split_once(". ") {
+            (format!("{head}. "), prefix, "scene_locations")
+        } else {
+            (String::new(), upper.as_str(), "")
+        };
+        if !field.is_empty() {
+            if prefix.chars().filter(|c| c.is_alphabetic()).count() < 2 {
+                return Vec::new();
+            }
+            let prefix = prefix.to_lowercase();
+            return wording::prefix_matches(field, &prefix)
+                .map(|value| format!("{head}{}", value.to_uppercase()))
+                .filter(|value| !value.eq_ignore_ascii_case(text))
+                .take(12)
+                .collect();
+        }
+    }
+
+    let trimmed = text.trim_start();
+    let leading = text.len() - trimmed.len();
+    let (start, typed) = if prose {
+        // Only the current sentence is matched. Earlier sentences stay intact.
+        let boundary = trimmed
+            .char_indices()
+            .rev()
+            .find_map(|(i, ch)| {
+                (matches!(ch, '.' | '?' | '!' | '\n')
+                    && trimmed[i + ch.len_utf8()..].starts_with(char::is_whitespace))
+                .then_some(i + ch.len_utf8())
+            })
+            .unwrap_or(0);
+        let sentence = &trimmed[boundary..];
+        let current = sentence.trim_start();
+        (leading + boundary + sentence.len() - current.len(), current)
+    } else if kind == Element::Parenthetical {
+        let current = trimmed.strip_prefix('(').unwrap_or(trimmed).trim_start();
+        (text.len() - current.len(), current)
+    } else {
+        (leading, trimmed)
+    };
+    if typed.chars().filter(|c| c.is_alphabetic()).count() < 3 {
+        return Vec::new();
+    }
+    // Match straight and curly apostrophes alike. Pattern entries are normalized
+    // when loaded, while the user's spelling is retained in the replacement.
+    let prefix = typed.to_lowercase().replace(['’', '‘', 'ʼ'], "'");
+    // Many importer patterns are sentence openings. Prefer self-contained
+    // sentences over entries ending in a determiner or connective.
+    let sentence_like = |value: &str| {
+        let last = value.split_whitespace().next_back().unwrap_or("");
+        value.split_whitespace().count() >= 3
+            && !matches!(
+                last,
+                "a" | "an"
+                    | "the"
+                    | "to"
+                    | "at"
+                    | "of"
+                    | "in"
+                    | "on"
+                    | "for"
+                    | "with"
+                    | "from"
+                    | "into"
+                    | "and"
+                    | "or"
+                    | "but"
+                    | "that"
+                    | "his"
+                    | "her"
+                    | "their"
+                    | "my"
+                    | "your"
+                    | "i"
+                    | "you"
+                    | "he"
+                    | "she"
+                    | "we"
+                    | "they"
+                    | "can"
+                    | "could"
+                    | "would"
+                    | "should"
+                    | "did"
+                    | "do"
+                    | "does"
+                    | "is"
+                    | "are"
+                    | "was"
+                    | "were"
+                    | "will"
+                    | "have"
+                    | "has"
+            )
+    };
+    let mut candidates: Vec<_> = sections
+        .iter()
+        .flat_map(|section| wording::prefix_matches(section, &prefix).take(128))
+        .filter(|value| *value != prefix || prose && sentence_like(value))
+        .collect();
+    // A named subject can use the same action wording as a generic pronoun.
+    if kind == Element::Action
+        && candidates.is_empty()
+        && let Some((subject, predicate)) = typed.split_once(' ')
+        && subject.chars().next().is_some_and(char::is_uppercase)
+        && subject.chars().all(char::is_alphabetic)
+        && !matches!(
+            subject.to_lowercase().as_str(),
+            "the"
+                | "a"
+                | "an"
+                | "he"
+                | "she"
+                | "they"
+                | "we"
+                | "you"
+                | "it"
+                | "his"
+                | "her"
+                | "this"
+                | "that"
+        )
+        && predicate.chars().filter(|c| c.is_alphabetic()).count() >= 3
+    {
+        let mut results = Vec::new();
+        for pronoun in ["She", "He"] {
+            for suggestion in contextual_completions(kind, &format!("{pronoun} {predicate}")) {
+                if let Some(rest) = suggestion.strip_prefix(pronoun) {
+                    let value = format!("{}{subject}{rest}", &text[..start]);
+                    if !results.contains(&value) {
+                        results.push(value);
+                    }
+                }
+            }
+        }
+        results.truncate(12);
+        return results;
+    }
+    candidates.sort_unstable_by_key(|value| {
+        (
+            prose && !sentence_like(value),
+            value.chars().count(),
+            *value,
+        )
+    });
+    candidates.dedup();
+    candidates
+        .into_iter()
+        .filter_map(|value| {
+            let mut suffix: String = value.chars().skip(prefix.chars().count()).collect();
+            if prose
+                && typed
+                    .chars()
+                    .filter(|c| c.is_alphabetic())
+                    .all(char::is_uppercase)
+            {
+                suffix = suffix.to_uppercase();
+            }
+            if suffix.is_empty() && !(prose && sentence_like(value)) {
+                return None;
+            }
+            let mut result = format!("{}{}", &text[..start + typed.len()], suffix);
+            if prose {
+                // The wording index is case-folded. Restore the English pronoun
+                // in generated text without changing what the writer typed.
+                let typed_end = start + typed.len();
+                let mut restored = String::with_capacity(result.len());
+                let mut chars = result.char_indices().peekable();
+                let mut previous = None;
+                while let Some((index, ch)) = chars.next() {
+                    let next = chars.peek().map(|(_, ch)| *ch);
+                    restored.push(
+                        if index >= typed_end
+                            && ch == 'i'
+                            && !previous.is_some_and(char::is_alphabetic)
+                            && !next.is_some_and(char::is_alphabetic)
+                        {
+                            'I'
+                        } else {
+                            ch
+                        },
+                    );
+                    previous = Some(ch);
+                }
+                result = restored;
+            }
+            if matches!(
+                kind,
+                Element::Character
+                    | Element::Transition
+                    | Element::SceneHeading
+                    | Element::Shot
+                    | Element::Section
+            ) {
+                result = result.to_uppercase();
+            } else if kind == Element::Parenthetical {
+                if result.starts_with('(') && !result.ends_with(')') {
+                    result.push(')');
+                }
+            } else if prose && start == 0 {
+                // Capitalize a newly typed sentence while retaining the rest of the text.
+                let mut chars = result.chars();
+                if let Some(first) = chars.next() {
+                    result = first.to_uppercase().chain(chars).collect();
+                }
+            }
+            if prose && sentence_like(value) && !result.ends_with(['.', '?', '!']) {
+                let question =
+                    kind == Element::Dialogue && wording::exact("dialogue_questions", value);
+                result.push(if question { '?' } else { '.' });
+            }
+            (!result.eq_ignore_ascii_case(text)).then_some(result)
+        })
+        .take(12)
+        .collect()
+}
+
+#[cfg(test)]
+mod contextual_completion_tests {
+    use super::contextual_completions;
+    use scrupulous_studio_doc::Element;
+
+    #[test]
+    fn prose_uses_the_current_sentence_and_its_element() {
+        let action = contextual_completions(Element::Action, "She waits. She opens the do");
+        assert!(action.contains(&"She waits. She opens the door.".to_owned()));
+        let dialogue = contextual_completions(Element::Dialogue, "How can i he");
+        assert!(dialogue.contains(&"How can i help?".to_owned()));
+        assert!(contextual_completions(Element::Action, "How can i he").is_empty());
+        assert!(
+            contextual_completions(Element::Action, "A pause. Mira opens the do")
+                .contains(&"A pause. Mira opens the door.".to_owned())
+        );
+        assert!(contextual_completions(Element::Dialogue, "Ho").is_empty());
+        assert!(
+            contextual_completions(Element::Action, "SHE OPENS THE DO")
+                .contains(&"SHE OPENS THE DOOR.".to_owned())
+        );
+        assert!(
+            contextual_completions(Element::Dialogue, "How can ")
+                .iter()
+                .any(|value| value == "How can I help?")
+        );
+    }
+
+    #[test]
+    fn structured_elements_use_their_own_patterns() {
+        for (kind, input, expected) in [
+            (Element::Character, "academic advis", "ACADEMIC ADVISER"),
+            (Element::Parenthetical, "(quietl", "(quietly)"),
+            (Element::Shot, "close o", "CLOSE ON"),
+            (Element::Transition, "cut to bl", "CUT TO BLACK"),
+            (Element::SceneHeading, "INT. KIT", "INT. KITCHEN"),
+            (
+                Element::SceneHeading,
+                "INT. ROOM - NIG",
+                "INT. ROOM - NIGHT",
+            ),
+            (Element::Section, "act 1 en", "ACT 1 END"),
+        ] {
+            assert!(
+                contextual_completions(kind, input).contains(&expected.to_owned()),
+                "{kind:?}: {input}"
+            );
+        }
+        assert!(contextual_completions(Element::General, "She opens").is_empty());
     }
 }

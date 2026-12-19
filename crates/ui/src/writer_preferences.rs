@@ -8,7 +8,7 @@ use crate::{
 use egui::{Align2, Color32, FontId, Pos2, Rect, RichText, Sense, Stroke, StrokeKind, Vec2};
 use scrupulous_studio_doc::{
     DefaultSaveFormat, DisplayFontWeights, DocumentKind, NovelFont, ProofreadingTimer,
-    ScreenplayFont, WriterPreferences,
+    ScreenplayCompletionMode, ScreenplayFont, WriterPreferences,
 };
 
 const HEADER_HEIGHT: f32 = 56.0;
@@ -69,7 +69,7 @@ impl PreferencesSection {
     fn description(self) -> &'static str {
         match self {
             Self::Typing => {
-                "Fine-tune corrections, word suggestions, selection, and sentence spacing."
+                "Fine-tune corrections, autocompletion, selection, and sentence spacing."
             }
             Self::Cursor => "Choose the cursor style and where this document reopens.",
             Self::Punctuation => "Choose how quotes and paired punctuation behave.",
@@ -147,6 +147,7 @@ impl PreferencesSection {
                 preferences.academic_font_weights = defaults.academic_font_weights;
             }
             Self::Screenplay => {
+                preferences.screenplay_completion_mode = defaults.screenplay_completion_mode;
                 preferences.screenplay_font = defaults.screenplay_font;
                 preferences.screenplay_font_weights = defaults.screenplay_font_weights;
                 preferences.auto_format_transitions = defaults.auto_format_transitions;
@@ -1122,14 +1123,14 @@ fn section_options(
                 palette,
             );
 
-            section_header(ui, "Word completion", None, palette, accent);
+            section_header(ui, "Autocompletion", None, palette, accent);
             checkbox(
                 ui,
                 controls,
                 &mut preferences.word_completion_suggestions,
                 "Word Completion Suggestions",
-                "Word Completion Suggestions",
-                "Suggest words as you type.",
+                "Autocompletion suggestions",
+                "Show completion suggestions as you type.",
                 palette,
             );
             ui.add_enabled_ui(preferences.word_completion_suggestions, |ui| {
@@ -1498,6 +1499,27 @@ fn section_options(
             font_weight_controls(ui, weights, controls, palette, accent);
         }
         PreferencesSection::Screenplay => {
+            section_header(ui, "Autocompletion", None, palette, accent);
+            for (mode, label, description) in [
+                (
+                    ScreenplayCompletionMode::Words,
+                    "Words (3+ letters)",
+                    "Suggest individual words from dictionaries and the script.",
+                ),
+                (
+                    ScreenplayCompletionMode::Contextual,
+                    "Contextual sentences",
+                    "Suggest phrases for the current screenplay element.",
+                ),
+            ] {
+                let response = ui
+                    .radio_value(&mut preferences.screenplay_completion_mode, mode, label)
+                    .on_hover_text(description);
+                controls.insert(
+                    format!("Preferences Screenplay Completion {label}"),
+                    response.rect,
+                );
+            }
             if document_kind.is_screenplay() {
                 section_header(
                     ui,

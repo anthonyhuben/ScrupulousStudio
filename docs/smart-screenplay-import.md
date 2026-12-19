@@ -15,7 +15,7 @@ Text, Fountain and Markdown screenplay drafts can be recovered during import. Th
 
 ## Element wording files
 
-The detector includes a separate folder for each element in
+The importer and screenplay contextual autocompletion share a separate folder for each element in
 [`screenplay_patterns`](../crates/switcher/src/formats/text/screenplay_patterns).
 The folders cover action, character cues, dialogue, parentheticals, scene headings,
 shots and transitions. The `section` folder holds act breaks, teasers and other

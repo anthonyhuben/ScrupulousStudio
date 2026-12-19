@@ -6,7 +6,9 @@ use crate::{
     *,
 };
 use egui::{Pos2, Rect, Stroke, UiBuilder};
-use scrupulous_studio_doc::{SmartCategory as Category, SmartOrder, SmartTypes};
+use scrupulous_studio_doc::{
+    ScreenplayCompletionMode, SmartCategory as Category, SmartOrder, SmartTypes,
+};
 use std::sync::Arc;
 
 pub(crate) const COMPLETION_VISIBLE_ROWS: usize = 6;
@@ -32,6 +34,7 @@ pub(crate) struct CompletionCache {
     proof_dictionary_generation: u64,
     smart_type_matching: bool,
     word_completion_suggestions: bool,
+    contextual: bool,
     completion_options: scrupulous_suggest::CompletionOptions,
     text: String,
     suggestions: Arc<Vec<String>>,
@@ -97,6 +100,8 @@ impl ScriptApp {
             .writer_preferences
             .word_completion_suggestions;
         let preferences = &self.session.document.writer_preferences;
+        let contextual = self.session.document.kind.is_screenplay()
+            && preferences.screenplay_completion_mode == ScreenplayCompletionMode::Contextual;
         let completion_options = scrupulous_suggest::CompletionOptions {
             names: preferences.completion_names,
             places: preferences.completion_places,
@@ -113,6 +118,7 @@ impl ScriptApp {
             && cache.proof_dictionary_generation == proof_dictionary_generation
             && cache.smart_type_matching == smart_type_matching
             && cache.word_completion_suggestions == word_completion_suggestions
+            && cache.contextual == contextual
             && cache.completion_options == completion_options
             && cache.text == text
         {
@@ -122,7 +128,7 @@ impl ScriptApp {
         self.completion_selection_by_keyboard = false;
         self.completion_scroll_target = None;
         self.completion_dismissed = false;
-        let is_prose = matches!(kind, Some(Element::Action | Element::Dialogue));
+        let is_prose = !contextual && matches!(kind, Some(Element::Action | Element::Dialogue));
         let (word_prefix, word_start) = current_word_prefix(text);
         let has_completion_prefix = word_prefix.chars().take(3).count() >= 3;
         if is_prose && word_completion_suggestions && has_completion_prefix {
@@ -144,7 +150,36 @@ impl ScriptApp {
             );
         }
         let mut has_exact_match = false;
-        let mut suggestions = if is_prose {
+        let mut suggestions = if contextual {
+            if !word_completion_suggestions {
+                Vec::new()
+            } else if let Some(kind) = kind {
+                let mut values = if matches!(
+                    kind,
+                    Element::Character | Element::SceneHeading | Element::Transition
+                ) {
+                    scrupulous_studio_engine::smart_types::completions(
+                        &self.session.document,
+                        id,
+                        text,
+                    )
+                } else {
+                    Vec::new()
+                };
+                for value in scrupulous_switcher::text::contextual_completions(kind, text) {
+                    if !values
+                        .iter()
+                        .any(|existing| existing.eq_ignore_ascii_case(&value))
+                    {
+                        values.push(value);
+                    }
+                }
+                values.truncate(12);
+                values
+            } else {
+                Vec::new()
+            }
+        } else if is_prose {
             if !word_completion_suggestions || !has_completion_prefix {
                 Vec::new()
             } else {
@@ -243,6 +278,7 @@ impl ScriptApp {
             proof_dictionary_generation,
             smart_type_matching,
             word_completion_suggestions,
+            contextual,
             completion_options,
             text: text.to_owned(),
             suggestions: Arc::clone(&suggestions),
@@ -330,8 +366,15 @@ impl ScriptApp {
             return None;
         }
         // Prose replacements preserve the paragraph up to the current word.
+        let contextual = self.session.document.kind.is_screenplay()
+            && self
+                .session
+                .document
+                .writer_preferences
+                .screenplay_completion_mode
+                == ScreenplayCompletionMode::Contextual;
         let display_start = match kind {
-            Some(Element::Action | Element::Dialogue) => current_word_prefix(text).1,
+            Some(Element::Action | Element::Dialogue) if !contextual => current_word_prefix(text).1,
             _ => 0,
         };
         let p = self.palette();
@@ -1092,6 +1135,44 @@ mod cache_tests {
         assert!(app.completion_suggestions(1, "LE").is_empty());
         app.reset_document_caches();
         assert!(app.completion_cache.is_none());
+    }
+
+    #[test]
+    fn contextual_mode_is_element_specific_and_invalidates_cached_words() {
+        let mut app = app();
+        app.session.document.paragraphs[0].kind = Element::Action;
+        let words = app.completion_suggestions(1, "She opens the do");
+        app.session
+            .document
+            .writer_preferences
+            .screenplay_completion_mode = ScreenplayCompletionMode::Contextual;
+        let sentences = app.completion_suggestions(1, "She opens the do");
+        assert!(!Arc::ptr_eq(&words, &sentences));
+        assert!(sentences.contains(&"She opens the door.".to_owned()));
+        assert!(Arc::ptr_eq(
+            &sentences,
+            &app.completion_suggestions(1, "She opens the do")
+        ));
+        app.session.document.paragraphs[0].kind = Element::Dialogue;
+        assert!(app.completion_suggestions(1, "She opens the do").is_empty());
+        app.session
+            .document
+            .writer_preferences
+            .word_completion_suggestions = false;
+        assert!(app.completion_suggestions(1, "How can I he").is_empty());
+        app.session
+            .document
+            .writer_preferences
+            .word_completion_suggestions = true;
+        assert!(
+            app.completion_suggestions(1, "How can I he")
+                .contains(&"How can I help?".to_owned())
+        );
+        app.session.document.kind = scrupulous_studio_doc::DocumentKind::Novel;
+        assert!(
+            !app.completion_suggestions(1, "How can I he")
+                .contains(&"How can I help?".to_owned())
+        );
     }
 
     #[test]
