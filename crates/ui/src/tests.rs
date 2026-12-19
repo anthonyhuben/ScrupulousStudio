@@ -14065,7 +14065,52 @@ fn contextual_sentence_completion_accepts_tab_at_the_paragraph_end() {
     frame(&mut app, &ctx, vec![key(Key::Tab)], 0.1);
     assert_eq!(app.session.document.paragraphs[0].text, "She opens the door. ");
 
-    app.pending_cursor = Some((1, 3));
+    app.pending_cursor = Some((1, 1));
     frame(&mut app, &ctx, vec![], 0.15);
     assert!(app.completion_rect.is_none());
+}
+
+#[test]
+fn contextual_completion_replaces_only_the_sentence_at_the_caret() {
+    let text = "Wait here. She opens the doorknob. Then she leaves.";
+    let prefix = "Wait here. She opens the do";
+    let mut document = scrupulous_studio_doc::Document::default();
+    document.paragraphs[0] = scrupulous_studio_doc::Paragraph::new(1, Element::Action, text);
+    document.writer_preferences.screenplay_completion_mode =
+        scrupulous_studio_doc::ScreenplayCompletionMode::Contextual;
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    let ctx = egui::Context::default();
+    ScriptApp::configure(&ctx, false);
+    frame(&mut app, &ctx, vec![], 0.0);
+    app.pending_cursor = Some((1, prefix.chars().count()));
+    frame(&mut app, &ctx, vec![], 0.05);
+    assert!(app.completion_rect.is_some());
+    frame(&mut app, &ctx, vec![key(Key::Tab)], 0.1);
+    assert_eq!(
+        app.session.document.paragraphs[0].text,
+        "Wait here. She opens the door. Then she leaves."
+    );
+}
+
+#[test]
+fn word_completion_preserves_the_rest_of_the_sentence() {
+    let text = "Wait here. She opens the dooXYZ. Then she leaves.";
+    let prefix = "Wait here. She opens the doo";
+    let mut document = scrupulous_studio_doc::Document::default();
+    document.paragraphs[0] = scrupulous_studio_doc::Paragraph::new(1, Element::Action, text);
+    document.writer_preferences.screenplay_completion_mode =
+        scrupulous_studio_doc::ScreenplayCompletionMode::Words;
+    let mut app = ScriptApp::new(Session::new(document).unwrap());
+    let expected = app.completion_suggestions(1, prefix)[0].clone();
+    let ctx = egui::Context::default();
+    ScriptApp::configure(&ctx, false);
+    frame(&mut app, &ctx, vec![], 0.0);
+    app.pending_cursor = Some((1, prefix.chars().count()));
+    frame(&mut app, &ctx, vec![], 0.05);
+    assert!(app.completion_rect.is_some());
+    frame(&mut app, &ctx, vec![key(Key::Tab)], 0.1);
+    assert_eq!(
+        app.session.document.paragraphs[0].text,
+        format!("{expected}. Then she leaves.")
+    );
 }

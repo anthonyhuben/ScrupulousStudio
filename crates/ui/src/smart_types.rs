@@ -26,6 +26,41 @@ fn current_word_prefix(text: &str) -> (&str, usize) {
     (prefix, text.len() - prefix.len())
 }
 
+/// End of the sentence containing the caret, including closing punctuation.
+pub(crate) fn completion_sentence_end(text: &str, caret: usize) -> usize {
+    let caret = caret.min(text.len());
+    if caret > 0 && (caret == text.len() || text[caret..].starts_with(char::is_whitespace)) {
+        let before = text[..caret].trim_end_matches(['"', '\'', '”', '’', ')', ']']);
+        if before.ends_with(['.', '?', '!', '…', '。', '！', '？']) {
+            return caret;
+        }
+    }
+    for (offset, ch) in text[caret..].char_indices() {
+        let end = caret + offset + ch.len_utf8();
+        if ch == '\n' {
+            return caret + offset;
+        }
+        if matches!(ch, '.' | '?' | '!' | '…' | '。' | '！' | '？') {
+            let closing = text[end..]
+                .chars()
+                .take_while(|c| matches!(c, '"' | '\'' | '”' | '’' | ')' | ']'))
+                .map(char::len_utf8)
+                .sum::<usize>();
+            let end = end + closing;
+            if end == text.len() || text[end..].starts_with(char::is_whitespace) {
+                return end;
+            }
+        }
+    }
+    text.len()
+}
+
+pub(crate) fn completion_is_sentence(cache: &Option<CompletionCache>, index: usize) -> bool {
+    cache
+        .as_ref()
+        .is_some_and(|cache| index < cache.element_count)
+}
+
 pub(crate) struct CompletionCache {
     document: Id,
     generation: u64,
@@ -550,14 +585,21 @@ impl ScriptApp {
                                         egui::StrokeKind::Inside,
                                     );
                                 }
+                                let display = value.get(display_start..).unwrap_or(value);
+                                let display = if index < element_count {
+                                    &display[..completion_sentence_end(display, 0)]
+                                } else {
+                                    display
+                                };
                                 ui.painter().text(
                                     row.left_center() + Vec2::new(5.0, 0.0),
                                     egui::Align2::LEFT_CENTER,
-                                    value.get(display_start..).unwrap_or(value),
+                                    display,
                                     font.clone(),
                                     p.paper_ink,
                                 );
                                 if response.clicked() {
+                                    self.completion_selection = index;
                                     chosen = Some(value.clone());
                                 }
                             }

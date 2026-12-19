@@ -673,12 +673,18 @@ impl ScriptApp {
                     let contextual_completion = self.session.document.kind.is_screenplay()
                         && self.session.document.writer_preferences.screenplay_completion_mode
                             != scrupulous_studio_doc::ScreenplayCompletionMode::Words;
-                    let contextual_at_end = !contextual_completion
-                        || !matches!(p.kind, Element::Action | Element::Dialogue)
-                        || (cursor == source_len
-                            && range.is_none_or(|r| r.primary.index == r.secondary.index));
+                    let prose_completion = self.session.document.kind.is_screenplay()
+                        && matches!(p.kind, Element::Action | Element::Dialogue);
+                    let completion_caret = if prose_completion {
+                        text.char_indices().nth(cursor).map_or(text.len(), |(i, _)| i)
+                    } else {
+                        text.len()
+                    };
+                    let completion_text = text[..completion_caret].to_owned();
+                    let completion_at_caret = !prose_completion
+                        || range.is_none_or(|r| r.primary.index == r.secondary.index);
                     let completion_count = if focused
-                        && contextual_at_end
+                        && completion_at_caret
                         && !(quick_query_enabled && quick_query::editing_request(&text, cursor))
                         && !picker_open
                         && self.completion_active == Some(p.id)
@@ -690,7 +696,7 @@ impl ScriptApp {
                         && self.rename_character.is_none()
                         && !self.typewriter_settings_open
                     {
-                        let suggestions = self.completion_suggestions(p.id, &text);
+                        let suggestions = self.completion_suggestions(p.id, &completion_text);
                         if !suggestions.is_empty()
                             && !(text.trim().is_empty()
                                 && !matches!(p.kind, Element::Character | Element::SceneHeading))
@@ -755,24 +761,28 @@ impl ScriptApp {
                     } else {
                         completion_count
                     };
-                    let completion_arrow_down = completion_count > 0
+                    // Keep ordinary cursor navigation available inside a paragraph.
+                    let completion_navigation = completion_count > 0
+                        && (!prose_completion || cursor == source_len
+                            || self.completion_selection_by_keyboard);
+                    let completion_arrow_down = completion_navigation
                         && ui.input_mut(|i| {
                             i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowDown)
                         });
-                    let completion_arrow_up = completion_count > 0
+                    let completion_arrow_up = completion_navigation
                         && ui.input_mut(|i| {
                             i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowUp)
                         });
-                    let completion_page_down = completion_count > 0
+                    let completion_page_down = completion_navigation
                         && ui.input_mut(|i| {
                             i.consume_key(egui::Modifiers::NONE, egui::Key::PageDown)
                         });
-                    let completion_page_up = completion_count > 0
+                    let completion_page_up = completion_navigation
                         && ui
                             .input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::PageUp));
                     let scene_heading = p.kind == Element::SceneHeading;
                     let completion_end = !scene_heading
-                        && completion_count > 0
+                        && completion_navigation
                         && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::End));
                     if completion_arrow_down
                         || completion_arrow_up
@@ -2110,19 +2120,28 @@ impl ScriptApp {
                         ui.ctx().request_repaint();
                         return;
                     }
+                    // The text edit may have moved the caret during this frame.
+                    let completion_caret = if prose_completion {
+                        let current = output.cursor_range
+                            .map_or(cursor, |range| range.primary.index.0);
+                        text.char_indices().nth(current).map_or(text.len(), |(i, _)| i)
+                    } else {
+                        text.len()
+                    };
+                    let completion_text = &text[..completion_caret];
                     let mut completion = if completion_count > 0
                         && (enter && !scene_heading
                             || completion_end
                             || tab && p.kind == Element::Transition)
                     {
-                        self.keyboard_completion(p.id, &text, enter)
-                    } else if !contextual_at_end {
+                        self.keyboard_completion(p.id, completion_text, enter)
+                    } else if !completion_at_caret {
                         self.completion_rect = None;
                         None
                     } else {
                         let completion_cursor = output.cursor_range.and_then(|range| {
                             (range.primary.index == range.secondary.index
-                                && range.primary.index.0 == text.chars().count())
+                                && (prose_completion || range.primary.index.0 == text.chars().count()))
                             .then(|| {
                                 output
                                     .galley
@@ -2134,7 +2153,7 @@ impl ScriptApp {
                             ui,
                             p.id,
                             output.response.rect,
-                            &text,
+                            completion_text,
                             output.response.has_focus(),
                             completion_cursor,
                         )
@@ -2207,7 +2226,7 @@ impl ScriptApp {
                             character_extension = true;
                         } else if completion_count > 0 {
                             completion = completion.or_else(|| {
-                                let suggestions = self.completion_suggestions(p.id, &text);
+                                let suggestions = self.completion_suggestions(p.id, completion_text);
                                 suggestions
                                     .get(self.completion_selection)
                                     .cloned()
@@ -2216,11 +2235,60 @@ impl ScriptApp {
                         }
                     }
                     if let Some(value) = completion {
-                        let mut formatted_value = format_completion_text_with_preferences(
-                            p.kind, &value, &self.session.document.writer_preferences,
-                        );
+                        let sentence_suggestion = prose_completion
+                            && crate::smart_types::completion_is_sentence(
+                                &self.completion_cache,
+                                self.completion_selection,
+                            );
+                        let replacement_end = if prose_completion {
+                            if sentence_suggestion {
+                                crate::smart_types::completion_sentence_end(&text, completion_caret)
+                            } else {
+                                completion_caret
+                                    + text[completion_caret..]
+                                        .chars()
+                                        .take_while(|ch| ch.is_alphabetic())
+                                        .map(char::len_utf8)
+                                        .sum::<usize>()
+                            }
+                        } else {
+                            text.len()
+                        };
+                        let value = if sentence_suggestion {
+                            let start = completion_text.len()
+                                - scrupulous_switcher::text::completion_fragment(p.kind, completion_text).len();
+                            if let Some(sentence) = value.get(start..) {
+                                let end = crate::smart_types::completion_sentence_end(sentence, 0);
+                                value[..start + end].to_owned()
+                            } else {
+                                value
+                            }
+                        } else {
+                            value
+                        };
+                        let mut formatted_value = if prose_completion {
+                            let start = completion_text.len()
+                                - scrupulous_switcher::text::completion_fragment(p.kind, completion_text).len();
+                            if let Some(fragment) = value.get(start..) {
+                                format!(
+                                    "{}{}",
+                                    &text[..start],
+                                    format_completion_text_with_preferences(
+                                        p.kind, fragment, &self.session.document.writer_preferences,
+                                    )
+                                )
+                            } else {
+                                value
+                            }
+                        } else {
+                            format_completion_text_with_preferences(
+                                p.kind, &value, &self.session.document.writer_preferences,
+                            )
+                        };
+                        let suffix = &text[replacement_end..];
                         if (enter || tab || matches!(p.kind, Element::Action | Element::Dialogue))
                             && !matches!(p.kind, Element::Character | Element::Parenthetical)
+                            && suffix.is_empty()
                             && !formatted_value
                                 .chars()
                                 .last()
@@ -2228,6 +2296,8 @@ impl ScriptApp {
                         {
                             formatted_value.push(' ');
                         }
+                        let completion_cursor = formatted_value.chars().count();
+                        formatted_value.push_str(suffix);
                         self.command(Command::SetText {
                             id: p.id,
                             text: formatted_value.clone(),
@@ -2238,7 +2308,7 @@ impl ScriptApp {
                             state
                                 .cursor
                                 .set_char_range(Some(egui::text::CCursorRange::one(
-                                    egui::text::CCursor::new(formatted_value.chars().count()
+                                    egui::text::CCursor::new(completion_cursor
                                         .saturating_sub(usize::from(p.kind == Element::Parenthetical))),
                                 )));
                             state.store(ui.ctx(), id);
