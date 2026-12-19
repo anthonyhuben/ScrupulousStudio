@@ -124,9 +124,10 @@ impl ScreenplayFont {
 /// Completion source used in screenplay prose and elements.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ScreenplayCompletionMode {
-    #[default]
     Words,
+    #[default]
     Contextual,
+    Both,
 }
 
 /// Writing and display preferences stored with each document.

@@ -2000,6 +2000,10 @@ fn uncensored_completion_requires_acknowledgment_and_dismissal_keeps_it_off() {
     }
 
     let mut app = ScriptApp::new(Session::sample().unwrap());
+    app.writer_preferences.screenplay_completion_mode =
+        scrupulous_studio_doc::ScreenplayCompletionMode::Words;
+    app.session.document.writer_preferences.screenplay_completion_mode =
+        scrupulous_studio_doc::ScreenplayCompletionMode::Words;
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     app.open_writer_preferences();
@@ -3085,6 +3089,8 @@ fn word_completion_popup_opens_after_three_letters() {
     for kind in [Element::Action, Element::Dialogue] {
         for (first_two, third) in [("la", "n"), ("éc", "l")] {
             let mut document = scrupulous_studio_doc::Document::default();
+        document.writer_preferences.screenplay_completion_mode =
+            scrupulous_studio_doc::ScreenplayCompletionMode::Words;
             document.paragraphs[0] = scrupulous_studio_doc::Paragraph::new(1, kind, "");
             document.writer_preferences.personal_dictionary = vec!["éclair".into()];
             let mut app = ScriptApp::new(Session::new(document).unwrap());
@@ -3111,6 +3117,8 @@ fn word_completion_popup_opens_after_three_letters() {
 fn prose_completion_shows_only_the_word_and_preserves_the_sentence_on_accept() {
     for kind in [Element::Action, Element::Dialogue] {
         let mut document = scrupulous_studio_doc::Document::default();
+        document.writer_preferences.screenplay_completion_mode =
+            scrupulous_studio_doc::ScreenplayCompletionMode::Words;
         document.paragraphs[0] =
             scrupulous_studio_doc::Paragraph::new(1, kind, "José checks the lanternligh");
         document.script_dictionary = vec!["lanternligh tower".into()];
@@ -3163,6 +3171,8 @@ fn action_enter_advances_when_the_typed_word_is_an_exact_completion() {
     ] {
         let text = format!("José checks the {word}");
         let mut document = scrupulous_studio_doc::Document::default();
+        document.writer_preferences.screenplay_completion_mode =
+            scrupulous_studio_doc::ScreenplayCompletionMode::Words;
         document.paragraphs[0] = scrupulous_studio_doc::Paragraph::new(1, Element::Action, &text);
         document.script_dictionary = vec!["scrozzle".into(), "scrozzler".into()];
         let mut app = ScriptApp::new(Session::new(document).unwrap());
@@ -14004,7 +14014,7 @@ fn screenplay_completion_preference_is_saved_and_restored() {
     let legacy: scrupulous_studio_doc::WriterPreferences = serde_json::from_str("{}").unwrap();
     assert_eq!(
         legacy.screenplay_completion_mode,
-        ScreenplayCompletionMode::Words
+        ScreenplayCompletionMode::Contextual
     );
 
     let mut app = ScriptApp::new(Session::sample().unwrap());
@@ -14018,23 +14028,23 @@ fn screenplay_completion_preference_is_saved_and_restored() {
     tap(
         &mut app,
         &ctx,
-        "Preferences Screenplay Completion Contextual sentences",
+        "Preferences Screenplay Completion Both",
         0.2,
     );
     assert_eq!(
         app.writer_preferences.screenplay_completion_mode,
-        ScreenplayCompletionMode::Contextual
+        ScreenplayCompletionMode::Both
     );
     let saved = serde_json::to_string(&app.session.document).unwrap();
     let reopened: scrupulous_studio_doc::Document = serde_json::from_str(&saved).unwrap();
     assert_eq!(
         reopened.writer_preferences.screenplay_completion_mode,
-        ScreenplayCompletionMode::Contextual
+        ScreenplayCompletionMode::Both
     );
     tap(&mut app, &ctx, "Preferences Restore Defaults", 0.3);
     assert_eq!(
         app.writer_preferences.screenplay_completion_mode,
-        ScreenplayCompletionMode::Words
+        ScreenplayCompletionMode::Contextual
     );
 }
 

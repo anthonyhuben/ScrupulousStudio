@@ -1499,27 +1499,34 @@ fn section_options(
             font_weight_controls(ui, weights, controls, palette, accent);
         }
         PreferencesSection::Screenplay => {
-            section_header(ui, "Autocompletion", None, palette, accent);
-            for (mode, label, description) in [
-                (
-                    ScreenplayCompletionMode::Words,
-                    "Words (3+ letters)",
-                    "Suggest individual words from dictionaries and the script.",
-                ),
-                (
-                    ScreenplayCompletionMode::Contextual,
-                    "Contextual sentences",
-                    "Suggest phrases for the current screenplay element.",
-                ),
-            ] {
-                let response = ui
-                    .radio_value(&mut preferences.screenplay_completion_mode, mode, label)
-                    .on_hover_text(description);
-                controls.insert(
-                    format!("Preferences Screenplay Completion {label}"),
-                    response.rect,
-                );
-            }
+            ui.horizontal_wrapped(|ui| {
+                ui.label("Autocompletion");
+                for (mode, label, description) in [
+                    (
+                        ScreenplayCompletionMode::Contextual,
+                        "Contextual sentences",
+                        "Suggest phrases for the current screenplay element.",
+                    ),
+                    (
+                        ScreenplayCompletionMode::Words,
+                        "Words (3+ letters)",
+                        "Suggest individual words from dictionaries and the script.",
+                    ),
+                    (
+                        ScreenplayCompletionMode::Both,
+                        "Both",
+                        "Show element-specific suggestions first, followed by word suggestions.",
+                    ),
+                ] {
+                    let response = ui
+                        .radio_value(&mut preferences.screenplay_completion_mode, mode, label)
+                        .on_hover_text(description);
+                    controls.insert(
+                        format!("Preferences Screenplay Completion {label}"),
+                        response.rect,
+                    );
+                }
+            });
             if document_kind.is_screenplay() {
                 section_header(
                     ui,

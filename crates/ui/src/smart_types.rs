@@ -34,7 +34,7 @@ pub(crate) struct CompletionCache {
     proof_dictionary_generation: u64,
     smart_type_matching: bool,
     word_completion_suggestions: bool,
-    contextual: bool,
+    completion_mode: ScreenplayCompletionMode,
     completion_options: scrupulous_suggest::CompletionOptions,
     text: String,
     suggestions: Arc<Vec<String>>,
@@ -100,8 +100,12 @@ impl ScriptApp {
             .writer_preferences
             .word_completion_suggestions;
         let preferences = &self.session.document.writer_preferences;
-        let contextual = self.session.document.kind.is_screenplay()
-            && preferences.screenplay_completion_mode == ScreenplayCompletionMode::Contextual;
+        let completion_mode = if self.session.document.kind.is_screenplay() {
+            preferences.screenplay_completion_mode
+        } else {
+            ScreenplayCompletionMode::Words
+        };
+        let contextual = completion_mode != ScreenplayCompletionMode::Words;
         let completion_options = scrupulous_suggest::CompletionOptions {
             names: preferences.completion_names,
             places: preferences.completion_places,
@@ -118,7 +122,7 @@ impl ScriptApp {
             && cache.proof_dictionary_generation == proof_dictionary_generation
             && cache.smart_type_matching == smart_type_matching
             && cache.word_completion_suggestions == word_completion_suggestions
-            && cache.contextual == contextual
+            && cache.completion_mode == completion_mode
             && cache.completion_options == completion_options
             && cache.text == text
         {
@@ -128,7 +132,8 @@ impl ScriptApp {
         self.completion_selection_by_keyboard = false;
         self.completion_scroll_target = None;
         self.completion_dismissed = false;
-        let is_prose = !contextual && matches!(kind, Some(Element::Action | Element::Dialogue));
+        let is_prose = completion_mode != ScreenplayCompletionMode::Contextual
+            && matches!(kind, Some(Element::Action | Element::Dialogue));
         let (word_prefix, word_start) = current_word_prefix(text);
         let has_completion_prefix = word_prefix.chars().take(3).count() >= 3;
         if is_prose && word_completion_suggestions && has_completion_prefix {
@@ -150,7 +155,7 @@ impl ScriptApp {
             );
         }
         let mut has_exact_match = false;
-        let mut suggestions = if contextual {
+        let mut suggestions = if contextual && !is_prose {
             if !word_completion_suggestions {
                 Vec::new()
             } else if let Some(kind) = kind {
@@ -269,6 +274,30 @@ impl ScriptApp {
                 });
             }
         }
+        if completion_mode == ScreenplayCompletionMode::Both
+            && is_prose
+            && word_completion_suggestions
+            && let Some(kind) = kind
+        {
+            let mut element_suggestions =
+                scrupulous_switcher::text::contextual_completions(kind, text);
+            if !element_suggestions.is_empty() {
+                // Keep the element suggestions visible even when the word sources
+                // return a full list. Preserve their order and deduplicate words.
+                let mut seen: std::collections::HashSet<_> = element_suggestions
+                    .iter()
+                    .map(|value| value.to_lowercase())
+                    .collect();
+                element_suggestions.extend(
+                    suggestions
+                        .into_iter()
+                        .filter(|value| seen.insert(value.to_lowercase()))
+                        .take(12),
+                );
+                suggestions = element_suggestions;
+                has_exact_match = false;
+            }
+        }
         let suggestions = Arc::new(suggestions);
         self.completion_cache = Some(CompletionCache {
             document: self.active_document,
@@ -278,7 +307,7 @@ impl ScriptApp {
             proof_dictionary_generation,
             smart_type_matching,
             word_completion_suggestions,
-            contextual,
+            completion_mode,
             completion_options,
             text: text.to_owned(),
             suggestions: Arc::clone(&suggestions),
@@ -372,7 +401,7 @@ impl ScriptApp {
                 .document
                 .writer_preferences
                 .screenplay_completion_mode
-                == ScreenplayCompletionMode::Contextual;
+                != ScreenplayCompletionMode::Words;
         let display_start = match kind {
             Some(Element::Action | Element::Dialogue) if !contextual => current_word_prefix(text).1,
             _ => 0,
@@ -1141,6 +1170,10 @@ mod cache_tests {
     fn contextual_mode_is_element_specific_and_invalidates_cached_words() {
         let mut app = app();
         app.session.document.paragraphs[0].kind = Element::Action;
+        app.session
+            .document
+            .writer_preferences
+            .screenplay_completion_mode = ScreenplayCompletionMode::Words;
         let words = app.completion_suggestions(1, "She opens the do");
         app.session
             .document
@@ -1173,6 +1206,39 @@ mod cache_tests {
             !app.completion_suggestions(1, "How can I he")
                 .contains(&"How can I help?".to_owned())
         );
+    }
+
+    #[test]
+    fn combined_mode_prioritizes_element_suggestions_and_keeps_words() {
+        let mut app = app();
+        app.session.document.paragraphs[0].kind = Element::Action;
+        app.session.document.script_dictionary = vec!["doorway".into()];
+        app.session
+            .document
+            .writer_preferences
+            .screenplay_completion_mode = ScreenplayCompletionMode::Contextual;
+        let contextual = app.completion_suggestions(1, "She opens the doo");
+        assert!(contextual.contains(&"She opens the door.".to_owned()));
+
+        app.session
+            .document
+            .writer_preferences
+            .screenplay_completion_mode = ScreenplayCompletionMode::Both;
+        let both = app.completion_suggestions(1, "She opens the doo");
+        assert!(!Arc::ptr_eq(&contextual, &both));
+        assert_eq!(&both[..contextual.len()], contextual.as_slice());
+        let word = both
+            .iter()
+            .position(|value| value == "She opens the doorway");
+        assert!(word.is_some_and(|index| index >= contextual.len()));
+
+        app.session
+            .document
+            .writer_preferences
+            .screenplay_completion_mode = ScreenplayCompletionMode::Words;
+        let words = app.completion_suggestions(1, "She opens the doo");
+        assert!(words.contains(&"She opens the doorway".to_owned()));
+        assert!(!words.contains(&"She opens the door.".to_owned()));
     }
 
     #[test]
@@ -1223,6 +1289,8 @@ mod cache_tests {
                 "personal" => document.writer_preferences.personal_dictionary = words,
                 _ => {}
             }
+            document.writer_preferences.screenplay_completion_mode =
+                ScreenplayCompletionMode::Words;
             let mut app = ScriptApp::new(Session::new(document).unwrap());
             for (id, kind) in [(1, Element::Action), (2, Element::Dialogue)] {
                 for (prefix, word) in [
@@ -1291,6 +1359,7 @@ mod cache_tests {
             next_id: 5,
             ..Default::default()
         };
+        document.writer_preferences.screenplay_completion_mode = ScreenplayCompletionMode::Words;
         document.writer_preferences.personal_dictionary = vec!["cockwomble".into()];
         let mut app = ScriptApp::new(Session::new(document).unwrap());
 

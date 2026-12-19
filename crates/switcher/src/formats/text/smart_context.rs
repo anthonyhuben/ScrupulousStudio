@@ -1027,6 +1027,9 @@ pub(crate) fn contextual_completions(kind: Element, text: &str) -> Vec<String> {
                 return Vec::new();
             }
             let prefix = prefix.to_lowercase();
+            if wording::exact(field, &prefix) {
+                return Vec::new();
+            }
             return wording::prefix_matches(field, &prefix)
                 .map(|value| format!("{head}{}", value.to_uppercase()))
                 .filter(|value| !value.eq_ignore_ascii_case(text))

@@ -672,8 +672,9 @@ impl ScriptApp {
                     }
                     let contextual_completion = self.session.document.kind.is_screenplay()
                         && self.session.document.writer_preferences.screenplay_completion_mode
-                            == scrupulous_studio_doc::ScreenplayCompletionMode::Contextual;
+                            != scrupulous_studio_doc::ScreenplayCompletionMode::Words;
                     let contextual_at_end = !contextual_completion
+                        || !matches!(p.kind, Element::Action | Element::Dialogue)
                         || (cursor == source_len
                             && range.is_none_or(|r| r.primary.index == r.secondary.index));
                     let completion_count = if focused
