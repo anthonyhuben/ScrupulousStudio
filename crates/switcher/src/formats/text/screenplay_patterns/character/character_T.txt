@@ -33,6 +33,7 @@ telephone receptionist
 television announcer
 television camera operator
 television host
+television presenter
 television producer
 television reporter
 television viewer

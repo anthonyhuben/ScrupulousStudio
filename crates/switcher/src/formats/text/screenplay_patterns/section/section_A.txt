@@ -57,7 +57,10 @@ act break 3
 act break 4
 act break 5
 act break 6
+act break 7
+act break 8
 act break begins
+act break eight
 act break ends
 act break five
 act break four
@@ -66,6 +69,7 @@ act break ii
 act break iii
 act break iv
 act break one
+act break seven
 act break six
 act break three
 act break two

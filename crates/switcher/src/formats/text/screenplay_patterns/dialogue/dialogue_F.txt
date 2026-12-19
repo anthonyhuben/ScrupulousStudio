@@ -47,6 +47,7 @@ for what reason
 forget about it
 forget it
 from the top
+from who
 
 [dialogue_questions]
 feel better

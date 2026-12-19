@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+hard cut
 hard cut on
 hard cut to
 HARD CUT TO BLACK

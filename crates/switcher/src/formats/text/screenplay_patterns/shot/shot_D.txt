@@ -28,12 +28,18 @@ dutch tilt
 dutch-angle shot
 
 [shot_framing]
+deep focus on the doorway
+depth of field shifts to the page
 detail of the display
 detail of the handle
 detail of the page
+distant view through the glass
 
 [shot_movement]
+dolly along the corridor
 dolly back from
+dolly back through the doorway
+dolly in on the open notebook
 dolly in toward
 dolly toward
 

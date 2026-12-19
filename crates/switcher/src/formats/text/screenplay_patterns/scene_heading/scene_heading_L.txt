@@ -102,8 +102,10 @@ library reading room entrance
 library reading table
 library reference desk
 library reference desk aisle
+library reference room
 library roof
 library rooftop
+library service entrance
 library shelves
 library stacks
 library stacks entrance
@@ -127,6 +129,7 @@ living room front window
 living room hallway
 living room sofa
 living room threshold
+living room window alcove
 living room window seat
 loading bay
 loading dock

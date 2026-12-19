@@ -15,6 +15,7 @@ visitor
 visitor at the counter
 visitor at the desk
 visitor desk attendant
+visitor guide
 visitor in the hall
 visitor in the lobby
 visitor services attendant

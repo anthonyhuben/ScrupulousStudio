@@ -49,6 +49,7 @@ give me a minute to think
 give me a moment to think
 give me a second
 give me a second here
+give me a second to remember
 give me a straight answer
 give me an answer
 give me another chance
@@ -63,6 +64,7 @@ give this a try
 give us a little time
 give us a minute
 give us a moment
+give us a moment, please
 go ahead
 go back
 go back to what
@@ -81,6 +83,7 @@ go ahead
 go figure
 go now
 go on then
+going out
 good as new
 good call
 good evening

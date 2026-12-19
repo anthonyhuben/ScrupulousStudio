@@ -31,6 +31,7 @@ intercut between the two ends
 intercut between the two scenes
 intercut the two ends of the conversation
 intercut the two locations
+intercut the two rooms
 intercut the two sides of the call
 intercut throughout the call
 intercut with the earlier scene

@@ -55,6 +55,7 @@ in orange
 in purple
 in red
 in the adjacent room
+in the adjoining office
 in the back
 in the back of the room
 in the back office
@@ -73,6 +74,7 @@ in the crowd
 in the dining room
 in the doorway
 in the elevator
+in the elevator lobby
 in the exam room
 in the examination room
 in the foreground
@@ -97,6 +99,7 @@ in the next booth
 in the next room
 in the operating room
 in the playground
+in the public gallery
 in the rear seat
 in the room
 in the room next door

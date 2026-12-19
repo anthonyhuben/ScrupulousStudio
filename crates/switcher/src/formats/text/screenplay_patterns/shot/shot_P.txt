@@ -82,6 +82,7 @@ POV through the window
 profile shot
 profile two shot
 profile two-shot
+profile view against the window
 
 [shot_movement]
 pan across the classroom
@@ -98,6 +99,7 @@ pan down to the page
 pan from the doorway to the desk
 pan from the monitor to the room
 pan from the reflection to the room
+pan from the window to the desk
 pan from the window to the table
 pan in the direction of the sound
 pan left to

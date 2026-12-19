@@ -86,6 +86,7 @@ basement landing by the stairs
 basement of the apartment building
 basement of the school
 basement service corridor
+basement stairwell
 basement stairwell landing
 basement storage room
 basement workroom
@@ -166,6 +167,7 @@ bus shelter
 bus shelter bench
 bus station
 bus station entrance
+bus station waiting area
 bus station waiting room
 bus stop
 bus stop across the street

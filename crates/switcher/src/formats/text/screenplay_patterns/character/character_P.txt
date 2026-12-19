@@ -85,6 +85,7 @@ postal clerk
 postal service worker
 postal worker
 practice referee
+presentation host
 presenter
 press assistant
 press officer
@@ -113,6 +114,7 @@ property manager
 prosecutor
 public address announcer
 public defender
+public gallery observer
 public information officer
 public librarian
 public library clerk

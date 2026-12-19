@@ -30,6 +30,7 @@ ground crew member
 grounds worker
 guard
 guard voice
+guest lecturer
 guest relations agent
 guest services agent
 guest services clerk

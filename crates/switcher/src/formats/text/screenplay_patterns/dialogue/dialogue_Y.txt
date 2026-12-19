@@ -184,14 +184,27 @@ you can't be serious
 you can't expect me to
 you can't tell me
 you could be right
+you could be right about that
 you didn't have to
 you didn't hear me
 you didn't tell me
 you didn't tell us
 you don't have the whole story
 you don't have to
+you don't have to answer right away
+you don't have to come along
+you don't have to decide now
+you don't have to explain it all
 you don't have to go
+you don't have to go through it again
+you don't have to make a choice
+you don't have to read it now
+you don't have to remember every detail
+you don't have to say anything
 you don't have to shout
+you don't have to stay here
+you don't have to tell me everything
+you don't have to wait for me
 you don't have to worry
 you don't know that
 you don't know what
@@ -206,6 +219,7 @@ you got me
 you got that right
 you have a different explanation
 you have a point
+you have a point there
 you have my word
 you have no idea
 you have to be kidding me
@@ -220,7 +234,20 @@ you might be right
 you might be right about it
 you might be right about that
 you must be joking
+you must be thinking of something else
+you must have been looking for it
+you must have been there
+you must have been waiting
+you must have forgotten the time
+you must have found the right room
 you must have had a reason
+you must have heard the question
+you must have heard wrong
+you must have misunderstood me
+you must have noticed something
+you must have read the page
+you must have remembered the place
+you must have seen the note
 you never asked
 you never can tell
 you never know
@@ -247,14 +274,17 @@ you win
 you'd be surprised
 you'd have to ask
 you'd think so
+you're asking the wrong person
 you're asking the wrong question
 you're going to be fine
 you're going to be okay
 you're going to have to
+you're going to have to explain
 you're making an assumption
 you're missing something
 you're not alone
 you're not going to
+you're not making it any easier
 you're right about that
 you're supposed to be
 you've got a point
@@ -267,6 +297,7 @@ yeah, okay
 yeah, that one
 yes it did
 yes please
+yes way
 yes, it is
 yes, it was
 yes, it would

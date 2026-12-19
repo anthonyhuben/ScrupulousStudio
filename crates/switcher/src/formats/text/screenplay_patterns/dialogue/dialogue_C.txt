@@ -38,6 +38,7 @@ couldn't you
 can everybody hear me
 can I
 can I ask how you know
+can I ask what happened
 can I ask what you noticed
 can I ask you
 can I ask you something
@@ -51,10 +52,13 @@ can I have a look
 can I have a minute
 can I have my seat back
 can I help
+can I see that for a second
 can I see the other one
 can I sit here
+can I speak to you privately
 can I talk to you after class
 can I talk to you for a minute
+can I tell you something
 can I tell you what I noticed
 can somebody tell me why
 can we do that
@@ -72,9 +76,11 @@ can we leave that for later
 can we start over
 can we start with the beginning
 can we talk about
+can we talk about it later
 can we talk about this
 can we talk in private
 can you account for the difference
+can you be a little more specific
 can you describe what you remember
 can you do me a favor
 can you do that
@@ -84,20 +90,26 @@ can you get out
 can you give me a minute
 can you give me a ride
 can you give us a moment
+can you go over that again
 can you hear me
 can you hear me from there
 can you hear me in the back
 can you hear me now
+can you hear the difference
 can you hear what I'm saying
 can you help
+can you help me remember
+can you just answer the question
 can you just tell me what happened
 can you keep this between us
 can you make out the writing
 can you read the rest
 can you remember how it began
 can you remember when
+can you remind me where it was
 can you say that again
 can you see anything from there
+can you see it from here
 can you see me
 can you see the screen
 can you show me where
@@ -107,8 +119,10 @@ can you tell me more
 can you tell me the difference
 can you tell me what changed
 can you tell me what happened
+can you tell me what it means
 can you tell me what you saw
 can you tell me when that happened
+can you tell me where it went
 can you tell me where you were
 can you tell me which part
 can you tell me why
@@ -169,6 +183,7 @@ can you show me what you mean
 carry on
 check the date on the back
 check the time for me
+come a little closer
 come and sit down
 come back and listen
 come back here
@@ -215,6 +230,7 @@ catch you later
 certainly not
 check again
 close enough
+close your eyes
 come again
 come on now
 come on, come on

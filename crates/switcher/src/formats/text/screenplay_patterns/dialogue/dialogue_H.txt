@@ -71,6 +71,7 @@ how am I supposed to
 how are we supposed to
 how are we supposed to know
 how are you doing
+how can I be certain
 how can I help
 how can you be so sure
 how can you tell
@@ -83,22 +84,38 @@ how did everybody get here
 how did it get here
 how did it go
 how did it happen
+how did that come about
 how did that happen
 how did that make you feel
 how did that sound
 how did we get here
 how did you arrive at that
 how did you come by
+how did you come to that
 how did you do that
 how did you find out
 how did you find that out
 how did you get here
 how did you get on the bus
 how did you get that idea
+how did you know I was here
+how did you know it was me
+how did you know it was there
+how did you know it was time
 how did you know that
+how did you know the answer
+how did you know the door was open
+how did you know the page was missing
+how did you know what I meant
+how did you know what to say
+how did you know when to leave
+how did you know where to look
+how did you know which way to go
 how do
 how do I do it
+how do I explain this
 how do I get there
+how do I know you're listening
 how do I know you're telling the truth
 how do they do it
 how do we get back
@@ -118,6 +135,7 @@ how do you know for sure
 how do you know it wasn't
 how do you know it's the same
 how do you know that
+how do you know that for sure
 how do you know what I mean
 how do you know what I was going to say
 how do you mean
@@ -125,6 +143,7 @@ how do you plan to
 how do you propose
 how do you remember it
 how do you tell the difference
+how do you usually handle it
 how do you want to handle it
 how does it feel
 how does it get there
@@ -151,10 +170,12 @@ how long have we got
 how long have you
 how long have you been
 how long have you been waiting
+how long have you known
 how long is that going to take
 how long until
 how long will it take
 how many are there
+how many times did you ask
 how many times do I have to
 how many times do I have to tell you
 how many times have I told you
@@ -166,6 +187,7 @@ how much do you remember
 how much longer
 how much longer is this going to take
 how much of it
+how much of it did you hear
 how much of it do you remember
 how much of that did you hear
 how much time do we have
@@ -173,6 +195,7 @@ how should
 how so
 how sure are you about that
 how was
+how was I meant to know
 how was I supposed to find out
 how was I supposed to know
 how was your day
@@ -201,6 +224,7 @@ hang on, let me
 have a nice day
 hear me out
 hear me out first
+hear me out for a minute
 hear me out on this
 help me understand
 help me understand the difference
@@ -232,9 +256,11 @@ have you
 have you now
 he did
 he did it
+he didn't
 he does
 he doesn't know
 he is
+he knows
 he never said that
 he's coming
 he's fine
@@ -248,12 +274,14 @@ hear you loud and clear
 here goes
 here it comes
 here it is
+here she comes
 here we go
 here we go again
 here you go
 how about it
 how about that
 how come
+how do you know
 how kind
 how nice
 how odd

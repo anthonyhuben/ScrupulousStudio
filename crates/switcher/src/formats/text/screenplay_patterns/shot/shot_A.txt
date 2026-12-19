@@ -11,8 +11,11 @@ angle -
 angle - a doorway
 angle - above the counter
 angle - across the display
+angle - across the tabletop
 angle - at the doorway
 angle - from the sidewalk
+angle - from the stairwell
+angle - into the adjoining room
 angle - the empty corridor
 angle - the open folder
 angle - the window reflection
@@ -234,6 +237,10 @@ angle: a computer screen
 angle: a hand
 angle: a photograph
 angle: a television
+angle: across the open folder
+angle: beneath the landing
+angle: down the length of the corridor
+angle: from the far side of the desk
 angle: her pov
 angle: his pov
 angle: on the screen
@@ -257,12 +264,14 @@ angle: the television
 angle: the wall
 angle: the window
 angle: their pov
+angle: through the frosted glass
 another angle
 ANOTHER ANGLE ON
 another angle:
 approach in tracking shot
 
 [shot_framing]
+aerial view of the street grid
 angle across the empty corridor
 angle along the display shelf
 angle from behind the counter

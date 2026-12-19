@@ -143,6 +143,7 @@ turning back to the screen
 turning back to the speaker
 turning her attention back to the speaker
 turning his attention back to the speaker
+turning the page
 turning their attention back to the speaker
 turning to face the door
 turning to the window
@@ -151,6 +152,7 @@ turning toward the doorway
 [delivery_fragments]
 takes a breath
 takes a step back
+taking a breath
 taking a look
 taking it in
 talking fast

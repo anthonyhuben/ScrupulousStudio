@@ -64,26 +64,37 @@ let go of me
 let her finish
 let him finish
 let him go
+let me ask one more thing
 let me ask you something
 let me ask you this
 let me be clear
 let me be sure I understand
 let me call you back
+let me check the time
 let me explain
 let me finish
+let me finish the question
 let me finish this
+let me finish what I was saying
 let me get this right
 let me get this straight
+let me go back a little
 let me have a look
 let me help you
 let me know if
 let me know when you're ready
+let me look at the page
+let me make sure I understand
 let me put it another way
 let me put it this way
+let me read it again
 let me say one thing
+let me see if I remember
 let me see the original
+let me start at the beginning
 let me start over
 let me tell you something
+let me tell you what I heard
 let me think
 let me think about it
 let me through
@@ -130,6 +141,7 @@ let's start with what we know
 let's stay with what you remember
 let's take a look
 let's take a minute
+let's take it from the beginning
 let's take it from the top
 let's take it one step at a time
 let's take this slowly
@@ -144,6 +156,7 @@ let's wait and see
 let's wait until
 let's work this out
 listen to the whole thing
+listen to the whole thing first
 listen to this
 listen to what I'm asking
 listen to what I'm saying
@@ -181,8 +194,10 @@ let's move
 let's see
 like I said
 like what
+long enough
 long time no see
 look who's here
+looks that way
 loud and clear
 lucky me
 lucky us

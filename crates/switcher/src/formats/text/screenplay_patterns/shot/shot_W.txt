@@ -20,6 +20,7 @@ wide master shot
 WIDE OF
 WIDE ON
 WIDE ON THE
+wide on the room beyond the glass
 wide overhead view
 wide shot
 wide shot of the
@@ -28,6 +29,7 @@ wide shot:
 wide two shot
 wide two-shot
 wide:
+wide: the length of the corridor
 wider -- from overhead
 wider angle
 WIDER ANGLE ON
@@ -42,6 +44,7 @@ wider:
 [shot_framing]
 wide angle shot
 wide establishing shot
+wide framing with the doorway in view
 wide from the far doorway
 wide on the empty corridor
 wide on the empty lobby
@@ -49,6 +52,8 @@ wide on the empty stairwell
 wide shot across the lobby
 wide shot from the stairwell
 wide shot of the waiting area
+wide view from the landing
+wide view through the glass
 wide-angle shot
 
 [shot_standalone]

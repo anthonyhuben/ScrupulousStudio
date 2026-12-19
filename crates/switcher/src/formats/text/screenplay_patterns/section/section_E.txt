@@ -158,7 +158,9 @@ end of tag
 end of teaser
 end of teaser sequence
 end of the act
+end of the closing montage
 end of the closing sequence
+end of the closing titles
 end of the cold open
 end of the cold open sequence
 end of the dream
@@ -171,8 +173,13 @@ end of the first act
 end of the first part
 end of the flash forward
 end of the flashback
+end of the flashback sequence
+end of the flashforward sequence
 end of the fourth act
 end of the intercut
+end of the intercut sequence
+end of the intermission
+end of the main titles
 end of the montage
 end of the montage sequence
 end of the opening act
@@ -180,9 +187,13 @@ end of the opening montage
 end of the opening sequence
 end of the opening sequence credits
 end of the opening teaser
+end of the opening titles
 end of the pilot
 end of the program
 end of the prologue
+end of the prologue sequence
+end of the recap
+end of the recap sequence
 end of the scene
 end of the second act
 end of the second part

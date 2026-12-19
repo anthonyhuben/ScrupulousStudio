@@ -40,6 +40,7 @@ diner manager
 diner patron
 diner server
 dining hall attendant
+dining room host
 dining room manager
 dining room server
 director

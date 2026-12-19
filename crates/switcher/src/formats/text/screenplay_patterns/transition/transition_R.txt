@@ -17,5 +17,6 @@ return to the opening location
 return to the original scene
 return to the other end of the call
 return to the present
+return to the present scene
 return to the previous location
 return to the scene

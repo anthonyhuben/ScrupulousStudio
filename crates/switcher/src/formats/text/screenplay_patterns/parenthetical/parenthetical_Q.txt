@@ -27,5 +27,6 @@ quietly, without turning
 quieter
 quieter voice
 quietly considering
+quietly emphatic
 quietly to herself
 quietly to himself

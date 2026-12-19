@@ -5,8 +5,10 @@
 waiter
 waiter at the counter
 waiting customer
+waiting passenger
 waiting room attendant
 waiting room receptionist
+waiting visitor
 waitress
 waitress at the counter
 waitress in the booth

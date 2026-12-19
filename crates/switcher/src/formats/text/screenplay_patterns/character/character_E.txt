@@ -41,6 +41,7 @@ exercise instructor
 exhibit attendant
 exhibit guide
 exhibition attendant
+exhibition guide
 exhibition technician
 eyewitness
 

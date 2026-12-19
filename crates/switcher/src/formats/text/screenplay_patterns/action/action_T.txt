@@ -246,6 +246,7 @@ they walk past the desk
 they watch as
 they watch the screen
 through the doorway
+through the glass, the room beyond
 through the open door
 through the partly open blinds
 time passes slowly
@@ -797,9 +798,11 @@ the visitor turns toward the open doorway
 the visitor turns toward the sound
 the visitor waits for the room to fall quiet
 the visitor waits for the room to quiet down
+they adjust the focus of the lens
 they align the corners of the paper
 they align the corners of the stack
 they allow the door to swing shut behind them
+they angle the page toward the light
 they answer with a small shake of their head
 they arrange the flowers in the display
 they back into the hallway
@@ -828,6 +831,7 @@ they bow their head for a moment
 they brace both hands against the desk
 they brace themselves in the doorway
 they breathe out slowly before answering
+they bring the folded note closer
 they brush a bit of snow off their sleeve
 they brush a loose strand away from their face
 they brush dust from their sleeve
@@ -848,8 +852,10 @@ they check the empty shelf above the hooks
 they check the hallway through the glass
 they check the label against the note
 they check the missed call on the screen
+they check the reflection in the glass
 they check the screen for a message
 they check the seat behind them
+they check the time again
 they check the time against the wall clock
 they check the time on the scoreboard
 they check the time on their watch
@@ -869,11 +875,13 @@ they close their eyes for a brief moment
 they clutch the lunch tray with both hands
 they come to a stop at the foot of the stairs
 they compare the two faces in the photographs
+they compare the two pages side by side
 they compare the two photographs side by side
 they continue down the hallway
 they count the change into an open palm
 they cover the mouthpiece with one hand
 they cover the phone with one hand
+they cover the writing with their palm
 they crane their neck to see past the doorway
 they crane their neck to see the screen
 they crease the paper down the middle
@@ -906,6 +914,7 @@ they edge back into the hallway
 they edge closer to the doorway
 they edge to one side of the doorway
 they empty the bag onto the desk
+they examine the mark in the margin
 they examine the reflection in the dark window
 they exchange a puzzled look with the person beside them
 they fan the open pages with one hand
@@ -923,6 +932,7 @@ they flex their fingers before taking the pen
 they flick the switch with their elbow
 they flip back to the previous page
 they flip the notebook to a clean page
+they flip the page without looking up
 they flip the sign from open to closed
 they flip through the pages of the notebook
 they fold both arms across their chest
@@ -950,12 +960,14 @@ they gesture toward the chair without speaking
 they glance
 they glance at the clock above the door
 they glance at the clock and back at the door
+they glance at the reflection rather than the window
 they glance back toward the door
 they glance down at the note
 they glance down at the note, then back at the speaker
 they glance down at the phone
 they glance from one face to the next
 they glance from the note to the other face
+they glance from the page to the person opposite
 they glance from the teacher to the door
 they glance over at the empty chair
 they glance over at the screen
@@ -980,9 +992,11 @@ they hold the door for the person behind them
 they hold the door open with one foot
 they hold the envelope up against the light
 they hold the folded paper against their chest
+they hold the folder open between them
 they hold the label up for a closer look
 they hold the line with one finger on the button
 they hold the page steady with one hand
+they hold the page up to the light
 they hold the paper out at arm's length
 they hold the phone away from their face
 they hold the phone low at their side
@@ -1006,6 +1020,7 @@ they jog along the edge of the track
 they jot a few words in the margin
 they jot a note in the margin
 they jump at the sound of the bell
+they keep one finger on the line
 they keep their eyes on the open page
 they kick the shoes off by the door
 they kneel beside the open drawer
@@ -1042,6 +1057,7 @@ they lean over the sink
 they lean some of their weight on the counter
 they lean toward the open car window
 they leave
+they leave the book open on the table
 they leave the folder on the empty chair
 they let the breath out slowly
 they let the curtain fall back into place
@@ -1068,19 +1084,24 @@ they listen with their ear against the door
 they look across at the table
 they look across the empty field
 they look across the room without speaking
+they look along the row of empty seats
+they look at the page without reading it
 they look back at the page before answering
 they look back at the room
 they look back through the rear window
 they look down at the note, then back up
 they look down at their open hand
+they look down the corridor and back
 they look down the row of lockers
 they look down the stairwell
 they look from one face to the next
+they look from the clock to the door
 they look from the counter to the doorway
 they look from the doorway to the empty seat
 they look from the note to the door
 they look from the screen to the doorway
 they look out through the kitchen window
+they look over the top of the folder
 they look over their shoulder
 they look over their shoulder at the bus
 they look over their shoulder at the empty hall
@@ -1104,6 +1125,7 @@ they lower their voice
 they lower their voice to a whisper
 they make for the door
 they mark the place with a folded slip
+they measure the distance to the doorway with a glance
 they motion toward the empty seat
 they mouth the words without speaking
 they move
@@ -1117,6 +1139,7 @@ they move closer to the window
 they move into the patch of light by the window
 they move off
 they move out of the doorway
+they move the lamp closer to the page
 they move to the edge of the pool of light
 they move to the other side of the desk
 they narrow their eyes at the screen
@@ -1131,6 +1154,7 @@ they nod without looking up from the page
 they nudge the chair away with a foot
 they open the file to the first page
 they open the folder and turn to the first page
+they open the folder at the marked page
 they open the folder on their lap
 they open the folder to the marked page
 they open the refrigerator and look inside
@@ -1151,8 +1175,10 @@ they pause on the threshold
 they pause with a hand on the doorknob
 they pause with one hand on the handle
 they pause with the phone still in hand
+they pause with their hand still on the latch
 they peek around the doorframe
 they peel the label off the bottle
+they peel the note from the cover
 they peer
 they peer around the edge of the door
 they peer around the edge of the open door
@@ -1194,11 +1220,13 @@ they press an ear to the door
 they press an eye to the gap
 they press the button beside the door
 they press the edges of the crust together
+they press the folded paper flat
 they press the page flat against the table
 they press the receiver to their ear
 they press their lips together
 they press their lips together before answering
 they press their palm to the window
+they prop the book against the edge of the desk
 they prop the window open
 they pull a folded note from their pocket
 they pull a folded shirt from the locker
@@ -1240,6 +1268,7 @@ they reach around the edge of the door
 they reach for the door, then stop
 they reach for the paper without looking down
 they reach into the drawer
+they reach past the lamp to the switch
 they recap the pen and set it down
 they reposition the lamp on the desk
 they rest a foot on the bench
@@ -1297,6 +1326,7 @@ they scoot over on the bench
 they scoot over to make space on the bench
 they scratch a word out
 they scratch the back of their head
+they screen the page from the light with their hand
 they scribble a note in the margin
 they scribble a short note on the pad
 they scroll back to the top of the page
@@ -1319,6 +1349,7 @@ they set the keys beside the front door
 they set the keys on the counter
 they set the notebook beside the open book
 they set the notebook down beside the phone
+they set the open folder between them
 they set the phone down without speaking
 they set the phone face down
 they set the photograph face down on the table
@@ -1392,6 +1423,7 @@ they slide the clipping out of the folder
 they slide the envelope under the door
 they slide the key into the lock
 they slide the mug across the table
+they slide the note beneath the book
 they slide the page across the table
 they slide the paper across the table
 they slide the phone across to the other person
@@ -1466,12 +1498,14 @@ they stop beside the desk
 they stop halfway across the room
 they stop halfway through the doorway
 they stop halfway through the sentence
+they stop to listen at the landing
 they stop with one hand on the handle
 they straighten to full height
 they stretch one arm across their chest
 they study the faded photograph
 they study the faint reflection in the glass
 they study the handwriting in the margin
+they study the reflection over their shoulder
 they study the small picture on the screen
 they swallow and look down
 they swallow before continuing
@@ -1491,6 +1525,7 @@ they tap the face of the clock
 they thread a way through the chairs
 they tie the ribbon around the package
 they tighten the laces on their shoes
+they tilt the page to catch the light
 they tilt the page toward the light
 they tilt the photograph toward the light
 they tilt their head as if to listen
@@ -1501,6 +1536,7 @@ they tiptoe past the desk
 they trace a finger along the line on the map
 they trace a line on the fogged glass
 they trace the line of writing with their finger
+they trace the outline in the fogged glass
 they trace the route across the map
 they trail off in the middle of a word
 they trim the flower stems over the sink
@@ -1534,10 +1570,12 @@ they turn the knob without opening it
 they turn the mug by its handle
 they turn the page and study the next picture
 they turn the page with one hand
+they turn the page with the edge of their thumb
 they turn the page without looking up
 they turn the phone face up
 they turn the phone over on the desk
 they turn the photo over
+they turn the photograph over for a closer look
 they turn the photograph over to read the back
 they turn the rearview mirror slightly
 they turn the saucer until the handle faces out
@@ -1580,6 +1618,8 @@ they walk past the open doorway
 they walk the curve of the track
 they walk the length of the hallway
 they watch the light shift across the wall
+they watch the light slide along the wall
+they watch the reflection move across the glass
 they watch the street through the glass
 they wave
 they wave a hand to catch someone's attention
@@ -1618,11 +1658,13 @@ the tension leaves her shoulders
 the tension leaves his shoulders
 the tension leaves their shoulders
 the whole class looks up
+their attention shifts from the page to the door
 their breath catches
 their breath catches before the reply
 their breath catches for a moment
 their breath comes a little faster
 their breath comes in short bursts
+their breath leaves in a slow, uneven sigh
 their brow draws together
 their brow furrows
 their brow smooths out
@@ -1634,6 +1676,7 @@ their expression softens
 their expression softens at the reply
 their expression tightens
 their eyebrows draw together
+their eyebrows lift in quiet surprise
 their eyebrows lift in surprise
 their eyebrows rise a little
 their eyes adjust to the dark
@@ -1641,9 +1684,12 @@ their eyes close for a moment
 their eyes dart to the door
 their eyes drift back to the photograph
 their eyes drift toward the window
+their eyes flick to the reflection
 their eyes flick to the scoreboard
 their eyes follow the drifting steam
 their eyes follow the movement across the field
+their eyes linger on the empty seat
+their eyes move along the printed line
 their eyes move from the door to the screen
 their eyes narrow
 their eyes narrow at the page
@@ -1657,14 +1703,17 @@ their eyes widen
 their eyes widen at the sound
 their face brightens at the sight
 their face falls
+their face falls at the answer
 their face hardens
 their face settles into a quiet frown
 their fingers go slack
 their fingers go still
 their fingers hover over the page
+their fingers stop halfway down the page
 their fingers tighten around the edge of the desk
 their fingers tighten around the handle
 their fingers tighten on the railing
+their fingers trace the edge of the envelope
 their fingers trace the edge of the folder
 their fingers unclench
 their gaze drifts toward the window
@@ -1679,14 +1728,17 @@ their gaze shifts to the doorway
 their gaze shifts to the empty chair
 their gaze shifts toward the bleachers
 their gaze stops on the doorway
+their gaze travels from the window to the table
 their hand goes still
 their hand hangs at their side
 their hand hovers over the page
+their hand remains on the open folder
 their hand rests on the closed folder
 their head tilts toward the sound
 their head tips to one side
 their jaw shifts as if to speak
 their jaw tightens
+their jaw tightens for a moment
 their jaw works for a moment
 their jaw works in silence
 their knees buckle
@@ -1697,6 +1749,7 @@ their lips part as if to answer
 their lips part, then close
 their lips press into a thin line
 their lips press together
+their lips press together before the reply
 their mouth draws into a line
 their mouth falls open
 their mouth opens as if to ask a question
@@ -1710,6 +1763,7 @@ their shoulders drop a little
 their shoulders ease down
 their shoulders lift with a breath
 their shoulders rise with a breath
+their shoulders rise with a deep breath
 their shoulders rise with a slow breath
 their shoulders sag
 their shoulders sag as the room falls silent
@@ -1756,6 +1810,7 @@ they unfold their arms
 
 [action_environment]
 the air conditioner hums
+the air stirs the loose pages
 the alarm gives a single chirp
 the announcement crackles over the intercom
 the announcement cuts off mid-sentence
@@ -1769,6 +1824,7 @@ the bell rings over the chatter
 the bell rings over the conversation
 the bleachers rattle
 the blind snaps up
+the blinds cast stripes across the floor
 the blinds sway
 the bolt slides back
 the book falls open
@@ -1811,11 +1867,13 @@ the clock on the wall stops
 the clock on the wall ticks loudly
 the clock ticks in the quiet room
 the clock ticks off another second
+the clock ticks through the silence
 the coffee drips into the pot
 the coffee maker sputters
 the coffee pot steams on the warmer
 the condensation runs down the pane
 the conversation dwindles to a murmur
+the corridor beyond the door is dark
 the counter glass reflects the passing cars
 the crowd falls quiet
 the crowd gathers around
@@ -1830,6 +1888,7 @@ the crowd's murmur dies away
 the cursor blinks
 the cursor stops blinking
 the curtain brushes the floor
+the curtain drifts back against the window
 the curtain lifts in the open window
 the curtain shifts against the window
 the curtain stirs
@@ -1845,7 +1904,9 @@ the door catches on the frame
 the door clicks open
 the door clicks shut behind the last student
 the door closer hisses
+the door closes with a soft click
 the door eases shut
+the door eases shut behind them
 the door opens onto a dark hallway
 the door rattles in its frame
 the door rebounds from the jamb
@@ -1871,6 +1932,7 @@ the elevator chimes
 the elevator doors slide apart
 the elevator doors slide open
 the elevator doors slide shut
+the elevator doors slide together
 the elevator light stalls on the floor number
 the elevator numbers change
 the elevator stops between floors
@@ -1891,6 +1953,7 @@ the floor creaks in the next room
 the floor creaks underfoot
 the floor trembles
 the floorboards creak
+the floorboards creak under the footsteps
 the floorboards give a low creak
 the florist's window glows in the dusk
 the fluorescent ballast buzzes overhead
@@ -1908,6 +1971,7 @@ the footsteps stop abruptly
 the footsteps stop short
 the front door opens onto the street
 the glass reflects the room behind it
+the glass reflects the room behind them
 the glow from the window fades
 the gutter overflows
 the gym floor squeaks underfoot
@@ -1967,8 +2031,10 @@ the light in the hallway gutters
 the light moves across the tabletop
 the light on the monitor blinks
 the light shifts across the carpet
+the light shifts across the open book
 the light spills across the floor
 the light stripes the floor through the blinds
+the light through the blinds moves up the wall
 the light under the door disappears
 the lights blink in sequence
 the lights come back on
@@ -2057,6 +2123,7 @@ the reflection breaks into ripples
 the reflection doubles in the dark glass
 the reflection in the window disappears
 the reflection in the window shifts
+the reflection sharpens as the light changes
 the reflection slides across the glass
 the reflection vanishes from the window
 the refrigerator hums back to life
@@ -2065,6 +2132,7 @@ the refrigerator kicks on
 the refrigerator motor stops
 the reporter appears on the screen
 the road winds between the snowbanks
+the room beyond the glass is empty
 the room empties out
 the room falls quiet
 the room fills with light
@@ -2111,9 +2179,11 @@ the sound cuts off abruptly
 the sound echoes off the gym walls
 the sound fades as the door closes
 the sound fades away
+the sound of a turning page breaks the silence
 the sound of breathing fills the pause
 the sound of footsteps carries down the hall
 the sound of footsteps fades down the hall
+the sound of the bell fades down the hall
 the sound of the register carries across the room
 the speaker crackles
 the speaker cuts out
@@ -2126,6 +2196,7 @@ the storefront lights blink on at dusk
 the storefront reflects the passing traffic
 the street beyond the window is empty
 the street beyond the window is quiet
+the street outside falls quiet
 the street outside goes quiet
 the streetlight flicks on
 the streetlights flicker on outside
@@ -2165,6 +2236,7 @@ the wind lifts the loose paper
 the wind rattles the loose sign
 the wind rattles the window frame
 the wind ripples through the grass
+the window catches the last of the daylight
 the window catches the light
 the window comes down with a rattle
 the window display disappears behind the passing bus
@@ -2178,3 +2250,4 @@ the window slides shut
 the windshield catches the afternoon light
 the wipers drag across the windshield
 the wrapping paper slips off the counter
+the writing on the page comes into focus

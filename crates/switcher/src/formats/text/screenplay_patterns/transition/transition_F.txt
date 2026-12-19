@@ -94,6 +94,7 @@ fade down as the voices recede
 fade down on the last image
 fade down to black
 fade from black to the next scene
+fade from the reflection
 fade from white to the next scene
 fade in after black
 fade in as the room comes into focus
@@ -161,6 +162,7 @@ fade to white, then cut
 fade up from white
 fade up into the next scene
 fade up into the scene
+fade up on the empty room
 fade up on the next scene
 fade up on the room
 flash back to the opening scene

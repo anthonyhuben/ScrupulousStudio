@@ -41,6 +41,7 @@ boarding agent
 book conservator
 book return attendant
 book returns clerk
+bookshop assistant
 bookshop clerk
 bookshop owner
 bookstore cashier
@@ -111,6 +112,7 @@ by the elevator
 by the elevator doors
 by the entrance
 by the open door
+by the open elevator
 by the rail
 by the reception desk
 by the school bus

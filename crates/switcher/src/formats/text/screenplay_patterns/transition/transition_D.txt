@@ -20,6 +20,7 @@ DISSOLVE THROUGH BLACK
 dissolve through to
 dissolve through to the present
 dissolve through white
+dissolve through white to
 dissolve to
 DISSOLVE TO BLACK
 dissolve to black and hold
@@ -46,6 +47,7 @@ dissolve backward in time
 dissolve forward in time
 dissolve from day to night
 dissolve from one image to the next
+dissolve from the empty room
 dissolve from the hallway to the room
 dissolve from the image to the room
 dissolve from the monitor to the room
@@ -57,6 +59,7 @@ dissolve from the window to the room
 dissolve into the next scene
 dissolve into the opening image
 dissolve into the present
+dissolve on the fading light
 dissolve out on the last frame
 dissolve slowly into the next scene
 dissolve to a few moments later

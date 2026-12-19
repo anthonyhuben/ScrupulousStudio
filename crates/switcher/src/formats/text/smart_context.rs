@@ -834,6 +834,22 @@ mod tests {
     }
 
     #[test]
+    fn expanded_observation_and_timing_cues_are_recognized() {
+        assert!(bare_scene_heading("HOSPITAL CONSULTATION ROOM - DAY"));
+        assert!(role_cue("recording technician"));
+        assert!(narrative_action("She holds the page up to the light."));
+        assert!(delivery_direction("off their shared look"));
+        assert!(is_shot(
+            "CAMERA RACKS FOCUS FROM THE GLASS TO THE ROOM",
+            true
+        ));
+        assert!(dialogue_wording("Can we talk about it later?"));
+        assert!(transition_wording("HARD CUT TO:"));
+        assert!(section_marker("END OF THE OPENING MONTAGE"));
+        assert!(!transition_wording("END OF THE OPENING MONTAGE"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

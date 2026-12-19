@@ -53,6 +53,7 @@ maintenance workshop
 mall corridor
 mall hallway
 mansion bedroom
+mansion entrance hall
 mansion entrance vestibule
 mansion garage
 mansion garden
@@ -84,6 +85,7 @@ meeting room corridor
 meeting room doorway
 meeting room entrance
 meeting room table
+meeting room vestibule
 middle of the hallway
 middle of the playground
 middle of the schoolyard
@@ -111,6 +113,7 @@ museum display hall
 museum display room
 museum entrance
 museum entrance hall
+museum exhibition corridor
 museum exhibition entrance
 museum exhibition room
 museum front entrance
@@ -119,6 +122,7 @@ museum gallery corridor
 museum gift shop
 museum loading dock
 museum lobby
+museum public entrance
 museum public entrance hall
 museum room
 museum storage corridor

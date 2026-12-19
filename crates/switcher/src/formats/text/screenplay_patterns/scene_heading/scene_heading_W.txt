@@ -33,6 +33,7 @@ warehouse stairwell
 warehouse storage aisle
 washroom
 waterfront
+window alcove
 window display
 window of the school bus
 winter playground

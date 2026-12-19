@@ -22,6 +22,8 @@ full length shot
 full-length shot
 
 [shot_framing]
+foreground in focus, background soft
+foreground reflection in sharp focus
 frame within a frame
 framed against the light
 framed against the sky
@@ -33,12 +35,20 @@ framed in the window
 framed through the glass
 framed through the opening
 from above
+from across the room
 from behind
+from behind the open door
 from below
+from below the landing
+from inside the elevator
 from the doorway
+from the far end of the corridor
 from the hallway
+from the hallway into the room
 from the side
+from the top of the stairs
 from the window
+from the window side of the table
 
 [shot_movement]
 focus from background to foreground

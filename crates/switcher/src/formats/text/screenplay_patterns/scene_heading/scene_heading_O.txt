@@ -30,6 +30,7 @@ office reception area
 office reception area doorway
 office reception counter
 office reception desk
+office records room
 office stair landing
 office stairwell
 office supply room

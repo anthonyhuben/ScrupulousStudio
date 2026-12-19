@@ -10,6 +10,7 @@ everything okay
 [dialogue_short_replies]
 either way
 end of story
+end of the line
 every single time
 exactly right
 excuse me

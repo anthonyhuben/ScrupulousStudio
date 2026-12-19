@@ -31,6 +31,7 @@ just wondering
 [dialogue_requests]
 just give me a chance
 just give me a second
+just give me the short version
 just keep going
 just let me explain
 just listen to me

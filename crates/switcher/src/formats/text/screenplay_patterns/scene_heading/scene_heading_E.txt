@@ -98,6 +98,7 @@ equipment storage room
 exam room
 examination room
 exhibit gallery
+exhibition gallery
 exhibition gallery floor
 exhibition hall
 exterior of the apartment building

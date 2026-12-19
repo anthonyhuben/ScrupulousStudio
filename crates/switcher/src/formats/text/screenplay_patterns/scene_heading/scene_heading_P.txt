@@ -103,3 +103,4 @@ public library entrance hall
 public library reading room
 public library stacks
 public records counter
+public records office

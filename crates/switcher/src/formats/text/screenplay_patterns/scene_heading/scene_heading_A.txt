@@ -67,6 +67,7 @@ a little later that afternoon
 a little later that day
 a little later that evening
 a little later that morning
+a little later that night
 a little while after
 a little while earlier
 A LITTLE WHILE LATER
@@ -143,6 +144,7 @@ apartment bathroom
 apartment building
 apartment building elevator
 apartment building elevator landing
+apartment building elevator lobby
 apartment building entrance
 apartment building entryway
 apartment building front vestibule
@@ -151,10 +153,12 @@ apartment building laundry
 apartment building lobby
 apartment building roof
 apartment building roof access
+apartment building service corridor
 apartment building service stairwell
 apartment building stairs
 apartment building stairwell landing
 apartment building upper hallway
+apartment building vestibule
 apartment courtyard
 apartment dining room
 apartment door

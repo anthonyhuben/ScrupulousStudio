@@ -69,6 +69,7 @@ diner service counter
 diner service window
 dining car
 dining room
+dining room alcove
 dining room doorway
 dining room doorway to the hall
 dining room entrance

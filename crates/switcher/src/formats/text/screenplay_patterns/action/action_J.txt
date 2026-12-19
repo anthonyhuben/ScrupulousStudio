@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [action_openings]
+just beyond the open doorway
 just inside the entrance
 just outside the doorway
 just then, the door clicks shut

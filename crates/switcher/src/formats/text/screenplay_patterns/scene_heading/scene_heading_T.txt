@@ -90,6 +90,7 @@ television studio
 television studio entrance
 television studio floor
 television studio monitor
+television viewing room
 tennis court
 terminal entrance
 theater
@@ -128,6 +129,7 @@ train passenger compartment
 train platform
 train platform entrance
 train station
+train station concourse
 train station entrance
 train station entrance hall
 train station passenger waiting room

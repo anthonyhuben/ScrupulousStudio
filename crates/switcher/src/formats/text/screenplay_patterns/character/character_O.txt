@@ -153,6 +153,7 @@ on the intercom
 on the monitor
 on the other line
 on the other side of the door
+on the other side of the window
 on the paging system
 on the phone
 on the platform
@@ -166,6 +167,7 @@ on the television
 on the television screen
 on the track
 on the train
+outside the meeting room
 outside the room
 over the headset
 over the intercom

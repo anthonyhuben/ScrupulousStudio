@@ -212,6 +212,7 @@ customer
 customer at counter
 customer in line
 customer service agent
+customer service clerk
 customer support agent
 customer support representative
 

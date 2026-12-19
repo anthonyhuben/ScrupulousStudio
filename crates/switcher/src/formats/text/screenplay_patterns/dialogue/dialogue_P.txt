@@ -55,6 +55,7 @@ please say that again
 please sit down
 please speak a little slower
 please speak up
+please start at the beginning
 please stay here
 please step inside
 please stop
@@ -81,3 +82,4 @@ poor thing
 pretty close
 pretty much
 probably not
+put this on

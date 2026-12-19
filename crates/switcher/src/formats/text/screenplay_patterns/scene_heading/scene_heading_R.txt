@@ -13,9 +13,11 @@ rail yard
 railroad crossing
 railway booking office
 railway carriage
+railway platform
 railway station
 railway station concourse
 railway tracks
+reading room entrance
 reception
 reception area
 reception area doorway

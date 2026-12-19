@@ -112,12 +112,14 @@ as he catches his breath
 as he does
 as he turns away
 as if considering the answer
+as if considering the question
 as if reluctant to answer
 as if remembering
 as if searching for the words
 as if speaking to the room
 as if testing the words
 as if the answer is obvious
+as if the answer just occurred to them
 as if thinking aloud
 as if to a child
 as if to herself
@@ -196,3 +198,4 @@ as they go on
 as they nod
 as they turn away
 ashamed
+at a loss

@@ -50,6 +50,7 @@ backlit profile shot
 behind the foreground object
 beyond the foreground doorframe
 bird's-eye view
+bird's-eye view of the courtyard
 birds-eye view
 
 [shot_labels]

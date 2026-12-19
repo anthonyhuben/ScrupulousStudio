@@ -20,6 +20,7 @@ several hours earlier
 several hours later
 several minutes before
 several minutes later
+several moments later
 SEVERAL MONTHS LATER
 several seconds earlier
 SEVERAL WEEKS LATER
@@ -98,6 +99,7 @@ school main hallway
 school main office
 school main staircase
 school main stairwell
+school music room
 school office
 school office entrance
 school office reception area
@@ -115,6 +117,7 @@ school reception desk
 school sports field
 school stadium
 school stadium entrance
+school staff room
 school stairway
 school stairwell
 school stairwell landing

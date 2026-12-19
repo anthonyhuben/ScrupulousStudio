@@ -77,6 +77,7 @@ no, that's not quite what I mean
 no, that's not quite what I meant
 no, that's not what
 no, that's not what happened
+no, that's not what I meant
 no, that's not what I said
 no, we have time
 no, we haven't got time
@@ -117,6 +118,7 @@ no chance
 no clue
 no comment
 no doubt
+no go
 no harm done
 no hurry
 no idea
@@ -140,12 +142,14 @@ no, he doesn't
 no, he won't
 no, he's not
 no, I don't
+no, I'm all right
 no, I'm not
 no, it isn't
 no, it's --
 no, it's--
 no, it's—
 no, no, no
+no, not at all
 no, really
 no, she won't
 no, thank you
@@ -191,3 +195,4 @@ nothing new
 nothing to add
 nothing to it
 nothing to report
+now now

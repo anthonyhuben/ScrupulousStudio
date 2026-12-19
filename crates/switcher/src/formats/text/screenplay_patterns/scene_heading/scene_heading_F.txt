@@ -55,6 +55,7 @@ footbridge
 forest
 forest clearing
 fourth floor hospital corridor
+front desk waiting area
 front door
 front entrance hall
 front entrance of the school

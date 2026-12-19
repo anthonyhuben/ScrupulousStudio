@@ -8,6 +8,7 @@ ECU ON
 establishing frame
 EXTREME CLOSE ON
 extreme close on the edge of the page
+extreme close on the tip of the pencil
 extreme close on the written date
 extreme close on the written line
 extreme close up
@@ -33,6 +34,7 @@ eye-level reverse
 [shot_framing]
 establishing shot
 establishing view
+extreme close framing on the handwriting
 extreme close on the paper
 extreme close on the printed line
 extreme close shot

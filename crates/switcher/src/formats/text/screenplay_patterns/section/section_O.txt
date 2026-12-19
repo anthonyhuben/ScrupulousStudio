@@ -8,3 +8,5 @@ opening montage
 opening sequence ends
 opening teaser
 opening titles
+opening titles begin
+opening titles end

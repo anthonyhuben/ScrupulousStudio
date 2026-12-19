@@ -21,6 +21,7 @@ reading the expression
 reading the label aloud
 reading the last line again
 reading the last line aloud
+reading the line again
 reading the message aloud
 reading under her breath
 reading under his breath

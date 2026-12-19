@@ -365,6 +365,7 @@ what did you mean by
 what did you mean by that
 what did you need
 what did you notice first
+what did you say before
 what did you say happened
 what did you see
 what did you think
@@ -388,6 +389,7 @@ what do I know
 what do I make of that
 what do I mean
 what do I need
+what do I need to know
 what do I owe you
 what do I tell them
 what do I want
@@ -420,12 +422,26 @@ what do you need from me
 what do you need me to
 what do you recall about it
 what do you remember
+what do you remember about it
 what do you remember about that
+what do you remember about that day
+what do you remember about the conversation
+what do you remember about the first part
+what do you remember about the journey
+what do you remember about the last part
+what do you remember about the meeting
+what do you remember about the note
+what do you remember about the photograph
+what do you remember about the place
+what do you remember about the question
+what do you remember about the room
+what do you remember about the timing
 what do you remember first
 what do you say
 what do you suggest
 what do you suppose
 what do you suppose happened
+what do you suppose that means
 what do you take me for
 what do you think about
 what do you think I should do
@@ -450,6 +466,7 @@ what does it say
 what does it sound like
 what does that have to do with
 what does that have to do with anything
+what does that have to do with it
 what does that mean anyway
 what does that mean for us
 what does that remind you of
@@ -465,6 +482,7 @@ what else is there
 what happened after that
 what happened after you left
 what happened back there
+what happened in between
 what happened in the meantime
 what happened in there
 what happened next
@@ -479,6 +497,7 @@ what happened to them
 what happened to your
 what happens after that
 what happens from here
+what happens if we wait
 what happens if we're wrong
 what happens in the meantime
 what happens now
@@ -536,10 +555,12 @@ what makes you say that
 what makes you so certain
 what makes you so sure
 what makes you think
+what makes you think so
 what makes you think that
 what makes you think you know
 what more do you want
 what should I do now
+what should I do with it
 what should we do now
 what took you so long
 what was going through your mind
@@ -551,6 +572,7 @@ what was it you wanted
 what was that about
 what was that noise
 what was the question
+what was the question again
 what went wrong
 what were
 what were they doing there
@@ -559,6 +581,7 @@ what were you about to say
 what were you doing there
 what were you expecting to find
 what were you going to say
+what were you going to tell me
 what were you hoping to find
 what were you saying
 what were you thinking
@@ -635,6 +658,7 @@ when are you going to
 when can
 when could
 when did
+when did that come up
 when did that happen
 when did this happen
 when did you find out
@@ -642,9 +666,22 @@ when did you first notice
 when did you get back
 when did you get here
 when did you last
+when did you last check it
+when did you last check the time
 when did you last hear from
+when did you last hear it
+when did you last look at it
+when did you last look at the page
+when did you last look out the window
+when did you last read it
 when did you last see
 when did you last see it
+when did you last see the note
+when did you last speak to her
+when did you last speak to him
+when did you last talk about it
+when did you last think about it
+when did you see it last
 when did you start to wonder
 when do we get to
 when do we have to
@@ -681,11 +718,13 @@ where did everybody go
 where did he go
 where did I go
 where did I put
+where did I put it
 where did it go
 where did that come from
 where did they go
 where did this come from
 where did we leave it
+where did we leave off
 where did you come from
 where did you get that
 where did you get that from
@@ -717,6 +756,7 @@ where is she
 where should
 where were
 where were we
+where were you standing
 where were you this morning
 where's he going
 which one do you
@@ -741,6 +781,7 @@ who does that belong to
 who doesn't
 who else did you ask
 who else did you talk to
+who else did you tell
 who else is coming
 who else knows
 who else knows about it
@@ -769,6 +810,7 @@ who wants to know
 who was it
 who was that on the phone
 who was there with you
+who was with you
 who's been
 who's calling
 who's going to
@@ -781,6 +823,7 @@ why are they
 why are we doing this
 why are we here
 why are we still here
+why are we waiting
 why are you asking
 why are you asking me
 why are you here
@@ -800,6 +843,8 @@ why did you leave
 why did you say that
 why did you think that
 why didn't
+why didn't I think of that
+why didn't you mention it
 why didn't you say
 why didn't you say so
 why didn't you tell me
@@ -821,6 +866,7 @@ why does that seem important
 why does that sound familiar
 why don't we ask the teacher
 why don't we just
+why don't we talk it through
 why don't we try
 why don't you tell me
 why him
@@ -839,6 +885,7 @@ why would anyone do that
 why would he
 why would he do that
 why would I do that
+why would I say that
 why would she
 why would that matter
 why would they
@@ -848,8 +895,10 @@ why would you think
 why would you think I knew
 why would you think that
 would it be all right
+would it be easier to start over
 would it help
 would it help if
+would it help if I explained
 would it help if we started over
 would it help to talk about it
 would it make a difference
@@ -857,7 +906,9 @@ would you care to
 would you care to explain
 would you describe it as
 would you like another slice
+would you like me to explain
 would you mind explaining that
+would you mind giving us a minute
 would you mind if
 would you mind taking a look
 would you mind telling me why
@@ -871,6 +922,7 @@ would you say you were surprised
 wait, what
 we all have to go
 we all heard you
+we can come back to that
 we can do that
 we can do this
 we can talk about it
@@ -886,6 +938,7 @@ we don't have enough information
 we don't have much time
 we don't have time
 we don't have to
+we don't have to decide now
 we don't know enough yet
 we don't know that yet
 we don't know yet
@@ -901,6 +954,7 @@ we have to go now
 we have to leave
 we have to make sure
 we have to start somewhere
+we haven't got the whole story
 we may be looking at it differently
 we might be missing something
 we might have misunderstood
@@ -973,6 +1027,7 @@ wait until you hear this
 wait, I thought
 wait, that's not
 wait, what do you mean
+walk me through it
 walk with me for a second
 watch where you're going
 would you do me a favor
@@ -985,12 +1040,14 @@ wait and see
 wait what
 want some
 watch it
+watch this
 way ahead of you
 we did
 we do
 we got a problem
 we got it
 we know
+we won't
 we'll manage
 we'll see
 we're back
@@ -1033,6 +1090,7 @@ what difference does it make
 what do you got
 what else
 what for
+what guy
 what if --
 what if--
 what if—
@@ -1068,6 +1126,8 @@ where is he now
 where now
 where to
 where was it
+where's that
+which one
 who cares
 who did this
 who else
@@ -1080,6 +1140,8 @@ who was it
 who's asking
 who's calling
 who's there
+who's this
+who's your friend
 why bother
 why do you ask
 why ever not
@@ -1096,3 +1158,4 @@ would that help
 wouldn't dream of it
 wouldn't hurt
 wouldn't you know
+wrong floor

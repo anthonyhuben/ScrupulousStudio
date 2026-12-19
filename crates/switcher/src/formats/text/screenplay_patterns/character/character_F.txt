@@ -8,6 +8,7 @@ facility coordinator
 facility manager
 factory foreman
 factory worker
+faculty assistant
 family
 family member
 farm worker

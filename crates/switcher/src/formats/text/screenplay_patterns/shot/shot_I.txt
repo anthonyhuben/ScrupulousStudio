@@ -30,7 +30,9 @@ insert tight on the handwriting
 insert:
 insert: a photograph
 insert: the handwritten note
+insert: the line of print
 insert: the open notebook
+insert: the reflection in the window
 
 [shot_framing]
 in profile

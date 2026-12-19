@@ -119,6 +119,7 @@ classroom back row
 classroom back wall
 classroom coat closet
 classroom coat hooks
+classroom computer station
 classroom door
 classroom doorway
 classroom entrance
@@ -128,12 +129,14 @@ classroom front wall
 classroom interior
 classroom reading area
 classroom reading corner
+classroom rear entrance
 classroom side door
 classroom supply closet
 classroom threshold
 classroom wall clock
 classroom window
 classroom window ledge
+classroom window row
 cliff path
 clinic
 clinic entrance hall
@@ -152,6 +155,7 @@ coffee shop
 coffee shop counter
 coffee shop entrance
 coffee shop table
+college administration office
 college admissions desk
 college admissions hall
 college classroom
@@ -159,6 +163,7 @@ college dormitory
 college hall
 college lecture hall
 college lecture hall entrance
+college lecture theater
 college medical building
 college medical building hallway
 college office
@@ -182,8 +187,10 @@ conference control booth
 conference lobby
 conference reception area
 conference room
+conference room anteroom
 conference room doorway
 conference room entrance
+conference room entrance hall
 conference room hallway
 conference room table
 conference room window
@@ -232,6 +239,8 @@ courthouse entrance hall
 courthouse hallway
 courthouse lobby
 courthouse public corridor
+courthouse public gallery
+courthouse records counter
 courthouse steps
 courthouse waiting area
 courthouse witness waiting area

@@ -29,6 +29,7 @@ recorded announcement
 recorded operator
 recorded voice
 recording engineer
+recording technician
 records archivist
 records assistant
 records clerk

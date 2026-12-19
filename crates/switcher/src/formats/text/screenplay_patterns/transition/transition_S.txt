@@ -20,6 +20,7 @@ smash cut to the next scene
 SMASH CUT TO WHITE
 smash to
 soft cut to
+soft dissolve to
 sound bridge to
 split dissolve
 sudden cut to
@@ -37,6 +38,7 @@ smash back to the scene
 smash cut back to the present
 smash to black
 smash to white
+soft cut to the hallway
 sound bridge into the next scene
 sound carries over the cut
 sound continues over black

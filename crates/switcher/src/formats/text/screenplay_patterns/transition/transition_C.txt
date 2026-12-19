@@ -132,6 +132,7 @@ cut on the movement
 cut on the pause
 cut on the sound
 cut on the turn
+cut on the turning page
 cut straight back to the scene
 cut straight to the next scene
 cut to a blank screen

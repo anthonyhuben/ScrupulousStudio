@@ -50,6 +50,7 @@ don't you want
 
 [dialogue_questions]
 did anyone come by
+did anyone else notice
 did anyone get hurt
 did anyone hear that
 did anyone see that
@@ -69,14 +70,18 @@ did I give you that impression
 did I hear that right
 did I hear you correctly
 did I miss something
+did I misunderstand you
 did I say something wrong
+did I say that out loud
 did I understand you correctly
 did it seem familiar to you
+did it sound different to you
 did she just say that
 did she say anything else
 did she say when
 did she tell you anything else
 did she tell you why
+did something change
 did they leave a message
 did they leave already
 did they make it to practice
@@ -87,6 +92,7 @@ did you ever think
 did you expect me to say that
 did you find that difficult
 did you follow me here
+did you get a good look
 did you get any of that
 did you get my message
 did you happen to see
@@ -100,32 +106,42 @@ did you just say
 did you know about this
 did you look at the back
 did you make this
+did you mean the first one
 did you mean to say
 did you mean what you said
 did you notice anything
+did you notice anything else
 did you notice anything unusual
 did you really mean that
 did you really see that
 did you recognize anything
+did you remember to ask
 did you say something
 did you say we could go
 did you say you were there
+did you see it happen
 did you see what happened
+did you see where it went
 did you talk to anyone
+did you tell anyone else
 did you tell them everything
 did you tell your parents
+did you think I knew
 did you write this down
 didn't you say
 do I
 do I get a say in this
 do I get to ask a question
 do I have that right
+do I have the wrong idea
+do I have to answer
 do I have to explain it again
 do I have to go
 do I have to sit here
 do I know you from somewhere
 do I look like I know
 do I look like I'm joking
+do I need to explain
 do I understand you correctly
 do they know we're here
 do we have enough time
@@ -134,6 +150,7 @@ do we have to leave now
 do we know where
 do we really have to
 do we really need to know
+do you always sit there
 do you expect me to believe that
 do you happen to know
 do you have a better explanation
@@ -154,6 +171,7 @@ do you know what time it is
 do you know what we're doing
 do you know what you're implying
 do you know where they went
+do you know which page
 do you know who sent it
 do you know why
 do you mean right now
@@ -163,9 +181,11 @@ do you mind if I ask
 do you mind if I sit here
 do you mind telling me
 do you remember feeling that way
+do you remember saying that
 do you remember seeing it
 do you remember the address
 do you remember what
+do you remember what happened
 do you remember what you felt
 do you remember where
 do you see a connection
@@ -173,12 +193,16 @@ do you see what I mean
 do you suppose it could be
 do you suppose that's possible
 do you think I had a choice
+do you think I'm wrong
+do you think it matters
 do you think it was an accident
 do you think that matters
 do you think that's possible
 do you think this is funny
 do you think we should
 do you want me to
+do you want me to read it
+do you want me to stay
 do you want to hear the rest
 do you want to talk about it
 does anyone else have a question
@@ -186,18 +210,22 @@ does anyone else know
 does anyone else know about this
 does anyone have a question
 does anyone know
+does anyone know the answer
 does anyone know what to do
 does everybody have one
 does everybody understand
 does it have to be now
 does it have to be today
 does it look familiar
+does it look familiar to you
 does it make any difference
+does it matter what I think
 does it really matter
 does it remind you of anything
 does it seem right to you
 does it sound familiar
 does that answer your question
+does that make more sense
 does that make sense
 does that mean we can go
 does that mean we're finished
@@ -207,8 +235,11 @@ does that mean you're leaving
 does that mean you've changed your mind
 does that remind you of
 does that seem familiar to you
+does that sound familiar
 does that sound like the same thing
 does that sound right
+does that sound right to you
+does the timing make sense
 does this belong to you
 does this change anything
 does this look right to you
@@ -291,6 +322,7 @@ did you now
 didn't think so
 do I
 do it
+do something
 do tell
 do they
 do what

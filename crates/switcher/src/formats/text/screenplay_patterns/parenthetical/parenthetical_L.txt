@@ -21,6 +21,7 @@ looking up
 [delivery_variants]
 laughing a little
 letting a moment pass
+letting the last word linger
 letting the last word trail off
 letting the question hang
 letting the question settle
@@ -35,13 +36,16 @@ looking down at the desk
 looking down at the floor
 looking down at the table
 looking from one to the other
+looking from the page to the door
 looking over a shoulder
 looking over her shoulder
 looking over his shoulder
 looking over the seat
+looking over the top of the folder
 looking over the top of the page
 looking over their shoulder
 looking past the speaker
+looking through the open doorway
 looking toward the empty doorway
 looking toward the window
 looking up from the counter
@@ -52,23 +56,28 @@ louder now
 louder this time
 lowering her voice to a whisper
 lowering his voice to a whisper
+lowering the page
 lowering the pitch of the voice
 lowering the tone
 lowering the volume
 lowering their voice to a whisper
 
 [delivery_fragments]
+leaning closer
 letting it sink in
 looking around
 looking at her phone
 looking at his phone
+looking at the page
 looking away
 looking closer
+looking forward
 looking her in the eye
 looking her over
 looking him in the eye
 looking it over
 looking past the door
+looking through the glass
 looks around
 looks at her
 looks at him

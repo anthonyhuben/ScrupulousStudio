@@ -19,6 +19,7 @@ LOW ANGLE ON
 low angle tracking shot
 low angle view
 low angle:
+low angle: from the floor
 low over-the-shoulder
 low-angle close-up
 low-angle medium shot
@@ -29,12 +30,16 @@ lower third:
 lower-third:
 
 [shot_framing]
+level with the tabletop
+long lens view down the corridor
+long shot through the doorway
 low angle from the doorway
 low angle from the hallway
 low angle from the landing
 low angle on the stairs
 low angle shot
 low angle toward the ceiling
+low view along the floor
 low-angle shot
 
 [shot_standalone]

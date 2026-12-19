@@ -130,6 +130,7 @@ with a short laugh
 with a short, sharp laugh
 with a slight catch in the voice
 with a slight change of tone
+with a slight hesitation
 with a slight lift of the voice
 with a slight smile
 with a slow exhale
@@ -188,6 +189,7 @@ with studied indifference
 with the effort of staying calm
 with the last syllable whispered
 with the last word drawn out
+with the last word trailing off
 with the last words almost lost
 with the question still hanging
 with the question unfinished
@@ -230,7 +232,9 @@ with a glance around
 with a questioning look
 with affected surprise
 with guarded optimism
+with hesitation
 with mock concern
+with quiet emphasis
 with quiet urgency
 with urgency
 without looking

@@ -86,6 +86,7 @@ into their phone
 into their phone, to
 
 [delivery_variants]
+in a barely audible voice
 in a barely audible whisper
 in a breathless rush
 in a breathless voice
@@ -127,6 +128,7 @@ in a measured tone
 in a measured voice
 in a mildly puzzled tone
 in a monotone
+in a more measured tone
 in a much lower voice
 in a mutter
 in a neutral tone
@@ -205,6 +207,7 @@ in the quiet that follows
 in the same breath
 in the same low voice
 in the same measured voice
+in the same quiet voice
 interrupting again
 interrupting gently
 interrupting sharply

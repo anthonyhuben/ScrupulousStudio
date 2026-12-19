@@ -2,5 +2,8 @@
 # One phrase per line. Matching is case-insensitive.
 
 [section_markers]
+recap begins
+recap ends
 resume after break
+return from commercial
 return from commercial break
