@@ -18,5 +18,6 @@ pausing to catch their breath
 pausing to collect the words
 
 [delivery_fragments]
+pausing for a reply
 playing it off
 proudly

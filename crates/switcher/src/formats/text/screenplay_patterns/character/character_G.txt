@@ -5,6 +5,7 @@
 gallery assistant
 gallery attendant
 gallery curator
+gallery docent
 gallery guide
 gallery receptionist
 garage attendant
@@ -34,6 +35,7 @@ guest lecturer
 guest relations agent
 guest services agent
 guest services clerk
+guest speaker
 gym attendant
 gym coach
 gym receptionist

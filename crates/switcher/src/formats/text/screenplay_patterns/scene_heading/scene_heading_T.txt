@@ -84,9 +84,11 @@ team meeting room
 telephone exchange
 television control booth
 television control room
+television editing room
 television news desk
 television newsroom
 television studio
+television studio control room
 television studio entrance
 television studio floor
 television studio monitor
@@ -136,6 +138,7 @@ train station passenger waiting room
 train station platform
 train station platform entrance
 train station ticket hall
+train station waiting area
 train yard
 training facility
 training room entrance

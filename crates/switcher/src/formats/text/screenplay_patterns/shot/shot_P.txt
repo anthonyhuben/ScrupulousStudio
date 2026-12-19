@@ -65,6 +65,8 @@ push in:
 point of view from
 point of view shot
 point-of-view shot
+point-of-view shot down the corridor
+point-of-view shot through the window
 pov across
 POV at eye level
 pov from inside
@@ -83,6 +85,7 @@ profile shot
 profile two shot
 profile two-shot
 profile view against the window
+profile view from the opposite seat
 
 [shot_movement]
 pan across the classroom
@@ -90,12 +93,14 @@ pan across the empty chairs
 pan across the open folder
 pan across the open notebook
 pan across the row of desks
+pan across the row of windows
 pan across to
 pan back across the room
 pan back to the open doorway
 pan back to the television
 pan back toward the reception desk
 pan down to the page
+pan from the desk to the empty doorway
 pan from the doorway to the desk
 pan from the monitor to the room
 pan from the reflection to the room
@@ -117,6 +122,7 @@ pull back to include the doorway
 pull back to include the whole display
 pull back to reveal
 pull back to show the room
+pull focus from the glass to the room
 pull out from
 pull out to the wider view
 push in from the hallway

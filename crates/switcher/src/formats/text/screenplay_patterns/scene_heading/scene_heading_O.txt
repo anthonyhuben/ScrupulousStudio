@@ -5,6 +5,7 @@
 observation booth
 observation deck
 office
+office adjoining room
 office basement
 office building
 office building entrance
@@ -20,6 +21,8 @@ office elevator
 office entrance
 office entrance corridor
 office entrance hall
+office file room
+office front desk
 office hallway
 office hallway doorway
 office kitchen
@@ -31,6 +34,8 @@ office reception area doorway
 office reception counter
 office reception desk
 office records room
+office shared workspace
+office staff lounge
 office stair landing
 office stairwell
 office supply room

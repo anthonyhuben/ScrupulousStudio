@@ -6,6 +6,7 @@ GOLDEN HOUR
 
 [scene_locations]
 gallery entrance hall
+gallery front room
 gallery viewing room
 garage
 garage bay
@@ -45,6 +46,7 @@ gym changing area
 gym entrance doorway
 gym entrance hall
 gym equipment closet
+gym equipment room
 gym floor
 gym foyer
 gym mezzanine
@@ -58,3 +60,4 @@ gymnasium entrance hall
 gymnasium floor
 gymnasium hallway
 gymnasium side door
+gymnasium upper landing

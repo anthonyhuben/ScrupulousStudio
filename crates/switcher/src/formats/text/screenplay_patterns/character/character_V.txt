@@ -9,6 +9,7 @@ venue coordinator
 video editor
 video technician
 visiting coach
+visiting lecturer
 visiting player
 visiting team captain
 visitor

@@ -85,10 +85,13 @@ three shot of
 three-shot
 tight close-up of
 tight framing on the hands
+tight framing on the moving fingers
 tight on the handwriting
 tight on the reaction
 tight on the rim of the cup
 top-down view
+two-shot across the open folder
+two-shot from the far side of the desk
 two-shot in the doorway
 two-shot of
 two-shot on
@@ -96,6 +99,7 @@ two-shot on
 [shot_movement]
 tilt down along the stairwell
 tilt down from
+tilt down from the window to the page
 tilt down to the floor
 tilt from the ceiling down to the desk
 tilt to reveal
@@ -105,6 +109,7 @@ tilt up toward the window
 track along the row of desks
 track alongside
 track alongside the line of seats
+track past the open doorway
 track to reveal
 tracking along
 tracking past

@@ -29,6 +29,7 @@ just what
 just wondering
 
 [dialogue_requests]
+just answer what I asked
 just give me a chance
 just give me a second
 just give me the short version

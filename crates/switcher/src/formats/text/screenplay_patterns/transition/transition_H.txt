@@ -3,6 +3,7 @@
 
 [transition_phrases]
 hard cut
+hard cut from
 hard cut on
 hard cut to
 HARD CUT TO BLACK
@@ -12,6 +13,7 @@ horizontal wipe to
 
 [transition_variants]
 hard cut back to the scene
+hard cut from the reflection
 hard cut on the beat
 hard cut on the last word
 hard cut on the sound

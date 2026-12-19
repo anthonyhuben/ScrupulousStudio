@@ -87,6 +87,7 @@ after a thoughtful pause
 after an awkward hesitation
 after an uncomfortable silence
 after another breath
+after looking at the clock
 after looking at the page
 after the bell rings
 after the door closes
@@ -113,6 +114,7 @@ as he does
 as he turns away
 as if considering the answer
 as if considering the question
+as if reading the answer
 as if reluctant to answer
 as if remembering
 as if searching for the words
@@ -197,5 +199,7 @@ as they go
 as they go on
 as they nod
 as they turn away
+as they walk
+as to a child
 ashamed
 at a loss

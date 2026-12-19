@@ -14,6 +14,7 @@ end act 6
 end act 7
 end act 8
 end act 9
+end act break four
 end act eight
 end act eleven
 end act five
@@ -62,6 +63,7 @@ end of act 7
 end of act 8
 end of act 9
 end of act break
+end of act break four
 end of act break one
 end of act break three
 end of act break two
@@ -183,6 +185,7 @@ end of the main titles
 end of the montage
 end of the montage sequence
 end of the opening act
+end of the opening credits
 end of the opening montage
 end of the opening sequence
 end of the opening sequence credits

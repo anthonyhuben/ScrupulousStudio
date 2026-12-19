@@ -82,6 +82,7 @@ a moment or so later
 a moment or two later
 A MONTH LATER
 A SECOND LATER
+a short time afterward
 A SHORT TIME BEFORE
 a short time earlier
 A SHORT TIME LATER
@@ -146,17 +147,25 @@ apartment building elevator
 apartment building elevator landing
 apartment building elevator lobby
 apartment building entrance
+apartment building entry hall
+apartment building entry vestibule
 apartment building entryway
 apartment building front vestibule
 apartment building hallway
 apartment building laundry
+apartment building laundry room
 apartment building lobby
+apartment building mail room
 apartment building roof
 apartment building roof access
+apartment building second floor landing
 apartment building service corridor
 apartment building service stairwell
+apartment building shared stairwell
+apartment building stair landing
 apartment building stairs
 apartment building stairwell landing
+apartment building upper corridor
 apartment building upper hallway
 apartment building vestibule
 apartment courtyard

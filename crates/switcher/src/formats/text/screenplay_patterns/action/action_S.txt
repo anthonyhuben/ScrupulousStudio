@@ -247,6 +247,7 @@ she allows the door to swing shut behind her
 she angles the page toward the light
 she answers with a small shake of her head
 she arranges the flowers in the display
+she backs away from the open doorway
 she backs into the hallway
 she backs out of the doorway
 she backs toward the open door
@@ -258,6 +259,7 @@ she bends to adjust a shoelace
 she bends to look under the table
 she bends to pick up the dropped key
 she bends to pick up the fallen page
+she bends to pick up the loose sheet
 she blinks
 she blinks a few times in quick succession
 she blinks and looks again at the empty chair
@@ -291,12 +293,14 @@ she checks inside the folded note
 she checks the clock, then the door
 she checks the date against the calendar
 she checks the empty shelf above the hooks
+she checks the face of the clock
 she checks the hallway through the glass
 she checks the label against the note
 she checks the missed call on the screen
 she checks the reflection in the glass
 she checks the screen for a message
 she checks the seat behind her
+she checks the space on either side of the doorway
 she checks the time again
 she checks the time against the wall clock
 she checks the time on her watch
@@ -304,6 +308,7 @@ she checks the time on the scoreboard
 she circles the date with a pencil
 she circles the spot with a fingertip
 she clasps both hands in her lap
+she clears a space on the table
 she clears her throat
 she clicks the seat belt into place
 she climbs the bleacher steps
@@ -313,6 +318,7 @@ she closes the book and leaves a finger between the pages
 she closes the book around a finger
 she closes the book without marking the page
 she closes the door
+she closes the door halfway
 she closes the folder with a finger still inside
 she closes the folder with a flat palm
 she clutches the lunch tray with both hands
@@ -320,8 +326,10 @@ she comes to a stop at the foot of the stairs
 she compares the two faces in the photographs
 she compares the two pages side by side
 she compares the two photographs side by side
+she compares the writing on the two pages
 she continues down the hallway
 she counts the change into an open palm
+she counts the lines with her finger
 she covers the mouthpiece with one hand
 she covers the phone with one hand
 she covers the writing with her palm
@@ -329,6 +337,7 @@ she cranes her neck to see past the doorway
 she cranes her neck to see the screen
 she creases the paper down the middle
 she crosses the room without a word
+she crosses to the empty chair
 she crumples the note in one hand
 she cups a hand around her ear
 she cups a hand behind her ear
@@ -336,9 +345,11 @@ she cups a hand to her ear
 she cups her hands around the mug
 she cups one hand to her ear
 she dabs at her eyes with a sleeve
+she drags a fingertip down the margin
 she drags the chair closer
 she drapes the coat over the chair
 she drapes the scarf over the back of the chair
+she draws a chair up to the table
 she draws a slow breath through her nose
 she draws the chair a little closer
 she draws the chair closer to the table
@@ -361,9 +372,12 @@ she edges to one side of the doorway
 she empties the bag onto the desk
 she examines the mark in the margin
 she examines the reflection in the dark window
+she exchanges a glance with the person beside them
 she exchanges a puzzled look with the person beside her
 she exits
+she exposes the next line by moving the cover
 she fans the open pages with one hand
+she fans the pages beneath the light
 she fans the photographs out on the table
 she feels along the wall for the switch
 she fiddles with the latch
@@ -394,8 +408,11 @@ she folds the note in half
 she folds the note into a small square
 she folds the note into a smaller square
 she folds the towel into a neat square
+she follows the line of print with her eyes
+she follows the movement across the room
 she follows the movement across the room with her eyes
 she follows the reflection with her eyes
+she frames the view with both hands
 she frowns
 she frowns at the empty space on the page
 she frowns at the note
@@ -413,14 +430,17 @@ she glances down at the note
 she glances down at the note, then back at the speaker
 she glances down at the phone
 she glances from one face to the next
+she glances from the doorway to the clock
 she glances from the note to the other face
 she glances from the page to the person opposite
 she glances from the teacher to the door
 she glances over at the empty chair
 she glances over at the screen
+she glances over the top of the page
 she glances toward the classroom door
 she glances toward the far end of the hall
 she glances toward the sound
+she glances toward the sound in the hall
 she glances toward the sound without turning
 she glances up at the scoreboard
 she glances up from the page at the clock
@@ -437,6 +457,7 @@ she holds the door a few inches open
 she holds the door ajar
 she holds the door for the person behind her
 she holds the door open with one foot
+she holds the door until everyone is through
 she holds the envelope up against the light
 she holds the folded paper against her chest
 she holds the folder open between them
@@ -451,6 +472,7 @@ she holds the photograph between both hands
 she holds the photograph up for a closer look
 she holds the photograph up to the light
 she holds the receipt up to the light
+she holds the sheet against the window
 she holds the watch close to her ear
 she holds up a finger
 she holds up a hand for quiet
@@ -476,6 +498,7 @@ she laces her shoes at the bench
 she latches the case shut
 she lays the newspaper flat on the table
 she lays the papers out side by side
+she lays the two notes side by side
 she leafs through the loose pages
 she leans across the aisle
 she leans against the closed door
@@ -487,10 +510,12 @@ she leans around the corner to look down the hall
 she leans around the doorjamb
 she leans around the edge of the doorway
 she leans away from the phone
+she leans away from the table
 she leans back against the doorframe
 she leans back as the conversation pauses
 she leans back as the question settles
 she leans closer to hear
+she leans closer to hear the reply
 she leans closer to read the handwriting
 she leans closer to the screen
 she leans forward against the railing
@@ -508,6 +533,7 @@ she leaves the book open on the table
 she leaves the folder on the empty chair
 she lets the breath out slowly
 she lets the curtain fall back into place
+she lets the door drift shut
 she lifts a corner of the blanket
 she lifts a glass jar from the shelf
 she lifts a hand to interrupt
@@ -516,6 +542,7 @@ she lifts the clock from the shelf
 she lifts the corner of the curtain
 she lifts the corner of the folded letter
 she lifts the corner of the photograph
+she lifts the curtain to see outside
 she lifts the lid and peers inside
 she lifts the lid from the pie dish
 she lifts the lid off the box
@@ -526,31 +553,38 @@ she listens
 she listens for a reply from the other room
 she listens for the ticking in the quiet room
 she listens to the silence on the line
+she listens to the sound beyond the door
 she listens to the voice on the other end
 she listens with her ear against the door
 she looks across at the table
 she looks across the empty field
 she looks across the room without speaking
 she looks along the row of empty seats
+she looks around
 she looks at the page without reading it
+she looks back at the empty seat
 she looks back at the page before answering
 she looks back at the room
+she looks back the way she came
 she looks back through the rear window
 she looks down at her open hand
 she looks down at the note, then back up
 she looks down the corridor and back
 she looks down the row of lockers
 she looks down the stairwell
+she looks for a place to set the folder
 she looks from one face to the next
 she looks from the clock to the door
 she looks from the counter to the doorway
 she looks from the doorway to the empty seat
 she looks from the note to the door
 she looks from the screen to the doorway
+she looks from the speaker to the clock
 she looks out through the kitchen window
 she looks over her shoulder at the bus
 she looks over her shoulder at the empty hall
 she looks over the top of the folder
+she looks past the open door
 she looks through the gap in the curtain
 she looks through the glass
 she looks through the glass into the empty room
@@ -572,18 +606,22 @@ she lowers the window shade
 she makes for the door
 she marks the place with a fingertip
 she marks the place with a folded slip
+she matches the reflection to the view outside
 she measures the distance to the doorway with a glance
 she motions toward the empty seat
 she mouths the words without speaking
 she moves a little farther down the hall
 she moves across the room
+she moves aside to clear the passage
 she moves aside to make room on the bench
 she moves aside without taking a seat
 she moves away from the window
+she moves closer
 she moves closer to the door
 she moves closer to the window
 she moves into the patch of light by the window
 she moves out of the doorway
+she moves the chair out of the line of light
 she moves the lamp closer to the page
 she moves to the edge of the pool of light
 she moves to the other side of the desk
@@ -599,6 +637,7 @@ she nods without looking away from the page
 she nods without looking up from the page
 she nudges the chair away with a foot
 she opens her mouth, then closes it
+she opens the book just far enough to see the heading
 she opens the file to the first page
 she opens the folder and turns to the first page
 she opens the folder at the marked page
@@ -606,6 +645,7 @@ she opens the folder on her lap
 she opens the folder to the marked page
 she opens the refrigerator and looks inside
 she opens the window
+she opens the window a little
 she paces the length of the sideline
 she pads across the floor
 she pats each pocket in turn
@@ -613,6 +653,7 @@ she pauses
 she pauses as if listening for a reply
 she pauses as if waiting for a reply
 she pauses at the sound of the doorbell
+she pauses halfway through the doorway
 she pauses halfway up the stairs
 she pauses in the locker room doorway
 she pauses just inside the room
@@ -628,6 +669,7 @@ she peels the note from the cover
 she peers
 she peers around the edge of the door
 she peers around the edge of the open door
+she peers down the hall from the landing
 she peers into the glass display case
 she peers over the railing
 she peers over the top of the open book
@@ -644,9 +686,12 @@ she picks at the corner of the label
 she picks at the corner of the placemat
 she picks the book up from the floor
 she picks the envelope up by one corner
+she picks the loose page off the floor
 she picks the loose paper up off the floor
 she picks the phone up off the desk
 she picks up the folded page and looks it over
+she places a finger beneath the first line
+she places the cup beside the notebook
 she places the folded note beside the cup
 she places the folded note beside the glass
 she plants both feet on the floor
@@ -673,11 +718,13 @@ she presses the folded paper flat
 she presses the page flat against the table
 she presses the receiver to her ear
 she props the book against the edge of the desk
+she props the folder against the lamp base
 she props the window open
 she pulls a folded note from her pocket
 she pulls a folded shirt from the locker
 she pulls a sheet free of the stack
 she pulls closer the chair
+she pulls him close
 she pulls the book from the shelf
 she pulls the chair away from the table
 she pulls the chair closer to the desk
@@ -699,6 +746,7 @@ she pushes the book back across the table
 she pushes the book back into the gap
 she pushes the chair away from the table
 she pushes the chair back from the table
+she pushes the chair back under the table
 she pushes the door the rest of the way open
 she pushes the drawer closed
 she pushes the stack of papers aside
@@ -710,11 +758,14 @@ she raises the phone halfway to her ear
 she rakes her fingers through her hair
 she reaches across the passenger seat
 she reaches across the table for the note
+she reaches around
 she reaches around the edge of the door
 she reaches for the door, then stops
+she reaches for the light switch
 she reaches for the paper without looking down
 she reaches into the drawer
 she reaches past the lamp to the switch
+she reads the heading under her breath
 she reads the last line a second time
 she recaps the pen and sets it down
 she repositions the lamp on the desk
@@ -731,6 +782,7 @@ she rests both elbows on the desk
 she rests both hands on the closed folder
 she rests both hands on the counter
 she rests both hands on the steering wheel
+she rests both hands on the table
 she rests both palms on the edge of the desk
 she rests her chin in her hand
 she rests her chin in one hand
@@ -738,6 +790,8 @@ she rests her forehead against the glass
 she rests one elbow on the table
 she retraces her steps to the doorway
 she retrieves the envelope from the drawer
+she returns to the chair by the window
+she returns to the line above
 she rights the chair with a foot
 she rings up the sale at the register
 she rises a little from the chair
@@ -761,6 +815,7 @@ she rubs the bridge of her nose
 she rubs the fog from the glass
 she rubs the towel over her hair
 she rummages in the bottom of the bag
+she runs a finger along the crease in the paper
 she runs a finger along the edge of the table
 she runs a finger along the line of print
 she runs a finger along the line of writing
@@ -808,6 +863,7 @@ she sets the receiver down gently
 she sets the stack of papers on the chair
 she settles back into the seat
 she settles into a seat in the stands
+she shades her eyes from the window
 she shakes her head a fraction
 she shakes her head without a word
 she shakes her head without saying a word
@@ -824,6 +880,7 @@ she shifts her weight onto one foot
 she shifts in the chair and looks away
 she shifts out of the beam of light
 she shifts the stack to the other arm
+she shifts to make room on the bench
 she shoulders the bag on the way out
 she shrugs
 she shrugs and looks away
@@ -850,6 +907,7 @@ she sits down at the kitchen table
 she sits down at the table
 she sits forward in the chair
 she sits on the edge of the chair
+she sits up
 she sits up straight in the chair
 she sits with her back to the window
 she sits with her eyes still on the door
@@ -865,6 +923,7 @@ she slides the bag along the bench
 she slides the book toward the edge of the desk
 she slides the bookmark between the pages
 she slides the card across the counter
+she slides the chair a little closer
 she slides the chair back
 she slides the chair under the desk
 she slides the clipping out of the folder
@@ -881,6 +940,7 @@ she slides the photograph out of the envelope
 she slides the picture back across the table
 she slides the receipt across the counter
 she slides the slice onto a clean plate
+she slides the top sheet to one side
 she slips the watch back into a pocket
 she slips through the gap in the curtains
 she slouches against the wall
@@ -898,6 +958,7 @@ she sorts the envelopes into two piles
 she spins the chair toward the door
 she spins the dial on the locker
 she sprinkles sugar over the pastry
+she squares the folder with the edge of the desk
 she squares the loose pages against the desk
 she squares the stack against the desk
 she squares the stack of pages against the desk
@@ -910,6 +971,7 @@ she squints at the writing on the board
 she squints in the bright daylight
 she stands
 she stands at the foot of the stairs
+she stands back to let the others pass
 she stands just inside the doorway
 she stands up from the desk
 she stands with one hand on the back of the chair
@@ -925,6 +987,7 @@ she stares through the rain streaked glass
 she starts out
 she starts to answer, then looks down
 she starts to speak, then stops
+she starts to turn
 she steadies herself against the railing
 she steps around the edge of the counter
 she steps around the end of the table
@@ -932,6 +995,7 @@ she steps around the puddle on the sidewalk
 she steps aside in the crowded hallway
 she steps aside to let her pass
 she steps aside to let the other person pass
+she steps back across the threshold
 she steps back from the open window
 she steps back into the hallway
 she steps into the empty classroom
@@ -943,6 +1007,7 @@ she steps over the threshold
 she steps through the doorway into the hall
 she stops
 she stops at the edge of the pool of light
+she stops at the foot of the stairs
 she stops beside the desk
 she stops halfway across the room
 she stops halfway through the doorway
@@ -952,10 +1017,12 @@ she stops to listen at the landing
 she stops with one hand on the handle
 she straightens to full height
 she stretches one arm across her chest
+she studies him
 she studies the faded photograph
 she studies the faint reflection in the glass
 she studies the handwriting in the margin
 she studies the reflection over her shoulder
+she studies the room in the window's reflection
 she studies the small picture on the screen
 she swallows and looks down
 she swallows before continuing
@@ -981,6 +1048,7 @@ she tilts her head at the question
 she tilts her head to one side
 she tilts the page to catch the light
 she tilts the page toward the light
+she tilts the photograph away from the glare
 she tilts the photograph toward the light
 she tips the contents onto the table
 she tiptoes past the desk
@@ -988,6 +1056,7 @@ she traces a finger along the line on the map
 she traces a line on the fogged glass
 she traces the line of writing with her finger
 she traces the outline in the fogged glass
+she traces the path from the stairs to the door
 she traces the route across the map
 she trails off in the middle of a word
 she trims the flower stems over the sink
@@ -1020,6 +1089,7 @@ she turns the key over twice
 she turns the knob without opening it
 she turns the mug by its handle
 she turns the page and studies the next picture
+she turns the page back to the beginning
 she turns the page with one hand
 she turns the page with the edge of her thumb
 she turns the page without looking up
@@ -1034,6 +1104,7 @@ she turns the screen toward the room
 she turns the vase to face the window
 she turns the watch toward the light
 she turns to see who is at the door
+she turns toward the voice in the hall
 she uncaps the marker
 she uncaps the pen with one hand
 she unclasps her hands
@@ -1051,9 +1122,11 @@ she unscrews the lid of the jar
 she unwinds the cord from the base
 she unzips the outer pocket
 she waits
+she waits at the edge of the platform
 she waits for the classroom to empty
 she waits for the footsteps to fade
 she waits for the last words to settle
+she waits for the noise in the hall to subside
 she waits for the room to fall quiet
 she waits for the sound in the hall to fade
 she waits just inside the door
@@ -1064,11 +1137,14 @@ she walks around the far side of the table
 she walks from the window to the desk
 she walks past the open doorway
 she walks the curve of the track
+she walks the length of the corridor
 she walks the length of the hallway
 she walks toward the door
+she watches him
 she watches the light shift across the wall
 she watches the light slide along the wall
 she watches the reflection move across the glass
+she watches the shadow cross the open page
 she watches the street through the glass
 she waves
 she waves a hand to catch someone's attention
@@ -1084,6 +1160,7 @@ she wipes a spill from the counter
 she wipes the condensation from the window
 she wipes the fog from the shop window
 she wipes the fog off the glass
+she wipes the mist from the glass
 she wipes the ring of water from the table
 she wipes the smudge off the screen
 she works the latch with her thumb

@@ -29,6 +29,8 @@ insert shot:
 insert tight on the handwriting
 insert:
 insert: a photograph
+insert: the clock face
+insert: the folded corner
 insert: the handwritten note
 insert: the line of print
 insert: the open notebook
@@ -36,6 +38,7 @@ insert: the reflection in the window
 
 [shot_framing]
 in profile
+in silhouette against the glass
 in the background, in focus
 in the foreground, out of focus
 in the reflection of the mirror

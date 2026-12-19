@@ -33,15 +33,19 @@ sales counter
 sales floor of the store
 school
 school administration office
+school administrative corridor
+school administrative office
 school assembly hall
 school attendance office
 school auditorium
 school auditorium aisle
 school auditorium doorway
 school auditorium entrance
+school auditorium foyer
 school auditorium stage
 school band room
 school basement
+school basement stairwell
 school bus
 school bus aisle
 school bus depot
@@ -51,6 +55,7 @@ school bus rear seat
 school bus rear window
 school bus turnaround
 school cafeteria
+school cafeteria corridor
 school cafeteria counter
 school cafeteria entrance
 school cafeteria line
@@ -58,7 +63,9 @@ school cafeteria serving area
 school classroom
 school classroom door
 school classroom doorway
+school classroom entrance
 school classroom entrance hall
+school computer classroom
 school computer lab
 school corridor
 school corridor doorway
@@ -79,6 +86,7 @@ school gym doorway
 school gym entrance
 school gym floor
 school gymnasium
+school gymnasium foyer
 school hall
 school hall outside the library
 school hallway
@@ -88,6 +96,7 @@ school health office
 school health room
 school kitchen
 school library
+school library corridor
 school library desk
 school library entrance
 school library reading area
@@ -99,6 +108,7 @@ school main hallway
 school main office
 school main staircase
 school main stairwell
+school music classroom
 school music room
 school office
 school office entrance
@@ -117,10 +127,14 @@ school reception desk
 school sports field
 school stadium
 school stadium entrance
+school staff lounge
 school staff room
+school stair landing
 school stairway
 school stairwell
 school stairwell landing
+school student lounge
+school student services office
 school television studio
 school track
 school track entrance
@@ -283,8 +297,11 @@ studio entrance hall
 studio lobby
 studio lot
 studio office
+studio reception area
+studio recording booth
 studio recording floor
 studio recording room entrance
+studio sound booth
 studio viewing room
 studio viewing room doorway
 suburban basement

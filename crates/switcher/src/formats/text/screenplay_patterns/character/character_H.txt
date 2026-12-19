@@ -19,6 +19,7 @@ homicide detective
 hooded figure
 hospital administrator
 hospital admission clerk
+hospital admissions clerk
 hospital admissions nurse
 hospital attendant
 hospital doctor
@@ -31,6 +32,7 @@ hospital staff
 hospital transport aide
 hospital transport dispatcher
 hospital volunteer
+hospital ward clerk
 host
 hostess
 hotel bellhop
@@ -39,6 +41,7 @@ hotel concierge
 hotel desk attendant
 hotel desk clerk
 hotel employee
+hotel front desk clerk
 hotel guest
 hotel housekeeper
 hotel maid

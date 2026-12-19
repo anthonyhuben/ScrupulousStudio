@@ -102,6 +102,7 @@ are we supposed to know
 are we supposed to wait here
 are we talking about the same moment
 are we talking about the same thing
+are we talking about the same thing here
 are we there yet
 are we thinking of the same place
 are you asking me or telling me
@@ -137,14 +138,18 @@ are you ready
 are you ready to hear it
 are you remembering it differently
 are you saying that's what happened
+are you saying we should leave
 are you saying you knew
 are you still at school
 are you still coming
 are you still here
 are you still there
+are you still thinking about it
 are you suggesting
 are you suggesting something else
 are you sure about that
+are you sure I said that
+are you sure it was me
 are you sure it was there
 are you sure of that
 are you sure that's the date
@@ -153,6 +158,7 @@ are you sure that's the right one
 are you sure that's what you heard
 are you sure that's what you meant
 are you sure that's what you saw
+are you sure we have time
 are you sure you have enough time
 are you sure you have the right page
 are you sure you heard it
@@ -196,12 +202,15 @@ as far as anyone knows
 as far as I can remember
 as far as I can see
 as far as I can tell
+as far as I could tell
 as far as I know
+as far as I remember
 as far as I'm concerned
 as far as that goes
 as far as we can tell
 as far as we know
 as I recall
+as I recall it
 as I understand it
 as I was saying
 as it turned out
@@ -257,6 +266,7 @@ are you listening
 are you sure
 as always
 as far as I know
+as I recall
 as I thought
 as if
 as it happens
@@ -264,6 +274,7 @@ as you said
 at last
 at least for now
 at least I think so
+at the time
 
 [dialogue_requests]
 answer me honestly
@@ -271,8 +282,10 @@ answer me when you're ready
 answer only if you feel comfortable
 answer the question
 answer the question first
+ask me after I've had a moment
 ask me again
 ask me again when we're alone
 ask me something else
+ask me what I remember
 ask me when we get there
 ask me when you're ready

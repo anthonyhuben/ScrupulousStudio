@@ -70,9 +70,11 @@ elevator entrance hall
 elevator interior
 elevator landing
 elevator lobby
+elevator service lobby
 elevator shaft
 elevator shaft entrance
 elevator vestibule
+elevator waiting area
 emergency admissions desk
 emergency call center
 emergency department corridor
@@ -99,8 +101,10 @@ exam room
 examination room
 exhibit gallery
 exhibition gallery
+exhibition gallery entrance
 exhibition gallery floor
 exhibition hall
+exhibition hall entrance
 exterior of the apartment building
 exterior of the clinic
 exterior of the courthouse

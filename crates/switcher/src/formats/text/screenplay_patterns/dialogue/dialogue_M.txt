@@ -18,12 +18,14 @@ must we
 
 [dialogue_responses]
 make me
+maybe I got the order wrong
 maybe I haven't made myself clear
 maybe I missed something
 maybe I misunderstood
 maybe I should have said that
 maybe I should start over
 maybe I was wrong
+maybe I'm thinking of something else
 maybe not
 maybe that was the point
 maybe there was another reason

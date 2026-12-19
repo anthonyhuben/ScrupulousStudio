@@ -31,8 +31,11 @@ library archivist
 library assistant
 library attendant
 library circulation assistant
+library circulation clerk
 library circulation worker
+library desk attendant
 library patron
+library researcher
 library volunteer
 lieutenant
 lighting technician
@@ -45,6 +48,7 @@ loading dock supervisor
 loading dock worker
 loading supervisor
 lobby attendant
+lobby receptionist
 locker room attendant
 locker room supervisor
 luggage attendant

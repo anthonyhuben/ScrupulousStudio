@@ -47,6 +47,7 @@ medical staff
 medical technician
 medical transcriptionist
 meeting attendee
+meeting coordinator
 meeting organizer
 meeting participant
 meeting room attendant

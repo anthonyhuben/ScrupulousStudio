@@ -10,6 +10,7 @@ fade back to
 fade back to black
 fade back to white
 fade down
+fade down from white
 fade down on
 fade down to
 fade down to silence
@@ -91,6 +92,7 @@ from black to the room
 [transition_variants]
 fade back in on the room
 fade down as the voices recede
+fade down on the empty room
 fade down on the last image
 fade down to black
 fade from black to the next scene
@@ -115,6 +117,7 @@ fade in, then hold
 fade out and hold on black
 fade out into black
 fade out into white
+fade out on the closing page
 fade out on the empty room
 fade out on the last frame
 fade out on the motion
@@ -163,6 +166,7 @@ fade up from white
 fade up into the next scene
 fade up into the scene
 fade up on the empty room
+fade up on the landing
 fade up on the next scene
 fade up on the room
 flash back to the opening scene

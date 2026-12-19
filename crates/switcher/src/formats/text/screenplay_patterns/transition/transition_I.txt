@@ -4,6 +4,7 @@
 [transition_phrases]
 intercut
 intercut between
+intercut to
 intercut with
 intercut with the other location
 invisible cut to
@@ -28,6 +29,7 @@ intercut between scenes
 intercut between the field and the stands
 intercut between the rooms
 intercut between the two ends
+intercut between the two rooms
 intercut between the two scenes
 intercut the two ends of the conversation
 intercut the two locations

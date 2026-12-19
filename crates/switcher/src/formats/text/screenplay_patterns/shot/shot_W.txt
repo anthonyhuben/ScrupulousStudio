@@ -30,6 +30,7 @@ wide two shot
 wide two-shot
 wide:
 wide: the length of the corridor
+wide: the room beyond the glass
 wider -- from overhead
 wider angle
 WIDER ANGLE ON
@@ -52,7 +53,9 @@ wide on the empty stairwell
 wide shot across the lobby
 wide shot from the stairwell
 wide shot of the waiting area
+wide view along the empty hallway
 wide view from the landing
+wide view of the room beyond
 wide view through the glass
 wide-angle shot
 

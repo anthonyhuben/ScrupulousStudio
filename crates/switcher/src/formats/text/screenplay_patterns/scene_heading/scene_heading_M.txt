@@ -81,9 +81,11 @@ medical records office
 meeting hall
 meeting lobby
 meeting room
+meeting room anteroom
 meeting room corridor
 meeting room doorway
 meeting room entrance
+meeting room side door
 meeting room table
 meeting room vestibule
 middle of the hallway
@@ -124,10 +126,12 @@ museum loading dock
 museum lobby
 museum public entrance
 museum public entrance hall
+museum reception hall
 museum room
 museum storage corridor
 museum storage room
 museum storeroom
 museum ticket desk
+museum upper gallery
 museum viewing room
 music practice room

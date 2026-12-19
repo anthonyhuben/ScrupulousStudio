@@ -15,10 +15,12 @@ zoom back to
 zoom in on
 zoom in on the handwritten note
 zoom in on the reflection
+zoom in on the reflection in the glass
 zoom in on the television
 zoom out from the open page
 zoom out from the reflection
 zoom out to
+zoom out to include the doorway
 zoom out to reveal the room
 zoom out to the room
 zoom through to

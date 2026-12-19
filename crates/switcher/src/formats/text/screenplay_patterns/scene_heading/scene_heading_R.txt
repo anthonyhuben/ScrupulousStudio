@@ -16,6 +16,8 @@ railway carriage
 railway platform
 railway station
 railway station concourse
+railway station platform entrance
+railway station waiting room
 railway tracks
 reading room entrance
 reception
@@ -48,6 +50,7 @@ restaurant dining room
 restaurant dining room entrance
 restaurant entrance
 restaurant entrance hall
+restaurant entrance lobby
 restaurant front entrance
 restaurant front window
 restaurant kitchen

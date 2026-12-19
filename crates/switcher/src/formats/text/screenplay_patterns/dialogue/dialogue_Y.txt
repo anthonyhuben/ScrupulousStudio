@@ -234,6 +234,7 @@ you might be right
 you might be right about it
 you might be right about that
 you must be joking
+you must be thinking of someone else
 you must be thinking of something else
 you must have been looking for it
 you must have been there
@@ -241,6 +242,7 @@ you must have been waiting
 you must have forgotten the time
 you must have found the right room
 you must have had a reason
+you must have heard me wrong
 you must have heard the question
 you must have heard wrong
 you must have misunderstood me
@@ -276,14 +278,17 @@ you'd have to ask
 you'd think so
 you're asking the wrong person
 you're asking the wrong question
+you're getting ahead of me
 you're going to be fine
 you're going to be okay
 you're going to have to
 you're going to have to explain
 you're making an assumption
+you're making it sound different
 you're missing something
 you're not alone
 you're not going to
+you're not listening to me
 you're not making it any easier
 you're right about that
 you're supposed to be
@@ -306,12 +311,14 @@ yes, please
 yes, there is
 you and me
 you bet
+you came back
 you first
 you got it
 you got that right
 you heard me
 you heard wrong
 you know me
+you look good
 you made it
 you may be right
 you never know

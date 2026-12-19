@@ -269,6 +269,7 @@ wouldn't you
 
 [dialogue_questions]
 was that a question
+was there something
 wasn't that what
 weren't you going to
 what about you
@@ -360,6 +361,7 @@ what did you have in mind
 what did you hear
 what did you just say
 what did you make of it
+what did you make of the question
 what did you mean
 what did you mean by
 what did you mean by that
@@ -482,6 +484,7 @@ what else is there
 what happened after that
 what happened after you left
 what happened back there
+what happened before that
 what happened in between
 what happened in the meantime
 what happened in there
@@ -490,6 +493,7 @@ what happened to all the
 what happened to it
 what happened to the
 what happened to the bus
+what happened to the other one
 what happened to the others
 what happened to the rest
 what happened to the rest of it
@@ -552,9 +556,11 @@ what makes it so
 what makes it so hard
 what makes that different
 what makes you say that
+what makes you say that now
 what makes you so certain
 what makes you so sure
 what makes you think
+what makes you think I know
 what makes you think so
 what makes you think that
 what makes you think you know
@@ -566,6 +572,7 @@ what took you so long
 what was going through your mind
 what was I going to say
 what was I supposed to do
+what was I supposed to remember
 what was I thinking
 what was it you said
 what was it you wanted
@@ -579,6 +586,7 @@ what were they doing there
 what were we talking about
 what were you about to say
 what were you doing there
+what were you expecting me to say
 what were you expecting to find
 what were you going to say
 what were you going to tell me
@@ -598,6 +606,7 @@ what would you do if
 what would you have done
 what would you have me do
 what would you say to
+what you mean by that
 what's all this
 what's become of
 what's bothering you
@@ -661,10 +670,12 @@ when did
 when did that come up
 when did that happen
 when did this happen
+when did we last talk about it
 when did you find out
 when did you first notice
 when did you get back
 when did you get here
+when did you hear about it
 when did you last
 when did you last check it
 when did you last check the time
@@ -758,7 +769,10 @@ where were
 where were we
 where were you standing
 where were you this morning
+where were you when you heard
+where you going
 where's he going
+where's the other one
 which one do you
 which way did
 who are
@@ -772,6 +786,7 @@ who did
 who did you hear that from
 who did you talk to
 who did you tell
+who did you think it was
 who do you think
 who do you think you are
 who does
@@ -796,6 +811,7 @@ who is going to
 who is he
 who is it
 who is picking you up
+who is she
 who knows about it
 who put that there
 who said anything about
@@ -809,6 +825,7 @@ who wants to go first
 who wants to know
 who was it
 who was that on the phone
+who was the first to notice
 who was there with you
 who was with you
 who's been
@@ -828,8 +845,10 @@ why are you asking
 why are you asking me
 why are you here
 why are you laughing at me
+why are you looking at me
 why are you so sure
 why are you whispering
+why aren't you
 why can't I
 why can't we just
 why can't you just
@@ -873,6 +892,7 @@ why him
 why is everyone
 why is everyone staring
 why is it that
+why is this
 why not give it a try
 why not just
 why on earth
@@ -902,6 +922,7 @@ would it help if I explained
 would it help if we started over
 would it help to talk about it
 would it make a difference
+would that make a difference
 would you care to
 would you care to explain
 would you describe it as
@@ -909,6 +930,7 @@ would you like another slice
 would you like me to explain
 would you mind explaining that
 would you mind giving us a minute
+would you mind going over it again
 would you mind if
 would you mind taking a look
 would you mind telling me why
@@ -926,6 +948,7 @@ we can come back to that
 we can do that
 we can do this
 we can talk about it
+we can talk about that later
 we can talk after class
 we can't be certain yet
 we can't keep going like this
@@ -956,7 +979,9 @@ we have to make sure
 we have to start somewhere
 we haven't got the whole story
 we may be looking at it differently
+we may have been thinking of different things
 we might be missing something
+we might have missed a step
 we might have misunderstood
 we need a little more time
 we need to be quiet
@@ -964,6 +989,7 @@ we need to find out
 we need to know a little more
 we need to talk
 we need to think about this
+we seem to remember it differently
 we should go now
 we should have known
 we were talking about something else
@@ -1021,8 +1047,10 @@ wait here for a minute
 wait just a minute
 wait right there
 wait until I get back
+wait until I get to the end
 wait until I'm finished
 wait until I've finished
+wait until I've read it
 wait until you hear this
 wait, I thought
 wait, that's not
@@ -1038,10 +1066,12 @@ would you mind telling me
 [dialogue_short_replies]
 wait and see
 wait what
+wait, wait, wait
 want some
 watch it
 watch this
 way ahead of you
+we both know
 we did
 we do
 we got a problem
@@ -1128,6 +1158,7 @@ where to
 where was it
 where's that
 which one
+who can say
 who cares
 who did this
 who else
@@ -1157,5 +1188,6 @@ worth a try
 would that help
 wouldn't dream of it
 wouldn't hurt
+wouldn't know
 wouldn't you know
 wrong floor

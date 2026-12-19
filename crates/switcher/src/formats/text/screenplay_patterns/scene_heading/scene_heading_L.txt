@@ -84,10 +84,12 @@ lecture hall front row
 lecture theater
 library
 library aisle
+library archive room
 library back room
 library basement
 library book stacks
 library checkout counter
+library circulation counter
 library circulation desk
 library corridor
 library entrance
@@ -96,6 +98,7 @@ library entrance steps
 library front desk
 library hall
 library information desk
+library main reading room
 library reading area
 library reading room
 library reading room entrance
@@ -116,8 +119,10 @@ library study carrel
 library study room
 library study room doorway
 library upper gallery
+library upper landing
 linen closet
 living room
+living room alcove
 living room doorway
 living room doorway to kitchen
 living room doorway to the hall

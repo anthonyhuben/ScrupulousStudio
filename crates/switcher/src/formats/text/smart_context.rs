@@ -850,6 +850,19 @@ mod tests {
     }
 
     #[test]
+    fn expanded_staging_and_clarification_cues_are_recognized() {
+        assert!(bare_scene_heading("HOSPITAL PATIENT LOUNGE - DAY"));
+        assert!(role_cue("hospital ward clerk"));
+        assert!(narrative_action("She moves aside to clear the passage."));
+        assert!(delivery_direction("off a look of recognition"));
+        assert!(is_shot("CAMERA DRIFTS FROM THE PAGE TO THE WINDOW", true));
+        assert!(dialogue_wording("What did you make of the question?"));
+        assert!(transition_wording("CROSSFADE TO:"));
+        assert!(section_marker("COMMERCIAL BREAK BEGINS"));
+        assert!(!transition_wording("COMMERCIAL BREAK BEGINS"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

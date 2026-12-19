@@ -139,7 +139,9 @@ close on a reflection in the glass
 close on a slice of pie
 close on a small photograph
 CLOSE ON AN
+close on book
 close on clock
+close on door
 CLOSE ON HER
 close on her eyes
 close on her face
@@ -147,6 +149,7 @@ close on her hands
 CLOSE ON HIS
 close on his eyes
 close on his face
+close on his hand
 close on his hands
 close on interior of
 close on monitor
@@ -240,12 +243,15 @@ close on: his hand
 close on: the clock
 close on: the door
 close on: the edge of the folder
+close on: the edge of the photograph
 close on: the folded note
 close on: the handwriting
+close on: the line of handwriting
 close on: the open book
 close on: the page
 close on: the reflected face
 close on: the screen
+close on: the turning page
 close on: the window reflection
 close shot
 close up
@@ -326,6 +332,8 @@ cutaway:
 camera at floor level
 camera at shoulder height
 camera at table height
+close framing on the folded corner
+close framing on the line of handwriting
 close framing on the open folder
 close framing on the reflected face
 close on a detail in the frame
@@ -350,12 +358,16 @@ close up the screen
 camera arcs around the end of the table
 camera creeps toward the open page
 camera drifts down the corridor
+camera drifts from the page to the window
 camera drifts past the open door
 camera eases around the doorway
 camera eases away from the page
+camera eases back through the open doorway
 camera follows along
+camera follows the line of the railing
 camera follows the line of the table
 camera follows the reflection across the glass
+camera frames the reflection in the window
 camera glides past the open folder
 camera holds on
 camera holds the reflection in focus
@@ -364,6 +376,7 @@ camera moves alongside
 camera moves alongside the row of seats
 camera moves away
 camera moves closer
+camera moves from the foreground to the landing
 camera moves from the glass to the doorway
 camera moves from the page to the window
 camera moves past the hanging flowers
@@ -372,11 +385,14 @@ camera pans across the reflected room
 camera pans across the shelves
 camera pans along the counter
 camera pans along the line of text
+camera pans along the row of doors
 camera pans back to
 camera pans from the chair to the door
 camera pans from the clock to the door
+camera pans from the doorway to the desk
 camera pans from the window to the chair
 camera pans left
+camera pans over the open notebook
 camera pans right
 camera pulls away from
 camera pulls back from the glass
@@ -385,6 +401,7 @@ camera pulls back to include the doorway
 camera pulls back to reveal the display
 camera pulls back to reveal the landing
 camera pulls back to show the whole hallway
+camera pulls focus onto the far window
 camera pulls out
 camera pulls out through the window
 camera pushes closer
@@ -393,30 +410,39 @@ camera pushes in on the edge of the page
 camera pushes in on the handwritten date
 camera pushes past the foreground reflection
 camera racks focus from the glass to the room
+camera racks focus to the handwritten line
+camera refocuses from the reflection to the room
 camera refocuses on the distant doorway
 camera remains on
 camera rises along the stairwell
 camera rises to
 camera settles on
+camera settles on the distant landing
 camera settles on the empty seat
 camera shifts focus from the hand to the page
+camera slides along the edge of the table
 camera slides behind the open door
 camera swings around
 camera tilts back to
+camera tilts down to the open page
 camera tilts down to the page
 camera tilts from the floor to the window
 camera tilts from the hands to the face
 camera tilts from the page to the doorway
 camera tilts from the window to the floor
+camera tilts up from the floor
 camera tracks across the conference table
 camera tracks along the edge of the desk
 camera tracks along the wall
 camera tracks beside the counter
+camera tracks beside the row of seats
 camera tracks in
 camera tracks out
 camera tracks past
+camera tracks past the glass partition
 camera tracks through the adjoining room
 camera tracks toward
+camera travels along the corridor
 
 [shot_standalone]
 camera reverse

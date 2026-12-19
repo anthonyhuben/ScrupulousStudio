@@ -11,6 +11,7 @@ match cut to the next shot
 match cut to the previous scene
 match cut to the same image
 MATCH CUT TO WHITE
+match dissolve from
 match dissolve to
 match dissolve to black
 match dissolve to white
@@ -39,4 +40,5 @@ match dissolve from the page
 match dissolve from the picture to the room
 match dissolve through black
 match dissolve to the next scene
+match dissolve to the reflected view
 music carries over the cut

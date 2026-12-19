@@ -57,5 +57,7 @@ night shift
 near the counter
 near the entrance hall
 near the front door
+near the front entrance
 near the reception desk
 near the register
+near the stairwell

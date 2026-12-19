@@ -61,6 +61,7 @@ off a confused look
 off a hesitant nod
 off a long look
 off a long silence
+off a look of recognition
 off a puzzled expression
 off a puzzled look
 off a questioning look
@@ -76,6 +77,7 @@ off his silent stare
 off his sudden silence
 off his uncertain expression
 off the hesitation
+off the long pause
 off the other person's expression
 off the other person's look
 off the other person's stare

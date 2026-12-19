@@ -18,6 +18,7 @@ REVERSE ANGLE ON
 reverse angle to
 reverse angle:
 reverse angle: across the open book
+reverse angle: from the far end of the table
 reverse close up
 reverse close-up
 reverse medium shot
@@ -46,6 +47,7 @@ reverse over-the-shoulder
 reverse shot on
 reverse to
 reverse view across the table
+reverse view from the open doorway
 
 [shot_movement]
 rack focus between the page and the reflection
@@ -53,6 +55,7 @@ rack focus from
 rack focus from the foreground to the landing
 rack focus from the glass to the page
 rack focus from the glass to the room
+rack focus from the handwriting to the doorway
 rack focus from the page to the doorway
 rack focus from the page to the window
 rack focus from the window to the room

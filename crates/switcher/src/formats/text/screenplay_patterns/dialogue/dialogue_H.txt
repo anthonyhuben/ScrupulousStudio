@@ -98,6 +98,7 @@ how did you find that out
 how did you get here
 how did you get on the bus
 how did you get that idea
+how did you get that impression
 how did you know I was here
 how did you know it was me
 how did you know it was there
@@ -115,6 +116,7 @@ how do
 how do I do it
 how do I explain this
 how do I get there
+how do I know which one
 how do I know you're listening
 how do I know you're telling the truth
 how do they do it
@@ -149,6 +151,7 @@ how does it feel
 how does it get there
 how does it work
 how does that help
+how does that make you feel
 how does that sound
 how does that sound to you
 how does that work
@@ -159,6 +162,7 @@ how is that possible
 how long ago was
 how long ago was that
 how long ago was this
+how long did it take
 how long did you wait
 how long do I have
 how long do we have
@@ -226,12 +230,14 @@ hear me out
 hear me out first
 hear me out for a minute
 hear me out on this
+help me get the order straight
 help me understand
 help me understand the difference
 hold on a minute
 hold on a moment
 hold on a second
 hold on while I check
+hold on while I think
 hold on, hold on
 hold on, I have a question
 hold on, I need to
@@ -285,6 +291,7 @@ how do you know
 how kind
 how nice
 how odd
+how should I know
 how so
 how very kind
 how very odd

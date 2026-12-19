@@ -131,6 +131,7 @@ classroom reading area
 classroom reading corner
 classroom rear entrance
 classroom side door
+classroom side entrance
 classroom supply closet
 classroom threshold
 classroom wall clock
@@ -158,8 +159,11 @@ coffee shop table
 college administration office
 college admissions desk
 college admissions hall
+college auditorium foyer
+college campus walkway
 college classroom
 college dormitory
+college faculty lounge
 college hall
 college lecture hall
 college lecture hall entrance
@@ -168,6 +172,7 @@ college medical building
 college medical building hallway
 college office
 college residence hall
+college seminar room
 community center
 community center gym
 community center hallway
@@ -183,6 +188,8 @@ concourse
 confectionery counter
 confectionery kitchen
 conference anteroom
+conference center foyer
+conference center registration desk
 conference control booth
 conference lobby
 conference reception area
@@ -192,7 +199,9 @@ conference room doorway
 conference room entrance
 conference room entrance hall
 conference room hallway
+conference room side entrance
 conference room table
+conference room waiting area
 conference room window
 conference waiting area
 construction office
@@ -239,6 +248,7 @@ courthouse entrance hall
 courthouse hallway
 courthouse lobby
 courthouse public corridor
+courthouse public entrance
 courthouse public gallery
 courthouse records counter
 courthouse steps

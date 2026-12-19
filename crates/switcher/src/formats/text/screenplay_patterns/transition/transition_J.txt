@@ -4,8 +4,10 @@
 [transition_phrases]
 j cut to
 j-cut to
+jump cut from
 jump cut to
 
 [transition_variants]
+jump cut to the empty seat
 jump cut to the following scene
 jump cut to the next shot

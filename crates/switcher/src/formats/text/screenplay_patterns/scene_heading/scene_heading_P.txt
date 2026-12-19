@@ -13,12 +13,14 @@ park shelter
 parking booth
 parking garage
 parking garage elevator
+parking garage elevator lobby
 parking garage entrance
 parking garage entrance ramp
 parking garage exit
 parking garage level
 parking garage level entrance
 parking garage ramp
+parking garage stair landing
 parking garage stairway
 parking garage stairwell
 parking garage stairwell landing

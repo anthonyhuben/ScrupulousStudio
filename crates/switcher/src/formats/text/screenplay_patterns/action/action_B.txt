@@ -6,6 +6,7 @@ behind
 both
 
 [action_openings]
+before the next word is spoken
 behind the glass
 behind the half-open door
 below the windowsill

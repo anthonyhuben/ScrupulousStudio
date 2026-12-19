@@ -125,5 +125,7 @@ ticket office
 [role_qualifiers]
 through the door
 through the glass
+through the glass partition
 through the open door
 through the speaker
+through the window

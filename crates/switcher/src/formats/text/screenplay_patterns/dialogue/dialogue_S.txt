@@ -85,6 +85,7 @@ such as
 [dialogue_requests]
 say it
 say it a little louder
+say it a little more slowly
 say it again
 say it in your own words
 say no more
@@ -104,6 +105,8 @@ slow down a little
 speak a little louder
 speak up
 stand over by the door
+start with the part you remember
+start with what you remember
 stay a minute
 stay here
 stay on the line

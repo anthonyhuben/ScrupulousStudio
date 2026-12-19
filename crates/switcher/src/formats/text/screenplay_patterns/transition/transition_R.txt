@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [transition_phrases]
+return to the intercut
 reverse wipe to
 
 [transition_variants]

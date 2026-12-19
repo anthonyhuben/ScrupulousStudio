@@ -78,6 +78,7 @@ speaking over the intercom
 speaking over the other voice
 speaking through a pause
 speaking through the door
+speaking to the room
 speaking toward the door
 speaking under her breath
 speaking under his breath
@@ -87,6 +88,7 @@ spluttering the words out
 staring into the middle distance
 still considering the question
 still facing the door
+still holding the page
 still looking away
 still looking down
 still on the phone
@@ -108,6 +110,7 @@ shaking her head
 shaking his head
 shaking their head
 she looks up
+shifting in the seat
 sigh
 sighs, then
 simply
@@ -129,6 +132,7 @@ softer
 speaking over her
 speaking over him
 speaking over them
+speaking slowly
 stage whisper
 startled
 stiffly

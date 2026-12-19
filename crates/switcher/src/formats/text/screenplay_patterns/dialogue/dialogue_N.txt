@@ -165,6 +165,7 @@ not a word
 not again
 not all of them
 not always
+not anymore
 not at all
 not coming
 not even close
@@ -185,6 +186,7 @@ not quite
 not really
 not since then
 not so fast
+not that I know of
 not to worry
 not yet
 nothing doing

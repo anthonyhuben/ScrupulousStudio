@@ -41,21 +41,26 @@ can I ask how you know
 can I ask what happened
 can I ask what you noticed
 can I ask you
+can I ask you about that
 can I ask you something
 can I ask you why
 can I borrow that for a second
 can I come in
 can I come with you
 can I get back to you
+can I get this straight
 can I get you anything
+can I go back to what you said
 can I have a look
 can I have a minute
+can I have another look
 can I have my seat back
 can I help
 can I see that for a second
 can I see the other one
 can I sit here
 can I speak to you privately
+can I take a look for myself
 can I talk to you after class
 can I talk to you for a minute
 can I tell you something
@@ -77,6 +82,7 @@ can we start over
 can we start with the beginning
 can we talk about
 can we talk about it later
+can we talk about the first part
 can we talk about this
 can we talk in private
 can you account for the difference
@@ -103,6 +109,7 @@ can you just answer the question
 can you just tell me what happened
 can you keep this between us
 can you make out the writing
+can you put it another way
 can you read the rest
 can you remember how it began
 can you remember when
@@ -111,6 +118,7 @@ can you say that again
 can you see anything from there
 can you see it from here
 can you see me
+can you see the difference
 can you see the screen
 can you show me where
 can you tell me
@@ -119,7 +127,10 @@ can you tell me more
 can you tell me the difference
 can you tell me what changed
 can you tell me what happened
+can you tell me what happened next
 can you tell me what it means
+can you tell me what you heard
+can you tell me what you remember
 can you tell me what you saw
 can you tell me when that happened
 can you tell me where it went
@@ -169,7 +180,9 @@ call me back
 call me when you get there
 call when you can
 can I have a word
+can we go through it again
 can we leave it there
+can we leave that for a minute
 can we take it from the top
 can we talk about this
 can you back up a little
@@ -191,6 +204,7 @@ come back here for a second
 come back in
 come back later
 come back to that in a minute
+come back to the question
 come back tomorrow
 come back when you're ready
 come here for a second

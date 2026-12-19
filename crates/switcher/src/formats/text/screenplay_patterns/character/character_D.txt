@@ -54,6 +54,8 @@ distorted voice
 district attorney
 dock worker
 doctor
+document archivist
+document clerk
 door attendant
 dormitory attendant
 dormitory resident adviser

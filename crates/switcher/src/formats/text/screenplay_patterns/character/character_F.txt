@@ -107,6 +107,7 @@ funeral home
 
 [role_qualifiers]
 from outside
+from the adjoining room
 from the back office
 from the booth
 from the control room

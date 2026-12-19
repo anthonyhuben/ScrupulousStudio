@@ -138,6 +138,7 @@ that remains to be seen
 that right
 that sounds about right
 that sounds like a question
+that was before you got here
 that was different
 that was my point
 that was my question
@@ -171,6 +172,7 @@ that's exactly what I meant
 that's good
 that's great
 that's how I feel
+that's how I remember it
 that's how it goes
 that's it
 that's just it
@@ -204,6 +206,8 @@ that's not what I mean
 that's not what I meant
 that's not what I meant by it
 that's not what I said
+that's not what I was asking
+that's not what I was getting at
 that's not what I'm suggesting
 that's not what you said
 that's okay
@@ -211,6 +215,7 @@ that's one way to look at it
 that's out of my hands
 that's out of the question
 that's the impression I had
+that's the part I remember
 that's the same thing
 that's the way I see it
 that's true
@@ -218,6 +223,7 @@ that's what I mean
 that's what I thought
 that's what I was afraid of
 that's what I was going to say
+that's what I was trying to say
 that's what I was wondering
 that's what I'm saying
 that's what I'm talking about
@@ -232,6 +238,7 @@ there's a difference between
 there's a difference between the two
 there's got to be
 there's got to be a way
+there's more I could tell you
 there's more to it
 there's more to it than that
 there's no answer
@@ -245,6 +252,7 @@ there's no telling
 there's no time
 there's no time to
 there's no way
+there's no way I could have known
 there's no way of knowing
 there's no way to
 there's no way to be sure
@@ -298,12 +306,14 @@ tell me from the beginning
 tell me how it happened
 tell me how it went
 tell me how you found out
+tell me how you got there
 tell me how you know
 tell me how you remember it
 tell me if I'm wrong
 tell me one more time
 tell me one thing
 tell me straight
+tell me the part you remember
 tell me the truth
 tell me this
 tell me what happened
@@ -320,6 +330,7 @@ tell me what you remember first
 tell me what you saw
 tell me what you thought
 tell me what you thought at the time
+tell me what you thought it meant
 tell me what you're doing
 tell me what you're thinking
 tell me when to stop
@@ -338,6 +349,7 @@ think for a minute
 think it over
 think it through
 try it again
+try saying it another way
 try to be specific
 try to calm down
 try to get some rest
@@ -354,6 +366,7 @@ turn around and look
 take care
 tell me
 tell you later
+tell you what
 thanks a lot
 thanks anyway
 thanks for listening
@@ -429,6 +442,7 @@ this can't be
 this isn't over
 this isn't right
 this ought to do
+to be fair
 to be honest
 to do what
 to what

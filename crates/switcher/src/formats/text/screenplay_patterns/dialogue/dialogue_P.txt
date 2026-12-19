@@ -52,6 +52,7 @@ please listen to me
 please make room
 please pay attention
 please say that again
+please say the whole thing
 please sit down
 please speak a little slower
 please speak up
@@ -62,6 +63,7 @@ please stop
 please stop talking
 please take a seat
 please take your time
+please tell me the rest
 please tell me the truth
 please tell me what happened
 please tell me what it says

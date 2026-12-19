@@ -10,6 +10,7 @@ raising the pitch
 reading from the board
 reading from the display
 reading from the envelope
+reading from the margin
 reading from the note
 reading from the notebook
 reading from the page
@@ -40,6 +41,7 @@ reading further
 reading it back
 reading off screen
 reading the expression
+reading the heading
 reads
 reads off screen
 reads very quickly

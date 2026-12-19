@@ -14,6 +14,7 @@ hall by the gym
 hall closet
 hall near the library
 hall of records
+hall outside the cafeteria
 hall outside the classroom
 hall outside the clinic
 hall outside the conference room
@@ -26,17 +27,23 @@ hall outside the lecture hall
 hall outside the lecture theater
 hall outside the library
 hall outside the locker room
+hall outside the music room
 hall outside the office
 hall outside the police station
 hall outside the principal's office
 hall outside the records office
 hall outside the restaurant
+hall outside the staff lounge
 hall outside the waiting room
 hallway
 hallway at school
 hallway behind the reception desk
+hallway beside the elevator
 hallway beside the waiting room
+hallway between classrooms
+hallway by the reception desk
 hallway in city hall
+hallway outside the admissions office
 hallway outside the apartment
 hallway outside the bathroom
 hallway outside the classroom
@@ -52,6 +59,7 @@ hallway outside the office
 hallway outside the principal's office
 hallway outside the school gym
 hallway outside the school library
+hallway outside the staff room
 harbor office
 head office
 help desk
@@ -69,6 +77,7 @@ hospital administration hallway
 hospital administration office
 hospital admission desk
 hospital admissions
+hospital admissions desk
 hospital changing room
 hospital consultation room
 hospital consultation room entrance
@@ -81,8 +90,10 @@ hospital entrance
 hospital entrance hall
 hospital entrance lobby
 hospital exam room
+hospital exam room entrance
 hospital examination area
 hospital examination room
+hospital first floor corridor
 hospital front entrance
 hospital garden
 hospital hallway
@@ -90,12 +101,14 @@ hospital lift
 hospital loading dock
 hospital nurses station
 hospital parking lot
+hospital patient lounge
 hospital patient room doorway
 hospital pharmacy
 hospital reception
 hospital reception area
 hospital reception corridor
 hospital reception desk
+hospital reception lobby
 hospital room
 hospital room doorway
 hospital room entrance
@@ -122,6 +135,7 @@ hotel elevator
 hotel elevator lobby
 hotel entrance
 hotel entrance hall
+hotel entrance vestibule
 hotel front desk
 hotel garden
 hotel guest room corridor
@@ -147,6 +161,8 @@ hotel service entrance
 hotel stairwell
 hotel stairwell landing
 hotel suite
+hotel upper hallway
+hotel waiting area
 house
 house attic stairs
 house basement entrance

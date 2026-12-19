@@ -31,9 +31,12 @@ surveillance camera view
 swish pan
 
 [shot_framing]
+shallow focus on the page
 shallow focus on the reflection
 side profile shot
+side view of the seated group
 side view of the staircase
+silhouette against the frosted glass
 silhouette in the foreground
 split focus on the page and doorway
 split screen

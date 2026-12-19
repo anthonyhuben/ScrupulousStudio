@@ -55,6 +55,7 @@ in orange
 in purple
 in red
 in the adjacent room
+in the adjoining hallway
 in the adjoining office
 in the back
 in the back of the room
@@ -93,6 +94,7 @@ in the library
 in the lobby
 in the locker room
 in the lunch line
+in the main hallway
 in the meeting room
 in the morgue
 in the next booth
@@ -101,10 +103,12 @@ in the operating room
 in the playground
 in the public gallery
 in the rear seat
+in the reception area
 in the room
 in the room next door
 in the school hallway
 in the shop
+in the staff room
 in the stairwell
 in the stands
 in the ticket booth

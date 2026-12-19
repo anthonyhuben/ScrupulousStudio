@@ -412,6 +412,7 @@ I’m
 
 [dialogue_questions]
 is anyone at the counter
+is anyone else
 is anyone else coming
 is anyone there
 is everybody okay
@@ -435,8 +436,10 @@ is it time to go
 is it too late
 is it what I think
 is she all right
+is she going to be okay
 is she okay
 is that all
+is that all there is
 is that all you remember
 is that all you wanted
 is that clear
@@ -456,16 +459,19 @@ is that what you wanted me to say
 is that what you were asking
 is that what you were going to say
 is that what you were thinking
+is that what you were trying to say
 is that why you called
 is that your handwriting
 is the bus still here
 is there a reason
 is there a reason for that
 is there a reason you didn't tell me
+is there a reason you're asking
 is there another explanation
 is there another reason
 is there another way in
 is there another way to look at it
+is there another way to put it
 is there any way
 is there anything else
 is there anything else you remember
@@ -495,6 +501,7 @@ is this the part you meant
 is this the right bus
 is this the right place
 is this what you expected
+is this what you had in mind
 is this what you meant
 is this what you wanted
 is this what you were looking for
@@ -514,6 +521,7 @@ I can handle it
 I can hear what you're saying
 I can hear you
 I can only tell you what I saw
+I can see how you got that idea
 I can see how you got there
 I can see that
 I can see what you mean
@@ -522,6 +530,7 @@ I can take care of it
 I can tell you that
 I can't be sure
 I can't be sure of that
+I can't be sure of the order
 I can't believe you
 I can't believe you did
 I can't go back
@@ -533,6 +542,8 @@ I can't quite remember
 I can't remember
 I can't remember how it ended
 I can't remember how it started
+I can't remember it exactly
+I can't remember the exact order
 I can't remember the exact words
 I can't remember the first part
 I can't remember the last part
@@ -551,19 +562,24 @@ I can't stay long
 I can't tell the difference
 I can't tell you that
 I could be wrong
+I could have misunderstood
 I couldn't tell you
 I didn't ask you
 I didn't ask you to
 I didn't catch that
+I didn't catch the first part
 I didn't do that
 I didn't expect an answer
 I didn't expect that
+I didn't get a good look
 I didn't have time
 I didn't hear a word
 I didn't hear anything
 I didn't hear the last part
+I didn't hear the question
 I didn't hear what you said
 I didn't know that
+I didn't know what to say
 I didn't know you were
 I didn't know you were here
 I didn't mean it
@@ -573,9 +589,11 @@ I didn't mean to interrupt
 I didn't mean to suggest that
 I didn't quite follow
 I didn't realize
+I didn't realize that was you
 I didn't realize you knew
 I didn't realize you were there
 I didn't recognize it at first
+I didn't say I was certain
 I didn't say it was easy
 I didn't say that
 I didn't say you were
@@ -612,6 +630,7 @@ I don't know what to say
 I don't know what to tell you
 I don't know what you mean
 I don't know what you mean by that
+I don't know what you want me to say
 I don't know what you're
 I don't know what you're getting at
 I don't know what you're talking about
@@ -624,6 +643,7 @@ I don't quite remember
 I don't recall seeing that
 I don't remember it that way
 I don't remember saying
+I don't remember saying that
 I don't see anything
 I don't see how
 I don't see what the problem is
@@ -662,6 +682,7 @@ I forgot to tell you
 I guess I can wait
 I guess I could be wrong
 I guess I should have asked
+I guess I was wrong about that
 I guess it depends
 I guess that makes sense
 I guess we could
@@ -669,6 +690,7 @@ I had a different idea
 I had a different impression
 I had a feeling something was wrong
 I had a feeling you'd ask
+I had a feeling you'd say that
 I had no idea
 I had nothing to do with it
 I had the same impression
@@ -679,6 +701,7 @@ I hadn't thought of that
 I have a question
 I have no choice
 I have no idea
+I have no idea what you mean
 I have no reason to think
 I have nothing to say
 I have to admit
@@ -692,6 +715,7 @@ I have to think about that
 I haven't had time to think
 I haven't heard anything
 I haven't the faintest idea
+I heard the last part
 I hope we can
 I hope you didn't
 I hope you understand
@@ -702,6 +726,7 @@ I just remembered something
 I just remembered where
 I just thought you should know
 I just wanted to ask
+I just wanted to be clear
 I just wanted to be sure
 I just wanted to know
 I knew something was wrong
@@ -712,11 +737,14 @@ I know it's not
 I know what I heard
 I know what it looks like
 I know what you mean
+I know what you mean now
+I know what you were going to say
 I know what you're getting at
 I know what you're thinking
 I know, I know
 I may be mistaken
 I may be wrong
+I may have missed something
 I may have misunderstood you
 I mean it
 I mean, I don't
@@ -726,22 +754,30 @@ I mean, of course
 I mean, that's not
 I mean, what if
 I mean, you can't
+I meant it the other way
 I meant to ask you about that
+I might be remembering it wrong
 I might be wrong
+I might have heard it wrong
 I might have the wrong idea
+I must have heard you wrong
 I never looked at it that way
 I never meant to
 I never said I knew
+I never said it happened that way
 I never said it was you
 I never said that
 I never said you could
+I never saw it that way
 I never thought of it
 I never thought of it that way
 I never thought of that
 I never told you
+I only caught the end of it
 I only did what you asked
 I only meant to ask
 I only remember a little
+I only remember what happened next
 I only saw the back
 I only wanted to help
 I remember it differently
@@ -767,7 +803,9 @@ I thought I heard
 I thought it might be
 I thought it was
 I thought it was you
+I thought that was what you meant
 I thought we agreed
+I thought we agreed on that
 I thought we could
 I thought we were
 I thought we were leaving
@@ -813,12 +851,14 @@ I was just trying to
 I was just trying to help
 I was just trying to remember
 I was just waiting for you
+I was listening the whole time
 I was listening to you
 I was trying to help
 I was trying to remember
 I was wondering about that
 I wasn't expecting an answer
 I wasn't expecting that
+I wasn't paying attention then
 I wish I could
 I wish I knew
 I wish it were
@@ -828,6 +868,7 @@ I won't pretend I understand
 I wouldn't count on it
 I wouldn't go that far
 I wouldn't know
+I wouldn't know where to begin
 I wouldn't know where to start
 I wouldn't put it that way
 I wouldn't read too much into
@@ -876,7 +917,9 @@ I'm not sure how to answer
 I'm not sure I follow you
 I'm not sure I heard you
 I'm not sure I understand
+I'm not sure that's right
 I'm not sure what
+I'm not sure what I saw
 I'm not sure what you mean
 I'm not talking about
 I'm not the first
@@ -903,6 +946,7 @@ I'm sure of it
 I'm telling you
 I'm trying to explain
 I'm trying to find the words
+I'm trying to get the order right
 I'm trying to hear something
 I'm trying to make sense of it
 I'm trying to pay attention
@@ -923,6 +967,7 @@ I've got a question
 I've got an idea
 I've got to do something
 I've got to go
+I've heard that before
 I've never heard of it
 I've never seen
 I've never seen anything
@@ -944,6 +989,7 @@ in that sense
 in the first place
 in the meantime
 in the same boat
+it came to me a moment ago
 it comes down to
 it could be worse
 it could have been
@@ -964,9 +1010,11 @@ it doesn't look that way
 it doesn't make any sense
 it doesn't matter to me
 it doesn't mean anything
+it doesn't quite add up
 it doesn't seem like
 it doesn't seem likely
 it doesn't seem right
+it doesn't sound like the same thing
 it doesn't sound right
 it doesn't sound right to me
 it doesn't work
@@ -975,6 +1023,7 @@ it feels like
 it figures
 it had to be somewhere
 it had to happen
+it happened before I got here
 it hardly matters
 it has nothing to do with me
 it has to be
@@ -996,12 +1045,15 @@ it might be worth asking
 it might have been a mistake
 it might mean something else
 it must have been a mistake
+it must have been later
+it must have been something else
 it must have been there
 it never occurred to me
 it ought to be
 it really is
 it remains to be seen
 it should have been
+it sounded different to me
 it sounds like you
 it sounds to me like
 it takes some getting used to
@@ -1010,6 +1062,7 @@ it was different from what I expected
 it was just an idea
 it was like that before
 it was worth a try
+it wasn't clear at the time
 it wasn't even my idea
 it wasn't quite like that
 it wasn't supposed to happen
@@ -1083,10 +1136,15 @@ if you don't mind
 I beg to differ
 I beg your pardon
 I bet
+I better go
+I can see that
+I couldn't say
 I did
 I do
 I don't
 I don't --
+I don't recall
+I don't suppose
 I don't think so
 I don't--
 I don't—
@@ -1095,15 +1153,20 @@ I doubt that
 I get it now
 I guess
 I guess so
+I had no idea
 I have
 I hear you
 I just --
 I just--
 I just—
+I knew I would
 I knew it
+I knew you'd come
 I know
 I mean
 I mean it
+I saw him
+I saw you
 I see
 I should think so
 I suppose not
@@ -1112,6 +1175,7 @@ I take it so
 I think so
 I thought so
 I will
+I wouldn't know
 I'd better not
 I'd do it
 I'll be around

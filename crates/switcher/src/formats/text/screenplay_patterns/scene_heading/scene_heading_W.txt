@@ -20,6 +20,7 @@ waiting room entrance
 waiting room entrance hall
 waiting room of the hospital
 waiting room side door
+waiting room side entrance
 walk-in cooler
 walkway
 ward desk
@@ -34,8 +35,10 @@ warehouse storage aisle
 washroom
 waterfront
 window alcove
+window alcove of the room
 window display
 window of the school bus
+window side of the room
 winter playground
 wooded trail
 woodland clearing

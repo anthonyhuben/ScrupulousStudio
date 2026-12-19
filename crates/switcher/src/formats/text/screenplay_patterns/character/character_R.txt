@@ -8,6 +8,7 @@ radio dispatcher
 radio host
 radio operator
 radio presenter
+radio producer
 radio reporter
 radio technician
 radio voice
@@ -18,6 +19,7 @@ railway conductor
 railway porter
 railway ticket clerk
 reading room attendant
+reading room librarian
 reception assistant
 reception attendant
 reception desk attendant
@@ -28,8 +30,10 @@ receptionist at the desk
 recorded announcement
 recorded operator
 recorded voice
+recording assistant
 recording engineer
 recording technician
+records administrator
 records archivist
 records assistant
 records clerk

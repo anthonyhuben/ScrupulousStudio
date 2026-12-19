@@ -26,6 +26,7 @@ camera guy
 camera operator
 camera technician
 camp counselor
+campus administrator
 campus custodian
 campus guide
 campus librarian
@@ -33,6 +34,7 @@ campus officer
 campus receptionist
 campus safety officer
 campus security
+campus security attendant
 campus tour coordinator
 campus tour guide
 captain
@@ -114,6 +116,7 @@ colleague
 college administrator
 college admissions clerk
 college bursar
+college department assistant
 college instructor
 college lecturer
 college professor
@@ -145,6 +148,7 @@ conference attendee
 conference host
 conference moderator
 conference organizer
+conference receptionist
 conference technician
 conservation technician
 console operator
@@ -186,6 +190,7 @@ court usher
 courthouse attendant
 courthouse clerk
 courthouse receptionist
+courtroom clerk
 courtroom deputy
 courtroom stenographer
 cousin

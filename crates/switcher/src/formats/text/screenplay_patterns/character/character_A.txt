@@ -14,8 +14,10 @@ accounting clerk
 accreditation officer
 acoustics technician
 administrative assistant
+administrative receptionist
 administrator
 admissions assistant
+admissions clerk
 admissions coordinator
 admissions officer
 admissions registrar
@@ -65,6 +67,7 @@ appointment clerk
 apprentice
 arcade attendant
 archive assistant
+archive attendant
 archive clerk
 archive conservator
 archive technician
@@ -163,6 +166,7 @@ at the front desk
 at the front desk in the lobby
 at the front of the bus
 at the front of the classroom
+at the front of the line
 at the front of the room
 at the gate
 at the gym door
@@ -192,6 +196,7 @@ at the school entrance
 at the security desk
 at the service counter
 at the shop window
+at the side entrance
 at the side of the doorway
 at the side of the room
 at the side of the table

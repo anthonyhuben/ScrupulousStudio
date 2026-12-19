@@ -11,6 +11,8 @@ right, so
 [dialogue_requests]
 read it back to me
 read it out loud
+read it to me slowly
+read that part back to me
 read the last line again
 read the question again
 remember what happened before that

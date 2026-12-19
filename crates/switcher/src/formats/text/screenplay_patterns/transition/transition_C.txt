@@ -14,6 +14,7 @@ cross dissolve to white
 cross fade to
 cross-cut to
 cross-cut with
+cross-dissolve from
 crosscut between
 crosscut to
 crosscut to the other location
@@ -86,6 +87,7 @@ cross-dissolve to black
 cross-dissolve to the next shot
 cross-dissolve to the previous scene
 cross-dissolve to white
+crossfade from the window to the room
 cut as the door closes
 cut as the music begins
 cut as the sound fades
@@ -114,6 +116,7 @@ cut from one location to the other
 cut from the close-up to the wide
 cut from the field to the stands
 cut from the hallway to the classroom
+cut from the page to the reflection
 cut from the page to the window
 cut from the phone to the other room
 cut from the previous scene

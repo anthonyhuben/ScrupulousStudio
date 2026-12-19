@@ -43,7 +43,9 @@ look, we
 look, you
 
 [dialogue_responses]
+let me see if I understand
 let's put it this way
+let's see if I have this right
 like I was saying
 like it or not
 like what
@@ -84,6 +86,7 @@ let me help you
 let me know if
 let me know when you're ready
 let me look at the page
+let me make sure I heard you
 let me make sure I understand
 let me put it another way
 let me put it this way
@@ -93,6 +96,8 @@ let me see if I remember
 let me see the original
 let me start at the beginning
 let me start over
+let me start that again
+let me take that back
 let me tell you something
 let me tell you what I heard
 let me think
@@ -144,6 +149,7 @@ let's take a minute
 let's take it from the beginning
 let's take it from the top
 let's take it one step at a time
+let's take one thing at a time
 let's take this slowly
 let's talk about it later
 let's talk for a minute

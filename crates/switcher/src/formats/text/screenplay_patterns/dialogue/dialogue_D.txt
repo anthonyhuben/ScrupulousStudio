@@ -74,6 +74,7 @@ did I misunderstand you
 did I say something wrong
 did I say that out loud
 did I understand you correctly
+did it happen in that order
 did it seem familiar to you
 did it sound different to you
 did she just say that
@@ -92,11 +93,14 @@ did you ever think
 did you expect me to say that
 did you find that difficult
 did you follow me here
+did you get a chance to look
 did you get a good look
 did you get any of that
 did you get my message
 did you happen to see
+did you have a different idea
 did you have time to think
+did you hear me come in
 did you hear that
 did you hear the bell
 did you hear the question
@@ -106,8 +110,10 @@ did you just say
 did you know about this
 did you look at the back
 did you make this
+did you mean it literally
 did you mean the first one
 did you mean to say
+did you mean to say that
 did you mean what you said
 did you notice anything
 did you notice anything else
@@ -120,13 +126,17 @@ did you say something
 did you say we could go
 did you say you were there
 did you see it happen
+did you see the same thing
 did you see what happened
 did you see where it went
+did you see who it was
 did you talk to anyone
 did you tell anyone else
+did you tell me that before
 did you tell them everything
 did you tell your parents
 did you think I knew
+did you think I meant you
 did you write this down
 didn't you say
 do I
@@ -139,14 +149,17 @@ do I have to explain it again
 do I have to go
 do I have to sit here
 do I know you from somewhere
+do I look familiar
 do I look like I know
 do I look like I'm joking
 do I need to explain
+do I remember that right
 do I understand you correctly
 do they know we're here
 do we have enough time
 do we have to do this now
 do we have to leave now
+do we know each other
 do we know where
 do we really have to
 do we really need to know
@@ -161,6 +174,7 @@ do you have any idea how
 do you have any idea what time it is
 do you have any reason to think
 do you have the original
+do you have the right page
 do you know how this works
 do you know what happened
 do you know what happened at school
@@ -175,6 +189,7 @@ do you know which page
 do you know who sent it
 do you know why
 do you mean right now
+do you mean the same one
 do you mind
 do you mind if
 do you mind if I ask
@@ -184,10 +199,12 @@ do you remember feeling that way
 do you remember saying that
 do you remember seeing it
 do you remember the address
+do you remember the first time
 do you remember what
 do you remember what happened
 do you remember what you felt
 do you remember where
+do you remember where we were
 do you see a connection
 do you see what I mean
 do you suppose it could be
@@ -201,8 +218,10 @@ do you think that's possible
 do you think this is funny
 do you think we should
 do you want me to
+do you want me to go on
 do you want me to read it
 do you want me to stay
+do you want the whole story
 do you want to hear the rest
 do you want to talk about it
 does anyone else have a question
@@ -219,15 +238,21 @@ does it have to be today
 does it look familiar
 does it look familiar to you
 does it make any difference
+does it matter to you
 does it matter what I think
 does it really matter
 does it remind you of anything
 does it seem right to you
 does it sound familiar
+does it sound the same to you
 does that answer your question
+does that follow from what I said
 does that make more sense
 does that make sense
+does that mean
+does that mean I can go
 does that mean we can go
+does that mean we should wait
 does that mean we're finished
 does that mean what I think
 does that mean what I think it means
@@ -319,13 +344,18 @@ did she
 did they
 did you
 did you now
+did you really
 didn't think so
+didn't you
 do I
 do it
 do something
 do tell
 do they
 do what
+do you mind
+does it matter
+does that follow
 doesn't ring a bell
 doing what
 don't ask

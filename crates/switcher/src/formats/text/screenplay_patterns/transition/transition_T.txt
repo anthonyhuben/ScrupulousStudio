@@ -4,6 +4,7 @@
 [transition_phrases]
 then cut to
 time cut
+time cut from
 time cut to
 time cut to black
 time cut to the following afternoon
