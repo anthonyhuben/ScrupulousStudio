@@ -49,6 +49,8 @@ For alternatives, select an **Intention**, **Obstacle**, or **Reaction** brainst
 
 The workstation puts background references before the target scene and writing instructions. Its examples show one heading for a new scene and just the body for a replacement. **Second Pass** checks a draft for continuity, compares a revision with the original and requested changes, or checks a scene against its outline. Review the result before applying it, especially when exact wording matters.
 
+Before showing a draft, the workstation can recover Scruple records from JSON arrays, missing headers, and common speaker and dialogue formatting mistakes. If a revision repeats the locked heading, the workstation removes it when it matches the target. A different heading stays in the preview for correction. Check the editable preview before applying the scene.
+
 For generated scenes, the workstation uses the screenplay's page width to target 1–4 wrapped lines per Action block, with a goal of 1–6 sentences. Each block describes one shot or continuous visual beat with concrete details and specific, active verbs. Dialogue should reflect the speaker's point of view and state of mind in the moment, with distinct vocabulary, rhythm, and tactics for each character. Parentheticals stay within two wrapped lines and are limited to brief delivery directions; physical behavior and longer directions go in Action. Action uses literal description and spaced hyphens (` - `), and character ages appear in Action.
 
 | Model | Focus | Quantization | Download | Context |

@@ -285,9 +285,16 @@ impl Draft {
                 result.text = body.trim().to_owned();
             }
         }
-        if let Some(formatted) =
-            scene_draft::format_generated_scene(document, &result.text, !revise, Some(format))
-        {
+        let formatted = match (&target, revise) {
+            (Some(target), true) => scene_draft::format_generated_revision(
+                document,
+                &result.text,
+                format,
+                &target.heading,
+            ),
+            _ => scene_draft::format_generated_scene(document, &result.text, !revise, Some(format)),
+        };
+        if let Some(formatted) = formatted {
             result.text = formatted;
         }
         let mut draft = Self {
@@ -1471,6 +1478,25 @@ mod tests {
     }
 
     #[test]
+    fn chat_recovers_headerless_speech_as_an_undoable_scene() {
+        let mut app = screenplay();
+        let original = app.session.document.paragraphs.clone();
+        app.select(original[0].id);
+        let message = r#"[{"slugline":"int. booth - night"},
+            {"speaker":"Mara","dialogue":"(quietly) Last train."}]"#;
+        app.insert_ai_chat_message(message).unwrap();
+        let inserted = &app.session.document.paragraphs[2..6];
+        assert_eq!(inserted[0].text, "INT. BOOTH - NIGHT");
+        assert_eq!(inserted[1].kind, Element::Character);
+        assert_eq!(inserted[1].text, "MARA");
+        assert_eq!(inserted[2].kind, Element::Parenthetical);
+        assert_eq!(inserted[3].kind, Element::Dialogue);
+        assert_eq!(inserted[3].text, "Last train.");
+        assert!(app.session.undo());
+        assert_eq!(app.session.document.paragraphs, original);
+    }
+
+    #[test]
     fn compose_can_review_and_insert_scruple_with_repeated_continuous_headings() {
         let mut app = screenplay();
         let original = app.session.document.paragraphs.clone();
@@ -2221,6 +2247,47 @@ mod tests {
         assert_eq!(app.session.document.paragraphs[4], original[2]);
         assert!(app.session.undo());
         assert_eq!(app.session.document.paragraphs, original);
+    }
+
+    #[test]
+    fn revision_corrects_only_an_echo_of_the_locked_scruple_heading() {
+        let app = screenplay();
+        let doc = &app.session.document;
+        let scene = SceneSnapshot::capture(doc, doc.paragraphs[0].id).unwrap();
+        for (heading, accepted) in [
+            ("int. station – night", true),
+            ("INT. STATION - DAY", false),
+        ] {
+            let text = scruple_source(&[
+                ("SceneHeading", heading),
+                ("Dialogue", "MARA: (quietly) Home."),
+            ]);
+            let draft = Draft::new(
+                Some(DraftTarget {
+                    id: doc.paragraphs[0].id,
+                    heading: scene.heading.clone(),
+                    fingerprint: scene.fingerprint,
+                }),
+                true,
+                GeneratedText {
+                    text: text.clone(),
+                    reached_limit: false,
+                },
+            );
+            assert_eq!(draft.source_error.is_none(), accepted);
+            if accepted {
+                assert_eq!(
+                    draft.result.text.trim(),
+                    scruple_source(&[
+                        ("Character", "MARA"),
+                        ("Parenthetical", "(quietly)"),
+                        ("Dialogue", "Home."),
+                    ])
+                );
+            } else {
+                assert_eq!(draft.result.text, text);
+            }
+        }
     }
 
     #[test]

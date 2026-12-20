@@ -120,41 +120,75 @@ pub fn format_generated_scene(
     complete_scene: bool,
     format: Option<SceneDraftFormat>,
 ) -> Option<String> {
-    let format_was_selected = format.is_some();
-    let format = format.unwrap_or_else(|| detect_format(source));
-    let mut normalized_source = source.to_owned();
-    let title_page_removed =
-        format == SceneDraftFormat::Scruple && strip_generated_title_page(&mut normalized_source);
-    let missing_scruple_header = format_was_selected
-        && format == SceneDraftFormat::Scruple
-        && !looks_like_scruple_header(&normalized_source);
-    if missing_scruple_header {
-        normalized_source = format!(
-            "{}\n{normalized_source}",
-            scrupulous_switcher::scruple::HEADER
-        );
-    }
-    let mut repaired_jsonl = false;
-    let paragraphs = match read_draft(&normalized_source, format) {
+    format_generated(document, source, complete_scene, format, None)
+}
+
+/// Models sometimes echo the locked heading in front of a replacement body.
+/// Only the actual target heading may be removed.
+pub fn format_generated_revision(
+    document: &Document,
+    source: &str,
+    format: SceneDraftFormat,
+    heading: &str,
+) -> Option<String> {
+    format_generated(document, source, false, Some(format), Some(heading))
+}
+
+fn format_generated(
+    document: &Document,
+    source: &str,
+    complete_scene: bool,
+    format: Option<SceneDraftFormat>,
+    fixed_heading: Option<&str>,
+) -> Option<String> {
+    let unfenced = generated_source(source);
+    let format = format.unwrap_or_else(|| {
+        if unfenced.starts_with('{')
+            || unfenced
+                .strip_prefix('[')
+                .is_some_and(|s| s.trim_start().starts_with('{'))
+        {
+            SceneDraftFormat::Scruple
+        } else {
+            detect_format(source)
+        }
+    });
+    let mut changed = false;
+    let mut paragraphs = match read_draft(source, format) {
         Ok(paragraphs) => paragraphs,
         Err(_) if format == SceneDraftFormat::Scruple => {
-            normalized_source = repair_generated_scruple(&normalized_source)?;
-            repaired_jsonl = true;
-            read_draft(&normalized_source, format).ok()?
+            let repaired = repair_generated_scruple(unfenced)?;
+            changed = true;
+            read_draft(&repaired, format).ok()?
         }
         Err(_) => return None,
     };
+    if format == SceneDraftFormat::Scruple {
+        for paragraph in &mut paragraphs {
+            if paragraph.kind == Element::SceneHeading {
+                let heading = normalized_heading(&paragraph.text);
+                changed |= heading != paragraph.text;
+                paragraph.text = heading;
+            }
+        }
+    }
+    if let Some(heading) = fixed_heading
+        && paragraphs.first().is_some_and(|p| {
+            p.kind == Element::SceneHeading
+                && normalized_heading(&p.text) == normalized_heading(heading)
+        })
+    {
+        paragraphs.remove(0);
+        changed = true;
+    }
     let (paragraphs, placeholders_removed) = remove_generated_placeholders(paragraphs);
     let mut paragraphs = paragraphs;
     let duplicate_block_removed = remove_repeated_blocks(&mut paragraphs);
     let recovered = complete_scene && remove_repeated_headings(&mut paragraphs);
     check_scene_shape(&paragraphs, complete_scene).ok()?;
-    let (paragraphs, dialogue_changed) = split_embedded_dialogue_cues(paragraphs);
-    let (paragraphs, cues_changed) = format_cues(document, paragraphs);
-    let mut changed = title_page_removed
-        || missing_scruple_header
-        || repaired_jsonl
-        || placeholders_removed
+    let (paragraphs, dialogue_changed) = normalize_speech_blocks(paragraphs, format);
+    let (paragraphs, cues_changed) = format_cues(document, paragraphs, format);
+    changed |= placeholders_removed
         || duplicate_block_removed
         || recovered
         || dialogue_changed
@@ -196,6 +230,7 @@ pub fn format_generated_scene(
     if !changed {
         return None;
     }
+    check_scene_shape(&formatted, complete_scene).ok()?;
     let fragment = Document {
         paragraphs: formatted,
         include_title_page: false,
@@ -209,99 +244,122 @@ pub fn format_generated_scene(
     }
 }
 
-fn repair_generated_scruple(source: &str) -> Option<String> {
-    let mut lines: Vec<String> = source.lines().map(str::to_owned).collect();
-    let first = lines.iter().position(|line| !line.trim().is_empty())?;
-    if lines[first].trim_start().starts_with("```") {
-        lines.remove(first);
-        if lines.last().is_some_and(|line| line.trim() == "```") {
-            lines.pop();
-        }
-    }
-    let header_index = lines.iter().position(|line| !line.trim().is_empty())?;
-    let repaired_header = repair_json_object(&lines[header_index])?;
-    let mut header: serde_json::Value = serde_json::from_str(&repaired_header).ok()?;
-    if header.get("format").and_then(serde_json::Value::as_str) != Some("Scruple")
-        || scruple_version(header.get("version")?) != Some(1)
+fn generated_source(source: &str) -> &str {
+    let source = source.trim().trim_start_matches('\u{feff}').trim_start();
+    if let Some((tag, body)) = source.split_once('\n')
+        && matches!(
+            tag.trim().to_ascii_lowercase().as_str(),
+            "```" | "```json" | "```jsonl" | "```scruple" | "```scrupule"
+        )
+        && let Some(body) = body.trim_end().strip_suffix("```")
     {
-        return None;
+        return body.trim();
     }
-
-    let mut changed = repaired_header != lines[header_index];
-    let first_record = take_combined_header_record(&mut header);
-    lines[header_index] = r#"{"format":"Scruple","version":1}"#.to_owned();
-    if let Some(record) = first_record {
-        lines.insert(header_index + 1, serde_json::to_string(&record).ok()?);
-        changed = true;
-    }
-    for line in &mut lines[header_index + 1..] {
-        if line.trim().is_empty() {
-            continue;
-        }
-        if let Some(normalized) = normalize_scruple_record(line) {
-            if normalized != *line {
-                *line = normalized;
-                changed = true;
-            }
-            continue;
-        }
-        *line = repair_scruple_record(line)?;
-        changed = true;
-    }
-    changed.then(|| lines.join("\n"))
+    source
 }
 
-fn looks_like_scruple_header(source: &str) -> bool {
-    if scrupulous_switcher::scruple::looks_like(source) {
-        return true;
+// Keep the file reader strict. Only generated output gets this recovery path,
+// and every input object must be accounted for before returning a replacement.
+fn repair_generated_scruple(source: &str) -> Option<String> {
+    use serde_json::Value;
+    let mut rest = source;
+    if rest.starts_with("Title Page:") {
+        rest = rest.split_once('\n')?.1.trim_start();
     }
-    let first = source
-        .lines()
-        .find(|line| !line.trim().is_empty() && !line.trim_start().starts_with("```"))
-        .unwrap_or("");
-    first.contains("\"format\"") && first.contains("Scruple") && first.contains("\"version\"")
+    if let Some(inner) = rest.strip_prefix('[') {
+        rest = inner.strip_suffix(']')?.trim();
+    }
+    let mut lines = vec![scrupulous_switcher::scruple::HEADER.to_owned()];
+    while !rest.is_empty() {
+        // Parse complete objects before trying line repair. This preserves nested
+        // style objects, braces inside dialogue, and pretty-printed records.
+        let mut stream = serde_json::Deserializer::from_str(rest).into_iter::<Value>();
+        let mut value = if let Some(Ok(value)) = stream.next() {
+            rest = &rest[stream.byte_offset()..];
+            value
+        } else {
+            let (line, tail) = rest.split_once('\n').unwrap_or((rest, ""));
+            rest = tail;
+            let repaired = repair_json_object(line.trim_end().trim_end_matches(','))?;
+            serde_json::from_str(&repaired).ok()?
+        };
+        rest = rest.trim_start();
+        if let Some(tail) = rest.strip_prefix(',').or_else(|| rest.strip_prefix('\\')) {
+            rest = tail.trim_start();
+        }
+        if let Some(format) = value.get("format") {
+            if format != "Scruple" || scruple_version(value.get("version")?) != Some(1) {
+                return None;
+            }
+            let fields = value.as_object_mut()?;
+            fields.remove("format");
+            fields.remove("version");
+            fields.remove("title_page");
+            if fields.is_empty() {
+                continue;
+            }
+        }
+        append_generated_record(value, &mut lines)?;
+    }
+    Some(lines.join("\n"))
+}
+
+fn append_generated_record(mut value: serde_json::Value, lines: &mut Vec<String>) -> Option<()> {
+    let fields = value.as_object_mut()?;
+    if !fields.contains_key("kind")
+        && let Some(kind) = fields.remove("type")
+    {
+        fields.insert("kind".into(), kind);
+    }
+    // Some models collapse a whole speech into a single object.
+    if let Some(speaker) = fields
+        .remove("speaker")
+        .or_else(|| fields.remove("character"))
+    {
+        let speaker = speaker.as_str()?.trim();
+        if speaker.is_empty() {
+            return None;
+        }
+        lines.push(serde_json::json!({"kind":"Character","text":speaker}).to_string());
+        if let Some(direction) = fields.remove("parenthetical") {
+            lines.push(
+                serde_json::json!({"kind":"Parenthetical","text":direction.as_str()?}).to_string(),
+            );
+        }
+        if let Some(dialogue) = fields.remove("dialogue") {
+            if fields.contains_key("text") {
+                return None;
+            }
+            fields.insert("text".into(), dialogue);
+        }
+        if fields.is_empty() {
+            return Some(());
+        }
+        if fields
+            .get("kind")
+            .is_some_and(|kind| kind.as_str().and_then(canonical_element_kind) != Some("Dialogue"))
+        {
+            return None;
+        }
+        fields.insert("kind".into(), "Dialogue".into());
+    }
+    if fields.len() == 1 {
+        let (kind, text) = fields.iter().next()?;
+        let kind = canonical_element_kind(kind)?;
+        lines.push(serde_json::json!({"kind":kind,"text":text.as_str()?}).to_string());
+        return Some(());
+    }
+    let kind = canonical_element_kind(fields.get("kind")?.as_str()?)?;
+    fields.insert("kind".into(), kind.into());
+    normalize_scene_number(fields);
+    lines.push(value.to_string());
+    Some(())
 }
 
 fn scruple_version(value: &serde_json::Value) -> Option<u64> {
     value
         .as_u64()
         .or_else(|| value.as_str()?.parse::<u64>().ok())
-}
-
-fn take_combined_header_record(
-    header: &mut serde_json::Value,
-) -> Option<serde_json::Map<String, serde_json::Value>> {
-    let fields = header.as_object_mut()?;
-    let has_record = fields
-        .get("kind")
-        .and_then(serde_json::Value::as_str)
-        .is_some()
-        && fields
-            .get("text")
-            .and_then(serde_json::Value::as_str)
-            .is_some();
-    let record = if has_record {
-        let mut record = serde_json::Map::new();
-        for key in [
-            "kind",
-            "text",
-            "scene_number",
-            "synopsis",
-            "omitted",
-            "dual",
-            "style",
-        ] {
-            if let Some(value) = fields.remove(key) {
-                record.insert(key.to_owned(), value);
-            }
-        }
-        normalize_scene_number(&mut record);
-        Some(record)
-    } else {
-        None
-    };
-    fields.retain(|key, _| matches!(key.as_str(), "format" | "version"));
-    record
 }
 
 fn normalize_scene_number(fields: &mut serde_json::Map<String, serde_json::Value>) {
@@ -317,54 +375,17 @@ fn normalize_scene_number(fields: &mut serde_json::Map<String, serde_json::Value
     }
 }
 
-fn repair_scruple_record(line: &str) -> Option<String> {
-    normalize_scruple_record(&repair_json_object(line)?)
-}
-
-fn normalize_scruple_record(line: &str) -> Option<String> {
-    let value: serde_json::Value = serde_json::from_str(line).ok()?;
-    let mut record = if has_kind_and_text(&value) {
-        value
-    } else {
-        let fields = value.as_object()?;
-        if fields.len() != 1 {
-            return None;
-        }
-        let (kind, text) = fields.iter().next()?;
-        let text = text.as_str()?;
-        let kind = canonical_element_kind(kind)?;
-        serde_json::from_value::<Element>(serde_json::Value::String(kind.to_owned())).ok()?;
-        serde_json::json!({ "kind": kind, "text": text })
-    };
-    let fields = record.as_object_mut()?;
-    if let Some(kind) = fields
-        .get("kind")
-        .and_then(serde_json::Value::as_str)
-        .and_then(canonical_element_kind)
-    {
-        fields.insert("kind".into(), serde_json::Value::String(kind.into()));
-    }
-    normalize_scene_number(fields);
-    fields.retain(|key, _| {
-        matches!(
-            key.as_str(),
-            "kind" | "text" | "scene_number" | "synopsis" | "omitted" | "dual" | "style"
-        )
-    });
-    serde_json::to_string(&record).ok()
-}
-
 fn canonical_element_kind(kind: &str) -> Option<&'static str> {
     let compact = kind
         .chars()
-        .filter(|character| !character.is_whitespace())
+        .filter(|character| !character.is_whitespace() && !matches!(character, '_' | '-'))
         .flat_map(char::to_lowercase)
         .collect::<String>();
     match compact.as_str() {
-        "sceneheading" => Some("SceneHeading"),
+        "sceneheading" | "slugline" => Some("SceneHeading"),
         "action" => Some("Action"),
-        "character" => Some("Character"),
-        "dialogue" => Some("Dialogue"),
+        "character" | "charactercue" | "speaker" => Some("Character"),
+        "dialogue" | "dialog" => Some("Dialogue"),
         "parenthetical" => Some("Parenthetical"),
         "transition" => Some("Transition"),
         "shot" => Some("Shot"),
@@ -410,6 +431,9 @@ fn repair_json_object(line: &str) -> Option<String> {
         }
     }
     let mut candidates = bases.clone();
+    if let Some(fixed) = escape_generated_quotes(original) {
+        candidates.push(fixed);
+    }
     for base in bases {
         if base.ends_with("\"\"") {
             candidates.push(format!("{}}}", &base[..base.len() - 1]));
@@ -425,6 +449,29 @@ fn repair_json_object(line: &str) -> Option<String> {
             .ok()
             .is_some_and(|value| value.is_object())
     })
+}
+
+// Only repair unescaped quotation marks inside a final text string. Never
+// absorb another field or record into the screenplay to make the JSON parse.
+fn escape_generated_quotes(line: &str) -> Option<String> {
+    let (_, tail) = line.split_once("\"text\"")?;
+    let body = tail
+        .trim_start()
+        .strip_prefix(':')?
+        .trim_start()
+        .strip_prefix('"')?;
+    let text = body.strip_suffix('}')?.trim_end().strip_suffix('"')?;
+    if !text.contains('"') || text.contains(['{', '}', '\\']) {
+        return None;
+    }
+    for (i, _) in text.match_indices('"') {
+        let after = text[i + 1..].trim_start();
+        if after.starts_with([':', ',']) {
+            return None;
+        }
+    }
+    let prefix = &line[..line.len() - body.len() - 1];
+    Some(format!("{prefix}{}}}", serde_json::to_string(text).ok()?))
 }
 
 fn insert_missing_text_key(line: &str) -> Option<String> {
@@ -469,40 +516,6 @@ fn insert_missing_text_key(line: &str) -> Option<String> {
         &line[..value_end],
         &line[index + 1..]
     ))
-}
-
-fn has_kind_and_text(value: &serde_json::Value) -> bool {
-    value.is_object()
-        && value
-            .get("kind")
-            .and_then(serde_json::Value::as_str)
-            .is_some()
-        && value
-            .get("text")
-            .and_then(serde_json::Value::as_str)
-            .is_some()
-}
-
-fn strip_generated_title_page(source: &mut String) -> bool {
-    let mut lines: Vec<_> = source.lines().map(str::to_owned).collect();
-    let before = lines.len();
-    lines.retain(|line| !line.trim_start().starts_with("Title Page:"));
-    let mut changed = lines.len() != before;
-    if let Some(index) = lines.iter().position(|line| !line.trim().is_empty())
-        && let Ok(mut header) = serde_json::from_str::<serde_json::Value>(&lines[index])
-        && header.get("format").and_then(serde_json::Value::as_str) == Some("Scruple")
-        && header.get("version").and_then(serde_json::Value::as_u64) == Some(1)
-        && let Some(fields) = header.as_object_mut()
-        && fields.remove("title_page").is_some()
-        && let Ok(serialized) = serde_json::to_string(&header)
-    {
-        lines[index] = serialized;
-        changed = true;
-    }
-    if changed {
-        *source = lines.join("\n");
-    }
-    changed
 }
 
 fn remove_repeated_headings(paragraphs: &mut Vec<Paragraph>) -> bool {
@@ -582,57 +595,145 @@ fn replace_action_dashes(paragraph: &mut Paragraph) {
     }
 }
 
-fn split_embedded_dialogue_cues(paragraphs: Vec<Paragraph>) -> (Vec<Paragraph>, bool) {
+fn normalized_heading(text: &str) -> String {
+    text.trim()
+        .to_uppercase()
+        .replace(" — ", " - ")
+        .replace(" – ", " - ")
+}
+
+fn normalize_speech_blocks(
+    paragraphs: Vec<Paragraph>,
+    format: SceneDraftFormat,
+) -> (Vec<Paragraph>, bool) {
     let mut changed = false;
     let mut formatted = Vec::with_capacity(paragraphs.len());
-    for paragraph in paragraphs {
-        if paragraph.kind != Element::Dialogue {
-            formatted.push(paragraph);
-            continue;
+    for mut paragraph in paragraphs {
+        match paragraph.kind {
+            Element::Dialogue if is_packed_exchange(&paragraph.text) => {
+                for line in paragraph
+                    .text
+                    .lines()
+                    .filter(|line| !line.trim().is_empty())
+                {
+                    let turn = generated_paragraph(&paragraph, Element::Dialogue, line);
+                    format_speech(&turn, format, &mut formatted);
+                }
+                changed = true;
+                continue;
+            }
+            Element::Character | Element::Dialogue => {
+                changed |= format_speech(&paragraph, format, &mut formatted);
+                continue;
+            }
+            Element::Parenthetical if format == SceneDraftFormat::Scruple => {
+                let text = paragraph.text.trim();
+                if !text.contains(['(', ')']) {
+                    paragraph.text = format!("({text})");
+                    changed = true;
+                }
+            }
+            _ => {}
         }
-        let Some((cue, dialogue)) = split_dialogue_cue(&paragraph.text) else {
-            formatted.push(paragraph);
-            continue;
-        };
-
-        changed = true;
-        formatted.push(generated_paragraph(&paragraph, Element::Character, &cue));
-        let mut dialogue = dialogue;
-        if let Some((parenthetical, rest)) = leading_parenthetical(&dialogue) {
-            formatted.push(generated_paragraph(
-                &paragraph,
-                Element::Parenthetical,
-                parenthetical,
-            ));
-            dialogue = rest.to_owned();
-        }
-        if !dialogue.trim().is_empty() {
-            formatted.push(generated_paragraph(
-                &paragraph,
-                Element::Dialogue,
-                &dialogue,
-            ));
-        }
+        formatted.push(paragraph);
     }
     (formatted, changed)
 }
 
-fn split_dialogue_cue(text: &str) -> Option<(String, String)> {
-    let (first_line, rest) = text.split_once('\n').unwrap_or((text, ""));
-    if let Some((cue, spoken)) = first_line.split_once(':')
-        && looks_like_dialogue_cue(cue.trim())
+// Preserve ordinary wrapped dialogue. Only split a packed exchange when
+// every nonblank line explicitly identifies its speaker.
+fn is_packed_exchange(text: &str) -> bool {
+    if !text.contains('\n') {
+        return false;
+    }
+    let mut count = 0;
+    for line in text.lines().filter(|line| !line.trim().is_empty()) {
+        let Some((name, words)) = line.split_once(':') else {
+            return false;
+        };
+        if words.trim().is_empty()
+            || name != name.to_uppercase()
+            || !looks_like_dialogue_cue(name.trim())
+        {
+            return false;
+        }
+        count += 1;
+    }
+    count > 1
+}
+
+fn format_speech(source: &Paragraph, format: SceneDraftFormat, out: &mut Vec<Paragraph>) -> bool {
+    let explicit = source.kind == Element::Character;
+    let pending = out
+        .iter()
+        .rev()
+        .find(|line| line.kind != Element::Parenthetical)
+        .filter(|line| line.kind == Element::Character);
+    let text = source.text.trim();
+    // A single word, even in capitals, can be a perfectly good spoken line.
+    // With an existing cue, only remove a prefix that repeats that speaker.
+    let embedded = text.split_once([':', '\n']).filter(|(prefix, words)| {
+        let name = prefix.trim();
+        if name.is_empty() || words.trim().is_empty() {
+            return false;
+        }
+        if explicit {
+            return true;
+        }
+        if let Some(cue) = pending {
+            return name.eq_ignore_ascii_case(cue.text.trim());
+        }
+        looks_like_dialogue_cue(name)
+            && (text.as_bytes()[prefix.len()] == b':' || name == name.to_uppercase())
+    });
+    let mut changed = embedded.is_some();
+    let mut speech = text;
+    if explicit || embedded.is_some() {
+        let (name, words) = embedded.unwrap_or((text.trim_end_matches(':'), ""));
+        speech = words.trim();
+        if explicit || pending.is_none() {
+            let mut cue = generated_paragraph(source, Element::Character, name.trim());
+            if format == SceneDraftFormat::Scruple {
+                let upper = cue.text.to_uppercase();
+                // Leave age annotations intact until format_cues moves them to Action.
+                if !is_character_cue(name)
+                    && age_annotation(name).is_none()
+                    && name.split_whitespace().count() <= 3
+                    && !name.ends_with('.')
+                    && is_character_cue(&upper)
+                {
+                    cue.text = upper;
+                }
+            }
+            changed |= cue.text != source.text;
+            out.push(cue);
+        }
+    }
+    if out
+        .last()
+        .is_some_and(|p| matches!(p.kind, Element::Character | Element::Parenthetical))
     {
-        let dialogue = [spoken.trim(), rest.trim_start()]
-            .into_iter()
-            .filter(|line| !line.is_empty())
-            .collect::<Vec<_>>()
-            .join("\n");
-        return Some((cue.trim().to_owned(), dialogue));
+        while let Some((direction, rest)) = leading_parenthetical(speech) {
+            if rest.is_empty() {
+                break;
+            }
+            out.push(generated_paragraph(
+                source,
+                Element::Parenthetical,
+                direction,
+            ));
+            changed = true;
+            speech = rest;
+        }
     }
-    if looks_like_dialogue_cue(first_line.trim()) {
-        return Some((first_line.trim().to_owned(), rest.to_owned()));
+    if !speech.is_empty() {
+        if changed {
+            out.push(generated_paragraph(source, Element::Dialogue, speech));
+        } else {
+            out.push(source.clone());
+        }
     }
-    None
+    changed
 }
 
 fn leading_parenthetical(text: &str) -> Option<(&str, &str)> {
@@ -783,7 +884,11 @@ fn is_character_cue(text: &str) -> bool {
         })
 }
 
-fn format_cues(document: &Document, paragraphs: Vec<Paragraph>) -> (Vec<Paragraph>, bool) {
+fn format_cues(
+    document: &Document,
+    paragraphs: Vec<Paragraph>,
+    format: SceneDraftFormat,
+) -> (Vec<Paragraph>, bool) {
     let mut changed = false;
     let mut formatted: Vec<Paragraph> = Vec::with_capacity(paragraphs.len());
     let mut introduced = HashSet::new();
@@ -837,6 +942,11 @@ fn format_cues(document: &Document, paragraphs: Vec<Paragraph>) -> (Vec<Paragrap
                     format!("{prefix} {suffix}")
                 };
                 changed = true;
+            }
+            if format == SceneDraftFormat::Scruple {
+                let upper = paragraph.text.to_uppercase();
+                changed |= upper != paragraph.text;
+                paragraph.text = upper;
             }
             let mut cue = paragraph;
             let mut pending_cue = true;
@@ -1192,6 +1302,128 @@ mod tests {
             .chain(records.into_iter().map(|record| record.to_string()))
             .collect::<Vec<_>>()
             .join("\n")
+    }
+
+    fn repaired_scene(source: &str) -> Vec<Paragraph> {
+        let document = Document::default();
+        let repaired = format_generated_scene(&document, source, true, None).unwrap();
+        let result = parse_as(&repaired, true, SceneDraftFormat::Scruple).unwrap();
+        assert!(
+            format_generated_scene(&document, &repaired, true, None).is_none(),
+            "{repaired}"
+        );
+        result
+    }
+
+    #[test]
+    fn recovers_fenced_arrays_and_compact_speeches_without_a_header() {
+        let source = r#"```json
+[
+  {
+    "type": "scene_heading",
+    "text": "int. café — night",
+    "scene_number": 12
+  },
+  {"Action":"A clock ticks."},
+  {"speaker":"élise","parenthetical":"softly","dialogue":"The key says \"{A}\"."},
+  {"kind":"character","text":"Ben: (to Élise) Home."},
+]
+```"#;
+        let paragraphs = repaired_scene(source);
+        assert_eq!(paragraphs[0].scene_number.as_deref(), Some("12"));
+        let items: Vec<_> = paragraphs
+            .iter()
+            .map(|p| (p.kind, p.text.as_str()))
+            .collect();
+        assert_eq!(
+            items,
+            [
+                (Element::SceneHeading, "INT. CAFÉ - NIGHT"),
+                (Element::Action, "A clock ticks."),
+                (Element::Character, "ÉLISE"),
+                (Element::Parenthetical, "(softly)"),
+                (Element::Dialogue, "The key says \"{A}\"."),
+                (Element::Character, "BEN"),
+                (Element::Parenthetical, "(to Élise)"),
+                (Element::Dialogue, "Home."),
+            ]
+        );
+    }
+
+    #[test]
+    fn repairs_mixed_record_boundaries_and_repeated_headers() {
+        let source = r#"{"format":"Scruple","version":"1","title_page":{"title":"No"},"kind":"SceneHeading","text":"INT. LAB - DAY"}
+{"kind":"Action","text":"A beep."
+{"format":"Scruple","version":1}{"kind":"CHARACTER","text":"Mara:"}
+{"kind":"dialog","text":"MARA: (quietly) Wait."}"#;
+        let p = repaired_scene(source);
+        assert_eq!(p.len(), 5);
+        assert_eq!(p[1].text, "A beep.");
+        assert_eq!(p[2].text, "MARA");
+        assert_eq!(p[3].text, "(quietly)");
+        assert_eq!(p[4].text, "Wait.");
+    }
+
+    #[test]
+    fn repairs_unescaped_quotes_and_packed_speaker_turns() {
+        let source = r#"{"kind":"SceneHeading","text":"EXT. BAR - NIGHT"}
+{"kind":"Action","text":"The sign reads "OPEN"."}
+{"kind":"Dialogue","text":"JON: (softly) Home?\nMARA: Not yet."}"#;
+        let p = repaired_scene(source);
+        assert_eq!(p[1].text, r#"The sign reads "OPEN"."#);
+        assert_eq!(p[2].text, "JON");
+        assert_eq!(p[3].kind, Element::Parenthetical);
+        assert_eq!(p[4].text, "Home?");
+        assert_eq!(p[5].text, "MARA");
+        assert_eq!(p[6].text, "Not yet.");
+    }
+
+    #[test]
+    fn preserves_short_dialogue_shouts_and_colons_in_spoken_lines() {
+        for line in [
+            "Home.",
+            "MARA",
+            "EVERYBODY DOWN",
+            "Fact: you're late.",
+            "No.",
+        ] {
+            let source = v1_source([
+                v1_record("SceneHeading", "EXT. STREET - DAY"),
+                v1_record("Character", "JON"),
+                v1_record("Dialogue", line),
+            ]);
+            assert!(
+                format_generated_scene(&Document::default(), &source, true, None).is_none(),
+                "{line}"
+            );
+        }
+    }
+
+    #[test]
+    fn generated_recovery_never_skips_bad_records_or_accepts_other_versions() {
+        for bad in [
+            r#"{"format":"Scruple","version":2}"#,
+            "Some commentary",
+            r#"{"unknown":"lost"}"#,
+            r#"{"speaker":"JON","text":"One","dialogue":"Two"}"#,
+            r#"{"kind":"Section","text":"Act II"}"#,
+        ] {
+            let source = format!(
+                "{}\n{bad}\n{}",
+                v1_record("SceneHeading", "INT. LAB - DAY"),
+                v1_record("Action", "A beep.")
+            );
+            assert!(
+                format_generated_scene(
+                    &Document::default(),
+                    &source,
+                    true,
+                    Some(SceneDraftFormat::Scruple)
+                )
+                .is_none(),
+                "{bad}"
+            );
+        }
     }
 
     #[test]
