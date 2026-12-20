@@ -7247,11 +7247,13 @@ fn studio_theme_cards_apply_workspace_colors_and_render_scene_heading_ink() {
     };
     let mut app = ScriptApp::new(Session::new(document).unwrap());
     app.view = View::Writing;
+    app.show_inspector = false;
     app.themes_open = true;
     frame(&mut app, &ctx, vec![], 0.0);
     let output = typing_frame(&mut app, &ctx, 0.1, vec![]);
     let sample = scrupulous_studio_engine::sample::document().unwrap();
-    let opening = &sample.paragraphs[1].text;
+    let scene = &sample.scenes()[1];
+    let opening = &sample.paragraphs[scene.start + 1].text;
     assert!(painted_galley(&output, opening).rows.len() > 1);
     tap(&mut app, &ctx, "Theme Pressroom", 0.2);
     assert_eq!(app.document_theme, DocumentTheme::Pressroom);
@@ -7264,8 +7266,22 @@ fn studio_theme_cards_apply_workspace_colors_and_render_scene_heading_ink() {
     assert_ne!(sidebar.accent, palette.accent);
     assert_ne!(palette.heading_ink(), palette.paper_ink);
     assert_ne!(palette.caret_ink(), palette.paper_ink);
+    let output = typing_frame(&mut app, &ctx, 0.25, vec![]);
+    for (label, ink) in [
+        ("DOCUMENT", sidebar.accent),
+        ("Navigator", sidebar.muted),
+        ("#2", sidebar.accent),
+        ("Filter", sidebar.muted),
+        (scene.heading.as_str(), palette.heading_ink()),
+    ] {
+        assert_eq!(
+            painted_galley(&output, label).job.sections[0].format.color,
+            ink,
+            "{label}"
+        );
+    }
+    assert!(!app.control_rects.contains_key("Inspector Filter"));
     tap(&mut app, &ctx, "Close Themes", 0.3);
-    app.show_inspector = false;
     let output = typing_frame(&mut app, &ctx, 0.4, vec![]);
     assert_eq!(
         painted_galley(&output, name).job.sections[0].format.color,

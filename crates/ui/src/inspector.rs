@@ -157,6 +157,7 @@ impl InspectorMode {
                 (Icon::Cards, "Revision History"),
                 (Icon::Open, "Scene & Production"),
                 (Icon::Documents, "Cast & Dialogue"),
+                (Icon::ProjectFile, "Storage Bins"),
             ]
             .into(),
             Self::IndexCards => [
@@ -188,6 +189,98 @@ impl InspectorMode {
 // =============================================================================
 // REUSABLE UNIFIED INSPECTOR DESIGN SYSTEM HELPERS
 // =============================================================================
+
+// The Themes preview uses these painters without mounting interactive Inspector controls.
+pub(crate) fn paint_inspector_tab(
+    painter: &egui::Painter,
+    rect: Rect,
+    icon: Icon,
+    palette: theme::Palette,
+    selected: bool,
+    hovered: bool,
+) {
+    let scale = rect.height() / 38.0;
+    let ink = if selected {
+        palette.accent
+    } else if hovered {
+        painter.rect_filled(rect.shrink(4.0), 0, palette.ink.gamma_multiply(0.05));
+        palette.ink
+    } else {
+        palette.muted
+    };
+    icons::draw(
+        painter,
+        Rect::from_center_size(
+            rect.center() - Vec2::new(0.0, 2.5 * scale),
+            Vec2::splat(16.0 * scale),
+        ),
+        icon,
+        ink,
+        palette.chrome,
+    );
+    if selected {
+        painter.circle_filled(
+            rect.center_bottom() - Vec2::new(0.0, 5.5 * scale),
+            2.4 * scale,
+            palette.accent,
+        );
+    }
+}
+
+pub(crate) fn paint_inspector_banner(
+    painter: &egui::Painter,
+    rect: Rect,
+    palette: theme::Palette,
+    dark: bool,
+    mode: &str,
+    tab: &str,
+) {
+    let inset = Vec2::new(12.0 * rect.height() / 26.0, 0.0);
+    painter.rect_filled(
+        rect,
+        0,
+        palette.lane.gamma_multiply(if dark { 0.55 } else { 0.7 }),
+    );
+    painter.text(
+        rect.left_center() + inset,
+        Align2::LEFT_CENTER,
+        mode,
+        FontId::proportional(9.0),
+        palette.accent,
+    );
+    painter.text(
+        rect.right_center() - inset,
+        Align2::RIGHT_CENTER,
+        tab,
+        FontId::proportional(10.0),
+        palette.muted,
+    );
+    painter.hline(
+        rect.x_range(),
+        rect.bottom(),
+        Stroke::new(1.0, palette.line),
+    );
+}
+
+pub(crate) fn navigator_row_frame(
+    palette: theme::Palette,
+    dark: bool,
+    current: bool,
+) -> egui::Frame {
+    if current {
+        egui::Frame::NONE
+            .fill(
+                palette
+                    .accent
+                    .gamma_multiply(if dark { 0.22 } else { 0.14 }),
+            )
+            .stroke(Stroke::new(1.2, palette.accent))
+    } else {
+        egui::Frame::NONE
+            .fill(palette.lane.gamma_multiply(0.5))
+            .stroke(Stroke::new(0.6, palette.line))
+    }
+}
 
 pub(crate) fn paint_progress_ring(
     painter: &egui::Painter,
@@ -752,12 +845,13 @@ impl ScriptApp {
             mode == InspectorMode::Document && self.session.document.kind.is_novel();
         let academic_document =
             mode == InspectorMode::Document && self.session.document.kind.is_academic_writing();
-        let mut tabs: Vec<_> = if novel_document {
+        let tabs: Vec<_> = if novel_document {
             [
                 (Icon::OutlineList, "Chapters"),
                 (Icon::Cards, "Draft History"),
                 (Icon::Documents, "Chapter Notes"),
                 (Icon::PageView, "Book Format"),
+                (Icon::ProjectFile, "Storage Bins"),
             ]
             .into()
         } else if academic_document {
@@ -765,14 +859,12 @@ impl ScriptApp {
                 (Icon::OutlineList, "Sections"),
                 (Icon::Cards, "Draft History"),
                 (Icon::PageView, "MLA Format"),
+                (Icon::ProjectFile, "Storage Bins"),
             ]
             .into()
         } else {
             mode.tabs()
         };
-        if mode == InspectorMode::Document {
-            tabs.push((Icon::ProjectFile, "Storage Bins"));
-        }
         let panel_label = if novel_document {
             "NOVEL"
         } else if academic_document {
@@ -811,38 +903,14 @@ impl ScriptApp {
                 .insert(format!("Inspector Tab {}", idx + 1), item_rect);
             self.control_rects
                 .insert(format!("Inspector {label}"), item_rect);
-            let selected = idx == active_tab;
-            if resp.hovered() && !selected {
-                ui.painter().rect_filled(
-                    item_rect.shrink2(Vec2::new(4.0, 4.0)),
-                    CornerRadius::ZERO,
-                    palette.ink.gamma_multiply(0.05),
-                );
-            }
-            let icon_color = if selected {
-                accent
-            } else if resp.hovered() {
-                palette.ink
-            } else {
-                palette.muted
-            };
-            icons::draw(
+            paint_inspector_tab(
                 ui.painter(),
-                Rect::from_center_size(
-                    Pos2::new(item_rect.center().x, item_rect.center().y - 2.5),
-                    Vec2::splat(16.0),
-                ),
+                item_rect,
                 *icon,
-                icon_color,
-                palette.chrome,
+                palette,
+                idx == active_tab,
+                resp.hovered(),
             );
-            if selected {
-                ui.painter().circle_filled(
-                    Pos2::new(item_rect.center().x, item_rect.bottom() - 5.5),
-                    2.4,
-                    accent,
-                );
-            }
             if resp.clicked() {
                 self.inspector_tab = idx;
             }
@@ -856,30 +924,13 @@ impl ScriptApp {
         // 2. Mode & Active Tab Context Banner
         let (banner_rect, _) =
             ui.allocate_exact_size(Vec2::new(ui.available_width(), 26.0), Sense::hover());
-        ui.painter().rect_filled(
+        paint_inspector_banner(
+            ui.painter(),
             banner_rect,
-            0,
-            palette
-                .lane
-                .gamma_multiply(if self.dark { 0.55 } else { 0.7 }),
-        );
-        ui.painter().text(
-            Pos2::new(banner_rect.left() + 12.0, banner_rect.center().y),
-            Align2::LEFT_CENTER,
+            palette,
+            self.dark,
             panel_label,
-            FontId::proportional(9.0),
-            accent,
-        );
-        ui.painter().text(
-            Pos2::new(banner_rect.right() - 12.0, banner_rect.center().y),
-            Align2::RIGHT_CENTER,
             tabs[active_tab].1,
-            FontId::proportional(10.0),
-            palette.muted,
-        );
-        ui.painter().line_segment(
-            [banner_rect.left_bottom(), banner_rect.right_bottom()],
-            Stroke::new(1.0, palette.line),
         );
 
         if mode == InspectorMode::Document && active_tab + 1 == tabs.len() {
@@ -1285,21 +1336,9 @@ impl ScriptApp {
                 continue;
             }
             let is_current = current_scene_id == Some(scene.id);
-            let row_bg = if is_current {
-                accent.gamma_multiply(if self.dark { 0.22 } else { 0.14 })
-            } else {
-                palette.lane.gamma_multiply(0.5)
-            };
-
             ui.scope_builder(egui::UiBuilder::new().max_rect(row_rect), |ui| {
-                egui::Frame::NONE
-                    .fill(row_bg)
-                    .corner_radius(0)
+                navigator_row_frame(palette, self.dark, is_current)
                     .inner_margin(egui::Margin::symmetric(10, 7))
-                    .stroke(Stroke::new(
-                        if is_current { 1.2 } else { 0.6 },
-                        if is_current { accent } else { palette.line },
-                    ))
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());
                         ui.horizontal(|ui| {

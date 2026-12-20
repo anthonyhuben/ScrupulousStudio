@@ -1,8 +1,12 @@
 use crate::{
-    CustomTheme, DocumentTheme, ScriptApp, ThemeDetails, ThemeGroup, ThemeMode, ToolbarIconColor,
-    UiColor, UiColorSource, document_display_font, theme::Palette,
+    CustomTheme, DocumentTheme, InspectorMode, ScriptApp, ThemeDetails, ThemeGroup, ThemeMode,
+    ToolbarIconColor, UiColor, UiColorSource, document_display_font,
+    icons::{self, Icon},
+    inspector,
+    theme::Palette,
 };
 use egui::{Align2, FontId, Pos2, Rect, RichText, Sense, Stroke, Vec2};
+use scrupulous_studio_doc::{Document, Element, Scene};
 
 impl ScriptApp {
     pub(crate) fn theme_picker_button(&mut self, ui: &mut egui::Ui, rect: Rect) {
@@ -191,7 +195,11 @@ impl ScriptApp {
                     "Custom",
                 )
             } else {
-                (palette, self.document_theme.label())
+                (
+                    self.document_palette()
+                        .with_ui_color(self.effective_ui_color()),
+                    self.document_theme.label(),
+                )
             };
             self.theme_preview(ui, preview, label);
             ui.add_space(5.0);
@@ -595,161 +603,84 @@ impl ScriptApp {
     }
 
     fn theme_preview(&self, ui: &mut egui::Ui, palette: Palette, label: &str) {
-        let sidebar = palette.sidebar();
-        let (rect, _) =
-            ui.allocate_exact_size(Vec2::new(ui.available_width(), 160.0), Sense::hover());
-        let painter = ui.painter_at(rect);
-        let bar = Rect::from_min_size(rect.min, Vec2::new(rect.width(), 28.0));
-        let rail = Rect::from_min_max(
-            Pos2::new(rect.left(), bar.bottom()),
-            Pos2::new(rect.left() + rect.width() * 0.30, rect.bottom()),
-        );
-        let canvas = Rect::from_min_max(Pos2::new(rail.right(), bar.bottom()), rect.max);
-        let paper = canvas.shrink2(Vec2::new(13.0, 7.0));
         let Some(sample) = preview_script() else {
             return;
         };
-        let script = document_display_font(sample, 11.0, &Default::default());
-        let headings = sample
-            .paragraphs
-            .iter()
-            .filter(|p| p.kind == crate::Element::SceneHeading);
+        // The second scene opens with a short action, character cue and dialogue.
+        let Some(scene) = sample.scenes.get(1).or_else(|| sample.scenes.first()) else {
+            return;
+        };
+        let (rect, _) =
+            ui.allocate_exact_size(Vec2::new(ui.available_width(), 166.0), Sense::hover());
+        let painter = ui.painter_at(rect);
+        let (bar, body) = rect.split_top_bottom_at_y(rect.top() + 26.0);
+        let panel_width = (body.width() * 0.35).clamp(154.0, 218.0);
+        let (canvas, panel) = body.split_left_right_at_x(body.right() - panel_width);
 
         painter.rect_filled(rect, 8, palette.chrome);
         painter.rect_filled(
             canvas,
             egui::CornerRadius {
-                se: 8,
-                ..egui::CornerRadius::ZERO
+                sw: 8,
+                ..Default::default()
             },
             palette.canvas,
         );
-        painter.rect_filled(
-            rail,
-            egui::CornerRadius {
-                sw: 8,
-                ..egui::CornerRadius::ZERO
-            },
-            sidebar.chrome,
+        let tint = self.toolbar_icon_tint(palette, true);
+        let paint_group = |start: Pos2, direction: f32, icons: [Icon; 5]| {
+            for (index, icon) in icons.into_iter().enumerate() {
+                let center = start + Vec2::new(direction * (15.0 + index as f32 * 22.0), 0.0);
+                if matches!(icon, Icon::PageView | Icon::Inspector) {
+                    painter.rect_filled(
+                        Rect::from_center_size(center, Vec2::splat(20.0)),
+                        4,
+                        palette.ui_fill(0.12),
+                    );
+                }
+                icons::draw(
+                    &painter,
+                    Rect::from_center_size(center, Vec2::splat(13.0)),
+                    icon,
+                    tint,
+                    palette.chrome,
+                );
+            }
+        };
+        paint_group(
+            bar.left_center(),
+            1.0,
+            [
+                Icon::Views,
+                Icon::Open,
+                Icon::Save,
+                Icon::Print,
+                Icon::PageView,
+            ],
         );
-        painter.rect_filled(paper, 4, palette.paper);
-        painter.hline(rect.x_range(), bar.bottom(), Stroke::new(1.0, palette.line));
-        for (index, icon) in [
-            crate::icons::Icon::Documents,
-            crate::icons::Icon::Save,
-            crate::icons::Icon::OutlineList,
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            crate::icons::draw(
-                &painter,
-                Rect::from_center_size(
-                    bar.left_center() + Vec2::new(17.0 + index as f32 * 23.0, 0.0),
-                    Vec2::splat(13.0),
-                ),
-                icon,
-                if index == 2 {
-                    palette.accent
-                } else {
-                    self.toolbar_icon_tint(palette, true)
-                },
-                palette.chrome,
-            );
-        }
+        paint_group(
+            bar.right_center(),
+            -1.0,
+            [
+                Icon::Inspector,
+                Icon::Eye,
+                Icon::Find,
+                Icon::Redo,
+                Icon::Undo,
+            ],
+        );
         painter.text(
-            bar.right_center() - Vec2::new(11.0, 0.0),
-            Align2::RIGHT_CENTER,
+            bar.center(),
+            Align2::CENTER_CENTER,
             label,
-            FontId::proportional(12.0),
+            FontId::proportional(11.0),
             palette.ink,
         );
+        painter.hline(bar.x_range(), bar.bottom(), Stroke::new(1.0, palette.line));
 
-        let selected = Rect::from_min_size(
-            rail.min + Vec2::new(8.0, 30.0),
-            Vec2::new(rail.width() - 16.0, 21.0),
-        );
-        painter.rect_filled(
-            selected,
-            4,
-            if sidebar.follows_page {
-                sidebar.ui_fill(0.13)
-            } else {
-                sidebar.lane
-            },
-        );
-        let rail_painter = painter.with_clip_rect(rail.shrink(3.0));
-        rail_painter.text(
-            rail.min + Vec2::new(14.0, 11.0),
-            Align2::LEFT_TOP,
-            "Scenes",
-            FontId::proportional(11.0),
-            sidebar.accent,
-        );
-        for (index, heading) in headings.take(2).enumerate() {
-            let mut job = egui::text::LayoutJob::simple(
-                format!("{:02}   {}", index + 1, heading.text),
-                FontId::proportional(10.0),
-                if index == 0 {
-                    sidebar.ink
-                } else {
-                    sidebar.muted
-                },
-                rail.width() - 25.0,
-            );
-            job.wrap.max_rows = 1;
-            let galley = rail_painter.layout_job(job);
-            rail_painter.galley(
-                rail.min + Vec2::new(14.0, 35.0 + index as f32 * 23.0),
-                galley,
-                sidebar.ink,
-            );
-        }
-
-        let paper_painter = painter.with_clip_rect(paper.shrink(3.0));
-        let origin = paper.min + Vec2::new(12.0, 9.0);
-        let heading_style = scrupulous_studio_doc::TextStyle {
-            bold: true,
-            ..Default::default()
-        };
-        let mut y = origin.y;
-        for (index, paragraph) in sample.paragraphs.iter().take(3).enumerate() {
-            let headline = paragraph.kind == crate::Element::SceneHeading;
-            let ink = if headline {
-                palette.heading_ink()
-            } else {
-                palette.paper_ink
-            };
-            let font = if headline {
-                document_display_font(sample, 11.0, &heading_style)
-            } else {
-                script.clone()
-            };
-            let galley =
-                paper_painter.layout(paragraph.text.clone(), font, ink, paper.width() - 24.0);
-            let top_left = Pos2::new(origin.x, y);
-            if index == 2 {
-                for row in &galley.rows {
-                    paper_painter.rect_filled(
-                        row.rect()
-                            .translate(top_left.to_vec2())
-                            .expand2(Vec2::new(1.0, 0.0)),
-                        2,
-                        palette.paper_selection(),
-                    );
-                }
-                if let Some(row) = galley.rows.last() {
-                    let row = row.rect().translate(top_left.to_vec2());
-                    paper_painter.vline(
-                        row.right() + 1.0,
-                        row.y_range(),
-                        Stroke::new(1.5, palette.caret_ink()),
-                    );
-                }
-            }
-            y += galley.size().y + 6.0;
-            paper_painter.galley(top_left, galley, ink);
-        }
+        let paper = canvas.shrink2(Vec2::new(9.0, 6.0));
+        painter.rect_filled(paper, 0, palette.paper);
+        sample.paint_page(&painter, paper, scene, palette);
+        sample.paint_inspector(ui, &painter, panel, scene, palette.sidebar(), self.dark);
         painter.rect_stroke(
             rect,
             8,
@@ -793,14 +724,9 @@ impl ScriptApp {
         let preview =
             Rect::from_min_max(rect.min + Vec2::splat(4.0), rect.max - Vec2::new(4.0, 25.0));
         painter.rect_filled(preview, 3, workspace.chrome);
-        let paper = Rect::from_min_max(
-            preview.min + Vec2::new(preview.width() * 0.24, 7.0),
-            preview.max,
-        );
-        let rail = Rect::from_min_max(
-            preview.min + Vec2::new(0.0, 7.0),
-            Pos2::new(paper.left(), paper.bottom()),
-        );
+        let (paper, rail) = preview
+            .with_min_y(preview.top() + 7.0)
+            .split_left_right_at_fraction(0.76);
         painter.rect_filled(rail, 0, sidebar.chrome);
         painter.rect_filled(paper, 0, palette.paper);
         for (y, width, ink) in [
@@ -820,7 +746,8 @@ impl ScriptApp {
             Vec2::new(paper.width() - 10.0, 11.0),
         );
         painter.rect_filled(selection, 1, palette.paper_selection());
-        if let Some(sample) = preview_script() {
+        if let Some(preview) = preview_script() {
+            let sample = &preview.document;
             let font = document_display_font(sample, 7.0, &Default::default());
             for (index, paragraph) in sample.paragraphs.iter().take(2).enumerate() {
                 let ink = if index == 0 {
@@ -890,10 +817,196 @@ fn theme_field_width(ui: &egui::Ui) -> f32 {
     (width - (columns - 1.0) * ui.spacing().item_spacing.x) / columns
 }
 
-fn preview_script() -> Option<&'static scrupulous_studio_doc::Document> {
-    static SAMPLE: std::sync::OnceLock<Option<scrupulous_studio_doc::Document>> =
-        std::sync::OnceLock::new();
+struct PreviewScript {
+    document: Document,
+    scenes: Vec<Scene>,
+}
+
+fn preview_script() -> Option<&'static PreviewScript> {
+    static SAMPLE: std::sync::OnceLock<Option<PreviewScript>> = std::sync::OnceLock::new();
     SAMPLE
-        .get_or_init(|| scrupulous_studio_engine::sample::document().ok())
+        .get_or_init(|| {
+            let document = scrupulous_studio_engine::sample::document().ok()?;
+            let scenes = document.scenes();
+            Some(PreviewScript { document, scenes })
+        })
         .as_ref()
+}
+
+impl PreviewScript {
+    fn paint_page(&self, painter: &egui::Painter, paper: Rect, scene: &Scene, palette: Palette) {
+        let painter = painter.with_clip_rect(paper);
+        let margin = paper.width() * 0.10;
+        let text = paper.shrink2(Vec2::new(margin, 9.0));
+        let size = (text.width() / 18.0).clamp(9.5, 11.5);
+        let mut y = text.top();
+        for paragraph in self.document.paragraphs[scene.start..scene.end]
+            .iter()
+            .take(4)
+        {
+            let heading = paragraph.kind == Element::SceneHeading;
+            let ink = if heading {
+                palette.heading_ink()
+            } else {
+                palette.paper_ink
+            };
+            let style = self.document.paragraph_style(paragraph);
+            let font = document_display_font(&self.document, size, &style);
+            if heading {
+                for x in [paper.left() + margin * 0.5, paper.right() - margin * 0.5] {
+                    painter.text(
+                        Pos2::new(x, y),
+                        Align2::CENTER_TOP,
+                        &scene.number,
+                        font.clone(),
+                        palette.paper_ink,
+                    );
+                }
+            }
+            let (left, right) = match paragraph.kind {
+                Element::Character => (0.42, 1.0),
+                Element::Dialogue => (0.18, 0.74),
+                _ => (0.0, 1.0),
+            };
+            let width = text.width() * (right - left);
+            let galley = painter.layout(paragraph.text.trim_end().to_owned(), font, ink, width);
+            let top_left = Pos2::new(text.left() + text.width() * left, y);
+            if paragraph.kind == Element::Dialogue {
+                for row in &galley.rows {
+                    painter.rect_filled(
+                        row.rect()
+                            .translate(top_left.to_vec2())
+                            .expand2(Vec2::new(1.0, 0.0)),
+                        2,
+                        palette.paper_selection(),
+                    );
+                }
+                if let Some(row) = galley.rows.last() {
+                    let row = row.rect().translate(top_left.to_vec2());
+                    painter.vline(
+                        row.right() + 1.0,
+                        row.y_range(),
+                        Stroke::new(1.5, palette.caret_ink()),
+                    );
+                }
+            }
+            y += galley.size().y
+                + if paragraph.kind == Element::Character {
+                    0.0
+                } else {
+                    8.0
+                };
+            painter.galley(top_left, galley, ink);
+        }
+    }
+
+    fn paint_inspector(
+        &self,
+        ui: &egui::Ui,
+        painter: &egui::Painter,
+        panel: Rect,
+        current: &Scene,
+        palette: Palette,
+        dark: bool,
+    ) {
+        let painter = painter.with_clip_rect(panel);
+        painter.rect_filled(
+            panel,
+            egui::CornerRadius {
+                se: 8,
+                ..Default::default()
+            },
+            palette.chrome,
+        );
+        let line = Stroke::new(1.0, palette.line);
+        painter.vline(panel.left(), panel.y_range(), line);
+        let (tabs_rect, body) = panel.split_top_bottom_at_y(panel.top() + 27.0);
+        let (banner, body) = body.split_top_bottom_at_y(body.top() + 18.0);
+        let (list, footer) = body.split_top_bottom_at_y(body.bottom() - 23.0);
+        let mode = InspectorMode::Document;
+        let tabs = mode.tabs();
+        let tab_width = panel.width() / tabs.len() as f32;
+        for (index, (icon, _)) in tabs.iter().enumerate() {
+            let tab = Rect::from_min_size(
+                tabs_rect.min + Vec2::new(index as f32 * tab_width, 0.0),
+                Vec2::new(tab_width, tabs_rect.height()),
+            );
+            inspector::paint_inspector_tab(&painter, tab, *icon, palette, index == 0, false);
+        }
+        painter.hline(tabs_rect.x_range(), tabs_rect.bottom(), line);
+        inspector::paint_inspector_banner(&painter, banner, palette, dark, mode.label(), tabs[0].1);
+
+        let list = list.shrink2(Vec2::new(7.0, 0.0));
+        let (header, rows) = list.split_top_bottom_at_y(list.top() + 21.0);
+        let small = FontId::proportional(9.0);
+        painter.text(
+            header.left_center(),
+            Align2::LEFT_CENTER,
+            format!("{} Scene Headings", self.scenes.len()),
+            small.clone(),
+            palette.ink,
+        );
+        let add = header
+            .with_min_x(header.right() - 45.0)
+            .shrink2(Vec2::new(0.0, 4.0));
+        painter.rect_stroke(add, 0, line, egui::StrokeKind::Inside);
+        painter.text(
+            add.center(),
+            Align2::CENTER_CENTER,
+            "+ Scene",
+            small.clone(),
+            palette.ink,
+        );
+        for (index, scene) in self.scenes.iter().take(2).enumerate() {
+            let row = Rect::from_min_size(
+                rows.min + Vec2::new(0.0, index as f32 * 25.0),
+                Vec2::new(rows.width(), 22.0),
+            );
+            let frame = inspector::navigator_row_frame(palette, dark, scene.id == current.id);
+            painter.rect(row, 0, frame.fill, frame.stroke, egui::StrokeKind::Inside);
+            let swatch = Rect::from_center_size(
+                row.left_center() + Vec2::new(7.0, 0.0),
+                Vec2::new(3.0, 11.0),
+            );
+            painter.rect_filled(swatch, 0, palette.accent);
+            let number = painter.text(
+                row.left_center() + Vec2::new(13.0, 0.0),
+                Align2::LEFT_CENTER,
+                format!("#{}", scene.number),
+                small.clone(),
+                palette.accent,
+            );
+            let heading = row
+                .with_min_x(number.right() + 5.0)
+                .with_max_x(row.right() - 5.0);
+            let title = crate::chrome::middle_ellipsize(ui, &scene.heading, heading.width(), 9.0);
+            painter.text(
+                heading.center(),
+                Align2::CENTER_CENTER,
+                title,
+                small.clone(),
+                palette.ink,
+            );
+        }
+
+        painter.hline(footer.x_range(), footer.top(), line);
+        let filter = footer
+            .shrink2(Vec2::new(7.0, 4.0))
+            .with_max_x(footer.right() - 44.0);
+        painter.rect(filter, 0, palette.lane, line, egui::StrokeKind::Inside);
+        painter.text(
+            filter.left_center() + Vec2::new(5.0, 0.0),
+            Align2::LEFT_CENTER,
+            "Filter",
+            small,
+            palette.muted,
+        );
+        for (offset, icon) in [(31.0, Icon::Eye), (13.0, Icon::PopOut)] {
+            let rect = Rect::from_center_size(
+                footer.right_center() - Vec2::new(offset, 0.0),
+                Vec2::splat(12.0),
+            );
+            icons::draw(&painter, rect, icon, palette.ink, palette.chrome);
+        }
+    }
 }
