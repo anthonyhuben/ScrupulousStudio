@@ -72,8 +72,8 @@ Scrupulous is a native screenwriting, novel-writing, and production application 
 - **41 curated document themes.** Switch paper-and-ink styling in real time via **View ▸ Theme & Appearance ▸ Document Themes…**. 21 light papers (Bright White, Newsprint, Ivory, Latte, Sepia, Solar, Peach, Ice, Aqua, Periwinkle, Mint, Sage, Rose, Orchid and more) serve Light and Dark with Light Page; 20 dark papers (Slate, Graphite, Espresso, Ember, Midnight, Abyss, Dusk, Forest, Moss, Terminal, Plum, Wine, Synth, High Contrast and more) serve Dark. Themes are grouped into Neutral, Warm, Cool, Nature, and Bloom families with jump chips, and each preview shows paper, ink, and selection color. A **Custom** theme lets you pick your own paper, ink, and selection colors with live preview and a contrast readout, start from any built-in theme, auto-fix ink and selection for legibility, and remembers your colors between sessions. Presets are contrast-filtered (≥ 4.5:1) for Light, Dark, and Dark with Light Page app appearances. Prints and PDF exports preserve standard industry white paper and black ink.
 
 <p align="center">
-  <img src="docs/user-manual-assets/themes.png" alt="Document Themes picker showing 41 paper-and-ink styles grouped by color family plus a Custom color editor"><br>
-  <sub><b>41 Document Themes + Custom.</b> Live visual picker with color-family groups and a custom paper, ink, and selection editor.</sub>
+  <img src="docs/user-manual-assets/themes.png" alt="Themes window with Pressroom selected, previewing a screenplay page beside the Inspector’s scene list"><br>
+  <sub><b>41 Document Themes + Custom.</b> Preview the toolbar, screenplay, and Inspector together as you choose a palette.</sub>
 </p>
 
 <br>
@@ -533,6 +533,12 @@ cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/storage-bins.png st
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/board.png board-demo 1410 861 retina
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/scene-mapping.png scene-mapping-demo 1410 861
 cargo run -p scrupulous-studio-ui --example snapshot -- /tmp/themes.png themes 1410 861 retina
+```
+
+This command regenerates the 1440 × 950 Pressroom screenshot shared by the README and user manual.
+
+```sh
+cargo run -p scrupulous-studio-ui --example snapshot -- docs/user-manual-assets/themes.png themes-light 1440 950 --theme=pressroom
 ```
 
 ### Run quality gates

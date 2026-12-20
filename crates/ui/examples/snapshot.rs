@@ -368,11 +368,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             args.iter().any(|s| s == "retina"),
         )
     } else {
-        scrupulous_studio_ui::snapshot::render_sized(
+        scrupulous_studio_ui::snapshot::render_sized_with_overlay(
             &mut app,
             std::path::Path::new(path),
             [w, h],
             args.iter().any(|s| s == "retina"),
+            |app, ctx| {
+                // Select the palette as the picker does so Studio colors reach the toolbar and Inspector.
+                if app.themes_open && ctx.cumulative_frame_nr() == 0 {
+                    app.set_document_theme(ctx, app.document_theme);
+                }
+            },
         )
     }
 }
