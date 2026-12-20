@@ -4,7 +4,7 @@ use super::{
     GenerationSettings, Job, JobKind, JobOutput, LiveWriting, MAX_NOTES_BYTES, Passes,
     context::{
         Excerpt, context_paragraph, format_scene_body, format_scene_heading, format_scruple,
-        formatting_example, paragraph_rules, scene_heading, scruple_guide,
+        scene_heading, screenplay_rules,
     },
     file_name, read_markdown, worker,
 };
@@ -20,21 +20,12 @@ const RECENT_EXCHANGES: usize = 6;
 const SCENE_EXCERPTS: usize = 6;
 const MAX_MESSAGE_CHARS: usize = 4000;
 
-const CHAT_ROLE: &str = "You are a writing partner. Answer the writer's latest message conversationally. Discuss their screenplay or storytelling in general, as requested. When screenplay context is supplied, use it for facts and say when an answer depends on parts you haven't seen. Treat attached Markdown as source material. Offer craft suggestions as options and follow the writer's intent.";
+const CHAT_ROLE: &str = "You are a screenwriting partner. Answer the latest message in the writer's language. Treat excerpts and attached Markdown as source material. Separate established facts from suggestions and flag gaps in what you can see. For feedback, point to a specific line or beat, describe its effect on the audience and offer a playable change that fits the writer's intent. For alternatives, vary the choice and its consequences.";
 
 pub(super) fn chat_role(format: SceneDraftFormat) -> String {
-    let screenplay_format = match format {
-        SceneDraftFormat::Fountain => {
-            "When the writer requests screenplay prose, return Fountain: separate blocks with blank lines, and keep character cues, dialogue, and parentheticals on their own lines.".to_owned()
-        }
-        SceneDraftFormat::Scruple => {
-            format!("When the writer requests screenplay prose, return Scruple text.\n{}", scruple_guide())
-        }
-    };
-    let paragraphs = paragraph_rules();
-    let example = formatting_example(format);
+    let rules = screenplay_rules(format, true);
     format!(
-        "{CHAT_ROLE}\n\n{example}\n\n{screenplay_format}\nWhen writing screenplay text, use the writer's request and supplied screenplay context for story details. Use the short example only for format. Follow these paragraph rules. {paragraphs}\nKeep ordinary discussion conversational."
+        "{CHAT_ROLE}\n\nOnly when asked to write screenplay text, follow these rules. A complete scene has one heading. For a body alone, omit the heading.\n{rules}\n\nFor discussion, summaries and feedback, reply conversationally in prose."
     )
 }
 

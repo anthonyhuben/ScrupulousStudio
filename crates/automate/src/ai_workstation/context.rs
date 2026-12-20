@@ -12,42 +12,62 @@ use std::fmt::Write as _;
 const REFERENCE_EXCERPT_CHARS: usize = 1200;
 const PRECEDING_EXCERPT_CHARS: usize = 600;
 
-const WRITER_ROLE: &str = "You are a screenwriter working on one scene. Follow the writing instructions and honor the writer's language, genre, tone, and level of adult detail. Use the writer's brief and supplied screenplay context for story facts. Preserve established facts and character voices unless the writer asks to change them.";
+const WRITER_ROLE: &str = "You are the screenwriter for one scene. The writer's brief comes first. Honor the requested language, genre, tone, length and level of adult detail. Use references for continuity. Preserve established voices, relationships, who knows what and what happens next unless the writer changes them.";
 
-const SCENE_STRUCTURE: &str = "Build the scene around a specific character's intention, the obstacle to that intention, and the reaction it causes. Identify what the character wants right now, why it matters, and what they try. Give the obstacle an active source and a concrete effect on the tactic. Let the reaction be a choice, action, or changed tactic with a consequence. Carry the resulting change into the next beat. Use a quiet or unresolved turn when the story calls for it.";
+const SCENE_CRAFT: &str = "When it suits the brief, start as someone tries to get something specific. Make the stakes visible in what they risk doing. Let a detail of the setting help or block the attempt. Stay with the consequences of one move before adding a new problem. When a tactic fails, try another. End on the choice, line or image that lets us see what changed. Let the audience draw the conclusion. A small shift or an unresolved ending can be enough.";
 
-const FOUNTAIN_RULES: &str = "Output only Fountain screenplay text. Separate blocks with a blank line. Put each uppercase character cue on its own line, with dialogue immediately below it. Keep any parenthetical on its own line between the cue and dialogue. Use @ for a cue that needs mixed case. Keep title fields, scene numbers, Markdown fences, notes, commentary, and outline headings out of the output.";
+const PLAN: &str = r#"Outline only the target scene. Honor its existing plan and the writer's changes. Work back from what must be true for the next scene. Each beat causes the next. Make the climax enact the reaction.
+Keep these keys in order. Replace each description with one short, concrete sentence naming who acts and what happens.
+{
+  "intention": "What someone needs now and why",
+  "obstacle": "What blocks the attempt",
+  "reaction": "The resulting choice and its cost",
+  "three_act": {
+    "act_one": {"entry": "Pressure already present", "first_move": "An attempt", "turn": "Why it fails or costs more"},
+    "act_two": {"tactic": "A different approach", "complication": "What it triggers", "turn": "The choice this creates"},
+    "act_three": {"climax": "The choice in action", "outcome": "Its immediate effect", "exit_state": "What has changed going forward"}
+  }
+}"#;
 
-pub(super) fn paragraph_rules() -> String {
-    format!(
-        "ACTION TARGET: Each non-empty Action paragraph must occupy 1–{MAX_ACTION_LINES} wrapped screenplay lines. Aim for 1–6 sentences total, using short, readable sentences; do not add filler to reach the sentence target. Make each block one shot or continuous visual beat. Start a new Action paragraph at a cut, a change in visual focus, or the next distinct beat. Describe what the audience can see or hear with concrete nouns and specific, active verbs. Prefer the precise physical action over vague verbs such as looks, moves, or is. Keep the description literal and observable; do not explain a character's inner state in Action. Check Action for metaphors, similes, and personification. Use a spaced hyphen ( - ) in place of an em dash in Action. Introduce character ages only in Action.\n\nDIALOGUE TARGET: Make each character's Dialogue sound like that specific speaker, from their point of view and state of mind at this moment. Shape the words, rhythm, attention, and tactic around what the character knows, wants, fears, and is willing to reveal right now. Keep each voice distinct in vocabulary, cadence, directness, and subtext; do not let speakers sound interchangeable or deliver generic exposition. Keep every line within the speaker's knowledge and perspective. Let the writer's established voice and requested tone guide the choices.\n\nELEMENT ROLES: Use Character records for speaker cues only and Dialogue records for spoken words only; never put a cue name or NAME: prefix in Dialogue. Use Parenthetical only for a brief dialogue-delivery direction and limit each one to {MAX_PARENTHETICAL_LINES} wrapped screenplay lines. Put physical behavior and longer directions in Action paragraphs. When composing a complete scene or revised body, return it once; do not repeat blocks or emit placeholders such as Text missing."
-    )
-}
+const BRAINSTORM: &str = "Vary only the requested focus. Keep the other parts of the target scene recognizable. Ground each option in a specific detail from the brief or scene. Give the character three genuinely different decisions or consequences. Make each option usable on its own in one or two sentences.";
 
-pub(super) fn scruple_guide() -> String {
-    format!(
-        r"Start with this exact Scruple v1 JSON header: {header}. The header contains only format and version; do not add title_page or screenplay metadata there. Put exactly one complete JSON object on each physical line, with kind and text fields. Use exactly the keys kind and text for paragraph records; never use an element name as a key. Close every object with }}. Never put physical newlines inside a record or add line-continuation backslashes. Use the element names SceneHeading, Action, Character, Parenthetical, Dialogue, Transition, Shot, General, Centered, Lyrics, Section, Synopsis, or PageBreak as needed. Put scene_number and synopsis on the matching SceneHeading record. Add omitted, dual, or style fields only when needed. JSON-escape quotes, backslashes, and newlines.",
-        header = scruple::HEADER,
-    )
-}
-
-pub(super) fn formatting_example(format: SceneDraftFormat) -> String {
-    let source = scruple::read(sample::SCRUPLE).expect("bundled Scruple sample must parse");
-    let fragment = Document {
-        paragraphs: [0, 5, 6, 7]
-            .into_iter()
-            .filter_map(|index| source.paragraphs.get(index).cloned())
-            .collect(),
-        include_title_page: false,
-        ..Document::default()
-    };
+fn formatting_example(format: SceneDraftFormat, include_heading: bool) -> String {
+    // The opening exchange of the second scene shows two voices and a physical reply.
+    // Skip the title page and, for replacement bodies, the example heading as well.
+    let exchange = sample::SCRUPLE.lines().skip(1 + 26).take(7);
+    let example = std::iter::once(scruple::HEADER)
+        .chain(exchange.skip(usize::from(!include_heading)))
+        .collect::<Vec<_>>()
+        .join("\n");
     let example = match format {
-        SceneDraftFormat::Fountain => fountain::write_fragment(&fragment),
-        SceneDraftFormat::Scruple => scruple::write(&fragment).unwrap_or_default(),
+        SceneDraftFormat::Scruple => example,
+        SceneDraftFormat::Fountain => scruple::read(&example)
+            .map(|fragment| fountain::write_fragment(&fragment))
+            .unwrap_or_default(),
     };
     format!(
-        "A minimal Scruple excerpt from Turning Over a New Leaf shows the record structure. Use it only for formatting; build the story from the writer's brief and supplied screenplay context.\n<example>\n{}\n</example>",
+        "Format example from Turning Over a New Leaf. Never borrow its story, names or tone. Omit the example tags.\n<example>\n{}\n</example>",
         example.trim_end()
+    )
+}
+
+pub(super) fn screenplay_rules(format: SceneDraftFormat, include_heading: bool) -> String {
+    let syntax = match format {
+        SceneDraftFormat::Fountain => {
+            "Output only Fountain screenplay text. Separate blocks with a blank line. Put dialogue directly below its uppercase cue, with any parenthetical on its own line. Use @ for mixed-case cues."
+        }
+        SceneDraftFormat::Scruple => {
+            r#"Output only Scruple v1 JSON Lines. Copy the example's JSON header exactly. Then put one complete object per line with "kind" and "text". Match the exact case of each kind. In {"kind":"Character","text":"LEAF"} only the speaker name is uppercase. End each line with }. Escape quotes and backslashes inside strings. No array, commas between records or title_page."#
+        }
+    };
+    let example = formatting_example(format, include_heading);
+    format!(
+        "Write Action in the present tense. Describe only what we see or hear. Use concrete nouns and precise verbs. Show feeling through behavior. One shot or continuous beat per block, 1–{MAX_ACTION_LINES} wrapped lines, 1–6 short sentences. Keep it literal, without similes or metaphors. Use spaced hyphens ( - ). Ages go only in Action.
+Let each reply pick up or dodge something just said or done. Give each speaker a distinct rhythm, vocabulary and tactic. If someone cannot ask directly, let them ask for something else that might get them what they want. Skip explanations of shared history. Direct speech or silence can work too.
+Put the speaker name alone in Character, followed by spoken words alone in Dialogue. Optional Parenthetical between them for delivery only, at most {MAX_PARENTHETICAL_LINES} wrapped lines. Put physical behavior in Action.
+
+{syntax} No notes, fences, placeholders or commentary.
+{example}"
     )
 }
 
@@ -57,45 +77,71 @@ pub(super) fn writing_role(task: WritingTask) -> String {
 }
 
 pub(super) fn writing_role_as(task: WritingTask, format: SceneDraftFormat) -> String {
-    let (direction, suggestions, scope) = match task {
-        WritingTask::Draft => (
-            "Draft one complete new scene. Carry forward relevant facts from the preceding scene and references. Use supplied stakes, length, or a turning point as part of the brief. Invent missing names, a setting, and any details the scene needs. If no premise is provided, invent one. Write without asking for more information.",
-            "Consider what a character wants from someone else and what tactic they might try. A dodge, an object, or a gesture during a silence can suggest what goes unsaid. Short, observable action in present tense can help the pacing. Give characters distinct voices that fit the writer's brief and supplied screenplay context. An image, choice, or change can give the ending weight. Quiet scenes, direct dialogue, and resolved endings can fit too.",
-            "Return one new scene with exactly one scene heading.",
-        ),
-        WritingTask::Revise => (
-            "Revise the selected scene body. Make the requested changes and preserve effective material. Honor the location and time in the fixed scene heading. Keep the scene outcome unless the writer asks to change it. If the original body is empty, write one that fits the heading and brief.",
-            "For a general polish, consider trimming a repeated beat, making a vague detail concrete and observable, or letting a gesture or indirect reply carry a line that overexplains. Where voices blur together, consider varying rhythm, vocabulary, or tactics. Keep deliberate repetition and plainspoken emotion when they serve the scene.",
-            "Return the revised scene body only. Keep the existing scene heading out of the response.",
-        ),
-        WritingTask::FromPlan => (
-            "Write the selected scene body from its approved Scene Mapping. Keep the fixed heading and established continuity. Use the mapped intention, obstacle, reaction and available act beats as the scene's causal spine. Preserve existing material where it fits the plan and the writer's instructions.",
-            "Let each tactic meet resistance, prompting a specific response. Make the outcome and exit state visible through action or dialogue. Vary the pace and leave room for subtext.",
-            "Return the scene body only. Leave out the fixed scene heading.",
-        ),
+    let direction = match task {
+        WritingTask::Draft => {
+            "Draft one new scene. Continue from any preceding scene without replaying it. Invent missing names, a setting and just enough detail to make the premise playable. If no premise is provided, invent one. Choose a compact scene unless length is specified. Write without asking for more information."
+        }
+        WritingTask::Revise => {
+            "Revise the original body under the fixed heading. For a targeted edit, change only what was requested. Copy unaffected passages verbatim. Keep the outcome unless asked to change it. For a general polish, cut repeated information, sharpen vague action and make interchangeable lines specific to the speaker. Preserve deliberate repetition. If the body is empty, write it."
+        }
+        WritingTask::FromPlan => {
+            "Write the body under the fixed heading. Follow the target Scene Mapping in order. Play the intention as an attempt, the obstacle as resistance and the reaction as a choice with a consequence. Dramatize the supplied beats through action and speech. Keep useful existing lines. Land on the mapped exit state without printing plan labels."
+        }
+        WritingTask::Plan => return format!("{WRITER_ROLE}\n\n{PLAN}"),
+        WritingTask::Brainstorm => return format!("{WRITER_ROLE}\n\n{BRAINSTORM}"),
+    };
+    let rules = screenplay_rules(format, task == WritingTask::Draft);
+    let mut role = format!("{WRITER_ROLE}\n\n{direction}");
+    if task != WritingTask::Revise {
+        let _ = write!(role, "\n{SCENE_CRAFT}");
+    }
+    let _ = write!(role, "\n\n{rules}");
+    role
+}
+
+fn output_instruction(task: WritingTask, format: SceneDraftFormat) -> &'static str {
+    match task {
+        WritingTask::Plan => "Return only the complete scene outline JSON object.",
+        WritingTask::Brainstorm => "Return only a JSON array of exactly three strings.",
+        WritingTask::Draft => match format {
+            SceneDraftFormat::Fountain => {
+                "Start with exactly one uppercase Fountain heading beginning with INT., EXT., or INT./EXT., with a hyphen before the time of day. Leave a blank line and write the complete scene once."
+            }
+            SceneDraftFormat::Scruple => {
+                "After the JSON header, write exactly one SceneHeading record. Its uppercase text begins with INT., EXT., or INT./EXT., with a hyphen before the time of day. Write the complete scene once under that heading."
+            }
+        },
+        WritingTask::Revise | WritingTask::FromPlan => match format {
+            SceneDraftFormat::Fountain => {
+                "Return the complete Fountain body once, starting with action or a character cue. Omit all scene headings."
+            }
+            SceneDraftFormat::Scruple => {
+                "Return the Scruple v1 JSON header followed by the complete body once. Start the body with Action or Character. Omit all scene headings."
+            }
+        },
+    }
+}
+
+pub(super) fn refinement_prompt(task: WritingTask, format: SceneDraftFormat) -> String {
+    let review = match task {
+        WritingTask::Draft => {
+            "Check the brief, then track each person's knowledge, location and props from beat to beat. Fix any jump. Give interchangeable lines a tactic specific to the speaker. Cut jokes or explanations that weaken the last beat."
+        }
+        WritingTask::Revise => {
+            "Compare your edit with the original body and the request. Restore any unrequested changes. Check protected lines, character voices, continuity and the outcome. Include unchanged passages too."
+        }
+        WritingTask::FromPlan => {
+            "Check your scene against the target Scene Mapping. Restore missed beats and the exit state. Replace any plan summaries with specific behavior or dialogue. Check voices and continuity."
+        }
         WritingTask::Plan => {
-            return format!(
-                "{WRITER_ROLE}\n\n{SCENE_STRUCTURE}\n\nCreate a concise, concrete outline for the selected scene. Use the writer's instructions and existing plan where supplied. Shape a scene-sized three-act progression. Entry establishes pressure, first_move pursues the intention, and the first turn makes that move insufficient. The second act changes tactic, adds a specific complication, and turns toward a choice. The climax is the decisive choice, outcome is its immediate result, and exit_state describes the changed situation. Avoid forcing extra conflict or changing established facts. Return only a JSON object with these keys in this order: intention, obstacle, reaction, three_act. three_act contains act_one (entry, first_move, turn), act_two (tactic, complication, turn), act_three (climax, outcome, exit_state). Every leaf is a nonempty string."
-            );
+            "Check the outline against the brief and neighboring scenes. Fix any turn that repeats a beat or lacks a cause. Make the climax enact the reaction and the exit state follow from it. Keep the same keys."
         }
         WritingTask::Brainstorm => {
-            return format!(
-                "{WRITER_ROLE}\n\n{SCENE_STRUCTURE}\n\nSuggest three distinct alternatives for the requested focus in the target scene. Follow the focus instruction in the brief. Each option should change the dramatic choice or its consequence. Keep each option to one or two sentences. Return only a JSON array of exactly three strings."
-            );
+            "Keep the requested focus. Replace any overlapping ideas with distinct choices and consequences."
         }
     };
-    let rules = match format {
-        SceneDraftFormat::Fountain => FOUNTAIN_RULES.to_owned(),
-        SceneDraftFormat::Scruple => format!(
-            "Output only Scruple v1 JSON Lines. Keep the required JSON header and omit title_page. Leave out title fields, notes, commentary, outline headings, and Markdown fences.\n{}",
-            scruple_guide()
-        ),
-    };
-    let paragraphs = paragraph_rules();
-    let example = formatting_example(format);
-    format!(
-        "{WRITER_ROLE}\n\n{SCENE_STRUCTURE}\n\n{direction}\n\nOPTIONAL CRAFT SUGGESTIONS\nThe writer's brief comes first. Use only the suggestions that suit this scene.\n{suggestions}\n\n{example}\n\n{rules}\n{paragraphs}\n{scope}"
-    )
+    let output = output_instruction(task, format);
+    format!("{review} Keep what works. Give only the corrected result. {output}")
 }
 
 pub(super) fn scene_heading(document: &Document, id: Id) -> Option<&Paragraph> {
@@ -168,66 +214,14 @@ pub(super) fn writing_prompt_as(
     format: SceneDraftFormat,
 ) -> String {
     let mut prompt = String::new();
-    if !document.title_page.title.trim().is_empty() {
-        let _ = writeln!(
-            prompt,
-            "\nSCREENPLAY TITLE\n{}",
-            document.title_page.title.trim()
-        );
+    let title = document.title_page.title.trim();
+    if !matches!(title, "" | "Untitled Screenplay") {
+        let _ = writeln!(prompt, "\nSCREENPLAY TITLE\n{title}");
     }
-    if let Some((id, scene)) = target {
-        let formatted_heading = format_scene_heading(document, id, &scene.heading, format);
-        match task {
-            WritingTask::Draft => {
-                let _ = writeln!(prompt, "\nPRECEDING SCENE HEADING\n{formatted_heading}");
-                let (tail, _) =
-                    format_scene_body(scene, format, Excerpt::Tail(PRECEDING_EXCERPT_CHARS));
-                if !tail.is_empty() {
-                    let _ = writeln!(
-                        prompt,
-                        "\nEND OF PRECEDING SCENE ({})\n{tail}",
-                        format_name(format)
-                    );
-                }
-            }
-            WritingTask::Revise | WritingTask::FromPlan => {
-                let _ = writeln!(
-                    prompt,
-                    "\nFIXED SCENE HEADING\n{}\n\nORIGINAL SCENE BODY ({})\n{}",
-                    formatted_heading,
-                    format_name(format),
-                    format_scene_body(scene, format, Excerpt::Full).0
-                );
-            }
-            WritingTask::Plan | WritingTask::Brainstorm => {
-                let _ = writeln!(
-                    prompt,
-                    "\nTARGET SCENE\n{}\n{}",
-                    formatted_heading,
-                    format_scene_body(scene, format, Excerpt::Full).0
-                );
-            }
-        }
-        if brief.use_scene_plan
-            || matches!(
-                task,
-                WritingTask::Brainstorm | WritingTask::Plan | WritingTask::FromPlan
-            )
-        {
-            let mut fields = scene_plan_fields(document, id).peekable();
-            if fields.peek().is_some() {
-                let label = if task == WritingTask::Draft {
-                    "PRECEDING SCENE PLAN"
-                } else {
-                    "TARGET SCENE PLAN"
-                };
-                let _ = writeln!(prompt, "\n{label}");
-                for (label, text) in fields {
-                    let _ = writeln!(prompt, "{label}: {text}");
-                }
-            }
-        }
-    }
+    let target_id = target.map(|(id, _)| id);
+    let shortened_references =
+        append_references(&mut prompt, document, &brief.references, target_id, format);
+
     if matches!(
         task,
         WritingTask::Plan | WritingTask::FromPlan | WritingTask::Revise
@@ -253,7 +247,13 @@ pub(super) fn writing_prompt_as(
             ] {
                 if let Some(scene) = neighbor {
                     let _ = writeln!(prompt, "\n{label}\n{}", scene.text.trim());
+                    // References already include the opening and summary. Only a
+                    // longer previous scene may need its ending supplied separately.
+                    let referenced = brief.references.contains(&scene.id);
+                    let needs_ending = matches!(excerpt, Excerpt::Tail(_))
+                        && shortened_references.contains(&scene.id);
                     if matches!(task, WritingTask::Plan | WritingTask::FromPlan)
+                        && (!referenced || needs_ending)
                         && let Some(snapshot) = SceneSnapshot::capture(document, scene.id)
                     {
                         let (text, _) = format_scene_body(&snapshot, format, excerpt);
@@ -262,7 +262,7 @@ pub(super) fn writing_prompt_as(
                                 writeln!(prompt, "Scene excerpt ({})\n{text}", format_name(format));
                         }
                     }
-                    if !scene.synopsis.trim().is_empty() {
+                    if !referenced && !scene.synopsis.trim().is_empty() {
                         let _ = writeln!(prompt, "Summary: {}", scene.synopsis.trim());
                     }
                     if let Some(mapping) = document.scene_mappings.get(&scene.id) {
@@ -291,27 +291,61 @@ pub(super) fn writing_prompt_as(
             }
         }
     }
-    if task == WritingTask::Brainstorm {
-        let instruction = match brief.focus {
-            super::BrainstormFocus::Intention => {
-                "Offer three immediate, playable goals with distinct stakes. Connect each goal to the scene's opposition and a possible response."
+    // Keep the actual scene and the brief together, after background material.
+    if let Some((id, scene)) = target {
+        let formatted_heading = format_scene_heading(document, id, &scene.heading, format);
+        match task {
+            WritingTask::Draft => {
+                let _ = writeln!(prompt, "\nPRECEDING SCENE HEADING\n{formatted_heading}");
+                let (tail, _) =
+                    format_scene_body(scene, format, Excerpt::Tail(PRECEDING_EXCERPT_CHARS));
+                if !tail.is_empty() {
+                    let _ = writeln!(
+                        prompt,
+                        "\nEND OF PRECEDING SCENE ({})\n{tail}",
+                        format_name(format)
+                    );
+                }
             }
-            super::BrainstormFocus::Obstacle => {
-                "Offer three distinct sources of resistance that complicate the character's goal and force a harder choice."
+            WritingTask::Revise | WritingTask::FromPlan => {
+                let _ = writeln!(
+                    prompt,
+                    "\nFIXED SCENE HEADING\n{}\n\nORIGINAL SCENE BODY ({})\n{}",
+                    formatted_heading,
+                    format_name(format),
+                    format_scene_body(scene, format, Excerpt::Full).0
+                );
             }
-            super::BrainstormFocus::Reaction => {
-                "Offer three choices or changed tactics caused by the obstacle. Show the consequence of each choice and how it changes the next beat."
+            WritingTask::Plan | WritingTask::Brainstorm => {
+                let _ = writeln!(
+                    prompt,
+                    "\nTARGET SCENE\n{}\n\nTARGET BODY ({})\n{}",
+                    formatted_heading,
+                    format_name(format),
+                    format_scene_body(scene, format, Excerpt::Full).0
+                );
             }
-        };
-        let _ = writeln!(
-            prompt,
-            "\nBRAINSTORM FOCUS: {}\n{instruction}",
-            brief.focus.label()
-        );
+        }
+        if brief.use_scene_plan
+            || matches!(
+                task,
+                WritingTask::Brainstorm | WritingTask::Plan | WritingTask::FromPlan
+            )
+        {
+            let mut fields = scene_plan_fields(document, id).peekable();
+            if fields.peek().is_some() {
+                let label = if task == WritingTask::Draft {
+                    "PRECEDING SCENE PLAN"
+                } else {
+                    "TARGET SCENE PLAN"
+                };
+                let _ = writeln!(prompt, "\n{label}");
+                for (label, text) in fields {
+                    let _ = writeln!(prompt, "{label}: {text}");
+                }
+            }
+        }
     }
-    let target_id = target.map(|(id, _)| id);
-    append_references(&mut prompt, document, &brief.references, target_id, format);
-
     for kind in NoteKind::ALL {
         for note in brief.notes.iter().filter(|note| note.kind == kind) {
             let _ = writeln!(
@@ -327,6 +361,24 @@ pub(super) fn writing_prompt_as(
     {
         let _ = writeln!(prompt, "\nSELECTED BRAINSTORM DIRECTION\n{direction}");
     }
+    if task == WritingTask::Brainstorm {
+        let instruction = match brief.focus {
+            super::BrainstormFocus::Intention => {
+                "For each goal, name what the character wants someone to do now, why it matters and the first move they try. Vary the stakes."
+            }
+            super::BrainstormFocus::Obstacle => {
+                "Give each obstacle a different source. Show how it blocks the current tactic and forces a harder choice."
+            }
+            super::BrainstormFocus::Reaction => {
+                "Keep the obstacle. Vary how the character responds to it. Show the immediate consequence of each choice."
+            }
+        };
+        let _ = writeln!(
+            prompt,
+            "\nBRAINSTORM FOCUS: {}\n{instruction}",
+            brief.focus.label()
+        );
+    }
     if !brief.instructions.trim().is_empty() {
         let _ = writeln!(
             prompt,
@@ -334,18 +386,7 @@ pub(super) fn writing_prompt_as(
             brief.instructions.trim()
         );
     }
-    prompt.push_str(match task {
-        WritingTask::Plan => "\nReturn only the scene outline JSON object.",
-        WritingTask::Brainstorm => "\nReturn only the JSON array of three alternatives.",
-        WritingTask::Draft => match format {
-            SceneDraftFormat::Fountain => "\nStart with exactly one uppercase Fountain scene heading beginning with INT., EXT., or INT./EXT., with a hyphen before the time of day. Leave a blank line after the heading. Keep every beat under that heading. Use separate Action paragraphs to show cuts within the scene.",
-            SceneDraftFormat::Scruple => "\nAfter the JSON header, write exactly one SceneHeading record beginning with INT., EXT., or INT./EXT., with a hyphen before the time of day. Keep every beat under that heading. Use a new Action record for each cut within the scene.",
-        },
-        WritingTask::Revise | WritingTask::FromPlan => match format {
-            SceneDraftFormat::Fountain => "\nReturn only the revised Fountain body. Start with the first action or character cue. Leave out the fixed scene heading and any other scene headings.",
-            SceneDraftFormat::Scruple => "\nReturn the Scruple v1 JSON header followed by the revised body records. Start the body with an Action or Character record and leave out the fixed heading.",
-        },
-    });
+    let _ = write!(prompt, "\n{}", output_instruction(task, format));
     prompt.trim_start().to_owned()
 }
 
@@ -474,9 +515,10 @@ fn append_references(
     references: &[Id],
     target: Option<Id>,
     format: SceneDraftFormat,
-) {
+) -> Vec<Id> {
+    let mut shortened_references = Vec::new();
     if references.is_empty() {
-        return;
+        return shortened_references;
     }
     let numbers = document.scene_numbers();
     for &id in references.iter().filter(|id| Some(**id) != target) {
@@ -501,8 +543,10 @@ fn append_references(
             };
             let _ = writeln!(prompt, "{label}:\n{excerpt}");
             if shortened {
+                shortened_references.push(id);
                 prompt.push_str("[Excerpt shortened]\n");
             }
         }
     }
+    shortened_references
 }

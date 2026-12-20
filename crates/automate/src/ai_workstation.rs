@@ -1764,7 +1764,8 @@ mod tests {
         assert!(role.contains("Invent missing names, a setting"));
         assert!(role.contains("without asking for more information"));
         assert!(role.contains("The writer's brief comes first."));
-        assert!(role.contains("Quiet scenes, direct dialogue, and resolved endings can fit too."));
+        assert!(role.contains("Direct speech or silence can work too."));
+        assert!(!empty.contains("Untitled Screenplay"));
         assert!(!empty.contains("WRITING INSTRUCTIONS"));
 
         brief.instructions = "a girl eating an apple with her friend".into();
@@ -1834,42 +1835,120 @@ mod tests {
     }
 
     #[test]
-    fn screenplay_prompts_include_a_minimal_excerpt_from_the_bundled_screenplay() {
-        let original =
-            scrupulous_switcher::scruple::read(scrupulous_studio_engine::sample::SCRUPLE).unwrap();
-        let expected: Vec<_> = [0, 5, 6, 7]
-            .into_iter()
-            .map(|index| {
-                let paragraph = &original.paragraphs[index];
-                (paragraph.kind, paragraph.text.as_str())
-            })
-            .collect();
-        for format in [WORKSTATION_FORMAT] {
-            for role in [
-                context::writing_role_as(WritingTask::Draft, format),
-                context::writing_role_as(WritingTask::Revise, format),
-                chat::chat_role(format),
-            ] {
-                assert!(role.contains("Turning Over a New Leaf"));
-                assert_eq!(role.matches("<example>").count(), 1);
-                let (_, example) = role.split_once("<example>\n").unwrap();
-                let (example, _) = example.split_once("\n</example>").unwrap();
-                let document = scrupulous_switcher::scruple::read(example).unwrap();
-                let actual: Vec<_> = document
-                    .paragraphs
-                    .iter()
-                    .map(|paragraph| (paragraph.kind, paragraph.text.as_str()))
-                    .collect();
-                assert_eq!(actual, expected);
-                assert!(!document.include_title_page);
+    fn screenplay_examples_validate_for_the_requested_edit() {
+        for (role, complete) in [
+            (context::writing_role(WritingTask::Draft), true),
+            (context::writing_role(WritingTask::Revise), false),
+            (context::writing_role(WritingTask::FromPlan), false),
+            (chat::chat_role(WORKSTATION_FORMAT), true),
+        ] {
+            assert_eq!(role.matches("<example>").count(), 1);
+            let (_, example) = role.split_once("<example>\n").unwrap();
+            let (example, _) = example.split_once("\n</example>").unwrap();
+            assert_eq!(
+                example.lines().next(),
+                Some(scrupulous_switcher::scruple::HEADER)
+            );
+            scene_draft::validate_as(example, complete, WORKSTATION_FORMAT).unwrap();
+            let document = scrupulous_switcher::scruple::read(example).unwrap();
+            let body = &document.paragraphs[usize::from(complete)..];
+            let exchange = [Element::Action, Element::Character, Element::Dialogue];
+            assert!(
+                body.iter()
+                    .map(|p| p.kind)
+                    .eq(exchange.into_iter().chain(exchange))
+            );
+            assert_ne!(body[1].text, body[4].text);
+            for invalid in ["Section", "PageBreak", "Synopsis", "omitted"] {
+                assert!(!role.contains(invalid));
             }
+        }
+    }
+
+    #[test]
+    fn outline_template_parses_and_planning_omits_screenplay_examples() {
+        let plan = context::writing_role(WritingTask::Plan);
+        let template = &plan[plan.find('{').unwrap()..];
+        outline::Outline::parse(GeneratedText {
+            text: template.into(),
+            reached_limit: false,
+        })
+        .unwrap();
+        for role in [plan, context::writing_role(WritingTask::Brainstorm)] {
+            assert!(!role.contains("<example>"));
+            assert!(!role.contains(scrupulous_switcher::scruple::HEADER));
+        }
+    }
+
+    #[test]
+    fn second_pass_repeats_the_task_output_contract() {
+        let app = screenplay();
+        let doc = &app.session.document;
+        let id = doc.paragraphs[0].id;
+        let scene = SceneSnapshot::capture(doc, id).unwrap();
+        for (task, scope) in [
+            (WritingTask::Draft, "exactly one SceneHeading"),
+            (WritingTask::Revise, "Omit all scene headings"),
+            (WritingTask::FromPlan, "Omit all scene headings"),
+            (WritingTask::Plan, "outline JSON object"),
+        ] {
+            let first = writing_prompt(doc, &Brief::default(), Some((id, &scene)), task);
+            let last = first.lines().last().unwrap();
+            assert!(last.contains(scope));
+            let second = context::refinement_prompt(task, WORKSTATION_FORMAT);
+            assert!(second.ends_with(last));
+        }
+    }
+
+    #[test]
+    fn planning_keeps_the_target_close_to_the_request_and_skips_duplicate_excerpts() {
+        let app = screenplay();
+        let doc = &app.session.document;
+        for (target, neighbor) in [(0, 2), (2, 0)] {
+            let id = doc.paragraphs[target].id;
+            let scene = SceneSnapshot::capture(doc, id).unwrap();
+            let brief = Brief {
+                references: vec![doc.paragraphs[neighbor].id],
+                instructions: "Keep the ending.".into(),
+                ..Default::default()
+            };
+            let text = &doc.paragraphs[neighbor + 1].text;
+            for task in [WritingTask::Plan, WritingTask::FromPlan] {
+                let prompt = writing_prompt(doc, &brief, Some((id, &scene)), task);
+                assert_eq!(prompt.matches(text).count(), 1);
+                let target_at = prompt.find(&doc.paragraphs[target + 1].text).unwrap();
+                assert!(prompt.find(text).unwrap() < target_at);
+                assert!(target_at < prompt.find(&brief.instructions).unwrap());
+            }
+        }
+    }
+
+    #[test]
+    fn planning_includes_the_previous_ending_only_when_missing_from_the_reference() {
+        for length in [800, 1500] {
+            let doc = scrupulous_switcher::scruple::read(&scruple_source(&[
+                ("SceneHeading", "INT. STATION - NIGHT"),
+                ("Action", &"x".repeat(length)),
+                ("Action", "Mara pockets the key."),
+                ("SceneHeading", "EXT. PLATFORM - NIGHT"),
+            ]))
+            .unwrap();
+            let id = doc.paragraphs[3].id;
+            let scene = SceneSnapshot::capture(&doc, id).unwrap();
+            let brief = Brief {
+                references: vec![doc.paragraphs[0].id],
+                ..Default::default()
+            };
+            let prompt = writing_prompt(&doc, &brief, Some((id, &scene)), WritingTask::Plan);
+            assert_eq!(prompt.matches("Mara pockets the key.").count(), 1);
+            assert_eq!(prompt.contains("[Excerpt shortened]"), length == 1500);
         }
     }
 
     #[test]
     fn markdown_and_target_scene_are_included_in_the_revision_prompt() {
         let role = context::writing_role(WritingTask::Revise);
-        assert!(role.contains("Use only the suggestions that suit this scene."));
+        assert!(role.contains("Copy unaffected passages verbatim."));
         assert!(role.contains("Output only Scruple v1 JSON Lines."));
         let dir = tempfile::tempdir().unwrap();
         let mut brief = Brief::default();
@@ -1898,7 +1977,7 @@ mod tests {
             "WRITING INSTRUCTIONS\nTighten the action",
             "FIXED SCENE HEADING\n",
             "Mara reads the empty timetable.",
-            "Return the Scruple v1 JSON header followed by the revised body records.",
+            "Return the Scruple v1 JSON header followed by the complete body once.",
         ] {
             assert!(prompt.contains(expected), "{expected}");
         }

@@ -16,7 +16,6 @@ use llama_cpp_2::{
     send_logs_to_tracing,
     token::LlamaToken,
 };
-use scrupulous_studio_engine::SceneDraftFormat;
 use std::fmt::Write as _;
 use std::time::{Duration, Instant};
 use std::{num::NonZeroU32, path::Path};
@@ -285,16 +284,12 @@ fn complete(
 
     let refinement = second_pass.then(|| {
         let instruction = match request {
-            Request::Compose { task: WritingTask::Plan, .. } => "Review your outline against the original brief and neighboring scenes. Strengthen the causal links between intention, obstacle, reaction and exit state. Preserve established facts. Return the complete corrected JSON outline with the same keys.",
-            Request::Compose { format, .. } => match format {
-                SceneDraftFormat::Fountain => "Review your first pass against the original writing brief. Keep what works. Strengthen pacing, action, and character voices where it serves the brief. Correct continuity and formatting problems. Use the short screenplay example only as a format reference; do not copy or continue its story. Return the complete revised version in Fountain format.",
-                SceneDraftFormat::Scruple => "Review your first pass against the original writing brief. Keep what works. Strengthen pacing, action, and character voices where it serves the brief. Correct continuity and formatting problems. Use the short screenplay example only as a format reference; do not copy or continue its story. Return the complete revised version as Scruple v1 JSON Lines, beginning with the JSON header and one object per paragraph.",
-            },
+            Request::Compose { task, format, .. } => super::context::refinement_prompt(*task, *format),
             Request::Fact(_) => unreachable!("Quick Query uses a single pass"),
-            Request::Chat(_) => "Review your first answer against the writer's original request and the supplied context. Fix errors, fill important gaps, and make the answer clearer and more specific. Keep what works. Give the writer a complete improved answer to the original request.",
+            Request::Chat(_) => "Check the answer against the latest request and supplied text. Correct unsupported claims. Replace generic advice with a concrete example where useful. Give the complete improved answer in the requested form, without review notes.".to_owned(),
         };
         let mut tokens = user;
-        tokens.extend(encode(instruction));
+        tokens.extend(encode(&instruction));
         tokens.extend(assistant);
         tokens
     });
@@ -554,6 +549,7 @@ fn markdown_context(attachments: &[ChatAttachment]) -> String {
 mod tests {
     use super::*;
     use crate::ai_workstation::chat::Exchange;
+    use scrupulous_studio_engine::SceneDraftFormat;
 
     #[test]
     fn chat_prompt_preserves_newest_complete_exchange_and_question_within_budget() {
