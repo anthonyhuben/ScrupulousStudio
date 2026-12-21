@@ -17,6 +17,7 @@ dissolve from the television
 dissolve from white
 dissolve through
 DISSOLVE THROUGH BLACK
+dissolve through black to
 dissolve through to
 dissolve through to the present
 dissolve through white
@@ -56,6 +57,7 @@ dissolve from the page to the window
 dissolve from the past to the present
 dissolve from the present to the past
 dissolve from the reflection to the room
+dissolve from the reflection to the window
 dissolve from the wide shot
 dissolve from the window to the room
 dissolve into the next scene

@@ -57,6 +57,7 @@ forest
 forest clearing
 fourth floor hospital corridor
 foyer
+foyer/dining room/kitchen
 front desk waiting area
 front door
 front entrance hall

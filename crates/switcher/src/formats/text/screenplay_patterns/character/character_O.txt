@@ -159,6 +159,7 @@ on the intercom
 on the monitor
 on the other line
 on the other side of the door
+on the other side of the glass
 on the other side of the hall
 on the other side of the window
 on the paging system
@@ -175,10 +176,12 @@ on the television screen
 on the track
 on the train
 outside the classroom
+outside the classroom door
 outside the doorway
 outside the elevator
 outside the meeting room
 outside the room
+outside the station
 over the headset
 over the intercom
 over the monitor

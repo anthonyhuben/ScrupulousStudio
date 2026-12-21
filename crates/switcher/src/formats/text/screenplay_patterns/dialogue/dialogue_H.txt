@@ -76,6 +76,17 @@ how can I be certain
 how can I help
 how can you be so sure
 how can you tell
+how come it took so long
+how come nobody told me
+how come that never came up
+how come we are still here
+how come we have to wait
+how come you are here
+how come you are leaving
+how come you did not tell me
+how come you know that
+how come you never asked
+how come you said that
 how could
 how could I possibly
 how could that be
@@ -222,6 +233,18 @@ how's she doing
 [dialogue_responses]
 hard to say
 hard to tell
+he barely knows you're here
+he came in in the middle
+he can't go anywhere else
+he could be right outside
+he could be with her now
+he could come along any minute
+he didn't tell her where
+he doesn't have to know
+he doesn't know what he's doing
+he had something to do with this
+he had to see something was wrong
+he has to be there
 he's gone
 he's here
 help me
@@ -267,25 +290,39 @@ have it your way
 have to
 have you
 have you now
+he can't
 he did
 he did it
 he didn't
 he does
 he doesn't know
+he doesn't know anything
+he had to leave
 he is
+he just left
+he knew
 he knows
+he knows everything
 he left
 he never said that
 he was here
+he was there
+he won't
 he wouldn't do that
+he wouldn't say
 he's a friend
 he's coming
 he's fine
+he's getting better
 he's gone
+he's got a point
 he's here
+he's inside
+he's leaving
 he's new
 he's not
 he's not here
+he's out there
 he's right
 hear you loud and clear
 here goes

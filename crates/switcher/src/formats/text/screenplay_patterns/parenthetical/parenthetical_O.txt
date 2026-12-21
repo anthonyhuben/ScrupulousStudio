@@ -57,6 +57,7 @@ off their reactions
 off their silence
 
 [delivery_variants]
+off a brief glance
 off a confused look
 off a hesitant nod
 off a long look

@@ -62,6 +62,7 @@ in the adjacent room
 in the adjoining hallway
 in the adjoining office
 in the back
+in the back of the bus
 in the back of the room
 in the back office
 in the back room
@@ -102,6 +103,7 @@ in the main hallway
 in the meeting room
 in the morgue
 in the next booth
+in the next classroom
 in the next hallway
 in the next room
 in the operating room
@@ -117,6 +119,7 @@ in the staff room
 in the stairwell
 in the stands
 in the ticket booth
+in the upstairs hallway
 in the waiting area
 in the waiting room
 in the window

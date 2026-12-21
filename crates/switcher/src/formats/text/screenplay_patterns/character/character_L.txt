@@ -34,11 +34,13 @@ library circulation assistant
 library circulation clerk
 library circulation worker
 library desk attendant
+library page
 library patron
 library researcher
 library volunteer
 lieutenant
 lighting technician
+line cook
 little boy
 little child
 little girl

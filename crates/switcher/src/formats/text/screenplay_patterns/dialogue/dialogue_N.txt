@@ -127,12 +127,18 @@ no luck
 no matter
 no more
 no need for that
+no no
 no offense taken
 no one
 no one else
+no one knows
+no point
 no problem
 no problem at all
+no problem here
+no question
 no reason
+no reason it should
 no rush
 no such thing
 no thank you
@@ -141,11 +147,15 @@ no time like the present
 no way
 no worries
 no, he doesn't
+no, he hasn't
+no, he isn't
 no, he won't
 no, he's not
 no, I don't
 no, I'm all right
+no, I'm good
 no, I'm not
+no, it doesn't
 no, it isn't
 no, it's --
 no, it's fine
@@ -154,13 +164,16 @@ no, it's--
 no, it's—
 no, no, no
 no, not at all
+no, please
 no, really
+no, she didn't
 no, she won't
 no, thank you
 no, thanks
 no, that's okay
 no, they won't
 no, we can't
+no, we didn't
 no, you don't
 no, you're not
 no...no

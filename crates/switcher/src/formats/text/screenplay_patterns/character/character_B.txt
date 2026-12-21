@@ -33,6 +33,7 @@ barista on duty
 barista trainee
 bartender
 bartender on duty
+bell attendant
 bell captain
 bellhop
 bicycle courier
@@ -106,6 +107,8 @@ behind the reception counter
 behind the reception desk
 behind the register
 behind the service counter
+behind the service desk
+behind the ticket counter
 by the bleachers
 by the classroom door
 by the display case
@@ -119,6 +122,7 @@ by the open elevator
 by the rail
 by the reception desk
 by the school bus
+by the service entrance
 by the shop door
 by the stairwell
 by the stairwell door

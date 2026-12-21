@@ -60,5 +60,7 @@ near the front door
 near the front entrance
 near the reception desk
 near the register
+near the service desk
 near the stairwell
 near the ticket counter
+near the ticket window

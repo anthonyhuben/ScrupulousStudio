@@ -353,6 +353,8 @@ close up on the reflected face
 close up the face
 close up the hands
 close up the screen
+close-up of the open page
+close-up of the reflection
 
 [shot_movement]
 camera arcs around the end of the table
@@ -374,23 +376,30 @@ camera holds the reflection in focus
 camera lowers to
 camera moves alongside
 camera moves alongside the row of seats
+camera moves around the table
 camera moves away
 camera moves closer
 camera moves from the foreground to the landing
 camera moves from the glass to the doorway
+camera moves from the hallway into the room
 camera moves from the page to the window
 camera moves past the hanging flowers
+camera moves past the open door
 camera moves past the open folder
 camera pans across the reflected room
+camera pans across the seated group
 camera pans across the shelves
 camera pans along the counter
 camera pans along the line of text
 camera pans along the row of doors
 camera pans back to
+camera pans down the stairwell
 camera pans from the chair to the door
 camera pans from the clock to the door
 camera pans from the doorway to the desk
+camera pans from the doorway to the window
 camera pans from the window to the chair
+camera pans from the window to the table
 camera pans left
 camera pans over the open notebook
 camera pans right
@@ -408,8 +417,10 @@ camera pushes closer
 camera pushes closer to the photograph
 camera pushes in on the edge of the page
 camera pushes in on the handwritten date
+camera pushes in toward the open page
 camera pushes past the foreground reflection
 camera racks focus from the glass to the room
+camera racks focus from the page to the window
 camera racks focus to the handwritten line
 camera refocuses from the reflection to the room
 camera refocuses on the distant doorway
@@ -420,6 +431,7 @@ camera settles on
 camera settles on the distant landing
 camera settles on the empty seat
 camera shifts focus from the hand to the page
+camera shifts focus from the room to the reflection
 camera slides along the edge of the table
 camera slides behind the open door
 camera swings around
@@ -431,9 +443,13 @@ camera tilts from the hands to the face
 camera tilts from the page to the doorway
 camera tilts from the window to the floor
 camera tilts up from the floor
+camera tilts up from the page
 camera tracks across the conference table
+camera tracks along the corridor
 camera tracks along the edge of the desk
 camera tracks along the wall
+camera tracks alongside the seated group
+camera tracks back through the doorway
 camera tracks beside the counter
 camera tracks beside the row of seats
 camera tracks in
@@ -449,8 +465,10 @@ camera reverse
 clock insert
 close on - the photo
 close on - the watch
+close-up shot
 closer angle
 closer view
+closeup shot
 cutaway
 cutaways
 

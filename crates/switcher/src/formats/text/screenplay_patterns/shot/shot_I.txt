@@ -44,7 +44,9 @@ in the foreground, out of focus
 in the reflection of the mirror
 in the reflection of the window
 insert of the clock
+insert of the clock face
 insert of the empty chair
+insert of the handwritten note
 insert of the note
 insert of the photograph
 insert of the screen

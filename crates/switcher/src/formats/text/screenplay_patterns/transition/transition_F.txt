@@ -6,6 +6,8 @@ fade audio in
 fade audio out
 fade audio to silence
 fade back in
+fade back in on
+fade back out to
 fade back to
 fade back to black
 fade back to white
@@ -54,6 +56,7 @@ FADE TO GREY
 fade to main titles
 fade to opening titles
 FADE TO RED
+fade to silence
 FADE TO THE END
 fade to the end credits
 fade to the next scene
@@ -125,6 +128,7 @@ fade out and hold on black
 fade out into black
 fade out into white
 fade out on the closing page
+fade out on the empty doorway
 fade out on the empty room
 fade out on the final image
 fade out on the last frame
@@ -149,6 +153,7 @@ fade through black to the next scene
 fade through to black
 fade through to the next scene
 fade through to white
+fade through white to the next scene
 fade to black and fade in
 fade to black as the bell fades
 fade to black as the sound continues

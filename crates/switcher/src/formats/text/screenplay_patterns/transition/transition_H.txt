@@ -14,6 +14,7 @@ horizontal wipe to
 
 [transition_variants]
 hard cut back to the scene
+hard cut from the hallway
 hard cut from the reflection
 hard cut on the beat
 hard cut on the last word

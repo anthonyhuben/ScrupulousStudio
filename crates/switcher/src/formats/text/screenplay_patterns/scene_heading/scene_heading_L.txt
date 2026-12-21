@@ -81,6 +81,8 @@ lecture hall aisle
 lecture hall back row
 lecture hall entrance
 lecture hall front row
+lecture hall/hall
+lecture hall/hallway
 lecture theater
 library
 library aisle
@@ -95,6 +97,7 @@ library corridor
 library entrance
 library entrance hall
 library entrance steps
+library foyer/stairs/library
 library front desk
 library hall
 library information desk

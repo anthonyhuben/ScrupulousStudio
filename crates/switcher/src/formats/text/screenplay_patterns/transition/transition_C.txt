@@ -104,6 +104,7 @@ cut back as the door opens
 cut back on the reply
 cut back on the sound
 cut back to the conversation
+cut back to the earlier scene
 cut back to the empty hallway
 cut back to the hallway
 cut back to the opening shot
@@ -130,6 +131,7 @@ cut from the phone to the other room
 cut from the previous scene
 cut from the reflection to the room
 cut from the wide to the close-up
+cut from the window to the room
 cut immediately to the next scene
 cut in mid-sentence
 cut mid-sentence
@@ -154,6 +156,7 @@ cut to a new scene
 cut to empty frame
 cut to the closing titles
 cut to the credits
+cut to the following afternoon
 cut to the following morning
 cut to the following night
 cut to the following shot

@@ -45,6 +45,8 @@ believe it or not
 but that's beside the point
 by the same token
 by the way, did
+by the way, I heard you
+by the way, what happened
 
 [dialogue_requests]
 back up a little and start again
@@ -77,6 +79,7 @@ but I—
 but why
 by all means
 by any chance
+by the way
 
 [dialogue_questions]
 but what

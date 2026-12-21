@@ -13,6 +13,7 @@ zoom out:
 [shot_movement]
 zoom back to
 zoom in on
+zoom in on the edge of the page
 zoom in on the handwritten note
 zoom in on the reflection
 zoom in on the reflection in the glass
@@ -23,4 +24,5 @@ zoom out to
 zoom out to include the doorway
 zoom out to reveal the room
 zoom out to the room
+zoom out to the wide view
 zoom through to

@@ -82,6 +82,7 @@ speaking to the room
 speaking toward the door
 speaking under her breath
 speaking under his breath
+speaking under their breath
 speaking very quietly
 speaking with a dry mouth
 spluttering the words out
@@ -89,6 +90,7 @@ staring into the middle distance
 still considering the question
 still facing the door
 still holding the page
+still looking at the page
 still looking away
 still looking down
 still looking toward the door

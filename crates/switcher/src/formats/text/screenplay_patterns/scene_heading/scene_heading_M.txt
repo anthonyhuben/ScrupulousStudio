@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [scene_times]
+magic hour
 mid afternoon
 mid evening
 mid morning
@@ -26,6 +27,7 @@ MORNING - THE NEXT DAY
 
 [standalone_scene_times]
 MANY YEARS LATER
+meanwhile
 MINUTES LATER
 moments after
 moments afterward
@@ -39,6 +41,7 @@ MONTHS LATER
 mail sorting office
 mail sorting room
 mailroom
+main chamber
 main entrance
 main hall
 main office
@@ -103,6 +106,9 @@ motel front lobby
 motel parking lot
 motel reception
 motel room
+motel/corridor
+motel/front desk
+motel/parking lot
 mountain road bend
 mountain road overlook
 movie theater aisle

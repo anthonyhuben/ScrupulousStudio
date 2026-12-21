@@ -230,14 +230,33 @@ as I recall it
 as I understand it
 as I was saying
 as it turned out
+as long as it is quiet
+as long as it works
+as long as we agree on that
+as long as we are here
+as long as we can leave
+as long as we have time
+as long as you are here
+as long as you remember
+as long as you understand
 as things stand
 as you can see
 as you wish
 at any rate
 at least I think so
 at least I tried
+at least it is over
+at least now we can leave
+at least now we know
+at least that is something
 at least that's how I remember it
 at least that's something
+at least we are together
+at least we have an answer
+at least we have time
+at least we know that
+at least you are here
+at least you told me
 at the same time
 
 [dialogue_short_replies]
@@ -290,6 +309,7 @@ as you said
 at last
 at least for now
 at least I think so
+at least we tried
 at the time
 
 [dialogue_requests]

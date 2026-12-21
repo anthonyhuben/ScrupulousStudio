@@ -25,6 +25,7 @@ to black
 
 [transition_variants]
 time cut to a few minutes later
+time cut to a moment later
 time cut to the following morning
 time cut to the following scene
 time cut to the next day

@@ -37,6 +37,8 @@ moving shot:
 
 [shot_framing]
 medium close shot
+medium close-up at the table
+medium close-up of the hands
 medium close-up shot
 medium closeup
 medium framing across the table
@@ -48,8 +50,14 @@ medium-wide shot
 
 [shot_standalone]
 master shot
+medium close shot
+medium close-up
+medium closeup
+medium long shot
 medium shot
 medium wide
+medium wide shot
+medium-wide shot
 
 [shot_labels]
 m/s

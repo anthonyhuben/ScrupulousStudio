@@ -54,6 +54,7 @@ the waiter
 the waitress
 the woman
 theater attendant
+theater usher
 theatre usher
 therapist
 third voice
@@ -86,6 +87,7 @@ train driver
 train guy
 train operator
 train passenger
+train porter
 trainee
 training assistant
 transit control operator
@@ -130,5 +132,6 @@ through the door
 through the glass
 through the glass partition
 through the open door
+through the open window
 through the speaker
 through the window

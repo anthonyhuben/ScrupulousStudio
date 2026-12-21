@@ -72,6 +72,7 @@ over the shoulder at the open page
 over the shoulder at the photograph
 over the shoulder back to the door
 over the shoulder from
+over the shoulder from the doorway
 over the shoulder into the room
 over the shoulder of
 over the shoulder on
@@ -79,6 +80,7 @@ over the shoulder shot
 over the shoulder toward the door
 over the shoulder toward the screen
 over the shoulder toward the window
+over-the-shoulder from the doorway
 over-the-shoulder shot
 over-the-shoulder view of the handwritten line
 over-the-shoulder view of the open page
@@ -89,6 +91,7 @@ overhead view
 [shot_standalone]
 overhead angle
 overhead pov
+overhead shot
 
 [shot_labels]
 on screen

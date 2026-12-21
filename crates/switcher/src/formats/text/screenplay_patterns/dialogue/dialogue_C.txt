@@ -36,6 +36,7 @@ couldn't you
 
 [dialogue_questions]
 can everybody hear me
+can he walk away
 can I
 can I ask how you know
 can I ask what happened
@@ -72,7 +73,9 @@ can I talk to you after class
 can I talk to you for a minute
 can I tell you something
 can I tell you what I noticed
+can it be opened
 can somebody tell me why
+can someone tell him we're here
 can we come back to this
 can we do that
 can we do this later
@@ -162,25 +165,38 @@ could I talk to you
 could it have been something else
 could it mean something different
 could that be a coincidence
+could this get any worse
 could we have a moment
 could we talk somewhere else
 could you be a little more specific
 could you be more specific
+could you come with me
 could you describe it another way
 could you explain
 could you explain how you know
+could you explain that
 could you give me
+could you give me a minute
 could you give me a moment
 could you give us some space
+could you give us some time
 could you help
+could you look at this
 could you please
 could you possibly
+could you read that back
 could you read that back to me
+could you say it more slowly
 could you say that a little slower
 could you say that again
 could you say that more slowly
 could you speak a little louder
+could you speak up
 could you tell me
+could you tell me what happened
+could you tell me when
+could you tell me where
+could you wait here
 
 [dialogue_responses]
 can't argue with that
@@ -222,7 +238,12 @@ come back to that in a minute
 come back to the question
 come back tomorrow
 come back when you're ready
+come closer
+come down from there
 come here for a second
+come home
+come inside
+come look at this
 come on
 come on in
 come on in and sit down
@@ -230,6 +251,7 @@ come on out
 come on, let's go
 come on, we're leaving
 come on, you know
+come out now
 come over and see
 come this way
 come through here

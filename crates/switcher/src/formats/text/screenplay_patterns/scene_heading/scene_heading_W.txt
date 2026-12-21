@@ -8,6 +8,7 @@ WEEKS LATER
 
 [standalone_scene_times]
 WEEKS LATER
+where we left off
 
 [scene_locations]
 waiting area

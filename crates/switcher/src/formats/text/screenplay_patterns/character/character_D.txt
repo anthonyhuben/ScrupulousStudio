@@ -22,6 +22,7 @@ dentist
 department administrator
 department chair
 department receptionist
+department secretary
 deputy
 desk attendant
 desk clerk
@@ -45,6 +46,7 @@ dining room host
 dining room manager
 dining room server
 director
+dishwasher
 dispatch operator
 dispatcher
 dispatcher on radio

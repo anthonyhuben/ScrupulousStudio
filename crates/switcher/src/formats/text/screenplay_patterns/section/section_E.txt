@@ -2,6 +2,18 @@
 # One phrase per line. Matching is case-insensitive.
 
 [section_markers]
+end act #1
+end act #10
+end act #11
+end act #12
+end act #2
+end act #3
+end act #4
+end act #5
+end act #6
+end act #7
+end act #8
+end act #9
 end act 1
 end act 10
 end act 11
@@ -50,6 +62,18 @@ end flashforward
 end intercut
 end montage
 end of act
+end of act #1
+end of act #10
+end of act #11
+end of act #12
+end of act #2
+end of act #3
+end of act #4
+end of act #5
+end of act #6
+end of act #7
+end of act #8
+end of act #9
 end of act 1
 end of act 10
 end of act 11
@@ -77,6 +101,18 @@ end of act iii
 end of act iv
 end of act ix
 end of act nine
+end of act no. 1
+end of act no. 10
+end of act no. 11
+end of act no. 12
+end of act no. 2
+end of act no. 3
+end of act no. 4
+end of act no. 5
+end of act no. 6
+end of act no. 7
+end of act no. 8
+end of act no. 9
 end of act one
 end of act seven
 end of act six
@@ -159,6 +195,7 @@ end of recap
 end of scene
 end of second act
 end of second commercial break
+end of sequence
 end of show
 end of tag
 end of teaser

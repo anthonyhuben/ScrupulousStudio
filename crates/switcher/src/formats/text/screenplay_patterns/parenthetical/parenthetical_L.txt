@@ -32,10 +32,13 @@ looking around the room
 looking around the table
 looking at her watch
 looking at the book
+looking at the cover
+looking at the file
 looking at the monitor
 looking at the open folder
 looking at the picture
 looking at the reflection
+looking at the top of the stairs
 looking back at the open page
 looking back at the room
 looking back at the screen
@@ -51,6 +54,7 @@ looking over a shoulder
 looking over her shoulder
 looking over his shoulder
 looking over the seat
+looking over the top of the book
 looking over the top of the folder
 looking over the top of the page
 looking over their shoulder
@@ -58,6 +62,7 @@ looking past the speaker
 looking through the open doorway
 looking through the window
 looking toward the empty doorway
+looking toward the hallway
 looking toward the sound
 looking toward the window
 looking up from the counter
@@ -82,6 +87,7 @@ looking at her phone
 looking at his phone
 looking at his watch
 looking at the page
+looking at their notes
 looking away
 looking closer
 looking forward
@@ -90,6 +96,7 @@ looking her over
 looking him in the eye
 looking it over
 looking off
+looking off to one side
 looking over the page
 looking past the door
 looking through the glass

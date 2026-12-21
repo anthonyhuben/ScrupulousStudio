@@ -99,6 +99,7 @@ two-shot on
 [shot_movement]
 tilt down along the stairwell
 tilt down from
+tilt down from the ceiling to the floor
 tilt down from the window to the page
 tilt down to the floor
 tilt from the ceiling down to the desk
@@ -109,6 +110,7 @@ tilt up toward the window
 track along the row of desks
 track alongside
 track alongside the line of seats
+track from the hallway to the room
 track past the open doorway
 track to reveal
 tracking along
@@ -116,9 +118,15 @@ tracking past
 tracking through
 
 [shot_standalone]
+three shot
+three-shot
 tight frame
 tight on the photograph
 tighter
+tracking shot
+tracking view
+two shot
+two-shot
 
 [shot_labels]
 tight on

@@ -66,6 +66,7 @@ let go of me
 let her finish
 let him finish
 let him go
+let him walk
 let it go
 let me ask one more thing
 let me ask you something
@@ -110,6 +111,7 @@ let us know
 let's be clear
 let's be honest
 let's be reasonable
+let’s come back to that
 let's find out
 let's get back to class
 let's get back to it
@@ -120,18 +122,23 @@ let's get this over with
 let's get this straight
 let's get to work
 let's give it a try
+let’s give it some time
 let's go back
+let’s go back a little
 let's go back over it
 let's go back to the beginning
 let's go over it again
+let’s go over it once more
 let's go somewhere else
 let's hear it
 let's hear the rest
 let's hear the rest of it
 let's hear what happened
 let's just wait
+let’s keep going
 let's keep it simple
 let's leave it at that
+let’s leave it for now
 let's leave it there
 let's look at it again
 let's look at it another way
@@ -141,12 +148,16 @@ let's not get ahead of ourselves
 let's not jump to conclusions
 let's not make this worse
 let's see if we can
+let’s see what happens
 let's start again
 let's start at the beginning
+let’s start with the first part
 let's start with what we know
 let's stay with what you remember
+let’s take a closer look
 let's take a look
 let's take a minute
+let’s take a moment
 let's take it from the beginning
 let's take it from the top
 let's take it one step at a time
@@ -161,6 +172,7 @@ let's try that again
 let's wait a bit
 let's wait and see
 let's wait until
+let’s wait until morning
 let's work this out
 listen to him
 listen to the whole thing
@@ -198,6 +210,7 @@ last I heard
 leave it there
 leave it to me
 let it out
+let me guess
 let me see
 let me think
 let them go

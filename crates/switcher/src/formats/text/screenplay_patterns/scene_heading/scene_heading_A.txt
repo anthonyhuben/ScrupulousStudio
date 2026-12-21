@@ -3,6 +3,8 @@
 
 [scene_times]
 A BEAT LATER
+a bit later
+a couple of minutes later
 a day later
 A FEW BEATS LATER
 A FEW DAYS EARLIER
@@ -13,9 +15,12 @@ A FEW MOMENTS LATER
 a few seconds later
 A LITTLE LATER
 A MINUTE EARLIER
+a minute later
 A MOMENT EARLIER
 A MOMENT LATER
 A MONTH EARLIER
+a second later
+a short while later
 A WEEK EARLIER
 A YEAR EARLIER
 AFTER DARK
@@ -90,16 +95,20 @@ a short while afterward
 a short while earlier
 A SHORT WHILE LATER
 A WEEK LATER
+a while later
 A YEAR LATER
 an hour earlier
 AN HOUR LATER
 an instant before
 an instant later
 another few minutes later
+as before
 
 [scene_locations]
+a living room/office
 above the stairwell
 access road
+across the street
 adjacent room
 administration building
 administration office
@@ -127,10 +136,12 @@ airport shuttle
 airport terminal
 airport transfer desk
 alley
+alley by police station
 alley by the police station
 alley doorway
 alley entrance
 alley wall
+alley/street
 ambulance bay
 ambulance interior
 amphitheater
@@ -143,6 +154,7 @@ another room in the house
 another section of the corridor
 another street
 apartment
+apartment back entrance
 apartment balcony
 apartment bathroom
 apartment building
@@ -176,6 +188,7 @@ apartment building upper corridor
 apartment building upper hallway
 apartment building vestibule
 apartment courtyard
+apartment dining area
 apartment dining room
 apartment door
 apartment entrance
@@ -203,6 +216,7 @@ apartment lobby
 apartment mailroom
 apartment service entrance
 apartment service stairs
+apartment stair landing
 apartment stairwell
 apartment stairwell landing
 apartment vestibule

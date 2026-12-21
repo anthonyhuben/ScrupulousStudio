@@ -33,11 +33,14 @@ reverse wide shot
 reverse:
 
 [shot_framing]
+reverse angle across the counter
+reverse angle across the room
 reverse angle across the table
 reverse angle from
 reverse angle from behind the desk
 reverse angle from the doorway
 reverse angle from the hallway
+reverse angle from the other side
 reverse angle from the reception desk
 reverse angle from the window
 reverse angle on the doorway
@@ -58,6 +61,7 @@ rack focus from the glass to the room
 rack focus from the handwriting to the doorway
 rack focus from the page to the doorway
 rack focus from the page to the window
+rack focus from the window to the page
 rack focus from the window to the room
 rack focus to
 

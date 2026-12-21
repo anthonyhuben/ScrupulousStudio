@@ -44,6 +44,8 @@ wider:
 
 [shot_framing]
 wide again
+wide angle across the room
+wide angle from the doorway
 wide angle shot
 wide establishing shot
 wide framing with the doorway in view

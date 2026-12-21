@@ -14,6 +14,7 @@ reading from the folded note
 reading from the margin
 reading from the note
 reading from the notebook
+reading from the open book
 reading from the page
 reading from the screen
 reading it back

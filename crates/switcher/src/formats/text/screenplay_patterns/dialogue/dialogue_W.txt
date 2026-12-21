@@ -479,6 +479,7 @@ what does that suggest to you
 what does that tell you
 what does this have to do with
 what else are we supposed to do
+what else can we do
 what else can you remember
 what else did you hear
 what else did you notice
@@ -516,21 +517,41 @@ what has that got to do with it
 what have
 what have we got
 what have you done
+what if he comes back
+what if I am wrong
+what if I remember it differently
 what if I say no
 what if I told you
 what if I'm wrong
 what if it doesn't
 what if it doesn't work
+what if it happens again
+what if it is the wrong one
+what if it is too late
 what if it isn't the same
+what if it never happens
 what if nobody believes us
+what if nobody knows
+what if she comes back
 what if that happens
 what if there's another
+what if they come back
 what if they don't believe us
+what if we ask someone
 what if we can't
 what if we can't get there
 what if we don't
+what if we get it wrong
 what if we have to
+what if we just wait
+what if we leave now
+what if we start over
+what if we stay here
+what if we take another look
 what if we tried
+what if we wait
+what if you are mistaken
+what if you are right
 what if you can't
 what if you were wrong
 what if you're wrong
@@ -941,10 +962,19 @@ would you care to explain
 would you describe it as
 would you like another slice
 would you like me to explain
+would you mind closing the door
+would you mind coming with me
 would you mind explaining that
+would you mind giving me a moment
 would you mind giving us a minute
 would you mind going over it again
 would you mind if
+would you mind letting me finish
+would you mind reading it again
+would you mind saying that again
+would you mind sitting down
+would you mind speaking a little louder
+would you mind starting over
 would you mind taking a look
 would you mind telling me why
 would you mind waiting here
@@ -1092,26 +1122,40 @@ way ahead of you
 we all are
 we both are
 we both know
+we can do anything
+we couldn't
 we did
 we did it
 we do
+we don't know anything
 we got a problem
 we got it
 we have a problem
+we have nothing
 we know
+we should go back
+we should probably go
+we should split up
 we were talking
 we won't
+we'd better go
+we'll be back
+we'll be good
 we'll get through this
 we'll manage
 we'll see
+we'll start there
+we're all here
 we're almost there
 we're back
 we're clear
 we're closed
 we're fine
 we're going in
+we're going out
 we're good
 we're here
+we're home
 we're leaving
 we're not
 we're not --
@@ -1125,13 +1169,20 @@ well done
 well said
 well spotted
 well, all right
+well, good
+well, look who's here
 well, maybe
 well, no
+well, now
 well, okay
 well, sure
+well, thanks
+well, that's good
 well, then
 well, well
 well, yes
+well...no
+well...yeah
 what a coincidence
 what a day
 what a mess
@@ -1151,7 +1202,9 @@ what do you got
 what else
 what for
 what guy
+what he said
 what I'm saying
+what if
 what if --
 what if--
 what if—
@@ -1161,11 +1214,13 @@ what makes you ask
 what next
 what now
 what of it
+what she said
 what the --
 what timing
 what was her name
 what was that for
 what was what
+what we do
 what's going on
 what's next
 what's that
@@ -1217,7 +1272,9 @@ why would he
 with you
 works for me
 worth a try
+would it be
 would that help
+would you mind
 wouldn't dream of it
 wouldn't hurt
 wouldn't know

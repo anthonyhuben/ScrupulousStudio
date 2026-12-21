@@ -167,6 +167,7 @@ coroner
 correspondent
 counselor
 counter attendant
+counter clerk
 counter customer
 counter server
 county clerk

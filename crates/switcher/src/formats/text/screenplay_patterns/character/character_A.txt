@@ -20,6 +20,7 @@ admissions assistant
 admissions clerk
 admissions coordinator
 admissions officer
+admissions receptionist
 admissions registrar
 adult
 adults
@@ -66,6 +67,7 @@ apartment caretaker
 apartment manager
 apartment superintendent
 appointment clerk
+appointment scheduler
 apprentice
 arcade attendant
 archive assistant
@@ -99,6 +101,7 @@ assistant stationmaster
 assistant teacher
 athletic director
 athletic trainer
+attendance clerk
 attendance officer
 attendance secretary
 attendant
@@ -142,6 +145,7 @@ automated
 [role_qualifiers]
 at desk
 at the admission desk
+at the back of the classroom
 at the back of the room
 at the baggage desk
 at the booth
@@ -189,6 +193,7 @@ at the other desk
 at the other end
 at the other end of the line
 at the podium
+at the rear of the hall
 at the rear of the room
 at the reception counter
 at the reception desk

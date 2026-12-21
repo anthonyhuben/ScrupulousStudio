@@ -133,6 +133,7 @@ stepbrother
 stepfather
 stepmother
 stepsister
+stock clerk
 storage attendant
 store clerk
 store customer
@@ -157,6 +158,7 @@ student clerk
 student council president
 student counselor
 student journalist
+student on floor
 student on the floor
 student reporter
 student representative

@@ -2,11 +2,14 @@
 # One phrase per line. Matching is case-insensitive.
 
 [scene_times]
+coninuous
 CONT
 CONT'D
 CONT.
+continous
 CONTINUED
 CONTINUED ACTION
+continuing
 CONTINUOUS
 CONTINUOUS - DAWN
 CONTINUOUS - DAY
@@ -46,7 +49,10 @@ campus athletic center
 campus courtyard
 campus entrance
 campus hallway
+campus lab
 campus lecture hall
+campus lecture theater
+campus library entrance
 campus mailroom
 campus main entrance
 campus parking lot
@@ -118,6 +124,7 @@ city records office
 city square fountain
 city square walkway
 city street
+city/hotel
 classroom
 classroom adjoining corridor
 classroom back row
@@ -135,6 +142,7 @@ classroom interior
 classroom reading area
 classroom reading corner
 classroom rear entrance
+classroom side corridor
 classroom side door
 classroom side entrance
 classroom supply closet

@@ -78,4 +78,8 @@ roof access door
 roof deck
 roof entrance
 room
+room adjoining lab
 room under the stairs
+
+[standalone_scene_times]
+resuming

@@ -482,7 +482,18 @@ is there another reason
 is there another way in
 is there another way to look at it
 is there another way to put it
+is there any chance of that
+is there any difference between them
+is there any more to the story
+is there any other way
+is there any reason to leave
+is there any reason to wait
+is there any time left
+is there any time to talk
 is there any way
+is there any way around it
+is there any way to know
+is there any way to tell
 is there anything else
 is there anything else you remember
 is there anything I can do
@@ -525,6 +536,7 @@ isn't that what
 I already told you
 I already told you what I know
 I appreciate you telling me
+I assume you meant that
 I assumed you knew
 I can do that
 I can do this myself
@@ -689,7 +701,9 @@ I don't want to leave
 I don't want to see
 I don't want you to
 I doubt it
+I doubt it was you
 I doubt that
+I doubt they heard us
 I figured you'd ask
 I forgot to tell you
 I guess I can wait
@@ -800,9 +814,21 @@ I said I was sorry
 I should have said something earlier
 I stand corrected
 I still don't understand
+I suppose I should go
+I suppose it could be
+I suppose it does not matter
+I suppose it makes sense
 I suppose not
 I suppose so
+I suppose that could be true
+I suppose that is possible
+I suppose there is a reason
+I suppose we could try
+I suppose we should go
+I suppose you are right
 I take it back
+I take it we are leaving
+I take it you know
 I think it might be
 I think it's better
 I think it's time
@@ -878,6 +904,19 @@ I wish it were
 I wish you could
 I wish you would
 I won't pretend I understand
+I wonder if he knows
+I wonder if I should ask
+I wonder if it is still there
+I wonder if it makes any difference
+I wonder if she knows
+I wonder if that is possible
+I wonder if there is another way
+I wonder if they know
+I wonder if we are too late
+I wonder if we have met before
+I wonder if we should ask
+I wonder if you can hear me
+I wonder if you remember
 I wouldn't count on it
 I wouldn't go that far
 I wouldn't know
@@ -887,7 +926,16 @@ I wouldn't put it that way
 I wouldn't read too much into
 I wouldn't say that
 I'd like to know
+I’d rather ask first
+I’d rather do it myself
+I’d rather go back
+I’d rather leave now
 I'd rather not say
+I’d rather not talk about it
+I’d rather not think about it
+I’d rather start over
+I’d rather stay here
+I’d rather wait here
 I'll be okay
 I'll be right back
 I'll do what I can
@@ -1000,6 +1048,8 @@ if you want to know
 in a manner of speaking
 in any case
 in my experience
+in other words, we wait
+in other words, you forgot
 in that case
 in that sense
 in the first place
@@ -1189,24 +1239,31 @@ I see
 I should think so
 I suppose not
 I suppose so
+I take it
 I take it so
 I think so
 I thought so
 I will
+I wonder
 I wouldn't know
 I'd better go
 I'd better not
 I'd do it
+I'd say so
 I'll be around
+I'll be back later
 I'll be fine
+I'll be one minute
 I'll be right outside
 I'll be right there
 I'll be there
+I'll come back
 I'll do that
 I'll get back to you
 I'll go first
 I'll go with you
 I'll keep looking
+I'll make it quick
 I'll say
 I'll see
 I'll see you then
@@ -1216,17 +1273,24 @@ I'll tell her
 I'm afraid not
 I'm afraid so
 I'm back
+I'm calm
 I'm coming
 I'm confused
 I'm fine
 I'm game
 I'm going
+I'm going back
+I'm going home
 I'm going in
+I'm going to bed
+I'm gone
 I'm here
 I'm home
 I'm in
 I'm just saying
+I'm kidding
 I'm listening
+I'm new
 I'm not
 I'm not --
 I'm not alone
@@ -1235,12 +1299,15 @@ I'm not sure
 I'm not--
 I'm not—
 I'm okay
+I'm only saying
 I'm out
 I'm serious
 I'm sorry
 I'm still here
 I'm sure
+I'm sure he will
 I'm surprised
+I'm talking
 I'm there
 I'm trying
 I'm waiting
@@ -1248,12 +1315,16 @@ I'm with him
 I'm with you
 I'm working
 I'm working on it
+I'm wrong
+I've been there
 I've been thinking
 I've been working
 I've got it
 I've got nothing
 I've had enough
 I've heard enough
+I've heard of those
+I've seen him
 if we must
 if you say so
 in a minute
@@ -1283,19 +1354,26 @@ is there something else
 isn't that so
 it always does
 it can be
+it depends
 it did
 it does
 it is
+it just came out
 it may be
+it means nothing
+it might
 it sure is
 it was
 it was nothing
+it was strange
 it won't
 it won't take long
 it would
 it's a surprise
+it's all good
 it's all okay now
 it's all right
+it's almost over
 it's better
 it's coming
 it's enough
@@ -1306,6 +1384,9 @@ it's here
 it's him
 it's him, isn't it
 it's in here
+it's in the kitchen
+it's in there
+it's just a question
 it's just me
 it's mine
 it's no good
@@ -1313,6 +1394,7 @@ it's not here
 it's not him
 it's open
 it's over
+it's something else
 it's strange
 it's us
 it's what we do

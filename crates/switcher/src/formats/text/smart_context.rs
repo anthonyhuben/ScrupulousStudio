@@ -890,6 +890,20 @@ mod tests {
     }
 
     #[test]
+    fn expanded_location_and_conversation_variants_are_recognized() {
+        assert!(bare_scene_heading("HOSPITAL/WAITING ROOM - DAY"));
+        assert!(bare_scene_heading("HALLWAY - A BIT LATER"));
+        assert!(role_cue("assistant principal"));
+        assert!(delivery_direction("off a brief glance"));
+        assert!(is_shot("EXTREME LONG SHOT", true));
+        assert!(transition_wording("FADE BACK OUT TO:"));
+        assert!(section_marker("ACT NO. 3"));
+        assert!(!transition_wording("ACT NO. 3"));
+        assert!(dialogue_wording("Would you mind saying that again?"));
+        assert!(speech_evidence("The door is open."));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

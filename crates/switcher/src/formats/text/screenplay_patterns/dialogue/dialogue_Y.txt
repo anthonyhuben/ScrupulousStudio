@@ -161,6 +161,20 @@ you’re not
 [dialogue_questions]
 yeah, why
 you expecting someone
+you mean it happened before
+you mean it was you
+you mean right here
+you mean right now
+you mean that is all
+you mean the first one
+you mean the last one
+you mean the other one
+you mean the same thing
+you mean they are here
+you mean we have to leave
+you mean we should wait
+you mean you knew already
+you mean you were there
 you waiting for someone
 you'll what
 you're leaving already
@@ -233,6 +247,9 @@ you may have a point
 you might be right
 you might be right about it
 you might be right about that
+you might want to look again
+you might want to sit down
+you might want to wait
 you must be joking
 you must be thinking of someone else
 you must be thinking of something else
@@ -274,6 +291,8 @@ you weren't even there
 you what
 you win
 you'd be surprised
+you'd better ask first
+you'd better be sure
 you'd have to ask
 you'd think so
 you're asking the wrong person
@@ -300,17 +319,25 @@ you've got to be kidding
 yeah, all right
 yeah, okay
 yeah, that one
+yes and no
 yes it did
 yes it is
 yes please
 yes way
+yes, he did
+yes, indeed
 yes, it does
 yes, it is
 yes, it was
+yes, it will
 yes, it would
 yes, of course
 yes, please
+yes, that's right
 yes, there is
+yes, we did
+yes, we do
+yes, well
 yes, yes
 you and me
 you bet
@@ -329,22 +356,31 @@ you read my mind
 you said it
 you tell me
 you were right
+you'd better go
 you'd better not
 you'll be fine
 you'll be okay
 you'll do fine
+you're a good friend
 you're all right
 you're all set
 you're back
+you're coming
+you're doing it again
 you're fine
+you're going home
 you're home
+you're home now
 you're kidding
+you're my family
 you're my sister
 you're nervous
 you're not coming
 you're not going anywhere
 you're not wrong
 you're okay
+you're out of line
+you're really here
 you're right
 you're shaking
 you're sure

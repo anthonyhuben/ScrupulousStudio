@@ -12,8 +12,10 @@ HOURS LATER
 hall
 hall by the gym
 hall closet
+hall near library
 hall near the library
 hall of records
+hall outside lab
 hall outside library
 hall outside the cafeteria
 hall outside the classroom
@@ -36,6 +38,8 @@ hall outside the records office
 hall outside the restaurant
 hall outside the staff lounge
 hall outside the waiting room
+hall/lecture hall
+hall/lounge
 hallway
 hallway at school
 hallway behind the reception desk
@@ -44,6 +48,8 @@ hallway beside the waiting room
 hallway between classrooms
 hallway by the reception desk
 hallway in city hall
+hallway outside library
+hallway outside school gym
 hallway outside the admissions office
 hallway outside the apartment
 hallway outside the bathroom
@@ -62,6 +68,9 @@ hallway outside the principal's office
 hallway outside the school gym
 hallway outside the school library
 hallway outside the staff room
+hallway/cafeteria
+hallway/classroom
+hallway/stairs/landing
 harbor office
 head office
 help desk
@@ -126,11 +135,18 @@ hospital waiting area entrance
 hospital waiting room
 hospital waiting room doorway
 hospital ward
+hospital/adjacent corridor
+hospital/basement corridor
+hospital/basement garage
 hospital/corridor
 hospital/elevator
+hospital/elevator alcove
+hospital/front desk
 hospital/morgue
 hospital/parking lot
 hospital/reception
+hospital/stairwell
+hospital/waiting room
 hostel lobby
 hotel
 hotel banquet room

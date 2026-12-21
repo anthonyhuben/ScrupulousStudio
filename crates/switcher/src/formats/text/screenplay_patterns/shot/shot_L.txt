@@ -37,6 +37,7 @@ long lens view down the corridor
 long shot through the doorway
 long view along the platform
 low angle from the doorway
+low angle from the floor
 low angle from the hallway
 low angle from the landing
 low angle on the stairs
@@ -48,6 +49,7 @@ low-angle shot
 
 [shot_standalone]
 locked frame
+locked-off shot
 long shot
 loose frame
 low angle pov

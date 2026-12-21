@@ -63,10 +63,14 @@ push in:
 
 [shot_framing]
 point of view from
+point of view from the doorway
 point of view shot
+point of view through the window
+point-of-view from the doorway
 point-of-view shot
 point-of-view shot down the corridor
 point-of-view shot through the window
+point-of-view through the window
 pov across
 POV at eye level
 pov from inside
@@ -95,6 +99,7 @@ pan across the open notebook
 pan across the row of desks
 pan across the row of windows
 pan across to
+pan along the row of chairs
 pan back across the room
 pan back to the open doorway
 pan back to the television
@@ -102,6 +107,7 @@ pan back toward the reception desk
 pan down to the page
 pan from the desk to the empty doorway
 pan from the doorway to the desk
+pan from the doorway to the window
 pan from the monitor to the room
 pan from the reflection to the room
 pan from the window to the desk
@@ -134,6 +140,8 @@ push in toward
 push in toward the reflected face
 
 [shot_standalone]
+point of view shot
+point-of-view shot
 POV insert
 profile angle
 

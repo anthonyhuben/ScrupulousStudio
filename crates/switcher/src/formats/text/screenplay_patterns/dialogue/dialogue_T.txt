@@ -105,7 +105,9 @@ tell me about it
 that can't be right
 that could explain it
 that depends on
+that depends on the timing
 that depends on what you mean
+that depends on who is asking
 that does it
 that doesn't follow
 that doesn't make it right
@@ -232,6 +234,10 @@ that's what it sounds like
 that's what you think
 that's what you're supposed to do
 that's why we have to move
+the thing is, I don't know
+the thing is, we already tried
+then again, maybe not
+then again, we could wait
 there has to be another way
 there isn't much
 there you are
@@ -280,6 +286,9 @@ this is not the time
 this is the last thing
 this isn't what I meant
 this way
+to be honest, I don't know
+to be honest, I forgot
+to be honest, I never asked
 to be perfectly honest
 
 [dialogue_requests]
@@ -378,12 +387,14 @@ thanks for waiting
 thanks for your help
 thanks so much
 thanks very much
+that can't be good
 that depends
 that it is
 that one
 that was cool
 that was the idea
 that went well
+that would be wrong
 that would explain it
 that's a good point
 that's a good sound
@@ -392,9 +403,11 @@ that's a relief
 that's a start
 that's a thought
 that's all
+that's all I'm saying
 that's better
 that's different
 that's enough
+that's everything
 that's exactly it
 that's fine
 that's funny
@@ -404,6 +417,8 @@ that's him
 that's it
 that's mine
 that's more like it
+that's my boy
+that's my girl
 that's new
 that's odd
 that's right
@@ -418,6 +433,7 @@ that's up to you
 that's why I'm here
 that's yours
 the first what
+the thing is
 then again
 then do it
 then sit
@@ -435,15 +451,22 @@ there you go
 there, there
 they are
 they did
+they didn't
 they do
+they don't know
 they know
+they were here
 they will
+they won't
+they're already here
 they're coming
 they're gone
 they're good
 they're here
+they're leaving
 they're not
 they're not here
+they're really good
 think again
 think so
 this can't be

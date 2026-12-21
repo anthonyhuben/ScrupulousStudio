@@ -52,6 +52,7 @@ EARLIER THE SAME DAY
 earlier the same evening
 earlier the same morning
 EARLIER THE SAME NIGHT
+end of day
 
 [scene_locations]
 editing suite
@@ -76,6 +77,7 @@ elevator shaft
 elevator shaft entrance
 elevator vestibule
 elevator waiting area
+elevator/lobby
 emergency admissions desk
 emergency call center
 emergency department corridor

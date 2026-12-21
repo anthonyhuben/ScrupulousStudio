@@ -51,3 +51,4 @@ side profile
 split diopter
 split screen insert
 static camera
+static shot

@@ -29,6 +29,7 @@ DAY - SOME TIME EARLIER
 DAY - SOME TIME LATER
 DAY - THE NEXT DAY
 DAY - YEARS EARLIER
+day to night
 DAYBREAK
 DAYLIGHT
 DAYS EARLIER
@@ -80,6 +81,7 @@ dining room table setting
 dining room threshold
 dining room window
 dining room window seat
+dining room/foyer
 dispatch office
 dispatch room
 display window

@@ -61,6 +61,7 @@ plant operator
 platform announcer
 platform attendant
 platform supervisor
+play-by-play announcer
 playground supervisor
 podcaster
 police
@@ -109,6 +110,8 @@ production coordinator
 production runner
 professor
 project manager
+projection operator
+projectionist
 property caretaker
 property clerk
 property manager

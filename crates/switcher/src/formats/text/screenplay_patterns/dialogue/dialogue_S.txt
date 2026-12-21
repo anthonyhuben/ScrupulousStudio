@@ -89,12 +89,15 @@ say it a little louder
 say it a little more slowly
 say it again
 say it in your own words
+say more
 say no more
 say no more about it
 say that again
 say that in your own words
 say that last part again
 say that one more time
+say the line
+say what
 say what you mean
 say whatever comes to mind
 set it down over there
@@ -116,6 +119,10 @@ stay where you are
 stay with me
 stay with me on this
 stop her
+stop him from talking
+stop laughing
+stop right now
+stop right there
 stop saying that
 stop talking
 stop that
@@ -142,18 +149,33 @@ seems fair
 seems like it
 seriously now
 shall we
+she could be anywhere
 she did
+she didn't say
 she does
+she doesn't know anything
 she is
+she just took off
+she knew
+she said
+she should have
+she was right
+she won't
+she's a student
+she's coming
 she's fine
 she's gone
 she's got a point
 she's here
+she's inside
+she's okay
+she's one of them
 she's right
 short version
 should be fine
 should have known
 should I
+shouldn't we
 shut the door
 shut up
 shut your mouth

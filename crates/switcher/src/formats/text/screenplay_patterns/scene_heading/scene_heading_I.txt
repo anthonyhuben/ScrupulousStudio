@@ -22,6 +22,7 @@ indoor basketball court
 indoor pool
 indoor running track
 industrial building
+industrial building/corridor
 industrial garage
 industrial park outside the factory
 infirmary

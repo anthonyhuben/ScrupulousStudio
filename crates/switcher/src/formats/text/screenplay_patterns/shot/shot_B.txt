@@ -60,3 +60,4 @@ back to scene
 
 [shot_standalone]
 back on the display
+bird's-eye shot

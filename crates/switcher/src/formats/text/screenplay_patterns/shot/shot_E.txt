@@ -41,10 +41,14 @@ extreme close on the printed line
 extreme close shot
 extreme close up on the date
 extreme close up on the ink
+extreme close-up of the clock
+extreme close-up of the handwriting
 eye level shot
 eye-level shot
 
 [shot_standalone]
+establishing shot
+extreme long shot
 extreme wide
 
 [shot_labels]

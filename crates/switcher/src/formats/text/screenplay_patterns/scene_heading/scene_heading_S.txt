@@ -7,7 +7,9 @@ SAME TIME
 SAME TIME - DAY
 SAME TIME - NIGHT
 SECONDS LATER
+six months before
 SMALL HOURS
+soon after
 SUNRISE
 SUNSET
 
@@ -27,6 +29,7 @@ SEVERAL WEEKS LATER
 SEVERAL YEARS LATER
 SOME TIME AGO
 SOME TIME LATER
+sometime later
 
 [scene_locations]
 sales counter
@@ -61,6 +64,7 @@ school cafeteria counter
 school cafeteria entrance
 school cafeteria line
 school cafeteria serving area
+school campus
 school classroom
 school classroom door
 school classroom doorway
@@ -95,6 +99,7 @@ school hall/lounge
 school hallway
 school hallway lockers
 school hallway stairwell
+school hallway/lounge
 school health office
 school health room
 school kitchen
@@ -136,6 +141,7 @@ school stair landing
 school stairway
 school stairwell
 school stairwell landing
+school steps
 school student lounge
 school student services office
 school television studio
@@ -187,6 +193,7 @@ side corridor
 side door
 side entrance
 side landing
+side of gym
 side of the gym
 side room
 side street
@@ -260,6 +267,7 @@ storage closet
 storage locker
 storage room
 storage room behind the shop
+storage room/basement
 store aisle
 store checkout aisle
 store counter
@@ -272,8 +280,10 @@ store loading entrance
 store stock room
 store stockroom
 store window
+store/parking lot
 storefront window
 street
+street by diner
 street by the diner
 street corner
 street corner crosswalk
@@ -281,12 +291,15 @@ street crossing
 street curb
 street entrance
 street intersection
+street near school
 street near the school
 street outside the hospital
 street outside the school
 street outside the shop
 street outside the station
 street vendor stall
+street/alley
+street/parking lot
 student store
 studio
 studio booth
@@ -310,10 +323,12 @@ studio viewing room
 studio viewing room doorway
 suburban basement
 suburban front yard
+suburban home
 suburban intersection
 suburban sidewalk
 suburban street
 suburban street corner
+suburban street/sidewalk
 subway car
 subway entrance
 subway mezzanine

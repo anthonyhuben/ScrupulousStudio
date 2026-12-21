@@ -4,6 +4,9 @@
 [scene_times]
 PRE-DAWN
 PREDAWN
+present
+present day
+previous night
 
 [scene_locations]
 park
@@ -32,6 +35,7 @@ parking lot exit
 parking lot exit lane
 parking lot of the shop
 parking lot walkway
+parking lot/street
 parking ramp
 parking structure
 passageway
