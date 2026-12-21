@@ -2,6 +2,7 @@
 use super::{
     LiveWriting, WritingTask,
     chat::ChatRequest,
+    context::ComposePrompt,
     model::{self, GeneratedPasses, GeneratedText, GenerationUpdate, WritingModel},
 };
 use scrupulous_studio_engine::SceneDraftFormat;
@@ -20,10 +21,12 @@ use std::{
 const FLAG: &str = "--scene-writing-worker";
 pub(super) const MAX_PROMPT_BYTES: usize = 96 * 1024;
 const MAX_CHAT_BYTES: usize = 512 * 1024;
+// Account for JSON escaping of Scruple and the optional background sections.
+const MAX_COMPOSE_BYTES: usize = 512 * 1024;
 
 pub(super) enum Request {
     Compose {
-        prompt: String,
+        prompt: ComposePrompt,
         task: WritingTask,
         format: SceneDraftFormat,
     },
@@ -81,11 +84,14 @@ pub fn run_if_requested() -> bool {
         if !file.is_cached(Path::new(&dir)) {
             return Err("Download the selected writing model in the workstation first.".into());
         }
+        let structured = worker_args.iter().any(|arg| arg == "--context");
         let mut prompt = String::new();
         let limit = if fact {
             1024
         } else if mode == Some("--chat") {
             MAX_CHAT_BYTES
+        } else if structured {
+            MAX_COMPOSE_BYTES
         } else {
             MAX_PROMPT_BYTES
         };
@@ -110,6 +116,14 @@ pub fn run_if_requested() -> bool {
                 Some("--ideas") => WritingTask::Brainstorm,
                 Some("--revise") => WritingTask::Revise,
                 _ => WritingTask::Draft,
+            };
+            let prompt = if structured {
+                serde_json::from_str(&prompt).map_err(|_| "Could not read the writing context.")?
+            } else {
+                ComposePrompt {
+                    required: prompt,
+                    ..Default::default()
+                }
             };
             Request::Compose {
                 prompt,
@@ -181,7 +195,15 @@ pub(super) fn generate(
                     command.arg("--from-plan");
                 }
             }
-            command.arg("--scruple");
+            command.args(["--scruple", "--context"]);
+            let prompt = serde_json::to_string(&prompt)
+                .map_err(|_| "Could not prepare the writing context.")?;
+            if prompt.len() > MAX_COMPOSE_BYTES {
+                return Err(
+                    "The writing context is too large. Shorten the notes or reduce references."
+                        .into(),
+                );
+            }
             prompt
         }
         Request::Fact(question) => {

@@ -1,6 +1,7 @@
 //! A local screenplay drafting and chat panel for Scrupulous Studio desktop.
 mod chat;
 mod context;
+mod continuity;
 mod facts;
 mod model;
 mod outline;
@@ -11,11 +12,11 @@ pub use worker::run_if_requested;
 
 use crate::model_download;
 use chat::{ChatTarget, Conversation};
+use context::{compose_prompt, scene_heading};
 #[cfg(test)]
-use context::writing_prompt;
-use context::{scene_heading, writing_prompt_as};
+use context::{writing_prompt, writing_prompt_as};
 use model::{GeneratedPasses, GeneratedText, WritingModel};
-use scrupulous_studio_doc::{Document, Id};
+use scrupulous_studio_doc::{Document, Element, Id, Paragraph};
 use scrupulous_studio_engine::{SceneDraftEdit, SceneDraftFormat, scene_draft};
 use scrupulous_studio_ui::{
     AI_WORKSTATION_NAME, SceneSnapshot, ScriptApp, eligible_heading, scene_at_cursor,
@@ -118,6 +119,7 @@ impl SceneTarget {
 struct Brief {
     target: SceneTarget,
     use_scene_plan: bool,
+    selected_only: bool,
     references: Vec<Id>,
     instructions: String,
     notes: Vec<Note>,
@@ -252,7 +254,8 @@ struct Draft {
     revise: bool,
     format: SceneDraftFormat,
     result: GeneratedText,
-    source_error: Option<String>,
+    preview: Result<Vec<Paragraph>, String>,
+    edit_source: bool,
 }
 
 impl Draft {
@@ -297,25 +300,25 @@ impl Draft {
         if let Some(formatted) = formatted {
             result.text = formatted;
         }
-        let mut draft = Self {
+        let preview =
+            scene_draft::parse_as(&result.text, !revise, format).map_err(|error| error.to_string());
+        Self {
             target,
             revise,
             format,
             result,
-            source_error: None,
-        };
-        draft.validate_source();
-        draft
+            edit_source: preview.is_err(),
+            preview,
+        }
     }
 
     fn validate_source(&mut self) {
-        self.source_error = scrupulous_studio_engine::scene_draft::validate_as(
-            &self.result.text,
-            !self.revise,
-            self.format,
-        )
-        .err()
-        .map(|error| error.to_string());
+        self.preview = scene_draft::parse_as(&self.result.text, !self.revise, self.format)
+            .map_err(|error| error.to_string());
+    }
+
+    fn complete(&self) -> bool {
+        self.preview.is_ok() && !self.result.reached_limit
     }
 
     fn edit(&self, document: &Document) -> Result<SceneDraftEdit, &'static str> {
@@ -539,18 +542,21 @@ impl AiWorkstation {
                             passes,
                         }) => {
                             if let Some((passes, error)) = passes.for_review(cancelled) {
+                                let first = Draft::new_as(
+                                    layout,
+                                    target.clone(),
+                                    revise,
+                                    format,
+                                    passes.first,
+                                );
+                                let second = passes.second.map(|text| {
+                                    Draft::new_as(layout, target, revise, format, text)
+                                });
                                 brief.draft = Some(Passes {
-                                    first: Draft::new_as(
-                                        layout,
-                                        target.clone(),
-                                        revise,
-                                        format,
-                                        passes.first,
-                                    ),
-                                    second: passes.second.map(|text| {
-                                        Draft::new_as(layout, target, revise, format, text)
-                                    }),
-                                    show_second: false,
+                                    show_second: !first.complete()
+                                        && second.as_ref().is_some_and(Draft::complete),
+                                    first,
+                                    second,
                                 });
                                 brief.error = error;
                             }
@@ -1076,6 +1082,13 @@ fn show_brief(ui: &mut egui::Ui, brief: &mut Brief, app: &mut ScriptApp) {
 fn show_scene_context(ui: &mut egui::Ui, app: &mut ScriptApp, brief: &mut Brief) {
     let document = &app.session.document;
     let target = brief.target.resolve(document, app.session.selected);
+    let mut continuity = !brief.selected_only;
+    if ui.checkbox(&mut continuity, "Use screenplay continuity")
+        .on_hover_text("Add nearby scenes and speech patterns from earlier dialogue when space allows. Turn off to use just your selection, references and brief.")
+        .changed()
+    {
+        brief.selected_only = !continuity;
+    }
     ui.checkbox(&mut brief.use_scene_plan, "Use scene plan")
         .on_hover_text("Include the target scene’s Index Card summary, Scene Mapping, and linked Beat Board notes when drafting or revising.");
 
@@ -1234,14 +1247,14 @@ fn start_generation(
         return Err("Add an intention, obstacle, and reaction to the selected scene first.".into());
     }
     let format = settings.format;
-    let prompt = writing_prompt_as(
+    let prompt = compose_prompt(
         document,
         brief,
         snapshot.as_ref().map(|(id, scene)| (*id, scene)),
         task,
         format,
     );
-    if prompt.len() > worker::MAX_PROMPT_BYTES {
+    if prompt.required.len() > worker::MAX_PROMPT_BYTES {
         return Err(
             "The writing prompt is too large. Remove references or shorten the notes, instructions, or target scene."
                 .into(),
@@ -1315,6 +1328,45 @@ fn start_generation(
     )
 }
 
+// Use relative indents in the narrow workstation panel. Reading the draft
+// never round-trips it through a different screenplay format.
+fn show_screenplay(ui: &mut egui::Ui, paragraphs: &[Paragraph]) {
+    let width = ui.available_width();
+    ui.spacing_mut().item_spacing.y = 1.0;
+    for (index, paragraph) in paragraphs.iter().enumerate() {
+        let kind = paragraph.kind;
+        if index > 0 && !matches!(kind, Element::Dialogue | Element::Parenthetical) {
+            ui.add_space(9.0);
+        }
+        let (inset, measure) = match kind {
+            Element::Character => (0.31, 0.69),
+            Element::Parenthetical => (0.22, 0.6),
+            Element::Dialogue => (0.12, 0.76),
+            Element::Transition => (0.55, 0.45),
+            _ => (0.0, 1.0),
+        };
+        let mut text = egui::RichText::new(&paragraph.text).monospace();
+        if matches!(
+            kind,
+            Element::SceneHeading | Element::Character | Element::Shot
+        ) {
+            text = text.strong();
+        }
+        if kind == Element::Parenthetical {
+            text = text.italics();
+        }
+        ui.horizontal_top(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.0;
+            ui.add_space(width * inset);
+            ui.allocate_ui_with_layout(
+                egui::vec2(width * measure, 0.0),
+                egui::Layout::top_down(egui::Align::Min),
+                |ui| ui.add(egui::Label::new(text).wrap().selectable(true)),
+            );
+        });
+    }
+}
+
 fn show_result(
     ui: &mut egui::Ui,
     app: &mut ScriptApp,
@@ -1348,12 +1400,35 @@ fn show_result(
     if draft.result.reached_limit {
         ui.label("The model reached its output limit. Check the ending before applying.");
     }
-    let available = ui.available_width();
-    let preview = egui::ScrollArea::vertical()
-        .id_salt((app.active_document, "script-draft", second))
-        .max_height(260.0)
+    ui.horizontal_wrapped(|ui| {
+        ui.add_enabled_ui(draft.preview.is_ok(), |ui| {
+            ui.selectable_value(&mut draft.edit_source, false, "Screenplay");
+        });
+        ui.selectable_value(&mut draft.edit_source, true, "Edit Scruple");
+        if let Ok(paragraphs) = &draft.preview {
+            let count: usize = paragraphs
+                .iter()
+                .map(|p| p.text.split_whitespace().count())
+                .sum();
+            ui.weak(format!("{count} words"));
+        }
+    });
+    egui::ScrollArea::vertical()
+        .id_salt((
+            app.active_document,
+            "script-draft",
+            second,
+            draft.edit_source,
+        ))
+        .max_height(300.0)
         .show(ui, |ui| {
-            ui.add(
+            if !draft.edit_source
+                && let Ok(paragraphs) = &draft.preview
+            {
+                show_screenplay(ui, paragraphs);
+                return;
+            }
+            let response = ui.add(
                 egui::TextEdit::multiline(&mut draft.result.text)
                     .id(if second {
                         app.ai_workstation_second_result_id()
@@ -1361,14 +1436,14 @@ fn show_result(
                         app.ai_workstation_result_id()
                     })
                     .font(egui::TextStyle::Monospace)
-                    .desired_width(available)
+                    .desired_width(ui.available_width())
                     .desired_rows(8),
-            )
+            );
+            if response.changed() {
+                draft.validate_source();
+            }
         });
-    if preview.inner.changed() {
-        draft.validate_source();
-    }
-    if let Some(error) = &draft.source_error {
+    if let Err(error) = &draft.preview {
         ui.label(error);
     }
     let edit = draft.edit(&app.session.document);
@@ -1377,7 +1452,7 @@ fn show_result(
     }
     ui.horizontal_wrapped(|ui| {
         let apply = ui.add_enabled(
-            !generating && edit.is_ok() && draft.source_error.is_none(),
+            !generating && edit.is_ok() && draft.preview.is_ok(),
             egui::Button::new(if draft.revise {
                 "Replace scene body"
             } else {
@@ -1531,7 +1606,7 @@ mod tests {
                 reached_limit: false,
             },
         );
-        assert_eq!(draft.source_error, None);
+        assert!(draft.preview.is_ok());
         let edit = draft.edit(&app.session.document).unwrap();
         app.apply_scene_draft(edit, draft.result.text).unwrap();
         let added = &app.session.document.paragraphs[original.len()..];
@@ -1803,6 +1878,143 @@ mod tests {
             );
             assert!(!prompt.contains("PRECEDING SCENE PLAN"));
         }
+    }
+
+    #[test]
+    fn automatic_continuity_uses_prior_voices_and_respects_both_scene_boundaries() {
+        let mut doc = scrupulous_switcher::scruple::read(&scruple_source(&[
+            ("SceneHeading", "EXT. GARAGE - MORNING"),
+            ("Character", "INEZ (V.O.)"),
+            ("Dialogue", "There's a fee for that. Payable in pie."),
+            ("Character", "CAL"),
+            ("Parenthetical", "(counting)"),
+            ("Dialogue", "Two slices. That's my ceiling."),
+            ("Character", "ANN"),
+            ("Dialogue", "Nobody asked for a witness."),
+            ("SceneHeading", "INT. HALL - DAY"),
+            ("Character", "CAL"),
+            ("Dialogue", "Omitted scene dialogue."),
+            ("SceneHeading", "INT. BREAK ROOM - NIGHT"),
+            (
+                "Action",
+                "Inez folds a pink slip into a paper crane. Cal catches her at it.",
+            ),
+            ("SceneHeading", "EXT. BUS STOP - NIGHT"),
+            ("Action", "Cal slips the paper crane into his coat pocket."),
+            ("Character", "INEZ"),
+            ("Dialogue", "The last bus is always early."),
+        ]))
+        .unwrap();
+        doc.paragraphs[8].omitted = true;
+        let id = doc.paragraphs[11].id;
+        let scene = SceneSnapshot::capture(&doc, id).unwrap();
+        let mut brief = Brief {
+            instructions: "Inez tries to get Cal to cover her last shift. Dry humor, under half a page. Joanna never appears.".into(),
+            ..Default::default()
+        };
+        let draft = writing_prompt(&doc, &brief, Some((id, &scene)), WritingTask::Draft);
+        assert!(draft.contains("INEZ — short conversational lines, ends on a shorter phrase"));
+        assert!(draft.contains("CAL — clipped replies, starts short and elaborates"));
+        assert!(!draft.contains("ANN —"));
+        assert!(!draft.contains("Payable in pie"));
+        assert!(!draft.contains("Two slices"));
+        assert!(!draft.contains("The last bus"));
+        assert!(!draft.contains("Nobody asked"));
+        assert!(!draft.contains("Omitted scene"));
+        assert!(draft.contains("Cal slips the paper crane"));
+        assert!(draft.contains("Inez folds"));
+        assert!(draft.find("EARLIER DIALOGUE").unwrap() < draft.find(&brief.instructions).unwrap());
+        let revision = writing_prompt(&doc, &brief, Some((id, &scene)), WritingTask::Revise);
+        assert!(!revision.contains("The last bus"));
+        brief.selected_only = true;
+        let focused = writing_prompt(&doc, &brief, Some((id, &scene)), WritingTask::Draft);
+        assert!(focused.contains("Inez folds"));
+        assert!(focused.contains(&brief.instructions));
+        assert!(!focused.contains("EARLIER DIALOGUE"));
+        assert!(!focused.contains("Cal slips the paper crane"));
+    }
+
+    #[test]
+    fn appending_uses_the_last_visible_ending_without_retargeting_the_edit() {
+        let mut app = screenplay();
+        let doc = &mut app.session.document;
+        doc.paragraphs[2].omitted = true;
+        let mut brief = Brief {
+            target: SceneTarget::End,
+            ..Default::default()
+        };
+        assert_eq!(brief.target.resolve(doc, doc.paragraphs[0].id), None);
+        let prompt = writing_prompt(doc, &brief, None, WritingTask::Draft);
+        assert!(prompt.contains("Mara reads the empty timetable."));
+        assert!(!prompt.contains("A light goes out."));
+        brief.selected_only = true;
+        assert!(!writing_prompt(doc, &brief, None, WritingTask::Draft).contains("Mara reads"));
+    }
+
+    #[test]
+    fn excerpt_cuts_keep_spoken_lines_attributed() {
+        let doc = scrupulous_switcher::scruple::read(&scruple_source(&[
+            ("SceneHeading", "EXT. STATION - DAY"),
+            ("Action", "A bell rings."),
+            ("Character", "MARA"),
+            ("Parenthetical", "(under her breath)"),
+            ("Dialogue", "There goes my train."),
+        ]))
+        .unwrap();
+        let scene = SceneSnapshot::capture(&doc, 1).unwrap();
+        let (start, _) =
+            context::format_scene_body(&scene, WORKSTATION_FORMAT, context::Excerpt::Start(20));
+        let (tail, _) =
+            context::format_scene_body(&scene, WORKSTATION_FORMAT, context::Excerpt::Tail(22));
+        assert_eq!(start.trim(), scruple_source(&[("Action", "A bell rings.")]));
+        assert_eq!(
+            tail.trim(),
+            scruple_source(&[("Character", "MARA"), ("Dialogue", "There goes my train.")])
+        );
+    }
+
+    #[test]
+    fn screenplay_preview_tracks_source_edits_and_indents_speech() {
+        let source = scruple_source(&[
+            ("SceneHeading", "EXT. STATION - DAY"),
+            ("Action", "A bell rings."),
+            ("Character", "MARA"),
+            ("Dialogue", "My train."),
+        ]);
+        let mut draft = Draft::new(
+            None,
+            false,
+            GeneratedText {
+                text: source.clone(),
+                reached_limit: false,
+            },
+        );
+        assert!(!draft.edit_source && draft.complete());
+        let ctx = egui::Context::default();
+        let mut frame = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.set_max_width(270.0);
+            show_screenplay(ui, draft.preview.as_ref().unwrap());
+        });
+        frame.textures_delta.clear();
+        let x = |line: &str| {
+            frame
+                .shapes
+                .iter()
+                .find_map(|shape| match &shape.shape {
+                    egui::Shape::Text(text) if text.galley.text() == line => Some(text.pos.x),
+                    _ => None,
+                })
+                .unwrap()
+        };
+        assert!(x("A bell rings.") < x("My train."));
+        assert!(x("My train.") < x("MARA"));
+        assert_eq!(draft.result.text, source);
+        draft.result.text = "broken".into();
+        draft.validate_source();
+        assert!(draft.preview.is_err());
+        draft.result.text = source.replace("My train.", "Our train.");
+        draft.validate_source();
+        assert_eq!(draft.preview.unwrap()[3].text, "Our train.");
     }
 
     #[test]
@@ -2274,7 +2486,7 @@ mod tests {
                     reached_limit: false,
                 },
             );
-            assert_eq!(draft.source_error.is_none(), accepted);
+            assert_eq!(draft.preview.is_ok(), accepted);
             if accepted {
                 assert_eq!(
                     draft.result.text.trim(),
@@ -2315,17 +2527,17 @@ mod tests {
             },
         );
         assert_eq!(draft.result.text, body);
-        assert!(draft.source_error.is_none());
+        assert!(draft.preview.is_ok());
 
         draft.result.text = scruple_source(&[
             ("SceneHeading", "EXT. DIFFERENT LOCATION - DAY"),
             ("Action", "Mara checks the station clock."),
         ]);
         draft.validate_source();
-        assert!(draft.source_error.is_some());
+        assert!(draft.preview.is_err());
         draft.result.text = body.into();
         draft.validate_source();
-        assert!(draft.source_error.is_none());
+        assert!(draft.preview.is_ok());
     }
 
     #[test]

@@ -1,0 +1,16 @@
+# A new scene owns one heading. A replacement body inherits its heading.
+scene ::= header heading "\n" body
+revision ::= header body
+header ::= "{\"format\":\"Scruple\",\"version\":1}\n"
+heading ::= "{\"kind\":\"SceneHeading\",\"text\":\"" ("INT." | "EXT." | "INT./EXT.") " " text "\"}"
+body ::= beat ("\n" beat)* "\n"?
+beat ::= visual | speech
+visual ::= "{\"kind\":\"" ("Action" | "Shot" | "Transition" | "General" | "Centered" | "Lyrics") content "}"
+speech ::= cue "\n" line ("\n" line)*
+cue ::= "{\"kind\":\"Character" content (",\"dual\":true")? "}"
+line ::= (direction "\n")? dialogue
+direction ::= "{\"kind\":\"Parenthetical" content "}"
+dialogue ::= "{\"kind\":\"Dialogue" content "}"
+content ::= "\",\"text\":\"" text "\""
+text ::= nonspace (nonspace | " ")*
+nonspace ::= [^"\\\x00-\x20] | "\\" ["\\/n]

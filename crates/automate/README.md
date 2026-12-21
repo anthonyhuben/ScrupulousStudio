@@ -37,17 +37,25 @@ Use **Insert into screenplay** on a message to add editable text after the selec
 
 In **Compose**, attach UTF-8 Markdown files as genre and tone notes, a scene description, or character descriptions. You can also type scene or revision instructions in the panel.
 
+**Use screenplay continuity** is on by default in Compose. When drafting at the end, Studio can include the last visible scene’s ending. When inserting between scenes, it can include the next opening beat so the draft can set it up. For drafts and revisions, Studio summarizes earlier dialogue rhythm for up to four relevant speakers using line lengths, questions, pauses and sentence patterns. These are loose suggestions. Turn continuity off to omit automatic context while keeping your selected scene, explicit references, notes and instructions.
+
+Studio counts tokens with the selected model. It leaves out optional context in whole sections to make room for the writing and any second pass. Long revisions can use more output space when available. If the required material alone is too large, shorten it or select a larger context window.
+
 Turn on **Use scene plan** to include the selected scene’s Index Card summary, Scene Mapping fields, and linked Beat Board notes. **Add scene reference…** includes another scene’s summary and a short Scruple excerpt. Click a reference to jump to that scene while keeping the writing target selected.
 
 Choose a scene and select **Outline scene** to generate an editable plan. The model uses the scene, neighboring scenes, existing mapping and linked beats, and the story arc when available. The outline identifies the character's immediate intention, the obstacle, and the reaction, then develops entry pressure, tactics, turns, a decisive choice, and the exit state across three acts. Review or edit the fields and choose **Apply to Scene Mapping**. Applying preserves the board position and can be undone. If the scene or its mapping changed during review, generate a fresh outline.
 
-Select **Write scene from outline** to draft the selected scene body using its mapped intention, obstacle, reaction, and available act beats. Review the Scruple preview before replacing the body. **Second Pass** also supports outlines.
+Select **Write scene from outline** to draft the selected scene body using its mapped intention, obstacle, reaction, and available act beats. Review the screenplay preview before replacing the body. **Second Pass** also supports outlines.
 
 For alternatives, select an **Intention**, **Obstacle**, or **Reaction** brainstorm focus and choose **Brainstorm**. The model offers three directions based on the selected scene and any available plan. Choose **Use idea** to include one direction in a subsequent outline, draft, or revision.
 
 **Draft new scene** prepares one scene for insertion after the target or at the end of the screenplay. When you select a preceding scene, its ending supplies continuity. A one-line premise is enough, and the prompt asks the model to invent missing details. **Revise scene** keeps the selected heading and asks for targeted changes to the scene body. For a narrow revision, specify which line or beat to change and what to keep. The model is asked to copy unaffected passages verbatim. Both prompts give your brief priority. The editable preview validates the selected format before you apply the scene as one undoable edit. The workstation keeps notes and uncommitted previews with each open screenplay during the current session.
 
 The workstation puts background references before the target scene and writing instructions. Its examples show one heading for a new scene and just the body for a replacement. **Second Pass** checks a draft for continuity, compares a revision with the original and requested changes, or checks a scene against its outline. Review the result before applying it, especially when exact wording matters.
+
+During both Compose passes, the local model follows a grammar that keeps the heading separate from the body and pairs speaker cues with dialogue. Chat remains free to answer in prose. When both passes are available, Studio opens the second if the first is incomplete or invalid and the second is complete and valid.
+
+The **Screenplay** view shows the draft with indented dialogue and a word count. Select **Edit Scruple** to change the source. The preview updates from those edits. A draft that fails validation opens in the source editor. Page lengths are approximate. Check the ending if the model reaches its output limit.
 
 Before showing a draft, the workstation can recover Scruple records from JSON arrays, missing headers, and common speaker and dialogue formatting mistakes. If a revision repeats the locked heading, the workstation removes it when it matches the target. A different heading stays in the preview for correction. Check the editable preview before applying the scene.
 

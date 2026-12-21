@@ -2,6 +2,7 @@
 use super::{
     WritingTask,
     chat::{ChatAttachment, ChatRequest, chat_role},
+    context::ComposePrompt,
     worker::Request,
 };
 use crate::model_download::ModelFile;
@@ -178,6 +179,64 @@ const FACT_GRAMMAR: &str = r#"
 root ::= "null" | "\"" [^"\\\x00-\x1f]+ "\""
 "#;
 
+const SCENE_GRAMMAR: &str = include_str!("scene.gbnf");
+
+fn output_grammar(request: &Request) -> Option<(&'static str, &'static str)> {
+    Some(match request {
+        Request::Chat(_) => return None,
+        Request::Fact(_) => (FACT_GRAMMAR, "root"),
+        Request::Compose { task, .. } => match task {
+            WritingTask::Brainstorm => (IDEAS_GRAMMAR, "root"),
+            WritingTask::Plan => (super::outline::GRAMMAR, "root"),
+            WritingTask::Draft => (SCENE_GRAMMAR, "scene"),
+            WritingTask::Revise | WritingTask::FromPlan => (SCENE_GRAMMAR, "revision"),
+        },
+    })
+}
+
+fn stream_reply(request: &Request) -> bool {
+    matches!(
+        request,
+        Request::Chat(_)
+            | Request::Compose {
+                task: WritingTask::Draft | WritingTask::Revise | WritingTask::FromPlan,
+                ..
+            }
+    )
+}
+
+// Reserve the writer's material and room for both answers before considering
+// automatic context. Excerpts are atomic so a cut cannot change who spoke.
+fn compose_tokens(
+    prompt: &ComposePrompt,
+    available: usize,
+    reserve: usize,
+    passes: usize,
+    encode: impl Fn(&str) -> Vec<LlamaToken>,
+) -> (Vec<LlamaToken>, usize) {
+    let required = encode(&prompt.required);
+    let body = prompt
+        .revision_body
+        .clone()
+        .and_then(|range| prompt.required.get(range))
+        .map_or(0, |text| encode(text).len());
+    let preferred = reserve.max(body + 256);
+    let mut remaining = available.saturating_sub(required.len() + preferred * passes);
+    let mut tokens = Vec::new();
+    for section in &prompt.background {
+        if remaining == 0 {
+            break;
+        }
+        let section = encode(section);
+        if section.len() <= remaining {
+            remaining -= section.len();
+            tokens.extend(section);
+        }
+    }
+    tokens.extend(required);
+    (tokens, preferred)
+}
+
 pub(super) fn generate(
     model: WritingModel,
     path: &Path,
@@ -255,11 +314,38 @@ fn complete(
     let user = vocab.tokenize(user, false, true);
     let assistant = vocab.tokenize(assistant, false, true);
     tokens.extend(encode(&role));
+    let refinement = second_pass.then(|| {
+        let instruction = match request {
+            Request::Compose { task, format, .. } => super::context::refinement_prompt(*task, *format),
+            Request::Fact(_) => unreachable!("Quick Query uses a single pass"),
+            Request::Chat(_) => "Check the answer against the latest request and supplied text. Correct unsupported claims. Replace generic advice with a concrete example where useful. Give the complete improved answer in the requested form, without review notes.".to_owned(),
+        };
+        let mut tokens = user.clone();
+        tokens.extend(encode(&instruction));
+        tokens.extend_from_slice(&assistant);
+        tokens
+    });
+    let context_size = context.n_ctx() as usize;
+    let turn_size = refinement.as_ref().map_or(0, Vec::len);
+    let passes = if second_pass { 2 } else { 1 };
+    let mut output_cap = response_tokens;
     match request {
-        Request::Compose { prompt, .. } => {
+        Request::Compose { prompt, task, .. } => {
+            let available = context_size
+                .saturating_sub(tokens.len() + user.len() + assistant.len() + turn_size);
+            let (message, preferred) =
+                compose_tokens(prompt, available, response_tokens, passes, encode);
             tokens.extend_from_slice(&user);
-            tokens.extend(encode(prompt));
+            tokens.extend(message);
             tokens.extend_from_slice(&assistant);
+            if matches!(
+                task,
+                WritingTask::Draft | WritingTask::Revise | WritingTask::FromPlan
+            ) {
+                // The old fixed ceiling cut off longer scenes even when the model
+                // still had room. Allow growth without asking for a longer draft.
+                output_cap = preferred.clamp(3072, 6144);
+            }
         }
         Request::Fact(question) => {
             for (example, reply) in FACT_EXAMPLES {
@@ -273,154 +359,109 @@ fn complete(
             tokens.extend_from_slice(&assistant);
         }
         Request::Chat(chat) => {
-            let budget = (context.n_ctx() as usize).saturating_sub(tokens.len() + response_tokens);
-            tokens.extend(chat_tokens(chat, budget, &user, &assistant, encode)?);
+            let budget = context_size.saturating_sub(tokens.len() + response_tokens);
+            let extra = if second_pass {
+                turn_size + response_tokens
+            } else {
+                0
+            };
+            tokens.extend(chat_tokens(chat, budget, extra, &user, &assistant, encode)?);
         }
     }
-    let context_size = context.n_ctx() as usize;
     if tokens.len() + response_tokens > context_size {
         return Err("The scene and its context exceed this model’s prompt window. Remove scene references, shorten the notes or instructions, or select a model with a larger context window.".into());
     }
 
-    let refinement = second_pass.then(|| {
-        let instruction = match request {
-            Request::Compose { task, format, .. } => super::context::refinement_prompt(*task, *format),
-            Request::Fact(_) => unreachable!("Quick Query uses a single pass"),
-            Request::Chat(_) => "Check the answer against the latest request and supplied text. Correct unsupported claims. Replace generic advice with a concrete example where useful. Give the complete improved answer in the requested form, without review notes.".to_owned(),
-        };
-        let mut tokens = user;
-        tokens.extend(encode(&instruction));
-        tokens.extend(assistant);
-        tokens
-    });
-    let first_limit = refinement.as_ref().map_or(response_tokens, |turn| {
-        // Share the remaining context while leaving the original prompt intact.
-        response_tokens.min((context_size - tokens.len() - turn.len()) / 2)
-    });
-
-    let grammar = if fact {
-        Some(FACT_GRAMMAR)
-    } else if matches!(
-        request,
-        Request::Compose {
-            task: WritingTask::Brainstorm,
-            ..
-        }
-    ) {
-        Some(IDEAS_GRAMMAR)
-    } else if matches!(
-        request,
-        Request::Compose {
-            task: WritingTask::Plan,
-            ..
-        }
-    ) {
-        Some(super::outline::GRAMMAR)
-    } else {
-        None
-    };
-    let grammar = grammar
-        .map(|grammar| LlamaSampler::grammar(weights, grammar, "root"))
-        .transpose()
-        .map_err(|error| format!("Could not constrain the model response. {error}"))?;
+    let first_limit =
+        output_cap.min(context_size.saturating_sub(tokens.len() + turn_size) / passes);
+    let stream_text = stream_reply(request);
     let mut position = 0;
     let mut batch = LlamaBatch::new(BATCH_SIZE, 1);
     let compose = matches!(request, Request::Compose { .. });
-    let mut complete_pass =
-        |tokens: &[LlamaToken], limit, temperature, grammar: Option<_>, report_first| {
-            let end = position + tokens.len();
-            for chunk in tokens.chunks(BATCH_SIZE) {
-                batch.clear();
-                for &token in chunk {
-                    position += 1;
-                    batch
-                        .add(token, position as i32 - 1, &[0], position == end)
-                        .map_err(|error| error.to_string())?;
-                }
-                context
-                    .decode(&mut batch)
-                    .map_err(|error| error.to_string())?;
-            }
-
-            let stream_text = grammar.is_none();
-            let mut sampler = if fact {
-                LlamaSampler::chain_simple(grammar.into_iter().chain([LlamaSampler::greedy()]))
-            } else {
-                LlamaSampler::chain_simple(grammar.into_iter().chain([
-                    LlamaSampler::penalties(weights.n_vocab(), 96, 1.05, 0.0, 0.0),
-                    LlamaSampler::top_k(40),
-                    LlamaSampler::top_p(0.95, 1),
-                    LlamaSampler::min_p(0.05, 1),
-                    LlamaSampler::temp(temperature),
-                    LlamaSampler::dist(u32::MAX), // llama.cpp's random seed sentinel
-                ]))
-            };
-            let mut output = Vec::new();
-            let mut reached_limit = true;
-            let mut last_update: Option<Instant> = None;
-            for _ in 0..limit {
-                let token = sampler.sample(&context, -1);
-                if vocab.is_eog(token) {
-                    reached_limit = false;
-                    break;
-                }
-                vocab.token_to_piece_into(token, &mut output, false, None);
-                if stream_text
-                    && last_update.is_none_or(|time| time.elapsed() >= Duration::from_millis(50))
-                {
-                    let bytes = match std::str::from_utf8(&output) {
-                        Err(error) if error.error_len().is_none() => &output[..error.valid_up_to()],
-                        _ => &output,
-                    };
-                    let text = String::from_utf8_lossy(bytes);
-                    let text = response_text(&text, compose);
-                    if !text.is_empty() {
-                        on_update(GenerationUpdate::Text(text))?;
-                        last_update = Some(Instant::now());
-                    }
-                }
-                batch.clear();
-                batch
-                    .add(token, position as i32, &[0], true)
-                    .map_err(|error| error.to_string())?;
-                context
-                    .decode(&mut batch)
-                    .map_err(|error| error.to_string())?;
+    let mut complete_pass = |tokens: &[LlamaToken], limit, temperature, report_first| {
+        // A grammar sampler carries parse state. Each pass starts at its own root.
+        let grammar = output_grammar(request)
+            .map(|(rules, root)| LlamaSampler::grammar(weights, rules, root))
+            .transpose()
+            .map_err(|error| format!("Could not constrain the model response. {error}"))?;
+        let end = position + tokens.len();
+        for chunk in tokens.chunks(BATCH_SIZE) {
+            batch.clear();
+            for &token in chunk {
                 position += 1;
+                batch
+                    .add(token, position as i32 - 1, &[0], position == end)
+                    .map_err(|error| error.to_string())?;
             }
-            let text = String::from_utf8_lossy(&output);
-            let text = response_text(&text, compose);
-            if text.is_empty() {
-                return Err("The model returned an empty response. Try again.".into());
-            }
-            let result = GeneratedText {
-                text: text.into(),
-                reached_limit,
-            };
-            if report_first {
-                on_update(GenerationUpdate::FirstPass(&result))?;
-            }
-            Ok((result, position))
-        };
+            context
+                .decode(&mut batch)
+                .map_err(|error| error.to_string())?;
+        }
 
-    let (first, used) = complete_pass(&tokens, first_limit, temperature, grammar, second_pass)?;
-    if let Some(turn) = refinement {
-        let limit = response_tokens.min(context_size - used - turn.len());
-        let grammar = if matches!(
-            request,
-            Request::Compose {
-                task: WritingTask::Plan,
-                ..
-            }
-        ) {
-            Some(
-                LlamaSampler::grammar(weights, super::outline::GRAMMAR, "root")
-                    .map_err(|error| format!("Could not constrain the revised outline. {error}"))?,
-            )
+        let mut sampler = if fact {
+            LlamaSampler::chain_simple(grammar.into_iter().chain([LlamaSampler::greedy()]))
         } else {
-            None
+            LlamaSampler::chain_simple(grammar.into_iter().chain([
+                LlamaSampler::penalties(weights.n_vocab(), 96, 1.05, 0.0, 0.0),
+                LlamaSampler::top_k(40),
+                LlamaSampler::top_p(0.95, 1),
+                LlamaSampler::min_p(0.05, 1),
+                LlamaSampler::temp(temperature),
+                LlamaSampler::dist(u32::MAX), // llama.cpp's random seed sentinel
+            ]))
         };
-        return complete_pass(&turn, limit, 0.55, grammar, false).map(|(text, _)| text);
+        let mut output = Vec::new();
+        let mut reached_limit = true;
+        let mut last_update: Option<Instant> = None;
+        for _ in 0..limit {
+            let token = sampler.sample(&context, -1);
+            if vocab.is_eog(token) {
+                reached_limit = false;
+                break;
+            }
+            vocab.token_to_piece_into(token, &mut output, false, None);
+            if stream_text
+                && last_update.is_none_or(|time| time.elapsed() >= Duration::from_millis(50))
+            {
+                let bytes = match std::str::from_utf8(&output) {
+                    Err(error) if error.error_len().is_none() => &output[..error.valid_up_to()],
+                    _ => &output,
+                };
+                let text = String::from_utf8_lossy(bytes);
+                let text = response_text(&text, compose);
+                if !text.is_empty() {
+                    on_update(GenerationUpdate::Text(text))?;
+                    last_update = Some(Instant::now());
+                }
+            }
+            batch.clear();
+            batch
+                .add(token, position as i32, &[0], true)
+                .map_err(|error| error.to_string())?;
+            context
+                .decode(&mut batch)
+                .map_err(|error| error.to_string())?;
+            position += 1;
+        }
+        let text = String::from_utf8_lossy(&output);
+        let text = response_text(&text, compose);
+        if text.is_empty() {
+            return Err("The model returned an empty response. Try again.".into());
+        }
+        let result = GeneratedText {
+            text: text.into(),
+            reached_limit,
+        };
+        if report_first {
+            on_update(GenerationUpdate::FirstPass(&result))?;
+        }
+        Ok((result, position))
+    };
+
+    let (first, used) = complete_pass(&tokens, first_limit, temperature, second_pass)?;
+    if let Some(turn) = refinement {
+        let limit = output_cap.min(context_size.saturating_sub(used + turn.len()));
+        return complete_pass(&turn, limit, 0.55, false).map(|(text, _)| text);
     }
     Ok(first)
 }
@@ -443,6 +484,7 @@ fn response_text(text: &str, compose: bool) -> &str {
 fn chat_tokens(
     request: &ChatRequest,
     budget: usize,
+    extra_reserve: usize,
     user: &[LlamaToken],
     assistant: &[LlamaToken],
     encode: impl Fn(&str) -> Vec<LlamaToken>,
@@ -461,6 +503,8 @@ fn chat_tokens(
         });
     };
 
+    // The latest message and files take priority over extra room for refinement.
+    remaining = remaining.saturating_sub(extra_reserve);
     // Reserve room for screenplay context where available. Keep the newest complete exchanges.
     let mut history_budget = if request.context.is_empty() {
         remaining
@@ -552,6 +596,64 @@ mod tests {
     use scrupulous_studio_engine::SceneDraftFormat;
 
     #[test]
+    fn scene_grammar_and_streaming_are_independent_of_outline_and_chat() {
+        for (task, root, streams) in [
+            (WritingTask::Draft, "scene", true),
+            (WritingTask::Revise, "revision", true),
+            (WritingTask::FromPlan, "revision", true),
+            (WritingTask::Brainstorm, "root", false),
+            (WritingTask::Plan, "root", false),
+        ] {
+            let request = Request::Compose {
+                prompt: ComposePrompt::default(),
+                task,
+                format: SceneDraftFormat::Scruple,
+            };
+            let (grammar, selected) = output_grammar(&request).unwrap();
+            assert_eq!(selected, root);
+            assert!(grammar.contains(&format!("{root} ::=")));
+            assert_eq!(stream_reply(&request), streams);
+        }
+        let chat = Request::Chat(
+            serde_json::from_value(serde_json::json!({
+                "question":"Any ideas?", "previous":[], "context":[]
+            }))
+            .unwrap(),
+        );
+        assert!(stream_reply(&chat));
+        assert!(output_grammar(&chat).is_none());
+    }
+
+    #[test]
+    fn token_budget_keeps_the_brief_and_reserves_original_body_length_for_each_pass() {
+        // Use a byte-level tokenizer to expose boundaries, including multibyte characters.
+        let encode = |s: &str| {
+            s.bytes()
+                .map(|b| LlamaToken(i32::from(b)))
+                .collect::<Vec<_>>()
+        };
+        let body = "雪".repeat(600);
+        let prompt = ComposePrompt {
+            required: format!("A{body}\nKeep this line."),
+            background: vec!["too big".repeat(100), "fits".into()],
+            revision_body: Some(1..body.len() + 1),
+        };
+        let encoded = serde_json::to_string(&prompt).unwrap();
+        let decoded: ComposePrompt = serde_json::from_str(&encoded).unwrap();
+        let two_pass = prompt.required.len() + (body.len() + 256) * 2;
+        let (tokens, preferred) = compose_tokens(&decoded, two_pass + 4, 1536, 2, encode);
+        assert_eq!(preferred, body.len() + 256);
+        assert_eq!(tokens, encode(&format!("fits{}", prompt.required)));
+        let (tokens, _) = compose_tokens(&decoded, two_pass + 3, 1536, 2, encode);
+        assert_eq!(tokens, encode(&prompt.required));
+        let (tokens, _) = compose_tokens(&decoded, two_pass, 1536, 1, encode);
+        assert_eq!(
+            tokens,
+            encode(&(prompt.background.concat() + &prompt.required))
+        );
+    }
+
+    #[test]
     fn chat_prompt_preserves_newest_complete_exchange_and_question_within_budget() {
         let encode = |text: &str| {
             text.bytes()
@@ -582,7 +684,7 @@ mod tests {
             context: vec!["SCREENPLAY EXCERPT".into(), "x".repeat(100)],
             format: SceneDraftFormat::Scruple,
         };
-        let tokens = chat_tokens(&request, 85, &encode("[U]"), &encode("[A]"), encode).unwrap();
+        let tokens = chat_tokens(&request, 85, 0, &encode("[U]"), &encode("[A]"), encode).unwrap();
         let text = String::from_utf8(
             tokens
                 .iter()
@@ -595,7 +697,9 @@ mod tests {
             "[U]Scene?[A]Mara leaves.[U]SCREENPLAY EXCERPT\n\nLATEST MESSAGE\nWhy?[A]"
         );
         assert!(tokens.len() <= 85);
-        assert!(chat_tokens(&request, 3, &[], &[], encode).is_err());
+        let lean = chat_tokens(&request, 85, 75, &encode("[U]"), &encode("[A]"), encode).unwrap();
+        assert_eq!(lean, encode("[U]LATEST MESSAGE\nWhy?[A]"));
+        assert!(chat_tokens(&request, 3, 0, &[], &[], encode).is_err());
     }
 
     #[test]
@@ -612,7 +716,7 @@ mod tests {
                 .map(|byte| LlamaToken(i32::from(byte)))
                 .collect()
         };
-        let tokens = chat_tokens(&request, 150, &[], &[], encode).unwrap();
+        let tokens = chat_tokens(&request, 150, 0, &[], &[], encode).unwrap();
         let text = String::from_utf8(
             tokens
                 .iter()
@@ -623,7 +727,7 @@ mod tests {
         assert!(text.contains("notes.md\n\nLean into the silence."));
         assert!(!text.contains("screenplay excerpt"));
         assert!(text.ends_with("LATEST MESSAGE\nWhat should change?"));
-        let error = chat_tokens(&request, 64, &[], &[], encode).unwrap_err();
+        let error = chat_tokens(&request, 64, 0, &[], &[], encode).unwrap_err();
         assert!(error.contains("Markdown attachments"));
     }
 }

@@ -1,6 +1,6 @@
 //! Assemble local writing context from the screenplay and its planning tools.
 use super::{Brief, NoteKind, WritingTask};
-use scrupulous_studio_doc::{Document, Id, Paragraph};
+use scrupulous_studio_doc::{Document, Element, Id, Paragraph};
 use scrupulous_studio_engine::{
     SceneDraftFormat, sample,
     scene_draft::{MAX_ACTION_LINES, MAX_PARENTHETICAL_LINES},
@@ -10,7 +10,7 @@ use scrupulous_switcher::{fountain, scruple};
 use std::fmt::Write as _;
 
 const REFERENCE_EXCERPT_CHARS: usize = 1200;
-const PRECEDING_EXCERPT_CHARS: usize = 600;
+pub(super) const PRECEDING_EXCERPT_CHARS: usize = 600;
 
 const WRITER_ROLE: &str = "You are the screenwriter for one scene. The writer's brief comes first. Honor the requested language, genre, tone, length and level of adult detail. Use references for continuity. Preserve established voices, relationships, who knows what and what happens next unless the writer changes them.";
 
@@ -108,7 +108,7 @@ fn output_instruction(task: WritingTask, format: SceneDraftFormat) -> &'static s
                 "Start with exactly one uppercase Fountain heading beginning with INT., EXT., or INT./EXT., with a hyphen before the time of day. Leave a blank line and write the complete scene once."
             }
             SceneDraftFormat::Scruple => {
-                "After the JSON header, write exactly one SceneHeading record. Its uppercase text begins with INT., EXT., or INT./EXT., with a hyphen before the time of day. Write the complete scene once under that heading."
+                "After the JSON header, write exactly one SceneHeading record. Its uppercase text begins with INT., EXT., or INT./EXT., with a hyphen before the time of day. Write the complete scene once under that heading. For a page limit, budget roughly 20 short records per page, 10 for half a page, counting cues. Use fewer with long lines."
             }
         },
         WritingTask::Revise | WritingTask::FromPlan => match format {
@@ -206,6 +206,7 @@ pub(super) fn writing_prompt(
     writing_prompt_as(document, brief, target, task, SceneDraftFormat::Scruple)
 }
 
+#[cfg(test)]
 pub(super) fn writing_prompt_as(
     document: &Document,
     brief: &Brief,
@@ -213,6 +214,28 @@ pub(super) fn writing_prompt_as(
     task: WritingTask,
     format: SceneDraftFormat,
 ) -> String {
+    let prompt = compose_prompt(document, brief, target, task, format);
+    prompt.background.concat() + &prompt.required
+}
+
+/// Keep automatically retrieved excerpts separate until the worker can count
+/// actual tokens. Never infer section boundaries from writer-supplied text.
+#[derive(Default, serde::Serialize, serde::Deserialize)]
+pub(super) struct ComposePrompt {
+    pub required: String,
+    pub background: Vec<String>,
+    pub revision_body: Option<std::ops::Range<usize>>,
+}
+
+pub(super) fn compose_prompt(
+    document: &Document,
+    brief: &Brief,
+    target: Option<(Id, &SceneSnapshot)>,
+    task: WritingTask,
+    format: SceneDraftFormat,
+) -> ComposePrompt {
+    let mut background = Vec::new();
+    let mut revision_body = None;
     let mut prompt = String::new();
     let title = document.title_page.title.trim();
     if !matches!(title, "" | "Untitled Screenplay") {
@@ -222,10 +245,12 @@ pub(super) fn writing_prompt_as(
     let shortened_references =
         append_references(&mut prompt, document, &brief.references, target_id, format);
 
-    if matches!(
-        task,
-        WritingTask::Plan | WritingTask::FromPlan | WritingTask::Revise
-    ) && let Some((id, _)) = target
+    if !brief.selected_only
+        && matches!(
+            task,
+            WritingTask::Plan | WritingTask::FromPlan | WritingTask::Revise
+        )
+        && let Some((id, _)) = target
     {
         let scenes: Vec<_> = document
             .paragraphs
@@ -246,7 +271,7 @@ pub(super) fn writing_prompt_as(
                 ),
             ] {
                 if let Some(scene) = neighbor {
-                    let _ = writeln!(prompt, "\n{label}\n{}", scene.text.trim());
+                    let mut section = format!("{label}\n{}\n", scene.text.trim());
                     // References already include the opening and summary. Only a
                     // longer previous scene may need its ending supplied separately.
                     let referenced = brief.references.contains(&scene.id);
@@ -258,12 +283,15 @@ pub(super) fn writing_prompt_as(
                     {
                         let (text, _) = format_scene_body(&snapshot, format, excerpt);
                         if !text.is_empty() {
-                            let _ =
-                                writeln!(prompt, "Scene excerpt ({})\n{text}", format_name(format));
+                            let _ = writeln!(
+                                section,
+                                "Scene excerpt ({})\n{text}",
+                                format_name(format)
+                            );
                         }
                     }
                     if !referenced && !scene.synopsis.trim().is_empty() {
-                        let _ = writeln!(prompt, "Summary: {}", scene.synopsis.trim());
+                        let _ = writeln!(section, "Summary: {}", scene.synopsis.trim());
                     }
                     if let Some(mapping) = document.scene_mappings.get(&scene.id) {
                         for (label, text) in [
@@ -273,23 +301,28 @@ pub(super) fn writing_prompt_as(
                             ("Exit state", &mapping.three_act.act_three.exit_state),
                         ] {
                             if !text.trim().is_empty() {
-                                let _ = writeln!(prompt, "{label}: {}", text.trim());
+                                let _ = writeln!(section, "{label}: {}", text.trim());
                             }
                         }
                     }
+                    section.push('\n');
+                    background.push(section);
                 }
             }
         }
     }
-    if task == WritingTask::Plan
+    if !brief.selected_only
+        && task == WritingTask::Plan
         && let Some(embryo) = &document.story_embryo
     {
-        let _ = writeln!(prompt, "\nSTORY ARC");
+        let mut arc = String::from("STORY ARC\n");
         for (label, text) in embryo.plot_points() {
             if !text.trim().is_empty() {
-                let _ = writeln!(prompt, "{label}: {}", text.trim());
+                let _ = writeln!(arc, "{label}: {}", text.trim());
             }
         }
+        arc.push('\n');
+        background.push(arc);
     }
     // Keep the actual scene and the brief together, after background material.
     if let Some((id, scene)) = target {
@@ -310,11 +343,14 @@ pub(super) fn writing_prompt_as(
             WritingTask::Revise | WritingTask::FromPlan => {
                 let _ = writeln!(
                     prompt,
-                    "\nFIXED SCENE HEADING\n{}\n\nORIGINAL SCENE BODY ({})\n{}",
+                    "\nFIXED SCENE HEADING\n{}\n\nORIGINAL SCENE BODY ({})",
                     formatted_heading,
                     format_name(format),
-                    format_scene_body(scene, format, Excerpt::Full).0
                 );
+                let start = prompt.len();
+                prompt.push_str(&format_scene_body(scene, format, Excerpt::Full).0);
+                revision_body = Some(start..prompt.len());
+                prompt.push('\n');
             }
             WritingTask::Plan | WritingTask::Brainstorm => {
                 let _ = writeln!(
@@ -387,7 +423,23 @@ pub(super) fn writing_prompt_as(
         );
     }
     let _ = write!(prompt, "\n{}", output_instruction(task, format));
-    prompt.trim_start().to_owned()
+    if !brief.selected_only {
+        super::continuity::add_context(document, brief, target, task, format, &mut background);
+    }
+    // Very large mapping fields must not overflow the worker transport.
+    let mut remaining = super::worker::MAX_PROMPT_BYTES;
+    background.retain(|section| {
+        if section.len() > remaining {
+            return false;
+        }
+        remaining -= section.len();
+        true
+    });
+    ComposePrompt {
+        required: prompt,
+        background,
+        revision_body,
+    }
 }
 
 fn format_name(format: SceneDraftFormat) -> &'static str {
@@ -467,6 +519,28 @@ pub(super) fn format_scene_body(
     }
     if from_end {
         paragraphs.reverse();
+        // A dialogue-only tail can misattribute the last line. Carry its cue
+        // across the cut, skipping any earlier lines in that same speech.
+        if shortened
+            && paragraphs
+                .first()
+                .is_some_and(|p| matches!(p.kind, Element::Dialogue | Element::Parenthetical))
+            && let Some(cue) = scene.paragraphs[..scene.paragraphs.len() - paragraphs.len()]
+                .iter()
+                .rev()
+                .find(|p| !matches!(p.kind, Element::Dialogue | Element::Parenthetical))
+            && cue.kind == Element::Character
+            && cue.text.chars().count() <= 80
+        {
+            paragraphs.insert(0, context_paragraph(cue, &cue.text));
+        }
+    } else if shortened {
+        while paragraphs
+            .last()
+            .is_some_and(|p| matches!(p.kind, Element::Character | Element::Parenthetical))
+        {
+            paragraphs.pop();
+        }
     }
     (format_scruple(paragraphs), shortened)
 }

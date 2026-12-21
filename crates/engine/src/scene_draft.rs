@@ -48,7 +48,8 @@ fn detect_format(source: &str) -> SceneDraftFormat {
     }
 }
 
-fn parse_as(
+/// Parse and validate a draft for review using the same rules as insertion.
+pub fn parse_as(
     source: &str,
     complete_scene: bool,
     format: SceneDraftFormat,

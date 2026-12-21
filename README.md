@@ -101,7 +101,7 @@ In the reader, enter a timestamp to jump within a timed track. Select any cue or
 
 ### AI-Assisted Workstation
 
-In desktop Writing View or Page View, choose **View > AI-Assisted Workstation** to open the left panel. Select a local creative-writing model and attach Markdown files for genre and tone, scene, or character context. Draft a new scene or revise an existing scene, then edit the Fountain preview before applying it to the screenplay. [Workstation and model details](crates/automate/README.md#ai-assisted-workstation)
+In desktop Writing View or Page View, choose **View > AI-Assisted Workstation** to open the left panel. Select a local creative-writing model and attach Markdown files for genre and tone, scene, or character context. Draft a new scene or revise an existing one. Review the screenplay preview, switch to **Edit Scruple** for corrections, then apply the scene as one undoable edit. [Workstation and model details](crates/automate/README.md#ai-assisted-workstation)
 
 ### Video Review
 
