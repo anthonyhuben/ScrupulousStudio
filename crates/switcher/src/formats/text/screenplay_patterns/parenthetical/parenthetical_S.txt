@@ -91,6 +91,7 @@ still facing the door
 still holding the page
 still looking away
 still looking down
+still looking toward the door
 still on the phone
 still speaking softly
 still trying to decide
@@ -138,6 +139,7 @@ startled
 stiffly
 still confused
 still listening
+still looking up
 still nothing
 still reading
 still smiling

@@ -66,6 +66,7 @@ haven't we met before
 haven't you heard
 hear what
 how about now
+how about this
 how about we try
 how am I supposed to
 how are we supposed to
@@ -99,6 +100,7 @@ how did you get here
 how did you get on the bus
 how did you get that idea
 how did you get that impression
+how did you hear about it
 how did you know I was here
 how did you know it was me
 how did you know it was there
@@ -111,6 +113,7 @@ how did you know what I meant
 how did you know what to say
 how did you know when to leave
 how did you know where to look
+how did you know which one to choose
 how did you know which way to go
 how do
 how do I do it
@@ -150,6 +153,7 @@ how do you want to handle it
 how does it feel
 how does it get there
 how does it work
+how does that feel
 how does that help
 how does that make you feel
 how does that sound
@@ -177,6 +181,7 @@ how long have you been waiting
 how long have you known
 how long is that going to take
 how long until
+how long was I gone
 how long will it take
 how many are there
 how many times did you ask
@@ -195,6 +200,7 @@ how much of it did you hear
 how much of it do you remember
 how much of that did you hear
 how much time do we have
+how much time is left
 how should
 how so
 how sure are you about that
@@ -202,6 +208,7 @@ how was
 how was I meant to know
 how was I supposed to find out
 how was I supposed to know
+how was I to know
 how was your day
 how will
 how would I know
@@ -267,7 +274,11 @@ he does
 he doesn't know
 he is
 he knows
+he left
 he never said that
+he was here
+he wouldn't do that
+he's a friend
 he's coming
 he's fine
 he's gone

@@ -70,6 +70,7 @@ and what do you think
 any idea when
 any idea why
 anybody home
+are there more
 are they all the same
 are they going
 are they going to notice
@@ -79,6 +80,7 @@ are they waiting for us
 are we agreed
 are we all here
 are we all right
+are we clear
 are we doing the right thing
 are we done with this
 are we going
@@ -100,6 +102,7 @@ are we supposed to
 are we supposed to be here
 are we supposed to know
 are we supposed to wait here
+are we talking about the first one
 are we talking about the same moment
 are we talking about the same thing
 are we talking about the same thing here
@@ -107,10 +110,12 @@ are we there yet
 are we thinking of the same place
 are you asking me or telling me
 are you asking me to decide
+are you asking me to wait
 are you asking what I think
 are you certain
 are you certain about the order
 are you certain about the time
+are you certain that was the question
 are you certain that's what you saw
 are you certain you saw it
 are you coming
@@ -125,10 +130,12 @@ are you going to be there
 are you going to finish that
 are you going to tell me
 are you hearing me at all
+are you hearing what I'm saying
 are you kidding me right now
 are you listening to me
 are you listening to the teacher
 are you listening to what I'm saying
+are you looking at the same page
 are you looking at the same thing
 are you looking for something
 are you okay
@@ -152,14 +159,20 @@ are you sure I said that
 are you sure it was me
 are you sure it was there
 are you sure of that
+are you sure that was the place
+are you sure that was the time
 are you sure that's the date
 are you sure that's the place
 are you sure that's the right one
+are you sure that's what happened
 are you sure that's what you heard
 are you sure that's what you meant
 are you sure that's what you saw
+are you sure this is the right room
+are you sure we have enough time
 are you sure we have time
 are you sure you have enough time
+are you sure you have the right one
 are you sure you have the right page
 are you sure you heard it
 are you sure you heard me
@@ -167,10 +180,12 @@ are you sure you heard the whole thing
 are you sure you know the way
 are you sure you remember
 are you sure you remember correctly
+are you sure you remember it
 are you sure you saw that
 are you sure you want to know
 are you sure you want to leave
 are you sure you want to stay
+are you sure you want to wait
 are you sure you were listening
 are you talking to me now
 are you telling me
@@ -190,6 +205,7 @@ actually, I was going to
 actually, that's true
 actually, we were
 actually, you might be right
+all I can tell you is what I remember
 all I know is what I saw
 all I need is
 all I was saying

@@ -8,6 +8,8 @@ university lecture hall
 university library
 university office
 university reception
+upstairs hall
+upstairs hallway
 utility corridor
 utility room
 utility room doorway

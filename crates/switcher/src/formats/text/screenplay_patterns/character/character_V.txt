@@ -54,8 +54,10 @@ voices
 voices in the crowd
 
 [cue_extensions]
+v. o.
 V.O
 V.O.
+v.o..
 V/O
 V/O.
 VO

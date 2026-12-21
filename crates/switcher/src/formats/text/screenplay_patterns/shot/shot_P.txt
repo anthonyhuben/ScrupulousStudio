@@ -141,3 +141,6 @@ profile angle
 pov
 pull out
 push in
+
+[shot_inline_prefixes]
+pov on

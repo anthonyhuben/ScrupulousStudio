@@ -109,6 +109,7 @@ movie theater aisle
 movie theater lobby
 multipurpose room
 municipal building
+museum
 museum atrium
 museum corridor
 museum display hall

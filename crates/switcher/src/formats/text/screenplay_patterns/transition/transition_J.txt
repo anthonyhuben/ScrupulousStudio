@@ -6,6 +6,7 @@ j cut to
 j-cut to
 jump cut from
 jump cut to
+jump-cut to
 
 [transition_variants]
 jump cut to the empty seat

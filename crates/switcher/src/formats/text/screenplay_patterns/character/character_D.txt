@@ -18,6 +18,7 @@ delivery dispatcher
 delivery driver
 delivery person
 delivery worker
+dentist
 department administrator
 department chair
 department receptionist

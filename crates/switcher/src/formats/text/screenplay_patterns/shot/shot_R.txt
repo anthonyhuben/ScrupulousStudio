@@ -70,4 +70,8 @@ reverse on the sideline
 reverse shot
 
 [shot_labels]
+reverse
+reverse on
+
+[shot_inline_prefixes]
 reverse on

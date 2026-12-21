@@ -1,2 +1,5 @@
 # Section wording beginning with M.
 # One phrase per line. Matching is case-insensitive.
+
+[section_markers]
+main titles

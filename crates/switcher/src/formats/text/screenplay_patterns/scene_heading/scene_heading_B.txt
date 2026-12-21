@@ -142,6 +142,7 @@ break room
 break room doorway
 break room off the kitchen
 bridge
+building
 building basement
 building entrance
 building entrance hall
@@ -168,6 +169,10 @@ bus shelter bench
 bus station
 bus station entrance
 bus station passenger hall
+bus station passenger waiting room
+bus station platform entrance
+bus station ticket counter
+bus station ticket window
 bus station waiting area
 bus station waiting room
 bus stop
@@ -177,6 +182,7 @@ bus stop corner
 bus stop shelter
 bus terminal
 bus terminal entrance
+bus terminal passenger entrance
 bus terminal ticket hall
 bus terminal waiting area
 bus turnaround

@@ -17,6 +17,7 @@ railway platform
 railway station
 railway station concourse
 railway station platform entrance
+railway station ticket hall
 railway station waiting room
 railway tracks
 reading room entrance

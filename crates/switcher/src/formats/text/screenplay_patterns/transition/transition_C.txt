@@ -8,6 +8,8 @@ clock wipe to the next scene
 clock wipe to the present
 credits up
 cross cut to
+cross dissolve
+cross dissolve from black
 CROSS DISSOLVE TO
 cross dissolve to black
 cross dissolve to white
@@ -15,6 +17,10 @@ cross fade to
 cross-cut to
 cross-cut with
 cross-dissolve from
+cross-fade
+cross-fade to
+cross-fade to black
+cross-fade to white
 crosscut between
 crosscut to
 crosscut to the other location
@@ -79,6 +85,7 @@ CUT TO TITLE
 CUT TO WHITE
 
 [transition_variants]
+cross dissolve from the window
 cross dissolve to the next scene
 cross fade into the next scene
 cross-dissolve back to present
@@ -87,6 +94,7 @@ cross-dissolve to black
 cross-dissolve to the next shot
 cross-dissolve to the previous scene
 cross-dissolve to white
+cross-fade from the page to the room
 crossfade from the window to the room
 cut as the door closes
 cut as the music begins
@@ -151,6 +159,7 @@ cut to the following night
 cut to the following shot
 cut to the main titles
 cut to the next image
+cut to the next moment
 cut to the other end of the call
 cut to the recent past
 cut to the reflected image

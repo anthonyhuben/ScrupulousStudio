@@ -48,6 +48,8 @@ insert of the empty chair
 insert of the note
 insert of the photograph
 insert of the screen
+insert photo
+insert rear view mirror
 insert shot from
 insert shot on
 
@@ -63,4 +65,7 @@ insert: scoreboard clock
 [shot_labels]
 insert
 insert shot
+insert shot of
+
+[shot_inline_prefixes]
 insert shot of

@@ -94,6 +94,7 @@ a shadow falls
 a shadow flickers
 a shadow moves
 a short pause, then
+a short silence follows
 a silence follows
 a silence settles
 a voice breaks
@@ -109,6 +110,7 @@ after a beat
 after a brief hesitation
 after a long silence
 after a moment
+after a moment of hesitation
 after a moment of quiet
 after a moment of silence
 after a moment, the room settles
@@ -140,6 +142,7 @@ as the last word trails off
 as the light shifts across the room
 as the noise from the hall recedes
 as the reflection comes into focus
+as the reflection shifts
 as the room comes into focus
 as the screen comes into focus
 as the sound dies away
@@ -239,6 +242,7 @@ a burst of voices comes from the hall
 a bus pulls around the corner
 a bus pulls to a stop outside the school
 a bus rolls to a stop outside
+a chair scrapes across the floor
 a chair scrapes against the floor
 a chair scrapes back
 a chime breaks the silence
@@ -248,9 +252,13 @@ a clock ticks in the empty room
 a clock ticks in the silence
 a cloud of breath hangs in the air
 a cloud of snow settles on the sidewalk
+a cup rattles against the saucer
 a cup tips onto its side
+a distant bell echoes down the hall
 a distant bell rings twice
+a distant bell sounds again
 a distant chime fades into silence
+a door clicks shut behind them
 a door swings slowly open
 a drawer rattles on its runners
 a drop of coffee slides down the side of the mug
@@ -258,9 +266,11 @@ a drop of rain runs down the window
 a drop of water gathers on the rim of the glass
 a drop of water hits the counter
 a faint click breaks the silence
+a faint click comes from the latch
 a faint echo comes back
 a faint hum fills the empty room
 a faint hum rises from the hall
+a faint line of light shows beneath the door
 a faint reflection crosses the glass
 a faint reflection moves across the glass
 a faint vibration runs through the glass
@@ -269,12 +279,15 @@ a figure moves out of frame
 a figure stands in the doorway
 a footstep sounds on the landing
 a gust of air lifts the curtain
+a gust of wind lifts the curtain
 a gust of wind lifts the loose paper
 a hand moves across the screen
 a hand reaches out
 a hand reaches through the doorway
+a hand reaches through the open doorway
 a hand rests on the desk
 a knock sounds at the door
+a lamp lights the far end of the table
 a light comes on in the next room
 a light flashes in the distance
 a light flickers in the hallway
@@ -302,6 +315,7 @@ a muffled voice carries through the wall
 a muffled voice comes through the wall
 a muted thud comes from upstairs
 a narrow band of shadow crosses the desk
+a narrow shadow crosses the open book
 a narrow shadow falls across the threshold
 a page flutters to the floor
 a page lifts and settles in the draft
@@ -310,19 +324,24 @@ a page settles against the open book
 a page turns in the draft
 a pale reflection appears in the window
 a patch of snow slides from the roof
+a patch of sunlight moves across the floor
 a pause opens between the words
+a pause settles over the room
 a pause stretches between them
 a phone buzzes inside the bag
 a phone vibrates against the desk
 a plate slides across the counter
 a pool of light spreads across the floor
+a quiet hum comes from the next room
 a quiet murmur carries down the hall
 a quiet murmur passes down the corridor
 a quiet tapping comes from the hallway
 a receipt slips from the open folder
 a rectangle of light shifts across the ceiling
+a reflection appears in the dark glass
 a reflection appears in the glass
 a reflection doubles in the window
+a reflection moves across the ceiling
 a reflection passes across the glass
 a reflection shifts in the window
 a reflection shimmers on the glass
@@ -330,6 +349,7 @@ a ribbon unfurls across the wrapping paper
 a ripple moves across the surface of the water
 a ripple of laughter runs through the room
 a ripple passes through the crowd
+a ripple spreads across the water
 a row of bottles catches the light
 a row of flowers fills the shop window
 a row of heads turns toward the screen
@@ -344,6 +364,7 @@ a shadow crosses the open doorway
 a shadow crosses the wall
 a shadow falls across the floor
 a shadow falls across the page
+a shadow falls over the open book
 a shadow moves across the wall
 a shadow moves along the far wall
 a shadow passes across the desk
@@ -357,7 +378,9 @@ a soft chime comes from the intercom
 a soft chime comes from the shop entrance
 a soft chime sounds in the distance
 a soft click comes from the latch
+a soft knock breaks the silence
 a soft knock sounds at the door
+a soft murmur comes from the waiting area
 a soft rustle comes from the corner
 a soft scrape breaks the quiet
 a soft sound comes from the hall
@@ -378,12 +401,14 @@ a television image flickers on the screen
 a thin curl of steam rises from the cup
 a thin layer of dust lifts from the page
 a thin line of light reaches the floor
+a thin line of light shows under the door
 a thin reflection runs along the glass
 a thin shadow crosses the doorway
 a trail of footprints crosses the snow
 a trail of footprints cuts across the snow
 a tray rattles as it touches the table
 a voice comes from the hall
+a voice rises above the crowd
 a voice speaks softly
 a whistle sounds in the distance
 a window lights up in the dark

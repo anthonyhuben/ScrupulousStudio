@@ -66,6 +66,7 @@ did he really say that
 did he say where
 did I
 did I get that right
+did I get that wrong
 did I give you that impression
 did I hear that right
 did I hear you correctly
@@ -77,6 +78,7 @@ did I understand you correctly
 did it happen in that order
 did it seem familiar to you
 did it sound different to you
+did it sound that way to you
 did she just say that
 did she say anything else
 did she say when
@@ -88,6 +90,8 @@ did they leave already
 did they make it to practice
 did they say when
 did they tell you why
+did you ask me something
+did you catch the last part
 did you check the schedule
 did you ever think
 did you expect me to say that
@@ -104,6 +108,7 @@ did you hear me come in
 did you hear that
 did you hear the bell
 did you hear the question
+did you hear the whole thing
 did you hear what I said
 did you just hear that
 did you just say
@@ -112,12 +117,14 @@ did you look at the back
 did you make this
 did you mean it literally
 did you mean the first one
+did you mean the other one
 did you mean to say
 did you mean to say that
 did you mean what you said
 did you notice anything
 did you notice anything else
 did you notice anything unusual
+did you notice the time
 did you really mean that
 did you really see that
 did you recognize anything
@@ -125,7 +132,9 @@ did you remember to ask
 did you say something
 did you say we could go
 did you say you were there
+did you see it for yourself
 did you see it happen
+did you see that too
 did you see the same thing
 did you see what happened
 did you see where it went
@@ -137,6 +146,7 @@ did you tell them everything
 did you tell your parents
 did you think I knew
 did you think I meant you
+did you think I was leaving
 did you write this down
 didn't you say
 do I
@@ -145,6 +155,7 @@ do I get to ask a question
 do I have that right
 do I have the wrong idea
 do I have to answer
+do I have to decide now
 do I have to explain it again
 do I have to go
 do I have to sit here
@@ -169,6 +180,7 @@ do you happen to know
 do you have a better explanation
 do you have a different explanation
 do you have a minute
+do you have a moment
 do you have any idea
 do you have any idea how
 do you have any idea what time it is
@@ -180,6 +192,7 @@ do you know what happened
 do you know what happened at school
 do you know what happened next
 do you know what I mean
+do you know what I'm talking about
 do you know what that means
 do you know what time it is
 do you know what we're doing
@@ -195,10 +208,12 @@ do you mind if
 do you mind if I ask
 do you mind if I sit here
 do you mind telling me
+do you remember any of it
 do you remember feeling that way
 do you remember saying that
 do you remember seeing it
 do you remember the address
+do you remember the first part
 do you remember the first time
 do you remember what
 do you remember what happened
@@ -207,6 +222,7 @@ do you remember where
 do you remember where we were
 do you see a connection
 do you see what I mean
+do you see what I mean now
 do you suppose it could be
 do you suppose that's possible
 do you think I had a choice
@@ -222,6 +238,7 @@ do you want me to go on
 do you want me to read it
 do you want me to stay
 do you want the whole story
+do you want to go first
 do you want to hear the rest
 do you want to talk about it
 does anyone else have a question
@@ -247,11 +264,14 @@ does it sound familiar
 does it sound the same to you
 does that answer your question
 does that follow from what I said
+does that make a difference
 does that make more sense
 does that make sense
+does that make sense to you
 does that mean
 does that mean I can go
 does that mean we can go
+does that mean we can leave
 does that mean we should wait
 does that mean we're finished
 does that mean what I think
@@ -349,10 +369,13 @@ didn't think so
 didn't you
 do I
 do it
+do it again
+do it now
 do something
 do tell
 do they
 do what
+do you mean it
 do you mind
 does it matter
 does that follow
@@ -362,10 +385,14 @@ don't ask
 don't bet on it
 don't bother
 don't count on it
+don't do this
+don't go
 don't I
 don't know
 don't mention it
+don't say anything
 don't stop
+don't think so
 don't worry
 don't you
 done and done

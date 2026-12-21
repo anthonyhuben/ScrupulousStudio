@@ -39,6 +39,9 @@ cafeteria seating area
 cafeteria service line
 cafeteria serving counter
 cafeteria serving line
+cafeteria tray return
+cafeteria window side
+campus
 campus athletic center
 campus courtyard
 campus entrance
@@ -82,6 +85,7 @@ cemetery grounds
 cemetery hillside
 cemetery path
 cemetery walkway
+chamber
 changing room
 chapel
 chapel corridor
@@ -115,6 +119,7 @@ city square fountain
 city square walkway
 city street
 classroom
+classroom adjoining corridor
 classroom back row
 classroom back wall
 classroom coat closet
@@ -156,18 +161,22 @@ coffee shop
 coffee shop counter
 coffee shop entrance
 coffee shop table
+college administration lobby
 college administration office
 college admissions desk
 college admissions hall
+college auditorium entrance
 college auditorium foyer
 college campus walkway
 college classroom
 college dormitory
 college faculty lounge
+college faculty office
 college hall
 college lecture hall
 college lecture hall entrance
 college lecture theater
+college lecture theater foyer
 college medical building
 college medical building hallway
 college office
@@ -190,6 +199,7 @@ confectionery kitchen
 conference anteroom
 conference center foyer
 conference center registration desk
+conference center registration hall
 conference control booth
 conference lobby
 conference reception area
@@ -199,6 +209,7 @@ conference room doorway
 conference room entrance
 conference room entrance hall
 conference room hallway
+conference room side door
 conference room side entrance
 conference room table
 conference room waiting area
@@ -241,6 +252,7 @@ courier office
 court chambers
 court clerk's office
 court records room
+courthouse
 courthouse corridor
 courthouse courtroom doorway
 courthouse entrance
@@ -250,10 +262,13 @@ courthouse lobby
 courthouse public corridor
 courthouse public entrance
 courthouse public gallery
+courthouse public gallery entrance
 courthouse records counter
 courthouse steps
 courthouse waiting area
+courthouse waiting corridor
 courthouse witness waiting area
+courtroom
 courtroom corridor
 courtroom entrance
 courtroom gallery

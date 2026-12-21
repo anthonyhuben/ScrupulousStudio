@@ -14,6 +14,7 @@ hall by the gym
 hall closet
 hall near the library
 hall of records
+hall outside library
 hall outside the cafeteria
 hall outside the classroom
 hall outside the clinic
@@ -52,6 +53,7 @@ hallway outside the examination room
 hallway outside the gym
 hallway outside the hospital
 hallway outside the hospital room
+hallway outside the lecture hall
 hallway outside the library
 hallway outside the locker room
 hallway outside the meeting room
@@ -78,6 +80,7 @@ hospital administration office
 hospital admission desk
 hospital admissions
 hospital admissions desk
+hospital admissions lobby
 hospital changing room
 hospital consultation room
 hospital consultation room entrance
@@ -123,6 +126,11 @@ hospital waiting area entrance
 hospital waiting room
 hospital waiting room doorway
 hospital ward
+hospital/corridor
+hospital/elevator
+hospital/morgue
+hospital/parking lot
+hospital/reception
 hostel lobby
 hotel
 hotel banquet room
@@ -138,6 +146,7 @@ hotel entrance hall
 hotel entrance vestibule
 hotel front desk
 hotel garden
+hotel guest elevator lobby
 hotel guest room corridor
 hotel hallway
 hotel kitchen

@@ -230,6 +230,8 @@ that's what I'm talking about
 that's what I'm trying to say
 that's what it sounds like
 that's what you think
+that's what you're supposed to do
+that's why we have to move
 there has to be another way
 there isn't much
 there you are
@@ -294,7 +296,9 @@ take it slow
 take me through it
 take my word for it
 take your time
+tell her
 tell him
+tell him everything
 tell me again
 tell me all about it
 tell me as much as you can
@@ -378,6 +382,8 @@ that depends
 that it is
 that one
 that was cool
+that was the idea
+that went well
 that would explain it
 that's a good point
 that's a good sound
@@ -401,8 +407,10 @@ that's more like it
 that's new
 that's odd
 that's right
+that's something
 that's the idea
 that's the point
+that's the problem
 that's the spirit
 that's the trouble
 that's true

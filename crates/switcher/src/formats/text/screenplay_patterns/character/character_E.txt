@@ -12,6 +12,7 @@ elderly woman
 elementary school teacher
 elevator attendant
 elevator operator
+elevator voice
 emergency admissions clerk
 emergency call handler
 emergency call operator

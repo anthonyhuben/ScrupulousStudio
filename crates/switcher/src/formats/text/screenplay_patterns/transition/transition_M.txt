@@ -20,6 +20,8 @@ match frame to
 MATCH ON ACTION
 match on action to
 match to
+match-cut to
+match-cut to black
 
 [transition_variants]
 match cut back to the present
@@ -41,4 +43,5 @@ match dissolve from the picture to the room
 match dissolve through black
 match dissolve to the next scene
 match dissolve to the reflected view
+match-cut from the page to the window
 music carries over the cut

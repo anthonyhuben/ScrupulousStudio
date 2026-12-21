@@ -13,6 +13,7 @@ time cut to the next morning
 time cut to the next scene
 time cut to the present
 time dissolve
+time dissolve from
 time dissolve to
 time jump
 time jump to

@@ -877,6 +877,19 @@ mod tests {
     }
 
     #[test]
+    fn expanded_format_variants_are_recognized() {
+        assert!(valid_cue_extensions("(CONT D) (O. S.)"));
+        assert!(is_shot("ECU: The page turns.", true));
+        assert!(is_shot("REVERSE: The room comes into view.", true));
+        assert!(transition_wording("CROSS-FADE TO:"));
+        assert!(section_marker("ACT III RESUMES"));
+        assert!(!transition_wording("ACT III RESUMES"));
+        assert!(bare_scene_heading("HOSPITAL STAFF LOUNGE - NIGHT"));
+        assert!(delivery_direction("off a puzzled glance"));
+        assert!(dialogue_wording("What did you hear?"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

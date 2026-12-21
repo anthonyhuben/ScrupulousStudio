@@ -51,3 +51,11 @@ locked frame
 long shot
 loose frame
 low angle pov
+
+[shot_labels]
+l/s
+low angle
+ls
+
+[shot_inline_prefixes]
+low angle on

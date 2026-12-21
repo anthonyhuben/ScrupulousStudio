@@ -47,3 +47,9 @@ hold for a beat on
 hold on
 hold the angle on
 hold the shot on
+
+[shot_labels]
+high angle
+
+[shot_inline_prefixes]
+high angle on

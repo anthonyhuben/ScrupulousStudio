@@ -68,6 +68,11 @@ fade up on
 fade up on black
 fade up on the scene
 fade up to
+fade-in
+fade-in to black
+fade-out
+fade-out to black
+fade-out to white
 flash back from
 flash back to
 flash cut
@@ -91,6 +96,7 @@ from black to the room
 
 [transition_variants]
 fade back in on the room
+fade back to the earlier scene
 fade down as the voices recede
 fade down on the empty room
 fade down on the last image
@@ -105,6 +111,7 @@ fade in from black
 fade in from black, sound first
 fade in from darkness
 fade in on a new scene
+fade in on the empty room
 fade in on the next scene
 fade in on the sound
 fade in over the sound
@@ -119,6 +126,7 @@ fade out into black
 fade out into white
 fade out on the closing page
 fade out on the empty room
+fade out on the final image
 fade out on the last frame
 fade out on the motion
 fade out on the scene

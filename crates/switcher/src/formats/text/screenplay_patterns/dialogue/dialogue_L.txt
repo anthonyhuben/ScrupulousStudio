@@ -66,6 +66,7 @@ let go of me
 let her finish
 let him finish
 let him go
+let it go
 let me ask one more thing
 let me ask you something
 let me ask you this
@@ -161,15 +162,20 @@ let's wait a bit
 let's wait and see
 let's wait until
 let's work this out
+listen to him
 listen to the whole thing
 listen to the whole thing first
 listen to this
 listen to what I'm asking
 listen to what I'm saying
+listen up
 listen very carefully
 listen, I know
 listen, you have to
 look again
+look at her
+look at him
+look at it
 look at it from my side
 look at it this way
 look at me for a second
@@ -178,7 +184,9 @@ look at the corner of the page
 look at the screen
 look at the time
 look at what I mean
+look it up
 look out
+look over here
 look who's talking
 look, I understand
 look, I'm trying to

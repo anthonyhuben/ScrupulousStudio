@@ -414,12 +414,16 @@ I’m
 is anyone at the counter
 is anyone else
 is anyone else coming
+is anyone still there
 is anyone there
 is everybody okay
 is everybody paying attention
 is everybody ready to go
+is everyone okay
 is everything all right
+is everything okay
 is he gone
+is he okay
 is it all right if
 is it always like this
 is it always this quiet
@@ -439,21 +443,26 @@ is she all right
 is she going to be okay
 is she okay
 is that all
+is that all of it
 is that all there is
 is that all you remember
 is that all you wanted
 is that clear
+is that enough
 is that how you remember it
+is that okay
 is that really necessary
 is that supposed to
 is that the impression you got
 is that the whole story
 is that what happened
 is that what I think it is
+is that what this is
 is that what this is about
 is that what you heard
 is that what you mean
 is that what you meant
+is that what you remember
 is that what you think
 is that what you wanted me to say
 is that what you were asking
@@ -461,6 +470,7 @@ is that what you were going to say
 is that what you were thinking
 is that what you were trying to say
 is that why you called
+is that why you're here
 is that your handwriting
 is the bus still here
 is there a reason
@@ -492,6 +502,7 @@ is this about
 is this about what happened
 is this going to take long
 is this how it usually goes
+is this it
 is this really
 is this seat taken
 is this supposed to be funny
@@ -499,6 +510,7 @@ is this the answer you expected
 is this the one you meant
 is this the part you meant
 is this the right bus
+is this the right one
 is this the right place
 is this what you expected
 is this what you had in mind
@@ -562,6 +574,7 @@ I can't stay long
 I can't tell the difference
 I can't tell you that
 I could be wrong
+I could be wrong about that
 I could have misunderstood
 I couldn't tell you
 I didn't ask you
@@ -893,6 +906,7 @@ I'm beginning to think
 I'm beginning to understand
 I'm glad you said that
 I'm glad you're here
+I'm going to be fine
 I'm good
 I'm having trouble following you
 I'm just saying
@@ -937,6 +951,7 @@ I'm pretty sure I know
 I'm pretty sure that
 I'm sorry about that
 I'm sorry about this
+I'm sorry to hear that
 I'm sorry to interrupt
 I'm sorry, but
 I'm sorry, I lost my place
@@ -965,6 +980,7 @@ I've been wondering the same thing
 I've got a better idea
 I've got a question
 I've got an idea
+I've got everything under control
 I've got to do something
 I've got to go
 I've heard that before
@@ -1068,6 +1084,7 @@ it wasn't quite like that
 it wasn't supposed to happen
 it wasn't what I expected
 it won't be long
+it won't be long now
 it would appear
 it would be better
 it's a little complicated
@@ -1083,6 +1100,7 @@ it's been a while
 it's better than nothing
 it's difficult to put into words
 it's getting late
+it's going to be all right
 it's going to be okay
 it's gone
 it's hard to put into words
@@ -1176,6 +1194,7 @@ I think so
 I thought so
 I will
 I wouldn't know
+I'd better go
 I'd better not
 I'd do it
 I'll be around
@@ -1183,9 +1202,11 @@ I'll be fine
 I'll be right outside
 I'll be right there
 I'll be there
+I'll do that
 I'll get back to you
 I'll go first
 I'll go with you
+I'll keep looking
 I'll say
 I'll see
 I'll see you then
@@ -1202,6 +1223,7 @@ I'm game
 I'm going
 I'm going in
 I'm here
+I'm home
 I'm in
 I'm just saying
 I'm listening
@@ -1218,11 +1240,15 @@ I'm serious
 I'm sorry
 I'm still here
 I'm sure
+I'm surprised
+I'm there
 I'm trying
 I'm waiting
 I'm with him
 I'm with you
+I'm working
 I'm working on it
+I've been thinking
 I've been working
 I've got it
 I've got nothing
@@ -1250,21 +1276,25 @@ is she
 is she here
 is that all
 is that her
+is that right
 is that so
 is there a problem
 is there something else
 isn't that so
+it always does
 it can be
 it did
 it does
 it is
 it may be
+it sure is
 it was
 it was nothing
 it won't
 it won't take long
 it would
 it's a surprise
+it's all okay now
 it's all right
 it's better
 it's coming
@@ -1278,10 +1308,14 @@ it's him, isn't it
 it's in here
 it's just me
 it's mine
+it's no good
 it's not here
 it's not him
 it's open
 it's over
+it's strange
 it's us
+it's what we do
 it's working
+it's wrong
 it's yours

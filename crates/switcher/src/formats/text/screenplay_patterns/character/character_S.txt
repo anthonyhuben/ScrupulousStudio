@@ -50,6 +50,7 @@ second officer
 second student
 second voice
 second woman
+secretary
 security
 security attendant
 security control operator
@@ -107,6 +108,7 @@ sound engineer
 sound recording assistant
 sound technician
 souvenir seller
+speaker
 special agent
 sports announcer
 sports commentator

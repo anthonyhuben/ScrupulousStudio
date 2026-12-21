@@ -70,6 +70,7 @@ elevator entrance hall
 elevator interior
 elevator landing
 elevator lobby
+elevator service landing
 elevator service lobby
 elevator shaft
 elevator shaft entrance

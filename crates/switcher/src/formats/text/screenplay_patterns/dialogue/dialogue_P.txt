@@ -24,6 +24,7 @@ please bear with me
 please come in
 please come through
 please come with me
+please don't do this
 please don't get upset
 please don't go
 please don't interrupt
@@ -42,6 +43,7 @@ please go back to the beginning
 please go on
 please have a look
 please hear me out
+please hold
 please hold for a moment
 please hold the line
 please keep your voice down
@@ -71,6 +73,9 @@ please tell me what you remember
 please tell us
 please wait a minute
 please wait here
+please, come in
+please, don't
+please, please
 put it beside the other one
 
 [dialogue_short_replies]

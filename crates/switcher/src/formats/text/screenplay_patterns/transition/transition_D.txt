@@ -45,6 +45,7 @@ dissolve back to the present
 dissolve back to the room
 dissolve backward in time
 dissolve forward in time
+dissolve from black to the room
 dissolve from day to night
 dissolve from one image to the next
 dissolve from the empty room

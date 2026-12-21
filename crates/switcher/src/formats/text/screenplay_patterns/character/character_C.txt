@@ -228,8 +228,10 @@ cut
 
 [cue_extensions]
 CONT
+cont d
 CONT'D
 CONT'D.
+cont-d
 CONT.
 CONTD
 CONTD.

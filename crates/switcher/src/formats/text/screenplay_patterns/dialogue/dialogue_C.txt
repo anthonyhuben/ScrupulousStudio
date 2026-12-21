@@ -39,7 +39,9 @@ can everybody hear me
 can I
 can I ask how you know
 can I ask what happened
+can I ask what you mean
 can I ask what you noticed
+can I ask why
 can I ask you
 can I ask you about that
 can I ask you something
@@ -47,37 +49,46 @@ can I ask you why
 can I borrow that for a second
 can I come in
 can I come with you
+can I finish the thought
 can I get back to you
+can I get back to you on that
 can I get this straight
 can I get you anything
 can I go back to what you said
 can I have a look
 can I have a minute
 can I have another look
+can I have another minute
 can I have my seat back
 can I help
 can I see that for a second
 can I see the other one
+can I see the other side
 can I sit here
 can I speak to you privately
 can I take a look for myself
+can I take another look
 can I talk to you after class
 can I talk to you for a minute
 can I tell you something
 can I tell you what I noticed
 can somebody tell me why
+can we come back to this
 can we do that
 can we do this later
 can we get back to
 can we get back to the lesson
 can we get back to the point
 can we go home now
+can we go now
+can we go through the order
 can we have a minute
 can we have lunch now
 can we have the room for a minute
 can we just go home
 can we just leave now
 can we leave that for later
+can we start from the beginning
 can we start over
 can we start with the beginning
 can we talk about
@@ -109,18 +120,21 @@ can you just answer the question
 can you just tell me what happened
 can you keep this between us
 can you make out the writing
+can you make that any clearer
 can you put it another way
 can you read the rest
 can you remember how it began
 can you remember when
 can you remind me where it was
 can you say that again
+can you say the last bit again
 can you see anything from there
 can you see it from here
 can you see me
 can you see the difference
 can you see the screen
 can you show me where
+can you show me which one
 can you tell me
 can you tell me how you know
 can you tell me more
@@ -135,6 +149,7 @@ can you tell me what you saw
 can you tell me when that happened
 can you tell me where it went
 can you tell me where you were
+can you tell me which one
 can you tell me which part
 can you tell me why
 can you think of another reason
@@ -246,6 +261,7 @@ check again
 close enough
 close your eyes
 come again
+come on in
 come on now
 come on, come on
 come on, man

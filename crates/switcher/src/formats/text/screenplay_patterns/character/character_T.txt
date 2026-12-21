@@ -44,6 +44,7 @@ the children
 the class
 the girls
 the host
+the judge
 the kids
 the man
 the parents
@@ -107,6 +108,8 @@ tv reporter
 the
 
 [cue_extensions]
+t.v.
+through intercom
 THROUGH SPEAKER
 THROUGH THE DOOR
 THROUGH THE INTERCOM

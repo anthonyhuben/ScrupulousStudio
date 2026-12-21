@@ -97,6 +97,7 @@ end of closing sequence
 end of cold open
 end of cold open sequence
 end of commercial break
+end of commercial interval
 end of dream sequence
 end of end credits
 end of epilogue
@@ -105,10 +106,12 @@ end of episode
 end of fifth act
 end of final act
 end of first act
+end of first commercial break
 end of flashback
 end of flashback sequence
 end of flashforward
 end of fourth act
+end of fourth commercial break
 end of intercut
 end of intercut sequence
 end of intermission
@@ -155,6 +158,7 @@ end of prologue sequence
 end of recap
 end of scene
 end of second act
+end of second commercial break
 end of show
 end of tag
 end of teaser
@@ -209,6 +213,7 @@ end of the third act
 end of the third part
 end of the title sequence
 end of third act
+end of third commercial break
 end of title sequence
 end of titles
 end part four

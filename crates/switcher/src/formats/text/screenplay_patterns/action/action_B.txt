@@ -7,6 +7,7 @@ both
 
 [action_openings]
 before the next word is spoken
+before the reply comes
 behind the glass
 behind the half-open door
 below the windowsill

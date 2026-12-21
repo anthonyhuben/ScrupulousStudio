@@ -77,6 +77,7 @@ bus passenger
 bus route dispatcher
 bus station clerk
 bus stop attendant
+busboy
 butler
 bystander
 
@@ -104,12 +105,14 @@ behind the open door
 behind the reception counter
 behind the reception desk
 behind the register
+behind the service counter
 by the bleachers
 by the classroom door
 by the display case
 by the door
 by the elevator
 by the elevator doors
+by the elevator lobby
 by the entrance
 by the open door
 by the open elevator

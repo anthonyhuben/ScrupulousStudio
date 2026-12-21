@@ -8,6 +8,7 @@ first light of day
 FIRST THING IN THE MORNING
 
 [scene_locations]
+factory
 factory floor
 factory loading bay
 faculty common room
@@ -55,6 +56,7 @@ footbridge
 forest
 forest clearing
 fourth floor hospital corridor
+foyer
 front desk waiting area
 front door
 front entrance hall
@@ -64,6 +66,7 @@ front hall of the apartment
 front hall of the building
 front hall of the house
 front hall of the office
+front of school
 front of the bakery
 front of the classroom
 front of the library

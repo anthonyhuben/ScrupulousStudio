@@ -3,4 +3,5 @@
 
 [section_markers]
 intermission
+intermission begins
 intermission ends

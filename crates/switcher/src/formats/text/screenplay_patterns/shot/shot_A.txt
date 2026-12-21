@@ -284,6 +284,15 @@ a view down the stairwell
 a view from the adjoining room
 a view through the half-open door
 aerial view of the street grid
+angle - a table
+angle - a window
+angle - the floor
+angle - the front door
+angle - the passenger side of the bus
+angle - the sidewalk
+angle - the storage room
+angle - the table
+angle - the wall
 angle across the empty corridor
 angle along the display shelf
 angle from behind the counter

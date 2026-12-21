@@ -114,6 +114,7 @@ library stacks
 library stacks entrance
 library stairway
 library stairwell
+library stairwell landing
 library storeroom
 library study carrel
 library study room

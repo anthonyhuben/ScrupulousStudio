@@ -9,6 +9,7 @@ hard cut to
 HARD CUT TO BLACK
 hard cut to the next scene
 HARD CUT TO WHITE
+hard-cut to
 horizontal wipe to
 
 [transition_variants]
@@ -18,8 +19,10 @@ hard cut on the beat
 hard cut on the last word
 hard cut on the sound
 hard cut to credits
+hard cut to the following scene
 hard cut to the next shot
 hard cut to the present
+hard match cut to
 hold on black, then fade in
 hold on white, then cut
 hold over black

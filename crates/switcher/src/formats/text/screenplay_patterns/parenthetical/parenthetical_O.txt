@@ -63,12 +63,14 @@ off a long look
 off a long silence
 off a look of recognition
 off a puzzled expression
+off a puzzled glance
 off a puzzled look
 off a questioning look
 off a quick glance
 off a silent exchange
 off a surprised look
 off her confused look
+off her puzzled look
 off her silent stare
 off her sudden silence
 off her uncertain expression
@@ -76,6 +78,7 @@ off his confused look
 off his silent stare
 off his sudden silence
 off his uncertain expression
+off the exchanged look
 off the hesitation
 off the long pause
 off the other person's expression
@@ -112,6 +115,7 @@ off her confusion
 off her nod
 off her silence
 off his confusion
+off his hesitation
 off his nod
 off his smile
 off looks
@@ -119,8 +123,10 @@ off that question
 off the look
 off the pause
 off the silence
+off their hesitation
 off their nod
 off their stares
+off them
 offhand
 on a held breath
 on screen

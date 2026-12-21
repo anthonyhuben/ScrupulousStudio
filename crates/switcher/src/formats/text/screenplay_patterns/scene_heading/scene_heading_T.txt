@@ -95,6 +95,9 @@ television studio monitor
 television viewing room
 tennis court
 terminal entrance
+the factory
+the hall
+the library
 theater
 theater balcony
 theater dressing room

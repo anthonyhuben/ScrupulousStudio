@@ -42,6 +42,7 @@ woman in hall
 woman on phone
 woman on radio
 work study student
+worker
 workshop instructor
 workshop supervisor
 workshop technician

@@ -4,6 +4,8 @@
 [section_markers]
 opening act
 opening credits
+opening credits begin
+opening credits end
 opening montage
 opening sequence ends
 opening teaser

@@ -384,6 +384,7 @@ what did you want to ask
 what do
 what do I call it
 what do I do
+what do I do now
 what do I do with this
 what do I have
 what do I have to do
@@ -427,6 +428,7 @@ what do you remember
 what do you remember about it
 what do you remember about that
 what do you remember about that day
+what do you remember about the beginning
 what do you remember about the conversation
 what do you remember about the first part
 what do you remember about the journey
@@ -438,6 +440,7 @@ what do you remember about the place
 what do you remember about the question
 what do you remember about the room
 what do you remember about the timing
+what do you remember about the visit
 what do you remember first
 what do you say
 what do you suggest
@@ -481,6 +484,7 @@ what else did you hear
 what else did you notice
 what else do you
 what else is there
+what gives
 what happened after that
 what happened after you left
 what happened back there
@@ -515,6 +519,7 @@ what have you done
 what if I say no
 what if I told you
 what if I'm wrong
+what if it doesn't
 what if it doesn't work
 what if it isn't the same
 what if nobody believes us
@@ -573,6 +578,7 @@ what was going through your mind
 what was I going to say
 what was I supposed to do
 what was I supposed to remember
+what was I supposed to say
 what was I thinking
 what was it you said
 what was it you wanted
@@ -585,6 +591,7 @@ what were
 what were they doing there
 what were we talking about
 what were you about to say
+what were you asking
 what were you doing there
 what were you expecting me to say
 what were you expecting to find
@@ -667,6 +674,7 @@ when are you going to
 when can
 when could
 when did
+when did it happen
 when did that come up
 when did that happen
 when did this happen
@@ -690,8 +698,10 @@ when did you last see it
 when did you last see the note
 when did you last speak to her
 when did you last speak to him
+when did you last speak to them
 when did you last talk about it
 when did you last think about it
+when did you notice
 when did you see it last
 when did you start to wonder
 when do we get to
@@ -767,6 +777,7 @@ where is she
 where should
 where were
 where were we
+where were we going
 where were you standing
 where were you this morning
 where were you when you heard
@@ -881,6 +892,7 @@ why does
 why does it have to
 why does it have to be
 why does it matter
+why does that matter
 why does that seem important
 why does that sound familiar
 why don't we ask the teacher
@@ -919,6 +931,7 @@ would it be easier to start over
 would it help
 would it help if
 would it help if I explained
+would it help if I stayed
 would it help if we started over
 would it help to talk about it
 would it make a difference
@@ -934,6 +947,7 @@ would you mind going over it again
 would you mind if
 would you mind taking a look
 would you mind telling me why
+would you mind waiting here
 would you please sit down
 would you please tell me
 would you rather
@@ -960,6 +974,7 @@ we don't have all the facts
 we don't have enough information
 we don't have much time
 we don't have time
+we don't have time for this
 we don't have to
 we don't have to decide now
 we don't know enough yet
@@ -977,6 +992,7 @@ we have to go now
 we have to leave
 we have to make sure
 we have to start somewhere
+we have to tell him
 we haven't got the whole story
 we may be looking at it differently
 we may have been thinking of different things
@@ -999,6 +1015,7 @@ we'll have to see
 we'll have to wait and see
 we'll never know
 we'll see about that
+we'll take it from here
 we're going to be okay
 we're not alone
 we're not finished
@@ -1037,6 +1054,7 @@ what else is new
 what for
 which part
 which way
+why don't we sit down
 will do
 
 [dialogue_requests]
@@ -1071,18 +1089,28 @@ want some
 watch it
 watch this
 way ahead of you
+we all are
+we both are
 we both know
 we did
+we did it
 we do
 we got a problem
 we got it
+we have a problem
 we know
+we were talking
 we won't
+we'll get through this
 we'll manage
 we'll see
+we're almost there
 we're back
 we're clear
 we're closed
+we're fine
+we're going in
+we're good
 we're here
 we're leaving
 we're not
@@ -1098,6 +1126,7 @@ well said
 well spotted
 well, all right
 well, maybe
+well, no
 well, okay
 well, sure
 well, then
@@ -1116,11 +1145,13 @@ what about him
 what about it
 what about that
 what about them
+what did you say
 what difference does it make
 what do you got
 what else
 what for
 what guy
+what I'm saying
 what if --
 what if--
 what if—
@@ -1163,6 +1194,7 @@ who cares
 who did this
 who else
 who is it
+who is she
 who is that
 who knew
 who knows

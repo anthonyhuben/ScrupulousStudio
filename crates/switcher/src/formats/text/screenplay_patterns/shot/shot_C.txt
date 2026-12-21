@@ -455,9 +455,11 @@ cutaway
 cutaways
 
 [shot_labels]
+c/u
 close on
 close up
 close up on
+cu
 
 [shot_inline_prefixes]
 close on

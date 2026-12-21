@@ -48,6 +48,8 @@ eye-level shot
 extreme wide
 
 [shot_labels]
+ecu
+est.
 extreme close up
 
 [shot_inline_prefixes]

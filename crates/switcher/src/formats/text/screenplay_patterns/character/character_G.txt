@@ -36,6 +36,7 @@ guest relations agent
 guest services agent
 guest services clerk
 guest speaker
+guide
 gym attendant
 gym coach
 gym receptionist

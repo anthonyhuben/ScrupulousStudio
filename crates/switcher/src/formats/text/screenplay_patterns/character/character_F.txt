@@ -121,6 +121,7 @@ from the next room
 from the office
 from the opposite desk
 from the platform
+from the reception desk
 from the speakers
 from the waiting room
 from upstairs

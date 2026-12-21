@@ -24,6 +24,7 @@ old woman
 older adult
 older man
 older man at desk
+older nurse
 older sibling
 older woman
 older woman at desk
@@ -54,11 +55,13 @@ okay
 on
 
 [cue_extensions]
+o. s.
 O.C
 O.C.
 O.F.
 O.S
 O.S.
+o.s..
 O.S.C.
 O/C
 O/C.
@@ -68,6 +71,7 @@ OC
 OF
 OFF
 OFF CAMERA
+off mic
 OFF SCREEN
 OFF THE PHONE
 OFF THE RADIO
@@ -114,6 +118,7 @@ OS
 OVER INTERCOM
 OVER PA
 OVER PA SYSTEM
+over phone
 OVER RADIO
 OVER SPEAKERPHONE
 OVER THE INTERCOM
@@ -154,6 +159,7 @@ on the intercom
 on the monitor
 on the other line
 on the other side of the door
+on the other side of the hall
 on the other side of the window
 on the paging system
 on the phone
@@ -168,6 +174,7 @@ on the television
 on the television screen
 on the track
 on the train
+outside the classroom
 outside the doorway
 outside the elevator
 outside the meeting room

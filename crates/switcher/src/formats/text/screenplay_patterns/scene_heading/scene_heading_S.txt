@@ -32,6 +32,7 @@ SOME TIME LATER
 sales counter
 sales floor of the store
 school
+school administration lobby
 school administration office
 school administrative corridor
 school administrative office
@@ -88,7 +89,9 @@ school gym floor
 school gymnasium
 school gymnasium foyer
 school hall
+school hall outside library
 school hall outside the library
+school hall/lounge
 school hallway
 school hallway lockers
 school hallway stairwell
@@ -291,6 +294,7 @@ studio control booth
 studio control booth entrance
 studio control desk
 studio control room
+studio control room entrance
 studio corridor
 studio editing room
 studio entrance hall

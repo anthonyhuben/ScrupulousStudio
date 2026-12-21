@@ -25,11 +25,13 @@ growing quieter
 
 [delivery_variants]
 glancing at the door, then back
+glancing at the open doorway
 glancing at the watch
 glancing back at the doorway
 glancing down at her hands
 glancing down at his hands
 glancing down at their hands
+glancing from one person to the other
 glancing from the page to the door
 glancing from the page to the face
 glancing over a shoulder

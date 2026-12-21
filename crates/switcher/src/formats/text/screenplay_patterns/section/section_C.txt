@@ -4,6 +4,8 @@
 [section_markers]
 closing act
 closing credits
+closing credits begin
+closing credits end
 closing titles
 cold open
 cold open begins
@@ -17,6 +19,9 @@ commercial break 3
 commercial break 4
 commercial break begins
 commercial break ends
+commercial break i
+commercial break ii
+commercial break resumes
 commercial break, then return
 credits
 curtain down

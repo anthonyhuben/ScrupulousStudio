@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [character_roles]
+kid
 kids
 kids in the crowd
 kitchen assistant

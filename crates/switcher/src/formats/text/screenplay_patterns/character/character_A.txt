@@ -27,6 +27,7 @@ adviser
 after-school supervisor
 agent
 agent in charge
+aide
 air traffic controller
 airfield attendant
 airline gate agent
@@ -59,6 +60,7 @@ another announcer
 another child
 another kid
 another reporter
+another student
 another voice
 apartment caretaker
 apartment manager
@@ -104,6 +106,7 @@ attending physician
 attorney
 auction attendant
 auction clerk
+audience
 audience member
 audio announcer
 audio describer

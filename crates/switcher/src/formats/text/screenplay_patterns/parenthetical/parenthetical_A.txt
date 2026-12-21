@@ -62,6 +62,7 @@ after a held look
 after a little hesitation
 after a long beat, then
 after a long exhale
+after a long hesitation
 after a long look
 after a long moment
 after a long silence
@@ -91,6 +92,7 @@ after looking at the clock
 after looking at the page
 after the bell rings
 after the door closes
+after the first question
 after the laughter dies down
 after the line goes quiet
 after the pause
@@ -133,6 +135,7 @@ as if weighing the words
 as she catches her breath
 as she does
 as she turns away
+as the others file out
 as the question hangs
 as the question sinks in
 as the question trails off
@@ -141,7 +144,10 @@ as the thought settles
 as the words sink in
 as they catch their breath
 as they do
+as they move off
 as they turn away
+as they turn to leave
+as they walk off
 aside to the person beside them
 
 [delivery_fragments]

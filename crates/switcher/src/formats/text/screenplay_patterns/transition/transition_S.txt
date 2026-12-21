@@ -32,6 +32,7 @@ swish cut to
 swish pan transition to
 
 [transition_variants]
+slow dissolve from the reflection
 slow dissolve into the next scene
 slow dissolve to black
 slow dissolve to white

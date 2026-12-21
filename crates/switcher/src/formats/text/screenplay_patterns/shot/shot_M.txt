@@ -50,3 +50,9 @@ medium-wide shot
 master shot
 medium shot
 medium wide
+
+[shot_labels]
+m/s
+mcu
+ms
+mws

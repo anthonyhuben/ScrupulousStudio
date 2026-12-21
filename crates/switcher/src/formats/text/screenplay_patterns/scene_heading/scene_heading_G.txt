@@ -52,6 +52,7 @@ gym foyer
 gym mezzanine
 gym office
 gym storage room
+gymnasium
 gymnasium bleacher aisle
 gymnasium bleachers
 gymnasium doorway

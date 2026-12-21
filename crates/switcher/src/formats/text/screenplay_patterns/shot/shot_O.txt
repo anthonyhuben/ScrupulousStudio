@@ -93,3 +93,4 @@ overhead pov
 [shot_labels]
 on screen
 on the screen
+ots

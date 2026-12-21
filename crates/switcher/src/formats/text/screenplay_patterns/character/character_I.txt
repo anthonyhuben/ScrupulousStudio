@@ -38,6 +38,10 @@ insert
 [cue_extensions]
 IN THE OTHER ROOM
 IN UNISON
+into head set
+into headset
+into phone
+into the phone
 
 [role_qualifiers]
 in a blue coat
@@ -98,6 +102,7 @@ in the main hallway
 in the meeting room
 in the morgue
 in the next booth
+in the next hallway
 in the next room
 in the operating room
 in the playground

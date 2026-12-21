@@ -136,17 +136,22 @@ ambulance interior
 amphitheater
 animal shelter
 another corridor
+another hall
+another house
 another office
 another room in the house
 another section of the corridor
+another street
 apartment
 apartment balcony
 apartment bathroom
 apartment building
 apartment building elevator
+apartment building elevator corridor
 apartment building elevator landing
 apartment building elevator lobby
 apartment building entrance
+apartment building entrance vestibule
 apartment building entry hall
 apartment building entry vestibule
 apartment building entryway
@@ -155,7 +160,9 @@ apartment building hallway
 apartment building laundry
 apartment building laundry room
 apartment building lobby
+apartment building mail alcove
 apartment building mail room
+apartment building mailroom
 apartment building roof
 apartment building roof access
 apartment building second floor landing
@@ -200,6 +207,7 @@ apartment stairwell
 apartment stairwell landing
 apartment vestibule
 apartment window
+apartment window seat
 arcade
 archive conservation room
 archive reading desk

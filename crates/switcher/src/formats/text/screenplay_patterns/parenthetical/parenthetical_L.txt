@@ -25,17 +25,25 @@ letting the last word linger
 letting the last word trail off
 letting the question hang
 letting the question settle
+letting the silence linger
 letting the silence stretch
 looking around the empty room
+looking around the room
+looking around the table
+looking at her watch
+looking at the book
 looking at the monitor
 looking at the open folder
+looking at the picture
 looking at the reflection
 looking back at the open page
 looking back at the room
 looking back at the screen
+looking back over a shoulder
 looking back over the shoulder
 looking down at the desk
 looking down at the floor
+looking down at the open book
 looking down at the table
 looking from one to the other
 looking from the page to the door
@@ -50,6 +58,7 @@ looking past the speaker
 looking through the open doorway
 looking through the window
 looking toward the empty doorway
+looking toward the sound
 looking toward the window
 looking up from the counter
 looking up from the page
@@ -80,6 +89,7 @@ looking her in the eye
 looking her over
 looking him in the eye
 looking it over
+looking off
 looking over the page
 looking past the door
 looking through the glass

@@ -43,6 +43,7 @@ wider shot:
 wider:
 
 [shot_framing]
+wide again
 wide angle shot
 wide establishing shot
 wide framing with the doorway in view
@@ -67,3 +68,11 @@ what we see
 wide frame
 wider
 wider view
+
+[shot_labels]
+w/s
+wide angle
+ws
+
+[shot_inline_prefixes]
+wide angle on

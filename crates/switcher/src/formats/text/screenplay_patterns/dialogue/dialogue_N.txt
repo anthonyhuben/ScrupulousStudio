@@ -125,12 +125,14 @@ no idea
 no kidding
 no luck
 no matter
+no more
 no need for that
 no offense taken
 no one
 no one else
 no problem
 no problem at all
+no reason
 no rush
 no such thing
 no thank you
@@ -146,6 +148,8 @@ no, I'm all right
 no, I'm not
 no, it isn't
 no, it's --
+no, it's fine
+no, it's okay
 no, it's--
 no, it's—
 no, no, no
@@ -153,6 +157,8 @@ no, not at all
 no, really
 no, she won't
 no, thank you
+no, thanks
+no, that's okay
 no, they won't
 no, we can't
 no, you don't

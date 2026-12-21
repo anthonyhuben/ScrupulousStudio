@@ -60,6 +60,7 @@ still there
 
 [dialogue_responses]
 see you tomorrow
+she's going to be okay
 she's good
 she's not here
 since when
@@ -119,6 +120,8 @@ stop saying that
 stop talking
 stop that
 stop them
+stop, please
+stop, stop, stop
 
 [dialogue_short_replies]
 same as always
@@ -141,9 +144,12 @@ seriously now
 shall we
 she did
 she does
+she is
 she's fine
 she's gone
+she's got a point
 she's here
+she's right
 short version
 should be fine
 should have known
