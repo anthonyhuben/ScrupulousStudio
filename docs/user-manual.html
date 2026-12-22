@@ -64,6 +64,9 @@
     .sidebar nav { display: grid; gap: 2px; }
     .sidebar nav a { padding: 6px 8px; border-radius: 8px; color: #425252; font-size: 13px; text-decoration: none; }
     .sidebar nav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+    .contents-group { margin: 5px 0; border-top: 1px solid var(--line); }
+    .contents-group summary { padding: 8px 4px; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .contents-group nav { padding: 0 0 5px; }
     .sidebar .nav-sub { margin-left: 12px; font-size: 12px; color: #718080; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .skip-link { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 8px 12px; background: white; }
@@ -78,6 +81,15 @@
     .sidebar nav a[aria-current="location"] { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
     .chapter h2, .chapter h3 { scroll-margin-top: 22px; }
     .main { min-width: 0; }
+    .task-guide { margin-top: 18px; padding: clamp(22px, 4vw, 40px); border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: var(--shadow); }
+    .task-guide h2 { margin: 8px 0 16px; }
+    .task-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .task-grid a { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: white; text-decoration: none; }
+    .task-grid a:hover { background: var(--accent-soft); }
+    .task-grid span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+    .print-contents { display: none; }
+    pre { overflow-x: auto; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--code); line-height: 1.6; }
+    pre code { padding: 0; background: transparent; overflow-wrap: normal; white-space: pre; }
     .hero, .chapter {
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -155,7 +167,7 @@
     }
     @media (max-width: 600px) {
       body { font-size: 15px; }
-      .figure-grid, .card-grid { grid-template-columns: 1fr; }
+      .figure-grid, .card-grid, .task-grid { grid-template-columns: 1fr; }
       .columns { columns: 1; }
       .chapter { padding: 23px 18px; }
       .hero-image { padding: 0 10px 12px; }
@@ -166,7 +178,12 @@
       @page { margin: 16mm; }
       body { background: #fff; font-size: 10.5pt; }
       .shell { display: block; width: 100%; margin: 0; }
-      .sidebar, .print-button, .skip-link { display: none !important; }
+      .sidebar, .print-button, .skip-link, .task-guide { display: none !important; }
+      .print-contents { display: block; break-before: page; break-after: page; }
+      .print-contents ol { columns: 2; }
+      .print-contents li { break-inside: avoid; }
+      pre { white-space: pre-wrap; }
+      pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
       .hero, .chapter { margin: 0 0 12mm; border: 0; border-radius: 0; box-shadow: none; }
       .chapter { padding: 0; break-before: page; }
       .hero-copy { padding: 0 0 8mm; }
@@ -192,28 +209,53 @@
         <div id="search-results" class="search-results" aria-live="polite"></div>
       </div>
       <div class="nav-title">Contents</div>
-      <nav>
-        <a href="#start">1 · Start here</a>
-        <a href="#workspace">2 · Workspace</a>
-        <a href="#writing">3 · Write a screenplay</a>
-        <a class="nav-sub" href="#elements">Elements &amp; flow</a>
-        <a class="nav-sub" href="#formatting">Formatting &amp; proofing</a>
-        <a href="#views">4 · Views &amp; navigation</a>
-        <a href="#structure">5 · Story structure</a>
-        <a href="#title-look">6 · Title page &amp; appearance</a>
-        <a href="#workbench">7 · Writer’s workbench</a>
-        <a class="nav-sub" href="#storage-bins">Storage Bins</a>
-        <a href="#production">8 · Production &amp; revisions</a>
-        <a href="#other-modes">9 · Other document modes</a>
-        <a href="#quick-query">10 · Quick Query</a>
-        <a href="#ai-workstation">11 · AI workstation</a>
-        <a href="#transcription">12 · Transcription Library</a>
-        <a href="#video-review">13 · Video review</a>
-        <a href="#files">14 · Save, import &amp; export</a>
-        <a href="#shortcuts">15 · Keyboard reference</a>
-        <a href="#help">16 · Common questions</a>
-        <a href="#workflows">17 · Workflow checklists</a>
-      </nav>
+      <details class="contents-group" open>
+        <summary>Writing basics</summary>
+        <nav aria-label="Writing basics">
+          <a href="#start">1 · Start here</a>
+          <a href="#workspace">2 · Workspace</a>
+          <a href="#writing">3 · Write a screenplay</a>
+          <a class="nav-sub" href="#elements">Elements &amp; flow</a>
+          <a class="nav-sub" href="#formatting">Formatting &amp; proofing</a>
+          <a href="#views">4 · Views &amp; navigation</a>
+          <a href="#structure">5 · Story structure</a>
+          <a href="#title-look">6 · Title page &amp; appearance</a>
+        </nav>
+      </details>
+      <details class="contents-group">
+        <summary>Tools and document modes</summary>
+        <nav aria-label="Tools and document modes">
+          <a href="#workbench">7 · Writer’s workbench</a>
+          <a class="nav-sub" href="#storage-bins">Storage Bins</a>
+          <a href="#production">8 · Production &amp; revisions</a>
+          <a href="#other-modes">9 · Other document modes</a>
+          <a href="#quick-query">10 · Quick Query</a>
+          <a href="#ai-workstation">11 · AI workstation</a>
+          <a href="#transcription">12 · Transcription Library</a>
+          <a href="#video-review">13 · Video review</a>
+        </nav>
+      </details>
+      <details class="contents-group">
+        <summary>Files and reference</summary>
+        <nav aria-label="Files and reference">
+          <a href="#files">14 · Save, import &amp; export</a>
+          <a href="#shortcuts">15 · Keyboard reference</a>
+          <a href="#help">16 · Common questions</a>
+          <a href="#workflows">17 · Workflow checklists</a>
+        </nav>
+      </details>
+      <details class="contents-group">
+        <summary>In-depth guides</summary>
+        <nav aria-label="In-depth guides">
+          <a href="#editing-lab">18 · Editorial pass</a>
+          <a href="#production-lab">19 · Production packet</a>
+          <a href="#long-form-lab">20 · Novel or paper</a>
+          <a href="#visual-lab">21 · Visual presentation</a>
+          <a href="#timed-text-lab">22 · Timed text</a>
+          <a href="#automation-lab">23 · Console and CLI</a>
+          <a href="#troubleshooting">24 · Troubleshooting</a>
+        </nav>
+      </details>
       <div class="nav-title">Reference</div>
       <nav>
         <a href="formats.md">File format guide</a>
@@ -241,6 +283,45 @@
           <figcaption>The figures in this manual are rendered from Scrupulous’s own interface. The screenplay shown is the included example, “Turning Over a New Leaf.”</figcaption>
         </figure>
       </header>
+
+      <section class="print-contents" aria-label="Printed contents"><h2>Contents</h2><ol>
+        <li><a href="#start">Start here</a></li>
+        <li><a href="#workspace">Workspace</a></li>
+        <li><a href="#writing">Write a screenplay</a></li>
+        <li><a href="#views">Views &amp; navigation</a></li>
+        <li><a href="#structure">Story structure</a></li>
+        <li><a href="#title-look">Title page &amp; appearance</a></li>
+        <li><a href="#workbench">Writer’s workbench</a></li>
+        <li><a href="#production">Production &amp; revisions</a></li>
+        <li><a href="#other-modes">Other document modes</a></li>
+        <li><a href="#quick-query">Quick Query</a></li>
+        <li><a href="#ai-workstation">AI workstation</a></li>
+        <li><a href="#transcription">Transcription Library</a></li>
+        <li><a href="#video-review">Video review</a></li>
+        <li><a href="#files">Save, import &amp; export</a></li>
+        <li><a href="#shortcuts">Keyboard reference</a></li>
+        <li><a href="#help">Common questions</a></li>
+        <li><a href="#workflows">Workflow checklists</a></li>
+        <li><a href="#editing-lab">Editorial pass</a></li>
+        <li><a href="#production-lab">Production packet</a></li>
+        <li><a href="#long-form-lab">Novel or paper</a></li>
+        <li><a href="#visual-lab">Visual presentation</a></li>
+        <li><a href="#timed-text-lab">Timed text</a></li>
+        <li><a href="#automation-lab">Console and CLI</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ol></section>
+      <section class="task-guide" aria-labelledby="task-guide-title">
+        <div class="eyebrow">Choose a task</div>
+        <h2 id="task-guide-title">Where to begin</h2>
+        <div class="task-grid">
+          <a href="#writing"><strong>Write a screenplay</strong><span>Learn elements, dialogue, and formatting.</span></a>
+          <a href="#structure"><strong>Plan a story</strong><span>Arrange scenes, beats, and story maps.</span></a>
+          <a href="#long-form-lab"><strong>Write a novel or paper</strong><span>Set up chapters or an MLA-style essay.</span></a>
+          <a href="#production-lab"><strong>Prepare a production draft</strong><span>Number, lock, revise, and schedule.</span></a>
+          <a href="#timed-text-lab"><strong>Work with timed text</strong><span>Review cues, transcripts, and video.</span></a>
+          <a href="#files"><strong>Save or deliver a file</strong><span>Choose a native copy or an export.</span></a>
+        </div>
+      </section>
 
       <section class="chapter" id="start">
         <div class="chapter-head"><span class="chapter-number">01</span><h2>Start here</h2></div>
@@ -656,13 +737,13 @@
         <div class="chapter-head"><span class="chapter-number">14</span><h2>Save, import, export, and recover</h2></div>
         <h3 id="native-documents-and-projects">Native documents and projects</h3>
         <p>Use the <code>.scrupulous</code> family for one editable document: <code>.scrupulous</code> for screenplay-like documents, <code>.scrupulous-deck</code> for pitch decks, <code>.scrupulous-board</code> for storyboards, and <code>.scrupulous-subs</code> for subtitle tracks. These files retain each mode’s Scrupulous-specific data. A <code>.scrupulous-project</code> saves the full workstation library across modes, including projects, categories, archived state, and attached documents.</p>
-        <p>Use <strong>View → Projects</strong> or <strong>Browse Projects</strong> to create and manage a library. Create a project, choose a category, add a new document or import a script into the selected project, and use the document list to open or duplicate scripts. Save Projects writes the complete library. Saving an individual script does not save unrelated changes to the project library.</p>
+        <p>Use <strong>View → Projects</strong> or <strong>Browse Projects</strong> to create and manage a library. Create a project, choose a category, add a new document or import a script into the selected project, and use the document list to open or duplicate scripts. Use <strong>Save Projects</strong> in the Projects workspace or <strong>File → Save Project</strong> to write the complete library. Saving an individual script does not save unrelated changes to the project library.</p>
         <p><strong>Writer’s Preferences → Export → Default save format</strong> controls the default for a new Save. The default is the complete Scrupulous Project. Choosing Final Draft or Open Screenwriting Format for standard screenplays shows a preservation warning. Use <strong>Save Script As…</strong> when you want to save one document separately.</p>
         <figure class="figure"><img src="user-manual-assets/projects.png" alt="Projects workspace with project list and categories, create and archive controls, New Document and Import Script, and a screenplay row with type, pages, author, and duplicate action"><figcaption>Projects groups multiple documents with categories, archive state, and document-level actions.</figcaption></figure>
         <h3 id="save-and-recovery">Save and recovery</h3>
         <ul>
           <li><strong>Save</strong> writes the current document to its attached path. <strong>Save Script As…</strong> creates a copy at a new location or in another supported format.</li>
-          <li>Scrupulous keeps recovery snapshots of pending workspace edits about every 15 seconds. If recovery data is available, choose <strong>Recover Workspace</strong> on the welcome screen or <strong>File → Recover</strong>.</li>
+          <li>Scrupulous keeps recovery snapshots of pending workspace edits about every 15 seconds. If recovery data is available, choose <strong>Recover Workspace</strong> on the welcome screen or <strong>File → Recover Workspace</strong>.</li>
           <li>For a saved screenplay, <strong>File → Backup Vault…</strong> lists up to 30 pre-save copies and up to 30 five-minute autosaves. Select a restore point to preview it. Restoring preserves the current saved file in the vault first.</li>
           <li>Use named versions as milestones: save a named version before a substantial rewrite or handoff, then restore a milestone from the document’s version controls if needed.</li>
         </ul>
@@ -687,6 +768,19 @@
             <tr><td>Production CSV</td><td>—</td><td>Yes</td><td>Scene schedules, tag breakdowns, and appearance reports.</td></tr>
           </tbody>
         </table></div>
+        <h3 id="format-handoff-check">Check what survives a handoff</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Deliverable</th><th>Check before sending</th></tr></thead>
+          <tbody>
+            <tr><td>Native project</td><td>Open the saved workspace and confirm the expected projects, documents, and categories. Save an individual script separately when the recipient only needs that document.</td></tr>
+            <tr><td>Final Draft</td><td>Check scene numbers, dual dialogue, notes, revisions, and locked pages in the receiving editor. Scrupulous-specific planning and production data can depend on private metadata.</td></tr>
+            <tr><td>Fountain</td><td>Review forced elements, scene numbers, and emphasis. Inline notes may move to paragraph boundaries. Title-page artwork and detailed production settings require native storage.</td></tr>
+            <tr><td>Scruple</td><td>Check the version header and one typed JSON record per line. The format carries screenplay text and selected paragraph metadata. Keep a native copy for stable IDs, planning, and production data.</td></tr>
+            <tr><td>DOCX or ODT</td><td>Check headings, paragraphs, page breaks, and notes in the receiving application. Imported tables and embedded objects may have limited representations.</td></tr>
+            <tr><td>PDF</td><td>Check page size, title-page inclusion, visible revisions, and watermarks. Test text selection when the recipient needs searchable text.</td></tr>
+          </tbody>
+        </table></div>
+        <p>For a sensitive handoff, inspect the exported file for comments, notes, contact details, and recipient watermarks. Use a separate export for each audience. The <a href="formats.md">format preservation guide</a> lists adapter-specific limits.</p>
         <h3 id="importing-pdfs">Importing PDFs</h3>
         <p>Choose the PDF import option under <strong>File → Import</strong> or open a PDF directly. A matching supported source attached to a PDF may be imported when available. Scrupulous extracts selectable text and can locally OCR scanned pages. During import, a preview can show the current source page beside recognized text, page progress, and processing stage. Zoom or fit the source, let the preview follow the current page, and cancel a long import if necessary. Review the assembled screenplay for misread characters, scene headings, and dialogue boundaries before continuing. Selectable-text PDFs generally import faster and more cleanly than faint or skewed scans.</p>
         <h3 id="exporting-a-pdf">Exporting a PDF</h3>
@@ -714,6 +808,10 @@
         <p>For scan details and supported image encodings, see the <a href="pdf-import.md">PDF import guide</a>. Use the <a href="formats.md">format preservation guide</a> for format-specific limitations.</p>
         <p><strong>Export PDF (Anti-AI Encryption)…</strong> uses lossless page images and adds a fine pattern to interfere with text recognition on screen. Compatible PDF viewers omit the pattern when printing; the Preview tab shows the clean print layout. Copying or extracting PDF text returns hidden notices about screenwriting, authorship, and permission on every page. The first page also contains notices about AI and writing services. The file opens without a password, and tools that ignore or remove the screen layer can still read the pages. Use regular PDF export for searchable or screen-reader-friendly text.</p>
         <p><strong>Export PDF (Image-Based)…</strong> creates a screenplay PDF with full-page images and no selectable page text. For a timed video of screenplay pages, choose <strong>File → Export → Export MP4 Video…</strong> when available. Set a duration of 1 to 120 seconds per page and review the resulting video.</p>
+        <h3 id="desktop-and-browser">Desktop and browser differences</h3>
+        <p>The browser build runs locally in the browser using WebAssembly. File opening uses the browser picker and exports download through the browser. Recovery uses browser storage, which can be cleared by the browser or its user.</p>
+        <p>Desktop-only workflows include the local AI writing and vision models and Video + Subtitles review. Available speech playback depends on the operating system’s installed voices. If a control is unavailable, check the active mode and platform before troubleshooting the document.</p>
+        <p>For important work in the browser, download a native copy and confirm it appears in your downloads folder. Keep an independent backup of that file.</p>
         <h3 id="browser-build">Browser build</h3>
         <p>In the browser build, file opening uses the browser’s file picker, exports download through the browser, and local recovery is stored in browser storage. Use the explicit Save/Export commands to keep a file copy outside the browser profile.</p>
       </section>
@@ -829,7 +927,7 @@
         </ol>
         <h3 id="prepare-a-production-revision">Prepare a production revision</h3>
         <ol class="steps">
-          <li>Save a named version or a separate native copy of the issued draft. Confirm scene numbers and page starts before locking them.</li>
+          <li>Save a named version with the console’s <code>save-version</code> command or save a separate native copy of the issued draft. Confirm scene numbers and page starts before locking them.</li>
           <li>Lock scene numbers and pages using the Production menu. Configure the next revision set and turn on Revision Mode.</li>
           <li>Make the changes. Use Go to Next Revision to inspect marks, then check any inserted pages and omitted scenes in Page View.</li>
           <li>Export a PDF with the intended revision display and page color. Choose revised-pages-only output when the recipient needs a replacement-page packet. Review the exported page labels and marks.</li>
@@ -848,6 +946,242 @@
           <li>If the result count is too large, restrict the scope to filtered files or the current file. Use whole words or time bounds for timed tracks.</li>
           <li>Open each result in the reader, bookmark useful passages, and copy citations with the source path and position. Export search results for a spreadsheet review.</li>
         </ol>
+      </section>
+
+
+      <section class="chapter" id="editing-lab">
+        <div class="chapter-head"><span class="chapter-number">18</span><h2>Run an editorial pass</h2></div>
+        <p class="intro">Work through a draft in passes so that a structural change, a language correction, and a production revision each receive the right kind of review.</p>
+        <h3 id="find-within-elements">Find text in a specific element</h3>
+        <ol class="steps">
+          <li>Open <strong>Edit → Find and Replace…</strong>. Enter the text to find and, if needed, its replacement.</li>
+          <li>Enable <strong>Match case</strong> for a case-sensitive search. Enable <strong>Limit to element</strong> and choose an element to restrict the search to that paragraph type.</li>
+          <li>Use <strong>Next</strong> to step through matches in context. Search wraps after the final match. For a character rename, use the dedicated Rename Character tool to review cues and prose mentions.</li>
+          <li>Choose <strong>Replace All</strong> only after checking the scope. Review the result and use Undo if the replacement changed an unintended passage.</li>
+        </ol>
+        <p>For example, limiting a search for <code>station</code> to Action can leave a spoken use of the word unchanged. Element filters use the document’s own element definitions, so the available choices vary by mode.</p>
+        <h3 id="scriptnotes">Attach and review ScriptNotes</h3>
+        <p>In the manuscript, right-click the relevant paragraph and choose <strong>ScriptNote…</strong>. Enter the editorial question and insert the note. A useful note names the decision to make, such as “Does the audience know who sent the message yet?”</p>
+        <p>Open <strong>View → Writing Stats and Reports</strong> and inspect Open notes to review unresolved work. The console can also list notes by state. A resolved note remains available in native storage. Review export options before sharing a file that contains private editorial discussion.</p>
+        <h3 id="draft-history">Compare a saved draft</h3>
+        <p>Open the Inspector’s <strong>Revision History</strong> tab, labeled <strong>Draft History</strong> in long-form modes. Saved versions appear with a change summary. Choose <strong>Compare</strong> to open a paragraph comparison against the current draft.</p>
+        <p>The comparison shows added, modified, deleted, and unchanged paragraphs, along with word and scene totals. Filter to changed paragraphs or a single change type and search for a phrase. For a modified paragraph, review the before and after text.</p>
+        <div class="callout warm"><strong>Restoring a draft.</strong> Restore replaces the current document content with the saved version. Save a separate copy of the current work first if you want to retain both states. The restore operation can be undone.</div>
+        <p>To create a named checkpoint from the application console, enter <code>save-version Before dialogue pass</code>. Enter <code>versions</code> to list saved IDs. Use the Inspector’s Restore control or <code>restore-version</code> with the intended ID after reviewing the comparison.</p>
+        <h3 id="proofing-pass">Review language suggestions</h3>
+        <p>Use <strong>Tools → Spelling and Grammar Check</strong> or <kbd>F7</kbd> to move through issues. Right-click an underlined word to inspect available suggestions and dictionary actions. Review the sentence before accepting a change, especially for names, dialect, and intentional fragments.</p>
+        <p>In Writer’s Preferences, use the Proofreading section to adjust checks and ignored words. Screenplay action and dialogue use context-sensitive rules. For example, a character may speak in fragments, while a Scene Heading is checked for its prefix and capitalization.</p>
+        <p>For a word choice, select a word and open <strong>Tools → Dictionary and Thesaurus…</strong>. Search definitions, synonyms, antonyms, or names using the tabs. Check the meaning before replacing the selected text. The dialog also provides text-size controls.</p>
+      </section>
+
+      <section class="chapter" id="production-lab">
+        <div class="chapter-head"><span class="chapter-number">19</span><h2>Prepare a production packet</h2></div>
+        <p class="intro">This walkthrough follows an issued draft from scene numbering through a revised-page delivery. Use a separate native working copy while establishing your production baseline.</p>
+        <h3 id="number-and-lock">Number and lock the baseline</h3>
+        <ol class="steps">
+          <li>Open <strong>Production → Scene Numbers…</strong>. Choose the numbering scheme, starting value, and margin placement. Review whether existing numbers should be kept.</li>
+          <li>Inspect the first and last numbered scenes in Page View. Use <strong>Edit Scene Number…</strong> for an individual correction.</li>
+          <li>Choose <strong>Lock Scene Numbers</strong> after the numbers are approved. Use <strong>Lock Pages</strong> when the issued page starts are ready to preserve.</li>
+          <li>Save the native file and export the baseline PDF. Check the exported numbers and page starts before distributing it.</li>
+        </ol>
+        <p>When inserted material overflows a locked page, lettered pages can retain the later page starts. Use <strong>Production → Locking Tools</strong> to adjust a boundary, edit a printed page label, lock a new page, or unlock a page. Lock A Pages preserves inserted pages when needed.</p>
+        <h3 id="revision-pass">Make and inspect a revision</h3>
+        <ol class="steps">
+          <li>Open <strong>Production → Revisions…</strong>, select the intended set, and check its name, date, paper color, text color, and mark.</li>
+          <li>Enable <strong>Revision Mode</strong>. Edit the script and use <strong>Go to Next Revision</strong> or <strong>Go to Previous Revision</strong> to inspect marks.</li>
+          <li>For an existing selection, use <strong>Mark Revised</strong> or <strong>Clear Revised</strong> as appropriate. Check the display filter to see the intended set.</li>
+          <li>Export a PDF with the requested revision marks, page colors, and revised-pages-only setting. Check the first revised page, any lettered pages, and the final page of the packet.</li>
+        </ol>
+        <p>Use <strong>Clean View</strong> for a reading pass when revision marks obscure the text. PDF revision options control the delivery separately. Clearing all revisions removes marks, so save a milestone first if you need the history.</p>
+        <h3 id="production-tags">Break down a scene</h3>
+        <p>Select a scene and use its production properties to record story day, time of day, studio, running seconds, budget, and act. Tag relevant text with categories such as Props, Wardrobe, Cast, and Vehicles. Use a consistent item spelling across scenes so the breakdown is easier to read.</p>
+        <p>For example, tag the ticket in an action paragraph as a prop and record the station as the location in the scene heading. In Writing Stats and Reports, review the Production Breakdown. Export the breakdown CSV and check the scene and item columns in a spreadsheet.</p>
+        <h3 id="schedule-pass">Build the shooting schedule</h3>
+        <ol class="steps">
+          <li>Open <strong>Production → Shooting Schedule</strong> and generate rows from the script.</li>
+          <li>Review each scene’s location, day/night, cast, and estimated minutes. Reorder rows for the intended shoot and use Sort by Set to group locations when useful.</li>
+          <li>Add day breaks and meal breaks. Check the running minutes for each day and adjust the estimates.</li>
+          <li>Export the schedule CSV. Recheck the schedule after structural script edits and update any affected rows before sharing.</li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="long-form-lab">
+        <div class="chapter-head"><span class="chapter-number">20</span><h2>Work through a novel or paper</h2></div>
+        <p class="intro">Long-form modes use named paragraph styles and their own outline tools. Set the structure early, then inspect the final page layout for the intended reader.</p>
+        <h3 id="novel-workflow">Develop a novel</h3>
+        <ol class="steps">
+          <li>Choose <strong>File → New Novel</strong>. Replace the starter chapter title and begin the opening paragraph. Use Chapter Title, Part Heading, and Chapter Subtitle for the book’s hierarchy.</li>
+          <li>Open <strong>View → Chapter Outline</strong>. Select a chapter and enter a private synopsis in <strong>Chapter Notes</strong>. Record the change in the chapter and the question it leaves open.</li>
+          <li>Add a chapter from the outline or use <strong>Add Chapter</strong> in the Inspector. Reorder chapters in the outline and check that their notes travel with them.</li>
+          <li>Return to Writing View. Choose First Paragraph for an opening, Body Text for ordinary prose, or Scene Break for a change within a chapter. Use Poetry / Verse, Epigraph, or Dedication where appropriate.</li>
+        </ol>
+        <h3 id="book-page-styles">Set book page styles</h3>
+        <p>Choose <strong>Format → Book Page Styles…</strong> to open Book Format in the Inspector. Start with Reading, Manuscript, or Compact. Presets adjust built-in styles while leaving custom styles in place.</p>
+        <p>Choose the page size, then adjust prose type size, line spacing, first-line indent, alignment, and text edges. In Chapter Openings, adjust title size and top spacing, center titles if desired, and choose whether chapters start on new pages. Watch the preview as you change the controls.</p>
+        <p>Use <strong>Document → Header and Footer…</strong> to check page numbers and first-page behavior. For a reading copy, export EPUB and inspect the chapter navigation in an ebook reader. For an editor, DOCX or a paginated PDF may be more useful. Keep the native document for chapter notes and further changes.</p>
+        <h3 id="academic-workflow">Prepare an MLA-style paper</h3>
+        <ol class="steps">
+          <li>Choose <strong>File → New Academic Writing</strong>. Replace the name, instructor, course, date, and paper title. Check the last-name and page-number header.</li>
+          <li>Write the opening paragraph and continue with Body Text. Use Section Heading and Block Quote where needed. The template starts with double spacing and a first-line indent.</li>
+          <li>Place the cursor at a citation and choose <strong>Insert → MLA In-text Citation</strong>. Replace the <code>(Author page)</code> placeholder with the source’s matching entry and page number when available.</li>
+          <li>Choose <strong>Insert → New Notes Page</strong> for endnotes and <strong>New Works Cited Page</strong> for the source list. Notes are placed before Works Cited. Use Works Cited Entry for the hanging indent.</li>
+          <li>Check the MLA Format Inspector and review the exported document. Verify source details, ordering, and citation requirements against your institution’s guidance.</li>
+        </ol>
+        <div class="callout"><strong>Private planning notes.</strong> Chapter Notes are attached to the chapter outline. For editorial comments on a paragraph, use a ScriptNote. Review the export settings for notes before sharing either kind of work.</div>
+      </section>
+
+      <section class="chapter" id="visual-lab">
+        <div class="chapter-head"><span class="chapter-number">21</span><h2>Build a visual presentation</h2></div>
+        <p class="intro">Storyboard panels organize shots within a scene. Pitch Deck slides organize the case for a project. Both have editable visual elements and native save formats.</p>
+        <h3 id="storyboard-workflow">Sequence a scene in Storyboard</h3>
+        <ol class="steps">
+          <li>Choose <strong>File → New Storyboard</strong>. Use <strong>Add Scene Heading</strong> to identify the location and time, then <strong>+ Shot Panel</strong> to add a shot.</li>
+          <li>Enter Action Description and Dialogue beside the drawing. For a station scene, start with a wide view of the empty platform and describe the movement that leads into the next shot.</li>
+          <li>Choose Pencil for a quick stroke or Pen for a controlled path. With Pen, click for corners, drag for smooth points, and press Enter to finish an open path.</li>
+          <li>Use Select/Move to position objects. Adjust fill, stroke, and opacity in Vector properties. Use Layers to hide or lock objects while working on another part of the drawing.</li>
+          <li>Use <strong>Duplicate Shot</strong> for a related camera setup or <strong>Insert Shot After</strong> for a new panel. Review the sequence and save the board as <code>.scrupulous-board</code>.</li>
+        </ol>
+        <p>For a more precise edit, choose Edit Points and drag an anchor or handle. Double-click a curve to add a point. Shift constrains proportions during resizing and snaps rotation to 15-degree steps. Alt resizes around the center.</p>
+        <p><strong>Import SVG…</strong> adds paths to the active panel. <strong>Export SVG…</strong> saves visible artwork, and <strong>Copy SVG</strong> copies it for another application. Imported text may become outlines, images are omitted, and complex paints may be simplified. Review any import warning.</p>
+        <h3 id="pitch-workflow">Prepare a pitch deck</h3>
+        <ol class="steps">
+          <li>Choose <strong>File → New Pitch Deck</strong>. Edit the starter slide and choose a layout for the next slide. Give each slide one clear purpose, such as premise, protagonist, or visual approach.</li>
+          <li>Use <strong>Insert Object</strong> for text boxes, rectangles, and ellipses. Drag to move objects and use a corner handle to resize. Double-click text to edit it.</li>
+          <li>In Slide Design, adjust text size, colors, alignment, background, and stacking order. Use Slide Sorter to review the sequence and reorder slides.</li>
+          <li>Add speaking points in Notes. Start the presentation and press <kbd>P</kbd> to open Presenter View with notes, the next-slide preview, and elapsed time.</li>
+          <li>Save the editable deck to <code>.scrupulous-deck</code> and rehearse the transition between slides.</li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="timed-text-lab">
+        <div class="chapter-head"><span class="chapter-number">22</span><h2>Review timed text in detail</h2></div>
+        <p class="intro">A subtitle cue has a start time, end time, and text. Use the Subtitle Editor for timing changes, the Transcription Library for read-only research, and Video + Subtitles for a visual synchronization review.</p>
+        <h3 id="subtitle-pass">Make a timing pass</h3>
+        <ol class="steps">
+          <li>Choose <strong>File → New Subtitle Track</strong> or open a supported timed-text file. Add the first cue if the track is empty.</li>
+          <li>Select a cue and edit its IN and OUT values. The end must follow the start. Keep the text aligned with the intended speech.</li>
+          <li>Use the 100 ms nudge for a small cue adjustment. For a consistent offset across the track, use the shift-all control in 500 ms steps.</li>
+          <li>Split a long cue at a natural break or merge adjacent cues when appropriate. Normalize cue order and review the overlap and quality checks.</li>
+          <li>Save a native <code>.scrupulous-subs</code> copy. Export SRT, WebVTT, ASS, or SSA according to the receiving player’s requirements.</li>
+        </ol>
+        <p>After exporting, open the timed text in the target player and check the first, middle, and last cues against the media. A consistent drift over time calls for a closer review of the source timing.</p>
+        <h3 id="video-sync-pass">Check the video review</h3>
+        <p>Import a compatible video and its matching timed text in desktop Video + Subtitles Mode. The importer analyzes shot changes and saves representative stills. Multiple cues can share a still from the same shot.</p>
+        <p>Review each still with its cue. The possible-name list is a suggestion from the subtitle text and available character names. Confirm the speaker and synchronization yourself before checking the synchronization confirmation box.</p>
+        <p>Use <strong>Draft Action</strong> for one shot or <strong>Draft Missing Actions</strong> for blank fields. Review the generated description for visible details and edit it in place. Use <strong>Save Media Project</strong> before leaving, and keep the associated media folder with the project.</p>
+        <div class="callout warm"><strong>Clearing action text.</strong> Clear All Action Blocks removes handwritten and generated Action text from the current review after confirmation. Save Project to persist the change. Make a separate copy first if the action text may be needed later.</div>
+        <h3 id="transcript-research">Collect evidence from transcripts</h3>
+        <p>In the Transcription Library, search a distinctive phrase across the folder. If the phrase crosses a cue boundary, leave the single-cue restriction off. Use time bounds to focus on a segment of a timed track.</p>
+        <p>Bookmark useful results and copy their citations. Export Search Results for a CSV review. If a scanned PDF has no text layer, use the separate PDF import workflow to extract and review its text.</p>
+      </section>
+
+      <section class="chapter" id="automation-lab">
+        <div class="chapter-head"><span class="chapter-number">23</span><h2>Use the console and command line</h2></div>
+        <p class="intro">The application console provides typed commands for the open workspace. The separate command-line program works on files and supports repeatable inspection, conversion, and validated editing.</p>
+        <h3 id="application-console">Inspect the open document</h3>
+        <ol class="steps">
+          <li>Choose <strong>View → Console</strong> or press <kbd>Ctrl</kbd><kbd>`</kbd> to open the application console.</li>
+          <li>Enter <code>help</code> for the command list. Use <code>help status</code> or another command name for details.</li>
+          <li>Enter <code>status</code> to inspect the active document, view, and selection. Use <code>scenes</code> and <code>characters</code> to inspect the script.</li>
+          <li>Use <kbd>Tab</kbd> for completion and the up/down arrows to recall commands. Filter the output or use Copy to capture the visible lines.</li>
+        </ol>
+        <p>The console controls Scrupulous. Commands can edit the open document immediately. Review IDs and keep a saved copy before making broad changes.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Console command</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>status --json</code></td><td>Show document state in machine-readable form.</td></tr>
+            <tr><td><code>scenes --json</code></td><td>List scene IDs and scene details.</td></tr>
+            <tr><td><code>list --kind Dialogue --limit 10</code></td><td>Inspect a limited set of dialogue paragraphs.</td></tr>
+            <tr><td><code>get 4</code> and <code>select 4</code></td><td>Inspect or select paragraph ID 4. Substitute an ID from your document.</td></tr>
+            <tr><td><code>notes --open</code></td><td>List unresolved editorial notes.</td></tr>
+            <tr><td><code>save-version Before rewrite</code></td><td>Save a named in-document checkpoint.</td></tr>
+            <tr><td><code>versions</code></td><td>List checkpoint names and IDs.</td></tr>
+            <tr><td><code>undo</code> and <code>redo</code></td><td>Reverse or repeat a document edit.</td></tr>
+            <tr><td><code>view pages</code></td><td>Switch to Page View.</td></tr>
+          </tbody>
+        </table></div>
+        <h3 id="cli-inspection">Inspect a file from a terminal</h3>
+        <p>Install or build the CLI as described in the <a href="../README.md#get-started">project setup guide</a>. In a terminal, run the following commands with a native screenplay path. The commands below assume the executable is on your PATH.</p>
+        <pre><code>scrupulous-studio-cli screenplay inspect draft.scrupulous
+scrupulous-studio-cli screenplay search draft.scrupulous "radio signal" --limit 25
+scrupulous-studio-cli screenplay analyze draft.scrupulous --section scenes --offset 0 --limit 25</code></pre>
+        <p>Use the returned scene heading ID to retrieve a scene. For example, if the heading ID is 8, run <code>scrupulous-studio-cli screenplay scene draft.scrupulous 8</code>. Continue paginated reports with the returned <code>next_offset</code> until it is null.</p>
+        <h3 id="cli-story-planning">Plan a story and scene</h3>
+        <p>The CLI’s AI authoring workflow stores a complete eight-point Story Embryo before scene plans or appended drafts. The story points connect the protagonist’s familiar situation, desire, unfamiliar situation, adaptation, success, cost, return, and change.</p>
+        <ol class="steps">
+          <li>Run <code>scrupulous-studio-cli screenplay story-plan draft.scrupulous</code> to retrieve the outline and response template.</li>
+          <li>Fill all eight fields in a JSON object matching <code>screenplay story-plan-schema</code>. Save the completed object as <code>story-plan.json</code>.</li>
+          <li>Apply it to a separate output file using the command below. The input remains available for comparison.</li>
+          <li>Run <code>screenplay plan</code> with a scene heading ID from the output. Fill the returned scene-plan template, then use <code>screenplay apply-plan</code> to store it in a new native file.</li>
+        </ol>
+        <pre><code>scrupulous-studio-cli screenplay apply-story-plan draft.scrupulous planned.scrupulous story-plan.json
+scrupulous-studio-cli screenplay plan planned.scrupulous 8
+scrupulous-studio-cli screenplay apply-plan planned.scrupulous scene-planned.scrupulous scene-plan.json</code></pre>
+        <p>Replace 8 with the actual heading ID. The scene plan includes intention, obstacle, reaction, a synopsis, and three-act beats. The CLI validates required fields and keeps the scene’s existing board position when applying the plan.</p>
+        <h4>Example story plan</h4>
+        <p>This fictional example shows the shape of a completed <code>story-plan.json</code>. Use the template returned for your own screenplay to develop its specific arc.</p>
+        <pre><code>{
+  "schema_version": 1,
+  "story_embryo": {
+    "zone_of_comfort": "Maya maintains a quiet radio station alone.",
+    "want": "She wants to keep the station open.",
+    "unfamiliar_situation": "A voice interrupts the station's final broadcast.",
+    "adaptation": "Maya recruits a listener to trace the signal.",
+    "get_what_they_wanted": "The broadcast reveals a reason to fund the station.",
+    "heavy_price": "Maya must share control of the station with the community.",
+    "return_to_familiar_situation": "She returns to the microphone for the next show.",
+    "having_changed": "She invites another voice to take the first call."
+  }
+}</code></pre>
+        <h4>Example Scruple scene</h4>
+        <p>For a text-only scene exchange, Scruple uses one JSON record per line. The header comes first, followed by typed paragraphs. Scene headings, character cues, and dialogue stay distinct when imported.</p>
+        <pre><code>{"format":"Scruple","version":1}
+{"kind":"SceneHeading","text":"INT. RADIO STATION - NIGHT"}
+{"kind":"Action","text":"Maya turns the dial. A voice cuts through the static."}
+{"kind":"Character","text":"MAYA"}
+{"kind":"Dialogue","text":"Who is there?"}</code></pre>
+        <p>Save this example as <code>scene.scrupule</code>. To create a native file, use <code>scrupulous-studio-cli screenplay write scene.scrupulous scene.scrupule --format scruple</code>. Scruple carries typed screenplay text. Keep the native file for planning, production data, and other document settings.</p>
+        <h3 id="cli-revisions">Preview a revision</h3>
+        <p>Use <code>screenplay revision-schema</code> to inspect the proposal contract. Run <code>screenplay preview-revision</code> with the input and proposal file to review changes. Use <code>screenplay apply-revision</code> with a separate output path after reviewing the proposal.</p>
+        <pre><code>scrupulous-studio-cli screenplay preview-revision draft.scrupulous proposal.json
+scrupulous-studio-cli screenplay apply-revision draft.scrupulous revised.scrupulous proposal.json
+scrupulous-studio-cli validate revised.scrupulous</code></pre>
+        <p>For batch edits, the <a href="commands.md">editing command reference</a> lists the JSONL commands and their parameters. A batch writes output only after every command succeeds. Paragraph IDs are document-local and character offsets count Unicode scalar values.</p>
+        <h3 id="mcp-workflow">Connect an assistant through MCP</h3>
+        <p>The CLI can expose configured screenplay files to an MCP client. Follow the <a href="mcp.md">MCP setup guide</a> for client configuration and directory options. Start with read-only inspection, then request a preview before saving a revision copy.</p>
+        <p>When revision saving is enabled, the client uses the preview ID and source version to save the reviewed proposal. A changed source or proposal requires a fresh preview. The source file remains intact. See <a href="ai-authoring.md">AI screenplay authoring</a> for schemas and examples.</p>
+      </section>
+
+      <section class="chapter" id="troubleshooting">
+        <div class="chapter-head"><span class="chapter-number">24</span><h2>Troubleshoot and recover</h2></div>
+        <p class="intro">When something looks unexpected, preserve the current file and identify whether the issue concerns the document, the view, an import, or an export.</p>
+        <h3 id="troubleshoot-layout">Layout and navigation</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>A paragraph has the wrong indent.</td><td>Place the cursor in it and check the element name. Choose the intended element, then inspect its settings and any paragraph overrides.</td></tr>
+            <tr><td>A scene is missing from a board.</td><td>Check that its heading is a Scene Heading element. Inspect omitted scenes and filters, then return to the board.</td></tr>
+            <tr><td>The page count differs from another editor.</td><td>Check paper size, font, explicit breaks, and locked pages. Compare the exported PDF with Page View.</td></tr>
+            <tr><td>The Inspector shows unexpected controls.</td><td>Check the active view and selected Inspector tab. Hover over the tab icons for their names.</td></tr>
+            <tr><td>Text is hard to read.</td><td>Adjust zoom, application appearance, or the document theme. Use the theme contrast readout and check the print preview separately.</td></tr>
+          </tbody>
+        </table></div>
+        <h3 id="troubleshoot-files">Files and recovery</h3>
+        <ol class="steps">
+          <li>Check the active tab and attached path. Save a separate native copy if the document is still open.</li>
+          <li>If the workspace closed unexpectedly, look for <strong>Recover Workspace</strong> on the welcome screen or under File. Review the recovered content and save it to a known location.</li>
+          <li>For a saved screenplay, open <strong>File → Backup Vault…</strong>. Preview a restore point before confirming. The vault preserves the current saved file before restoring.</li>
+          <li>If the problem appears after conversion, reopen the native source and review the format’s preservation notes. Keep the original interchange file for comparison.</li>
+        </ol>
+        <h3 id="troubleshoot-import">Import and export issues</h3>
+        <p>For a scan, inspect the source preview and recognized text together. Faint text, skew, or unusual layouts can affect recognition. Correct headings and speaker cues in the imported document before relying on scene reports.</p>
+        <p>If PDF export reports unsupported glyphs, locate the affected characters and use a supported representation when appropriate. Native documents retain Unicode text. Check the font and the output preview before delivery.</p>
+        <p>If a file opens in the wrong mode, inspect its extension and the import diagnostics. The Workspace preference for scanning unfamiliar extensions can help identify supported content. Review the result before saving over any source.</p>
+        <h3 id="troubleshoot-models">Local model issues</h3>
+        <p>If a generation button is disabled, check that a compatible model is downloaded and a valid scene target is selected. Write scene from outline also requires an intention, obstacle, and reaction. Check the panel for a context-size or download error.</p>
+        <p>If the result is incomplete, inspect the editable Scruple source and the preview. Shorten the request or attachments, or generate a focused revision. Keep the original scene until the result has been reviewed.</p>
+        <h3 id="support-details">Collect useful details</h3>
+        <p>For a reproducible report, record the app version, operating system, document mode, steps, expected result, and actual result. Include a minimal example only when you can share it. Remove confidential script text and contact information from screenshots or sample files.</p>
       </section>
 
 
@@ -917,9 +1251,16 @@
       });
       const links = [...document.querySelectorAll('.sidebar nav a[href^="#"]:not(.nav-sub)')];
       let pending = false;
+      let lastChapter = null;
       const updateLocation = () => {
         pending = false;
         const current = chapters.filter(chapter => chapter.getBoundingClientRect().top <= 100).pop();
+        if (current && current.id !== lastChapter) {
+          const active = links.find(link => link.getAttribute('href') === '#' + current.id);
+          const group = active && active.closest('details');
+          if (group) group.open = true;
+          lastChapter = current.id;
+        }
         links.forEach(link => {
           if (current && link.getAttribute('href') === '#' + current.id) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
@@ -929,6 +1270,10 @@
         if (!pending) { pending = true; requestAnimationFrame(updateLocation); }
       }, { passive: true });
       window.addEventListener('resize', updateLocation);
+      links.forEach(link => link.addEventListener('click', () => {
+        const group = link.closest('details');
+        if (group) group.open = true;
+      }));
       updateLocation();
     })();
   </script>
