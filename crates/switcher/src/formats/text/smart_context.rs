@@ -152,6 +152,18 @@ pub(crate) fn scene_times() -> impl Iterator<Item = &'static str> {
     wording::entries("scene_times")
 }
 
+/// Split at the last field boundary, retaining the separator for completion.
+fn scene_fields(text: &str) -> Option<(&str, &str)> {
+    let (index, separator) = text.char_indices().rev().find(|&(i, c)| {
+        matches!(c, '–' | '—')
+            || (c == '-'
+                && text[..i].ends_with(char::is_whitespace)
+                && text[i + 1..].starts_with(char::is_whitespace))
+    })?;
+    let tail = text[index + separator.len_utf8()..].trim_start();
+    Some(text.split_at(text.len() - tail.len()))
+}
+
 /// A location and time without an interior/exterior prefix. Use only with
 /// independent screenplay context, since ordinary documents can contain dashes.
 pub(crate) fn bare_scene_heading(text: &str) -> bool {
@@ -159,15 +171,25 @@ pub(crate) fn bare_scene_heading(text: &str) -> bool {
     if text.chars().count() > 100 || !uppercase(text) {
         return false;
     }
-    let Some((location, time)) = [" - ", " – ", " — "]
-        .iter()
-        .find_map(|separator| text.split_once(separator))
-    else {
+    // A compound slug may contain a building, sublocation and time.
+    // Validate each field independently, preserving hyphens inside words.
+    let Some((head, time)) = scene_fields(text) else {
         return false;
     };
+    let locations = head
+        .trim_end()
+        .strip_suffix(['–', '—', '-'])
+        .unwrap_or_default()
+        .trim_end();
     let time = time.trim().trim_end_matches('.');
-    wording::exact("scene_locations", location)
-        && (wording::exact("scene_times", time) || wording::exact("standalone_scene_times", time))
+    if !wording::exact("scene_times", time) && !wording::exact("standalone_scene_times", time) {
+        return false;
+    }
+    wording::exact("scene_locations", locations)
+        || locations
+            .split(['–', '—', '/'])
+            .flat_map(|part| part.split(" - "))
+            .all(|part| !part.trim().is_empty() && wording::exact("scene_locations", part))
 }
 
 /// Require an existing slug, multiple bare slugs, or a corroborating speaker.
@@ -189,10 +211,12 @@ pub(crate) fn valid_cue_extensions(mut suffix: &str) -> bool {
         let Some((extension, remaining)) = rest.split_once(')') else {
             return false;
         };
-        if !extension.split(',').all(|part| {
-            let part = part.trim();
-            !part.is_empty() && wording::exact("cue_extensions", part)
-        }) {
+        if !wording::exact("cue_extensions", extension)
+            && !extension.split([',', '/']).all(|part| {
+                let part = part.trim();
+                !part.is_empty() && wording::exact("cue_extensions", part)
+            })
+        {
             return false;
         }
         count += 1;
@@ -203,14 +227,15 @@ pub(crate) fn valid_cue_extensions(mut suffix: &str) -> bool {
 
 /// Exact transition phrases from the editable wording list.
 pub(crate) fn transition_wording(text: &str) -> bool {
-    let text = text.trim().trim_end_matches([':', '.']);
+    let text = text.trim().trim_end_matches([':', '.']).trim_end();
     wording::exact("transition_phrases", text) || wording::exact("transition_variants", text)
 }
 
 pub(crate) fn section_marker(text: &str) -> bool {
     let text = text
         .trim()
-        .trim_matches(['*', '_', '-', '=', '~', '.', '•', ':']);
+        .trim_matches(['*', '_', '-', '=', '~', '.', '•', ':'])
+        .trim();
     wording::exact("section_markers", text)
         || (uppercase(text)
             && [": ", " - ", " – ", " — "].iter().any(|separator| {
@@ -248,7 +273,7 @@ pub(crate) fn is_shot(text: &str, in_screenplay: bool) -> bool {
             lower.strip_prefix(prefix).is_some_and(|rest| {
                 rest.starts_with(char::is_whitespace)
                     && text.get(..prefix.len()).is_some_and(uppercase)
-                    && rest.chars().any(char::is_lowercase)
+                    && text[prefix.len()..].chars().any(char::is_lowercase)
             })
         }) {
             return true;
@@ -370,6 +395,10 @@ pub(crate) fn narrative_action(text: &str) -> bool {
     if w.len() < 2 {
         return false;
     }
+    // Questions and quoted replies can start with audience-camera wording.
+    if text.trim_end().ends_with('?') || text.starts_with(['“', '"']) {
+        return false;
+    }
     let first = w[0].as_str();
     if matches!(first, "we" | "you")
         && matches!(w[1].as_str(), "see" | "hear" | "watch" | "follow")
@@ -380,7 +409,7 @@ pub(crate) fn narrative_action(text: &str) -> bool {
     {
         return true;
     }
-    if text.ends_with(['?', '!']) || text.contains(['“', '”', '"']) {
+    if text.ends_with('!') || text.contains(['“', '”', '"']) {
         return false;
     }
     if ["action_movement", "action_expression", "action_environment"]
@@ -407,6 +436,7 @@ pub(crate) fn speech_evidence(text: &str) -> bool {
     if text.is_empty()
         || text.chars().count() > 700
         || is_screenplay_scene_heading(text)
+        || bare_scene_heading(text)
         || is_screenplay_transition(text)
         || is_shot(text, true)
         || is_act_or_end_marker(text)
@@ -472,46 +502,63 @@ pub(crate) fn delivery_direction(text: &str) -> bool {
         || wording::exact("delivery_fragments", text)
 }
 
+/// Parse formatting without changing the imported paragraph. Match extensions
+/// against the existing vocabulary even when the opening space was lost.
+fn cue_base(text: &str) -> Option<&str> {
+    let text = text.trim().trim_end_matches('^').trim_end();
+    let text = text.strip_suffix(':').unwrap_or(text).trim_end();
+    let base = if let Some(index) = text.find('(') {
+        if !valid_cue_extensions(&text[index..]) {
+            return None;
+        }
+        text[..index].trim_end()
+    } else {
+        text
+    };
+    (!base.is_empty() && !base.contains([')', ':'])).then_some(base)
+}
+
 fn cue_shape(text: &str) -> bool {
-    let text = text.trim().trim_end_matches(['^', ' ']).trim();
-    if text.is_empty()
-        || text.chars().count() > 42
-        || is_screenplay_scene_heading(text)
-        || bare_scene_heading(text)
-        || is_screenplay_transition(text)
-        || is_shot(text, true)
-        || is_act_or_end_marker(text)
-        || short_dialogue_reply(text)
-        || delivery_direction(text)
-        || narrative_action(text)
+    if text.is_empty() || text.chars().count() > 100 {
+        return false;
+    }
+    let Some(base) = cue_base(text) else {
+        return false;
+    };
+    if (base != text && (is_screenplay_transition(text) || is_shot(text, true)))
+        || base.chars().count() > 42
+        || is_screenplay_scene_heading(base)
+        || bare_scene_heading(base)
+        || is_screenplay_transition(base)
+        || is_shot(base, true)
+        || is_act_or_end_marker(base)
+        || short_dialogue_reply(base)
+        || delivery_direction(base)
+        || narrative_action(base)
     {
         return false;
     }
-    let base = text.split(" (").next().unwrap_or(text);
     if role_cue(base) {
         return true;
     }
-    let first = base
-        .split_whitespace()
-        .next()
-        .unwrap_or("")
-        .to_ascii_uppercase();
-    if wording::exact("cue_exclusions", &first) {
+    // A mixed-case label followed by a colon can also be a prose heading.
+    if text.trim_end().ends_with(':') && !uppercase(base) && !text.contains('(') {
         return false;
     }
-    is_character_cue_candidate(text) || super::title_case_name(text)
+    let first = base.split_whitespace().next().unwrap_or("");
+    !wording::exact("cue_exclusions", first)
+        && (is_character_cue_candidate(base) || super::title_case_name(base))
 }
 
 fn role_cue(text: &str) -> bool {
-    let base = text.split(" (").next().unwrap_or(text).trim();
+    let Some(base) = cue_base(text) else {
+        return false;
+    };
     let base = base
         .rsplit_once(' ')
         .filter(|(_, suffix)| {
-            suffix
-                .trim_start_matches('#')
-                .chars()
-                .all(|c| c.is_ascii_digit())
-                && !suffix.is_empty()
+            let digits = suffix.strip_prefix('#').unwrap_or(suffix);
+            !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit())
         })
         .map_or(base, |(name, _)| name);
     if wording::exact("character_roles", base) {
@@ -537,117 +584,149 @@ fn role_cue(text: &str) -> bool {
     false
 }
 
-fn cue_key(text: &str) -> String {
-    text.trim()
-        .trim_end_matches(['^', ' '])
-        .split(" (")
-        .next()
-        .unwrap_or(text)
-        .trim()
-        .to_uppercase()
+// Keep source types separate from inferred evidence. Even an empty page
+// break must stop lookahead, while a blank untyped line can be skipped.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ContextLine {
+    Generic,
+    Speaker,
+    Direction,
+    Speech,
+    Boundary,
 }
 
-fn next_visible(lines: &[&str]) -> Vec<usize> {
-    let mut next = vec![lines.len(); lines.len() + 1];
-    for i in (0..lines.len()).rev() {
-        next[i] = if lines[i].trim().is_empty() {
-            next[i + 1]
-        } else {
-            i
-        };
-    }
-    next
+struct TurnScan<'a> {
+    lines: &'a [&'a str],
+    kinds: &'a [ContextLine],
+    next: Vec<usize>,
 }
 
-/// Find cue-shaped lines using the following speech and repetition within
-/// this document. No character-name dictionary is used.
-pub(crate) fn cue_mask(lines: &[&str], has_scene: bool) -> Vec<bool> {
-    let mut result = vec![false; lines.len()];
-    let next = next_visible(lines);
-    let mut occurrences = BTreeMap::<String, usize>::new();
-    for line in lines.iter().filter(|line| cue_shape(line)) {
-        *occurrences.entry(cue_key(line)).or_default() += 1;
-    }
-    for (index, line) in lines.iter().enumerate() {
-        if !cue_shape(line) {
-            continue;
-        }
-        let mut following = next[index + 1];
-        for _ in 0..2 {
-            if following < lines.len() && delivery_direction(lines[following]) {
-                following = next[following + 1];
+impl<'a> TurnScan<'a> {
+    fn new(lines: &'a [&'a str], kinds: &'a [ContextLine]) -> Self {
+        let mut next = vec![lines.len(); lines.len() + 1];
+        for i in (0..lines.len()).rev() {
+            next[i] = if kinds[i] == ContextLine::Generic && lines[i].trim().is_empty() {
+                next[i + 1]
             } else {
-                break;
-            }
+                i
+            };
         }
-        if following >= lines.len() || !speech_evidence(lines[following]) {
-            continue;
-        }
-        // A second name-shaped line without sentence punctuation is more
-        // likely a cue than speech.
-        let next_line = lines[following].trim();
-        if cue_shape(next_line)
-            && !next_line.ends_with(['.', '?', '!', '"', '”'])
-            && !is_plausible_dialogue(next_line)
-        {
-            continue;
-        }
-        let repeated = occurrences.get(&cue_key(line)).copied().unwrap_or(0) > 1;
-        if has_scene
-            || repeated
-            || ((uppercase(line) || role_cue(line))
-                && (is_plausible_dialogue(next_line) || short_dialogue_reply(next_line)))
-        {
-            result[index] = true;
-        }
+        Self { lines, kinds, next }
     }
-    result
+
+    // Both cue detection and recovery must agree on where the speech begins.
+    fn speech_after(&self, index: usize) -> Option<usize> {
+        let mut i = self.next[index + 1];
+        for _ in 0..=2 {
+            match self.kinds.get(i)? {
+                ContextLine::Speech => return Some(i),
+                ContextLine::Direction => (),
+                ContextLine::Generic if delivery_direction(self.lines[i]) => (),
+                ContextLine::Generic => return speech_evidence(self.lines[i]).then_some(i),
+                ContextLine::Speaker | ContextLine::Boundary => return None,
+            }
+            i = self.next[i + 1];
+        }
+        None
+    }
+
+    fn cues(&self, has_scene: bool) -> Vec<bool> {
+        let mut counts = BTreeMap::<String, usize>::new();
+        let mut candidates = Vec::new();
+        let mut cues = vec![false; self.lines.len()];
+        for (i, &line) in self.lines.iter().enumerate() {
+            let typed = self.kinds[i] == ContextLine::Speaker;
+            if !typed && (self.kinds[i] != ContextLine::Generic || !cue_shape(line)) {
+                continue;
+            }
+            let Some(base) = cue_base(line) else { continue };
+            let key = wording::normalize(base);
+            if typed {
+                cues[i] = true;
+            } else {
+                let Some(j) = self.speech_after(i) else {
+                    continue;
+                };
+                let speech = self.lines[j].trim();
+                let typed_speech = self.kinds[j] == ContextLine::Speech;
+                if !typed_speech
+                    && cue_shape(speech)
+                    && !speech.ends_with(['.', '?', '!', '"', '”'])
+                    && !is_plausible_dialogue(speech)
+                {
+                    continue;
+                }
+                let strong = typed_speech
+                    || has_scene
+                    || ((uppercase(base) || role_cue(base))
+                        && (is_plausible_dialogue(speech) || short_dialogue_reply(speech)));
+                candidates.push((i, key.clone(), strong));
+            }
+            // Only count repeated speakers with corroborating evidence.
+            *counts.entry(key).or_default() += 1;
+        }
+        for (i, key, strong) in candidates {
+            cues[i] = strong || counts[&key] > 1;
+        }
+        cues
+    }
 }
 
-/// Recover generic paragraphs in place, leaving explicit source types intact.
+pub(crate) fn cue_mask(lines: &[&str], has_scene: bool) -> Vec<bool> {
+    TurnScan::new(lines, &vec![ContextLine::Generic; lines.len()]).cues(has_scene)
+}
+
+/// Recover untyped turns without changing text, paragraph IDs or explicit styles.
 pub(crate) fn recover_paragraphs(doc: &mut Document, explicit: &BTreeSet<Id>) {
-    let lines: Vec<String> = doc.paragraphs.iter().map(|p| plain(&p.text)).collect();
-    let refs: Vec<&str> = lines.iter().map(String::as_str).collect();
-    let has_scene = has_scene_context(&refs)
-        || doc
-            .paragraphs
-            .iter()
-            .any(|p| p.kind == Element::SceneHeading || is_screenplay_scene_heading(&p.text));
-    let cues = cue_mask(&refs, has_scene);
-    let next = next_visible(&refs);
-    let generic = |p: &scrupulous_studio_doc::Paragraph| {
-        matches!(p.kind, Element::Action | Element::General) && !explicit.contains(&p.id)
-    };
-    for index in 0..doc.paragraphs.len() {
-        if cues[index] && generic(&doc.paragraphs[index]) {
-            doc.paragraphs[index].kind = Element::Character;
+    let lines: Vec<_> = doc.paragraphs.iter().map(|p| plain(&p.text)).collect();
+    let refs: Vec<_> = lines.iter().map(String::as_str).collect();
+    let kinds: Vec<_> = doc
+        .paragraphs
+        .iter()
+        .map(|p| match p.kind {
+            Element::Character => ContextLine::Speaker,
+            Element::Dialogue => ContextLine::Speech,
+            Element::Parenthetical => ContextLine::Direction,
+            Element::Action | Element::General if !explicit.contains(&p.id) => ContextLine::Generic,
+            _ => ContextLine::Boundary,
+        })
+        .collect();
+    let scan = TurnScan::new(&refs, &kinds);
+    let has_scene = doc
+        .paragraphs
+        .iter()
+        .any(|p| p.kind == Element::SceneHeading)
+        || has_scene_context(&refs);
+    let cues = scan.cues(has_scene);
+    for (i, &is_cue) in cues.iter().enumerate() {
+        if is_cue && kinds[i] == ContextLine::Generic {
+            doc.paragraphs[i].kind = Element::Character;
         }
-    }
-    for index in 0..doc.paragraphs.len() {
-        if doc.paragraphs[index].kind != Element::Character {
+        // A direction can also split an existing speech into two paragraphs.
+        // Never absorb ordinary prose simply because it follows dialogue.
+        let resumed = doc.paragraphs[i].kind == Element::Dialogue;
+        if resumed && scan.next[i + 1] != i + 1 {
             continue;
         }
-        let mut following = next[index + 1];
-        let mut directions = Vec::new();
-        while following < refs.len()
-            && directions.len() < 2
-            && delivery_direction(refs[following])
-            && generic(&doc.paragraphs[following])
-        {
-            directions.push(following);
-            following = next[following + 1];
-        }
-        if following >= refs.len()
-            || !speech_evidence(refs[following])
-            || !generic(&doc.paragraphs[following])
-            || cues[following]
-        {
+        if !resumed && doc.paragraphs[i].kind != Element::Character {
             continue;
         }
-        for direction in directions {
-            doc.paragraphs[direction].kind = Element::Parenthetical;
+        let Some(j) = scan.speech_after(i) else {
+            continue;
+        };
+        if cues[j] || (resumed && scan.next[i + 1] == j) {
+            continue;
         }
-        doc.paragraphs[following].kind = Element::Dialogue;
+        let mut direction = scan.next[i + 1];
+        while direction < j {
+            if kinds[direction] == ContextLine::Generic {
+                doc.paragraphs[direction].kind = Element::Parenthetical;
+            }
+            direction = scan.next[direction + 1];
+        }
+        if kinds[j] == ContextLine::Generic {
+            doc.paragraphs[j].kind = Element::Dialogue;
+        }
     }
 }
 
@@ -655,6 +734,146 @@ pub(crate) fn recover_paragraphs(doc: &mut Document, explicit: &BTreeSet<Id>) {
 mod tests {
     use super::*;
     use scrupulous_studio_doc::Paragraph;
+
+    #[test]
+    fn compound_slugs_require_known_locations_and_time() {
+        for slug in [
+            "HOSPITAL - HALLWAY — NIGHT",
+            "HOTEL / LOBBY–DAY.",
+            "KITCHEN—DAY",
+        ] {
+            assert!(bare_scene_heading(slug), "{slug}");
+            assert!(!speech_evidence(slug));
+            assert!(!has_scene_context(&[slug]));
+        }
+        for prose in [
+            "HOTEL - NEXT STEPS - NIGHT",
+            "HALLWAY / - DAY",
+            "HALLWAY——DAY",
+            "Kitchen—day",
+            "HALLWAY - SUMMARY",
+        ] {
+            assert!(!bare_scene_heading(prose), "{prose}");
+        }
+        assert!(section_marker("=== ACT TWO ==="));
+        assert!(transition_wording("FADE OUT :"));
+    }
+
+    #[test]
+    fn cue_formatting_requires_valid_extensions_and_speech() {
+        for cue in ["Officer(V.O./CONT’D):", "OFFICER #2 (O.S.) ^", "Officer:"] {
+            assert_eq!(
+                cue_mask(&[cue, "quietly", "You hear that?"], true),
+                [true, false, false],
+                "{cue}"
+            );
+        }
+        for cue in [
+            "Officer (quietly)",
+            "Officer (V.O./)",
+            "Officer (O.S.) text",
+            "Officer #",
+            "Officer ##2",
+        ] {
+            assert!(!role_cue(cue), "{cue}");
+        }
+        assert!(!cue_mask(&["OFFICER:", "HALLWAY—DAY"], true)[0]);
+        assert!(!cue_mask(&["CUT TO:", "I know."], true)[0]);
+        assert!(!cue_mask(&["Summary:", "I know."], true)[0]);
+        assert!(speech_evidence("We see it now?"));
+        assert!(speech_evidence("“You hear me.”"));
+        assert!(narrative_action("We hear a bell."));
+    }
+
+    #[test]
+    fn imported_turn_keeps_camera_question_and_following_action_separate() {
+        let source = "INT. HALLWAY - DAY\n\nOfficer(V.O.):\n(quietly)\nYou hear that?\nShe turns toward the door.";
+        let doc = crate::text::read_unformatted(source).unwrap();
+        assert_eq!(
+            doc.paragraphs.iter().map(|p| p.kind).collect::<Vec<_>>(),
+            [
+                Element::SceneHeading,
+                Element::Character,
+                Element::Parenthetical,
+                Element::Dialogue,
+                Element::Action
+            ]
+        );
+    }
+
+    fn recover_sample(rows: &[(Element, &str)], explicit: &[Id]) -> Vec<Element> {
+        let mut doc = Document::default();
+        doc.paragraphs = rows
+            .iter()
+            .enumerate()
+            .map(|(i, (kind, text))| Paragraph::new(i as Id + 1, *kind, *text))
+            .collect();
+        let protected = explicit.iter().copied().collect();
+        recover_paragraphs(&mut doc, &protected);
+        let once = doc.paragraphs.clone();
+        recover_paragraphs(&mut doc, &protected);
+        for (i, p) in doc.paragraphs.iter().enumerate() {
+            assert_eq!(p.id, i as Id + 1);
+            assert_eq!(p.text, rows[i].1);
+            assert_eq!(p.kind, once[i].kind);
+        }
+        doc.paragraphs.iter().map(|p| p.kind).collect()
+    }
+
+    #[test]
+    fn typed_lines_anchor_recovery_and_preserve_boundaries() {
+        use Element::*;
+        assert_eq!(
+            recover_sample(
+                &[
+                    (Action, "Officer(V.O.):"),
+                    (Parenthetical, "very quietly"),
+                    (General, "(a beat)"),
+                    (Dialogue, "Are you there?"),
+                    (Action, "(listening)"),
+                    (Action, "I can hear you."),
+                    (Action, "The door is open."),
+                ],
+                &[2, 4]
+            ),
+            [
+                Character,
+                Parenthetical,
+                Parenthetical,
+                Dialogue,
+                Parenthetical,
+                Dialogue,
+                Action
+            ]
+        );
+        for boundary in [PageBreak, Action, Section, Shot, Transition] {
+            assert_eq!(
+                recover_sample(
+                    &[(Character, "OFFICER"), (boundary, ""), (Action, "I know.")],
+                    &[2]
+                ),
+                [Character, boundary, Action]
+            );
+        }
+        assert_eq!(
+            recover_sample(
+                &[
+                    (Character, "OFFICER"),
+                    (Action, "quietly"),
+                    (Action, "I know.")
+                ],
+                &[2]
+            ),
+            [Character, Action, Action]
+        );
+        assert_eq!(
+            recover_sample(
+                &[(Character, "OFFICER"), (General, ""), (Action, "I know.")],
+                &[]
+            ),
+            [Character, General, Dialogue]
+        );
+    }
 
     #[test]
     fn generic_locations_require_screenplay_context() {
@@ -1184,8 +1403,8 @@ pub fn ranked_completions(
     // Scene headings have separate location and time fields.
     if kind == Element::SceneHeading {
         let upper = text.to_uppercase();
-        let (head, prefix, field) = if let Some((head, prefix)) = upper.rsplit_once(" - ") {
-            (format!("{head} - "), prefix, "scene_times")
+        let (head, prefix, field) = if let Some((head, prefix)) = scene_fields(&upper) {
+            (head.to_owned(), prefix, "scene_times")
         } else if let Some((head, prefix)) = upper.split_once(". ") {
             (format!("{head}. "), prefix, "scene_locations")
         } else {
@@ -1195,7 +1414,7 @@ pub fn ranked_completions(
             if prefix.chars().filter(|c| c.is_alphabetic()).count() < 2 {
                 return Vec::new();
             }
-            let prefix = prefix.to_lowercase();
+            let prefix = wording::normalize(prefix);
             if wording::exact(field, &prefix) {
                 return Vec::new();
             }
@@ -1491,6 +1710,11 @@ mod contextual_completion_tests {
                 Element::SceneHeading,
                 "INT. ROOM - NIG",
                 "INT. ROOM - NIGHT",
+            ),
+            (
+                Element::SceneHeading,
+                "INT. HOTEL – LOBBY—NIG",
+                "INT. HOTEL – LOBBY—NIGHT",
             ),
             (Element::Section, "act 1 en", "ACT 1 END"),
         ] {
