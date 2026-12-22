@@ -69,6 +69,7 @@ point of view through the window
 point-of-view from the doorway
 point-of-view shot
 point-of-view shot down the corridor
+point-of-view shot from the doorway
 point-of-view shot through the window
 point-of-view through the window
 pov across
@@ -88,12 +89,14 @@ POV through the window
 profile shot
 profile two shot
 profile two-shot
+profile view against the glass
 profile view against the window
 profile view from the opposite seat
 
 [shot_movement]
 pan across the classroom
 pan across the empty chairs
+pan across the empty hallway
 pan across the open folder
 pan across the open notebook
 pan across the row of desks
@@ -141,6 +144,7 @@ push in toward the reflected face
 
 [shot_standalone]
 point of view shot
+point-of-view insert
 point-of-view shot
 POV insert
 profile angle

@@ -31,11 +31,13 @@ surveillance camera view
 swish pan
 
 [shot_framing]
+shallow focus on the handwriting
 shallow focus on the page
 shallow focus on the reflection
 side profile shot
 side view of the seated group
 side view of the staircase
+side view through the window
 silhouette against the frosted glass
 silhouette in the foreground
 split focus on the page and doorway
@@ -47,8 +49,10 @@ shift focus to
 slow push toward the photograph
 
 [shot_standalone]
+shoulder-level angle
 side profile
 split diopter
 split screen insert
 static camera
+static camera view
 static shot

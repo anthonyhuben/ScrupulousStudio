@@ -904,6 +904,20 @@ mod tests {
     }
 
     #[test]
+    fn expanded_generic_cues_and_formats_are_recognized() {
+        assert!(bare_scene_heading("AUDITORIUM STAGE - FLASHBACK"));
+        assert!(role_cue("radio voice two"));
+        assert!(narrative_action("She crosses to the front door."));
+        assert!(delivery_direction("as it continues to ring"));
+        assert!(dialogue_wording("Could we talk privately?"));
+        assert!(short_dialogue_reply("It can wait."));
+        assert!(is_shot("MEDIUM-LONG SHOT", true));
+        assert!(transition_wording("CROSS-FADE FROM:"));
+        assert!(section_marker("ACT #3 (CONTINUED)"));
+        assert!(!transition_wording("ACT #3 (CONTINUED)"));
+    }
+
+    #[test]
     fn cue_extensions_and_reaction_directions_use_generic_wording() {
         assert!(valid_cue_extensions("(V.O.) (CONT'D)"));
         assert!(valid_cue_extensions("(O.S., CONT’D)"));

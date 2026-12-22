@@ -39,6 +39,7 @@ cafeteria doorway
 cafeteria entrance
 cafeteria lunch line
 cafeteria seating area
+cafeteria service counter
 cafeteria service line
 cafeteria serving counter
 cafeteria serving line
@@ -141,6 +142,7 @@ classroom front wall
 classroom interior
 classroom reading area
 classroom reading corner
+classroom rear corridor
 classroom rear entrance
 classroom side corridor
 classroom side door
@@ -184,6 +186,7 @@ college hall
 college lecture hall
 college lecture hall entrance
 college lecture theater
+college lecture theater entrance
 college lecture theater foyer
 college medical building
 college medical building hallway

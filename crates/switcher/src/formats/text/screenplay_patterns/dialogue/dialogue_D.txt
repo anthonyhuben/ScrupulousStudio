@@ -49,11 +49,13 @@ don't you think
 don't you want
 
 [dialogue_questions]
+did anyone ask you
 did anyone come by
 did anyone else notice
 did anyone get hurt
 did anyone hear that
 did anyone see that
+did anyone see us
 did anyone see you
 did anyone tell you
 did anything about it surprise you
@@ -73,14 +75,18 @@ did he walk away
 did I
 did I get that right
 did I get that wrong
+did i get the wrong idea
 did I give you that impression
 did I hear that right
 did I hear you correctly
 did I miss something
+did i miss the beginning
 did I misunderstand you
 did I say something wrong
 did I say that out loud
+did i say the wrong thing
 did I understand you correctly
+did it come out that way
 did it happen in that order
 did it seem familiar to you
 did it sound different to you
@@ -113,10 +119,13 @@ did you get a chance to look
 did you get a good look
 did you get any of that
 did you get my message
+did you get my note
 did you happen to see
 did you have a different idea
 did you have time to think
+did you have to wait
 did you hear me come in
+did you hear me the first time
 did you hear that
 did you hear the bell
 did you hear the question
@@ -125,14 +134,17 @@ did you hear what I said
 did you just hear that
 did you just say
 did you know about this
+did you leave it here
 did you look at the back
 did you make this
 did you mean it literally
+did you mean that
 did you mean the first one
 did you mean the other one
 did you mean to say
 did you mean to say that
 did you mean what you said
+did you need something
 did you notice anything
 did you notice anything else
 did you notice anything unusual
@@ -148,6 +160,7 @@ did you see it for yourself
 did you see it happen
 did you see that too
 did you see the same thing
+did you see the whole thing
 did you see what happened
 did you see where it went
 did you see who it was
@@ -176,13 +189,16 @@ do I know you from somewhere
 do I look familiar
 do I look like I know
 do I look like I'm joking
+do i make myself clear
 do I need to explain
+do i need to repeat it
 do I remember that right
 do I understand you correctly
 do these look good
 do they know we're here
 do we have enough time
 do we have to do this now
+do we have to go
 do we have to leave now
 do we know each other
 do we know where
@@ -201,6 +217,7 @@ do you have any idea what time it is
 do you have any reason to think
 do you have the original
 do you have the right page
+do you have the time
 do you know how this works
 do you know what happened
 do you know what happened at school
@@ -220,10 +237,12 @@ do you mean the same one
 do you mind
 do you mind if
 do you mind if I ask
+do you mind if i sit
 do you mind if I sit here
 do you mind telling me
 do you remember any of it
 do you remember feeling that way
+do you remember me
 do you remember saying that
 do you remember seeing it
 do you remember the address
@@ -256,6 +275,7 @@ do you want to go first
 do you want to hear the rest
 do you want to talk about it
 do your parents know
+does any of that sound right
 does anyone else have a question
 does anyone else know
 does anyone else know about this
@@ -271,6 +291,7 @@ does it have to be now
 does it have to be today
 does it look familiar
 does it look familiar to you
+does it make a difference
 does it make any difference
 does it matter to you
 does it matter what I think
@@ -296,6 +317,7 @@ does that mean what I think it means
 does that mean you're leaving
 does that mean you've changed your mind
 does that remind you of
+does that ring a bell
 does that seem familiar to you
 does that sound familiar
 does that sound like the same thing

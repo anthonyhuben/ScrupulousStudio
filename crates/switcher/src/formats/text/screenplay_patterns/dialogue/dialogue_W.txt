@@ -361,6 +361,7 @@ what did you have in mind
 what did you hear
 what did you just say
 what did you make of it
+what did you make of that
 what did you make of the question
 what did you mean
 what did you mean by
@@ -408,6 +409,7 @@ what do we know so far
 what do we need to bring
 what do we want
 what do you call
+what do you call it
 what do you call that
 what do you care
 what do you do
@@ -417,6 +419,7 @@ what do you got
 what do you have
 what do you have in mind
 what do you know about
+what do you know about it
 what do you make of that
 what do you mean by
 what do you mean by that
@@ -484,7 +487,9 @@ what else can you remember
 what else did you hear
 what else did you notice
 what else do you
+what else is he saying
 what else is there
+what else would you expect
 what gives
 what happened after that
 what happened after you left
@@ -518,6 +523,7 @@ what have
 what have we got
 what have you done
 what if he comes back
+what if he is still waiting
 what if I am wrong
 what if I remember it differently
 what if I say no
@@ -530,13 +536,18 @@ what if it is the wrong one
 what if it is too late
 what if it isn't the same
 what if it never happens
+what if it takes all day
+what if nobody answers
 what if nobody believes us
 what if nobody knows
 what if she comes back
+what if she is already here
 what if that happens
 what if there's another
 what if they come back
 what if they don't believe us
+what if we are too late
+what if we ask again
 what if we ask someone
 what if we can't
 what if we can't get there
@@ -544,6 +555,7 @@ what if we don't
 what if we get it wrong
 what if we have to
 what if we just wait
+what if we leave it here
 what if we leave now
 what if we start over
 what if we stay here
@@ -692,6 +704,7 @@ what's your reason
 when are we going home
 when are you coming back
 when are you going to
+when are you leaving
 when can
 when could
 when did
@@ -734,6 +747,7 @@ when do you think
 when does
 when does it start
 when does the bus get here
+when is it due
 when is practice
 when should
 when was that
@@ -775,14 +789,19 @@ where did you get that impression
 where did you go
 where did you hear
 where did you hear that
+where did you leave it
 where do
 where do I go
+where do i put this
 where do we go from here
 where do you think you're going
+where does it go
 where does it say
 where does that come from
 where does that go
 where does that leave us
+where does the time go
+where has he gone now
 where have
 where have I heard
 where have I seen that before
@@ -802,11 +821,13 @@ where were we going
 where were you standing
 where were you this morning
 where were you when you heard
+where would he have gone
 where you going
 where's he going
 where's the other one
 which one do you
 which way did
+which way did they go
 who are
 who are they
 who are we waiting for
@@ -863,6 +884,7 @@ who was with you
 who's been
 who's calling
 who's going to
+who's on the phone
 who's paying attention
 who's that
 who's there
@@ -876,6 +898,7 @@ why are we waiting
 why are you asking
 why are you asking me
 why are you here
+why are you in such a hurry
 why are you laughing at me
 why are you looking at me
 why are you so sure
@@ -928,6 +951,7 @@ why is it that
 why is this
 why not give it a try
 why not just
+why not just wait
 why on earth
 why should I believe you
 why wasn't
@@ -942,6 +966,7 @@ why would I say that
 why would she
 why would that matter
 why would they
+why would you do that
 why would you remember that
 why would you say that
 why would you think
@@ -956,6 +981,7 @@ would it help if I stayed
 would it help if we started over
 would it help to talk about it
 would it make a difference
+would it make any difference
 would that make a difference
 would you care to
 would you care to explain
@@ -963,20 +989,27 @@ would you describe it as
 would you like another slice
 would you like me to explain
 would you mind closing the door
+would you mind closing the window
 would you mind coming with me
+would you mind coming with us
 would you mind explaining that
 would you mind giving me a moment
 would you mind giving us a minute
 would you mind going over it again
 would you mind if
+would you mind keeping your voice down
 would you mind letting me finish
+would you mind moving over
 would you mind reading it again
 would you mind saying that again
 would you mind sitting down
 would you mind speaking a little louder
 would you mind starting over
 would you mind taking a look
+would you mind taking a look at it
 would you mind telling me why
+would you mind waiting
+would you mind waiting a moment
 would you mind waiting here
 would you please sit down
 would you please tell me
@@ -994,6 +1027,7 @@ we can do this
 we can talk about it
 we can talk about that later
 we can talk after class
+we can wait a little longer
 we can't be certain yet
 we can't keep going like this
 we can't stay here
@@ -1002,6 +1036,7 @@ we didn't have a choice
 we didn't know that
 we don't have all the facts
 we don't have enough information
+we don't have much choice
 we don't have much time
 we don't have time
 we don't have time for this
@@ -1012,6 +1047,7 @@ we don't know that yet
 we don't know yet
 we don't need to
 we don't think so
+we had the wrong idea
 we have no way of knowing
 we have to do something
 we have to figure this out
@@ -1026,6 +1062,7 @@ we have to tell him
 we haven't got the whole story
 we may be looking at it differently
 we may have been thinking of different things
+we might as well go
 we might be missing something
 we might have missed a step
 we might have misunderstood
@@ -1036,8 +1073,12 @@ we need to know a little more
 we need to talk
 we need to think about this
 we seem to remember it differently
+we should be getting back
 we should go now
 we should have known
+we shouldn't have come
+we take the night off
+we were just talking
 we were talking about something else
 we'd better hurry
 we'd better not
@@ -1093,6 +1134,7 @@ wait for the rest of us
 wait here
 wait here for a minute
 wait just a minute
+wait right here
 wait right there
 wait until I get back
 wait until I get to the end
@@ -1107,12 +1149,14 @@ walk me through it
 walk with me for a second
 watch where you're going
 would you do me a favor
+would you excuse us
 would you mind speaking up
 would you mind starting again
 would you mind telling me
 
 [dialogue_short_replies]
 wait and see
+wait up
 wait what
 wait, wait, wait
 want some
@@ -1130,8 +1174,10 @@ we do
 we don't know anything
 we got a problem
 we got it
+we got time
 we have a problem
 we have nothing
+we have to keep moving
 we know
 we should go back
 we should probably go
@@ -1196,9 +1242,13 @@ what about him
 what about it
 what about that
 what about them
+what about this
+what are these
+what are those
 what did you say
 what difference does it make
 what do you got
+what does it want
 what else
 what for
 what guy
@@ -1209,6 +1259,8 @@ what if --
 what if--
 what if—
 what is it now
+what is she doing
+what is your problem
 what luck
 what makes you ask
 what next
@@ -1216,6 +1268,7 @@ what now
 what of it
 what she said
 what the --
+what then
 what timing
 what was her name
 what was that for
@@ -1251,6 +1304,7 @@ who else
 who is it
 who is she
 who is that
+who is that girl
 who knew
 who knows
 who says
@@ -1264,6 +1318,7 @@ why bother
 why do you ask
 why ever not
 why him
+why is that
 why me
 why not
 why now

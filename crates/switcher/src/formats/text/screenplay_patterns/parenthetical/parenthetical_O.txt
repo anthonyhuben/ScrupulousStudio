@@ -63,10 +63,12 @@ off a hesitant nod
 off a long look
 off a long silence
 off a look of recognition
+off a moment of silence
 off a puzzled expression
 off a puzzled glance
 off a puzzled look
 off a questioning look
+off a quick exchange of looks
 off a quick glance
 off a silent exchange
 off a surprised look
@@ -89,6 +91,7 @@ off the phone
 off the puzzled look
 off the silence
 off the sudden pause
+off the sudden quiet
 off the sudden silence
 off the sudden smile
 off the unfinished sentence

@@ -65,6 +65,11 @@ as soon as we
 as soon as you
 
 [dialogue_questions]
+am i hearing this right
+am i meant to know
+am i missing something
+am i supposed to answer
+am i the only one
 am I wrong
 and what do you think
 any idea when
@@ -83,6 +88,7 @@ are we all right
 are we clear
 are we doing the right thing
 are we done with this
+are we finished here
 are we going
 are we going the right way
 are we going to
@@ -98,6 +104,7 @@ are we still
 are we still on for today
 are we still on the bus
 are we still talking about that
+are we still waiting
 are we supposed to
 are we supposed to be here
 are we supposed to know
@@ -106,8 +113,10 @@ are we talking about the first one
 are we talking about the same moment
 are we talking about the same thing
 are we talking about the same thing here
+are we the only ones
 are we there yet
 are we thinking of the same place
+are you any closer
 are you asking me or telling me
 are you asking me to decide
 are you asking me to wait
@@ -119,9 +128,11 @@ are you certain that was the question
 are you certain that's what you saw
 are you certain you saw it
 are you coming
+are you coming along
 are you coming to practice
 are you coming with us
 are you even listening
+are you finished with that
 are you following what I'm saying
 are you getting this
 are you going
@@ -137,6 +148,7 @@ are you listening to the teacher
 are you listening to what I'm saying
 are you looking at the same page
 are you looking at the same thing
+are you looking for me
 are you looking for something
 are you okay
 are you okay with that
@@ -193,6 +205,7 @@ are you telling me that
 are you telling me the truth
 are you telling me you
 are you telling me you remember
+are you through
 are you trying to
 are you trying to remember
 are you trying to say
@@ -201,28 +214,35 @@ aren't you supposed to
 
 [dialogue_responses]
 about what
+actually, i was about to ask
 actually, I was going to
 actually, that's true
 actually, we were
 actually, you might be right
 all I can tell you is what I remember
 all I know is what I saw
+all i meant was that
 all I need is
 all I was saying
 all I'm asking
 all I'm saying is
+all right, i'll wait
 all that matters is
 alone at last
 and then what
+and what about the rest
 as far as anyone knows
+as far as i am concerned
 as far as I can remember
 as far as I can see
 as far as I can tell
 as far as I could tell
 as far as I know
 as far as I remember
+as far as i understand
 as far as I'm concerned
 as far as that goes
+as far as the rest is concerned
 as far as we can tell
 as far as we know
 as I recall
@@ -254,6 +274,7 @@ at least that's something
 at least we are together
 at least we have an answer
 at least we have time
+at least we know now
 at least we know that
 at least you are here
 at least you told me

@@ -199,6 +199,7 @@ you can't expect me to
 you can't tell me
 you could be right
 you could be right about that
+you could have told me
 you didn't have to
 you didn't hear me
 you didn't tell me
@@ -208,6 +209,7 @@ you don't have to
 you don't have to answer right away
 you don't have to come along
 you don't have to decide now
+you don't have to explain
 you don't have to explain it all
 you don't have to go
 you don't have to go through it again
@@ -228,6 +230,7 @@ you don't seem surprised
 you don't think I
 you don't understand
 you don't want to
+you get the idea
 you got it wrong
 you got me
 you got that right
@@ -247,6 +250,7 @@ you may have a point
 you might be right
 you might be right about it
 you might be right about that
+you might have mentioned it
 you might want to look again
 you might want to sit down
 you might want to wait

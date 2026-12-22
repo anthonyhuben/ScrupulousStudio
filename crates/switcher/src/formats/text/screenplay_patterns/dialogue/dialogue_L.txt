@@ -104,6 +104,7 @@ let me tell you something
 let me tell you what I heard
 let me think
 let me think about it
+let me think for a second
 let me through
 let me try again
 let the others get on first
@@ -174,6 +175,7 @@ let's wait and see
 let's wait until
 let’s wait until morning
 let's work this out
+listen for a moment
 listen to him
 listen to the whole thing
 listen to the whole thing first

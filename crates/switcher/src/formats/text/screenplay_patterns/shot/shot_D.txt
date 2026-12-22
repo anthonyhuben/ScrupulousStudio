@@ -30,7 +30,9 @@ dutch-angle shot
 [shot_framing]
 deep focus from the page to the doorway
 deep focus on the doorway
+deep focus on the doorway and desk
 depth of field narrows to the page
+depth of field shifts to the far wall
 depth of field shifts to the page
 detail of the display
 detail of the handle
@@ -41,10 +43,12 @@ distant view through the glass
 dolly along the corridor
 dolly back from
 dolly back through the doorway
+dolly back to include the doorway
 dolly back to include the window
 dolly in along the edge of the desk
 dolly in on the open notebook
 dolly in toward
+dolly in toward the open page
 dolly toward
 
 [shot_standalone]

@@ -233,6 +233,7 @@ a bar of sunlight reaches the far wall
 a beat of silence passes
 a beat passes before anyone moves
 a beat passes without an answer
+a bell begins to ring
 a bell jingles above the shop door
 a breeze lifts the corner of the page
 a brief echo follows the closing door
@@ -259,6 +260,8 @@ a distant bell rings twice
 a distant bell sounds again
 a distant chime fades into silence
 a door clicks shut behind them
+a door opens away from the camera
+a door swings open
 a door swings slowly open
 a drawer rattles on its runners
 a drop of coffee slides down the side of the mug
@@ -286,12 +289,14 @@ a hand reaches out
 a hand reaches through the doorway
 a hand reaches through the open doorway
 a hand rests on the desk
+a hand turns on the lamp
 a knock sounds at the door
 a lamp lights the far end of the table
 a light comes on in the next room
 a light flashes in the distance
 a light flickers in the hallway
 a light sweeps across the ceiling
+a light swings into frame
 a line forms outside the door
 a line of children moves toward the door
 a line of light appears under the door
@@ -355,6 +360,7 @@ a row of flowers fills the shop window
 a row of heads turns toward the screen
 a row of lockers rattles in the hallway
 a row of windows catches the morning light
+a school bell rings
 a school bell rings in the distance
 a second knock follows
 a second passes in silence
@@ -364,9 +370,11 @@ a shadow crosses the open doorway
 a shadow crosses the wall
 a shadow falls across the floor
 a shadow falls across the page
+a shadow falls on the floor
 a shadow falls over the open book
 a shadow moves across the wall
 a shadow moves along the far wall
+a shadow moves under the door
 a shadow passes across the desk
 a shadow passes the window
 a sliver of daylight shows beneath the door

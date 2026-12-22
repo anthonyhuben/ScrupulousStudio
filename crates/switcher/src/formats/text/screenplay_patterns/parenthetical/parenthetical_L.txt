@@ -30,7 +30,9 @@ letting the silence stretch
 looking around the empty room
 looking around the room
 looking around the table
+looking at her notes
 looking at her watch
+looking at his notes
 looking at the book
 looking at the cover
 looking at the file
@@ -48,11 +50,15 @@ looking down at the desk
 looking down at the floor
 looking down at the open book
 looking down at the table
+looking down the corridor
 looking from one to the other
 looking from the page to the door
+looking out the window
 looking over a shoulder
+looking over at them
 looking over her shoulder
 looking over his shoulder
+looking over the note
 looking over the seat
 looking over the top of the book
 looking over the top of the folder
@@ -82,8 +88,10 @@ lowering their voice to a whisper
 [delivery_fragments]
 leaning closer
 letting it sink in
+looking ahead
 looking around
 looking at her phone
+looking at him
 looking at his phone
 looking at his watch
 looking at the page
@@ -97,6 +105,7 @@ looking him in the eye
 looking it over
 looking off
 looking off to one side
+looking over
 looking over the page
 looking past the door
 looking through the glass

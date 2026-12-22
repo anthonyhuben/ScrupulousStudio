@@ -42,6 +42,7 @@ fade through gray
 fade through grey
 fade through to
 fade through white
+fade through white to
 fade to
 fade to and from black
 fade to black

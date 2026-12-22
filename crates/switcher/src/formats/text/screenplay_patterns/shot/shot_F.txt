@@ -39,6 +39,7 @@ framed through the opening
 from above
 from across the desk
 from across the room
+from across the table
 from behind
 from behind the open door
 from behind the seated group
@@ -48,6 +49,7 @@ from below the landing
 from inside the elevator
 from the doorway
 from the far end of the corridor
+from the far end of the hallway
 from the far side of the glass
 from the foot of the stairs
 from the hallway
@@ -76,6 +78,7 @@ frame shifts to
 
 [shot_standalone]
 full shot
+full-length shot
 
 [shot_labels]
 flash cut

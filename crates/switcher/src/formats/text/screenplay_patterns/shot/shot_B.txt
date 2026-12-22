@@ -51,6 +51,7 @@ behind the foreground object
 beyond the foreground doorframe
 bird's-eye view
 bird's-eye view of the courtyard
+bird's-eye view of the landing
 bird's-eye view of the table
 birds-eye view
 

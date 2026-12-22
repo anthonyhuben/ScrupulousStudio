@@ -4,6 +4,7 @@
 [transition_phrases]
 quick cut
 quick cut to
+quick dissolve from
 quick dissolve to
 quick fade in
 quick fade out

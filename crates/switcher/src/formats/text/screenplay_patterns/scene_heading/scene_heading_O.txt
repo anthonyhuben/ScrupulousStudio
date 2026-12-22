@@ -34,6 +34,7 @@ office reception area doorway
 office reception counter
 office reception desk
 office records room
+office service entrance
 office shared workspace
 office staff lounge
 office stair landing
@@ -47,6 +48,7 @@ office waiting room entrance
 office window
 office window alcove
 office wing
+open field
 operating room
 operating theater corridor
 orchard entrance

@@ -333,6 +333,7 @@ camera at floor level
 camera at shoulder height
 camera at table height
 close framing on the folded corner
+close framing on the folded note
 close framing on the line of handwriting
 close framing on the open folder
 close framing on the reflected face
@@ -355,6 +356,7 @@ close up the hands
 close up the screen
 close-up of the open page
 close-up of the reflection
+close-up of the window reflection
 
 [shot_movement]
 camera arcs around the end of the table
@@ -362,13 +364,16 @@ camera creeps toward the open page
 camera drifts down the corridor
 camera drifts from the page to the window
 camera drifts past the open door
+camera drifts toward the doorway
 camera eases around the doorway
+camera eases around the end of the table
 camera eases away from the page
 camera eases back through the open doorway
 camera follows along
 camera follows the line of the railing
 camera follows the line of the table
 camera follows the reflection across the glass
+camera follows the reflection along the glass
 camera frames the reflection in the window
 camera glides past the open folder
 camera holds on
@@ -379,6 +384,7 @@ camera moves alongside the row of seats
 camera moves around the table
 camera moves away
 camera moves closer
+camera moves from the desk to the window
 camera moves from the foreground to the landing
 camera moves from the glass to the doorway
 camera moves from the hallway into the room
@@ -392,6 +398,7 @@ camera pans across the shelves
 camera pans along the counter
 camera pans along the line of text
 camera pans along the row of doors
+camera pans along the row of seats
 camera pans back to
 camera pans down the stairwell
 camera pans from the chair to the door
@@ -403,6 +410,7 @@ camera pans from the window to the table
 camera pans left
 camera pans over the open notebook
 camera pans right
+camera pans up the stairwell
 camera pulls away from
 camera pulls back from the glass
 camera pulls back from the reflection
@@ -410,6 +418,7 @@ camera pulls back to include the doorway
 camera pulls back to reveal the display
 camera pulls back to reveal the landing
 camera pulls back to show the whole hallway
+camera pulls focus from the page to the room
 camera pulls focus onto the far window
 camera pulls out
 camera pulls out through the window
@@ -421,6 +430,7 @@ camera pushes in toward the open page
 camera pushes past the foreground reflection
 camera racks focus from the glass to the room
 camera racks focus from the page to the window
+camera racks focus to the distant doorway
 camera racks focus to the handwritten line
 camera refocuses from the reflection to the room
 camera refocuses on the distant doorway
@@ -434,6 +444,7 @@ camera shifts focus from the hand to the page
 camera shifts focus from the room to the reflection
 camera slides along the edge of the table
 camera slides behind the open door
+camera slides past the open door
 camera swings around
 camera tilts back to
 camera tilts down to the open page
@@ -450,6 +461,7 @@ camera tracks along the edge of the desk
 camera tracks along the wall
 camera tracks alongside the seated group
 camera tracks back through the doorway
+camera tracks behind the seated group
 camera tracks beside the counter
 camera tracks beside the row of seats
 camera tracks in

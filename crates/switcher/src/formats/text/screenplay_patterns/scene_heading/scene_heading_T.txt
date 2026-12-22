@@ -15,6 +15,7 @@ THE NEXT DAY
 THE NEXT MORNING
 THE NEXT NIGHT
 the night before
+the present
 THE PREVIOUS DAY
 THE PREVIOUS MORNING
 THE PREVIOUS NIGHT
@@ -151,4 +152,5 @@ training room floor
 tram stop
 transit center
 truck
+tunnel
 turnstiles

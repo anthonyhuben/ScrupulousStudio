@@ -48,11 +48,14 @@ hallway beside the waiting room
 hallway between classrooms
 hallway by the reception desk
 hallway in city hall
+hallway near the library
 hallway outside library
+hallway outside locker room
 hallway outside school gym
 hallway outside the admissions office
 hallway outside the apartment
 hallway outside the bathroom
+hallway outside the cafeteria
 hallway outside the classroom
 hallway outside the conference room
 hallway outside the examination room
@@ -163,6 +166,7 @@ hotel entrance vestibule
 hotel front desk
 hotel garden
 hotel guest elevator lobby
+hotel guest floor corridor
 hotel guest room corridor
 hotel hallway
 hotel kitchen

@@ -114,6 +114,8 @@ almost under their breath
 almost without a sound
 as he catches his breath
 as he does
+as he draws closer
+as he heads off
 as he turns and walks away
 as he turns away
 as if considering the answer
@@ -136,11 +138,15 @@ as if to reassure
 as if to the room
 as if to themselves
 as if weighing the words
+as it continues to ring
 as she catches her breath
 as she does
 as she steps away
 as she turns away
+as she walks right past
+as the door opens
 as the others file out
+as the others leave
 as the question hangs
 as the question sinks in
 as the question trails off
@@ -150,6 +156,7 @@ as the words sink in
 as they catch their breath
 as they do
 as they move off
+as they start past him
 as they start up the hall
 as they turn away
 as they turn to leave
@@ -201,17 +208,22 @@ an aside
 an excited whisper
 anxious
 apologetic
+as he enters
 as he goes
 as he goes on
+as he leaves
 as he nods
 as he rises
 as he turns away
+as she exits
 as she goes
 as she goes on
 as she nods
 as she turns away
+as they exit
 as they go
 as they go on
+as they leave
 as they nod
 as they sit
 as they turn away

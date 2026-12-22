@@ -414,6 +414,7 @@ I’m
 is anyone at the counter
 is anyone else
 is anyone else coming
+is anyone in there
 is anyone still there
 is anyone there
 is everybody okay
@@ -425,6 +426,7 @@ is everything okay
 is he gone
 is he okay
 is it all right if
+is it all right if i stay
 is it always like this
 is it always this quiet
 is it bad
@@ -459,6 +461,7 @@ is that what happened
 is that what I think it is
 is that what this is
 is that what this is about
+is that what you are saying
 is that what you heard
 is that what you mean
 is that what you meant
@@ -502,6 +505,7 @@ is there more to it
 is there more you haven't told me
 is there some reason
 is there something
+is there something i can do
 is there something I should know
 is there something on the screen
 is there something wrong
@@ -684,6 +688,7 @@ I don't think it was intentional
 I don't think she knows
 I don't think so
 I don't think so either
+i don't think that follows
 I don't think that's quite right
 I don't think that's right
 I don't think that's what happened
@@ -698,6 +703,7 @@ I don't want to hear
 I don't want to hear it
 I don't want to know
 I don't want to leave
+i don't want to rush you
 I don't want to see
 I don't want you to
 I doubt it
@@ -713,6 +719,7 @@ I guess I was wrong about that
 I guess it depends
 I guess that makes sense
 I guess we could
+i guess we'll see
 I had a different idea
 I had a different impression
 I had a feeling something was wrong
@@ -726,6 +733,7 @@ I had to make sure
 I had to see you
 I hadn't thought of that
 I have a question
+i have a question about that
 I have no choice
 I have no idea
 I have no idea what you mean
@@ -742,6 +750,7 @@ I have to think about that
 I haven't had time to think
 I haven't heard anything
 I haven't the faintest idea
+i heard the first part
 I heard the last part
 I hope we can
 I hope you didn't
@@ -774,6 +783,7 @@ I may be wrong
 I may have missed something
 I may have misunderstood you
 I mean it
+i mean the other one
 I mean, I don't
 I mean, if you
 I mean, it's not
@@ -783,8 +793,10 @@ I mean, what if
 I mean, you can't
 I meant it the other way
 I meant to ask you about that
+i meant to tell you
 I might be remembering it wrong
 I might be wrong
+i might have been wrong
 I might have heard it wrong
 I might have the wrong idea
 I must have heard you wrong
@@ -800,6 +812,7 @@ I never thought of it
 I never thought of it that way
 I never thought of that
 I never told you
+i only came to ask
 I only caught the end of it
 I only did what you asked
 I only meant to ask
@@ -814,18 +827,27 @@ I said I was sorry
 I should have said something earlier
 I stand corrected
 I still don't understand
+i suppose i should ask
 I suppose I should go
 I suppose it could be
+i suppose it depends on the time
 I suppose it does not matter
+i suppose it is worth a try
 I suppose it makes sense
 I suppose not
 I suppose so
 I suppose that could be true
 I suppose that is possible
+i suppose that makes sense
 I suppose there is a reason
+i suppose there is no harm
+i suppose we can wait
 I suppose we could try
 I suppose we should go
+i suppose we should leave
 I suppose you are right
+i suppose you could be right
+i suppose you're right
 I take it back
 I take it we are leaving
 I take it you know
@@ -839,6 +861,7 @@ I think you know
 I think you're right
 I thought as much
 I thought I heard
+i thought i heard something
 I thought it might be
 I thought it was
 I thought it was you
@@ -892,13 +915,16 @@ I was just trying to remember
 I was just waiting for you
 I was listening the whole time
 I was listening to you
+i was only trying to help
 I was trying to help
 I was trying to remember
 I was wondering about that
+i wasn't asking you
 I wasn't expecting an answer
 I wasn't expecting that
 I wasn't paying attention then
 I wish I could
+i wish i could remember
 I wish I knew
 I wish it were
 I wish you could
@@ -908,15 +934,19 @@ I wonder if he knows
 I wonder if I should ask
 I wonder if it is still there
 I wonder if it makes any difference
+i wonder if it will work
 I wonder if she knows
 I wonder if that is possible
 I wonder if there is another way
+i wonder if they have left
 I wonder if they know
 I wonder if we are too late
+i wonder if we have enough time
 I wonder if we have met before
 I wonder if we should ask
 I wonder if you can hear me
 I wonder if you remember
+i wonder if you remember me
 I wouldn't count on it
 I wouldn't go that far
 I wouldn't know
@@ -969,6 +999,7 @@ I'm not entirely sure why
 I'm not going anywhere
 I'm not going to
 I'm not listening to this
+i'm not quite sure
 I'm not really supposed to say
 I'm not saying
 I'm not saying that
@@ -1004,7 +1035,10 @@ I'm sorry to interrupt
 I'm sorry, but
 I'm sorry, I lost my place
 I'm sorry, I thought
+i'm sorry, what was that
 I'm still not sure what
+i'm still thinking
+i'm sure it's fine
 I'm sure of it
 I'm telling you
 I'm trying to explain
@@ -1018,6 +1052,7 @@ I'm trying to tell you
 I'm working on it
 I've already checked
 I've already told you
+i've been looking for it
 I've been saying that for weeks
 I've been thinking about it
 I've been thinking about what you said
@@ -1056,14 +1091,19 @@ in the first place
 in the meantime
 in the same boat
 it came to me a moment ago
+it can all go away
+it can wait until later
 it comes down to
 it could be worse
 it could have been
 it could have been anything
 it could have happened that way
 it could mean anything
+it could still be here
 it depends on
 it depends on what you mean
+it did the other night
+it didn't mean anything
 it didn't seem important then
 it didn't sound like that to me
 it doesn't add up
@@ -1074,6 +1114,7 @@ it doesn't have to be
 it doesn't look familiar
 it doesn't look that way
 it doesn't make any sense
+it doesn't make sense
 it doesn't matter to me
 it doesn't mean anything
 it doesn't quite add up
@@ -1086,10 +1127,12 @@ it doesn't sound right to me
 it doesn't work
 it doesn't work that way
 it feels like
+it felt good
 it figures
 it had to be somewhere
 it had to happen
 it happened before I got here
+it happened so fast
 it hardly matters
 it has nothing to do with me
 it has to be
@@ -1103,6 +1146,7 @@ it makes more sense now
 it makes no difference
 it makes sense
 it may be too soon to tell
+it meant a lot to them
 it might as well be
 it might be better
 it might be the same
@@ -1114,29 +1158,42 @@ it must have been a mistake
 it must have been later
 it must have been something else
 it must have been there
+it needs to stop
 it never occurred to me
 it ought to be
 it really is
 it remains to be seen
 it should have been
+it shouldn't be long now
 it sounded different to me
 it sounds like you
 it sounds to me like
+it takes a while
 it takes some getting used to
 it turns out that
+it was bound to happen
 it was different from what I expected
+it was just a thought
 it was just an idea
 it was like that before
+it was nice seeing you
 it was worth a try
 it wasn't clear at the time
 it wasn't even my idea
 it wasn't quite like that
 it wasn't supposed to happen
 it wasn't what I expected
+it wasn't what i meant
+it went fine
+it went well
 it won't be long
 it won't be long now
 it would appear
 it would be better
+it would only take a moment
+it wouldn't be the first time
+it wouldn't look right
+it wouldn't make any difference
 it's a little complicated
 it's a long story
 it's a start
@@ -1270,6 +1327,7 @@ I'll see you then
 I'll take it
 I'll take this one
 I'll tell her
+i'll wait
 I'm afraid not
 I'm afraid so
 I'm back
@@ -1299,9 +1357,11 @@ I'm not sure
 I'm not--
 I'm not—
 I'm okay
+i'm on your side
 I'm only saying
 I'm out
 I'm serious
+i'm so, so sorry
 I'm sorry
 I'm still here
 I'm sure
@@ -1354,6 +1414,7 @@ is there something else
 isn't that so
 it always does
 it can be
+it can wait
 it depends
 it did
 it does

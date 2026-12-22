@@ -121,6 +121,7 @@ in a low register
 in a low, conversational tone
 in a low, even register
 in a low, even voice
+in a low, measured voice
 in a low, quiet voice
 in a low, steady voice
 in a lower voice

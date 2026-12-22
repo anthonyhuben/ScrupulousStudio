@@ -133,6 +133,7 @@ museum loading dock
 museum lobby
 museum public entrance
 museum public entrance hall
+museum public gallery
 museum reception hall
 museum room
 museum storage corridor

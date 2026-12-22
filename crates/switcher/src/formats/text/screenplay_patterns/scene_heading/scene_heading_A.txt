@@ -19,6 +19,7 @@ a minute later
 A MOMENT EARLIER
 A MOMENT LATER
 A MONTH EARLIER
+a new day
 a second later
 a short while later
 A WEEK EARLIER
@@ -26,6 +27,7 @@ A YEAR EARLIER
 AFTER DARK
 AFTER DUSK
 AFTER MIDNIGHT
+after school
 AFTER SUNRISE
 AFTERNOON
 AFTERNOON - CONTINUOUS ACTION
@@ -33,6 +35,7 @@ AFTERNOON - MOMENTS BEFORE
 AFTERNOON - MOMENTS LATER
 AFTERNOON - SAME TIME
 AN HOUR EARLIER
+another day
 AT THE SAME MOMENT
 
 [standalone_scene_times]
@@ -105,7 +108,11 @@ another few minutes later
 as before
 
 [scene_locations]
+a classroom
+a hall
+a house
 a living room/office
+a tunnel
 above the stairwell
 access road
 across the street
@@ -120,6 +127,8 @@ admissions waiting area
 air traffic control tower
 airfield hangar
 airline check-in
+airport
+airport arrival hall
 airport arrivals corridor
 airport arrivals hall
 airport baggage claim
@@ -136,6 +145,7 @@ airport shuttle
 airport terminal
 airport transfer desk
 alley
+alley behind the building
 alley by police station
 alley by the police station
 alley doorway
@@ -145,11 +155,16 @@ alley/street
 ambulance bay
 ambulance interior
 amphitheater
+an alley
 animal shelter
+another alley
+another bedroom
 another corridor
 another hall
+another hallway
 another house
 another office
+another room
 another room in the house
 another section of the corridor
 another street
@@ -167,6 +182,7 @@ apartment building entrance vestibule
 apartment building entry hall
 apartment building entry vestibule
 apartment building entryway
+apartment building front entrance
 apartment building front vestibule
 apartment building hallway
 apartment building laundry
@@ -262,4 +278,5 @@ auditorium balcony
 auditorium control booth
 auditorium entrance
 auditorium projection room
+auditorium stage
 auditorium wings

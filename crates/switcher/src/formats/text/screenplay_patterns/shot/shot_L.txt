@@ -40,6 +40,7 @@ low angle from the doorway
 low angle from the floor
 low angle from the hallway
 low angle from the landing
+low angle from the threshold
 low angle on the stairs
 low angle shot
 low angle toward the ceiling

@@ -49,6 +49,7 @@ eye-level shot
 [shot_standalone]
 establishing shot
 extreme long shot
+extreme long view
 extreme wide
 
 [shot_labels]

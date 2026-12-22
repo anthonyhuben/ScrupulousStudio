@@ -7,6 +7,7 @@ j-cut to
 jump cut from
 jump cut to
 jump cut to the next scene
+jump-cut from
 jump-cut to
 
 [transition_variants]

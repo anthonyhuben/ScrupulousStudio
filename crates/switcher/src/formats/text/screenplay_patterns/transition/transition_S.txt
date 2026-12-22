@@ -6,6 +6,7 @@ SHORT DISSOLVE TO
 short dissolve to black
 slide transition to
 slow dissolve
+slow dissolve from
 slow dissolve to
 slow fade in
 slow fade out

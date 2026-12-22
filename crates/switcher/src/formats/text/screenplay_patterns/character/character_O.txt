@@ -2,6 +2,7 @@
 # One phrase per line. Matching is case-insensitive.
 
 [character_roles]
+off screen voice
 office administrator
 office aide
 office assistant

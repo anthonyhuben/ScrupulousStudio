@@ -9,6 +9,7 @@ clock wipe to the present
 credits up
 cross cut to
 cross dissolve
+cross dissolve from
 cross dissolve from black
 CROSS DISSOLVE TO
 cross dissolve to black
@@ -18,6 +19,8 @@ cross-cut to
 cross-cut with
 cross-dissolve from
 cross-fade
+cross-fade from
+cross-fade through black
 cross-fade to
 cross-fade to black
 cross-fade to white
@@ -123,6 +126,7 @@ cut directly to the next scene
 cut from one end of the call to the other
 cut from one location to the other
 cut from the close-up to the wide
+cut from the doorway to the room
 cut from the field to the stands
 cut from the hallway to the classroom
 cut from the page to the reflection

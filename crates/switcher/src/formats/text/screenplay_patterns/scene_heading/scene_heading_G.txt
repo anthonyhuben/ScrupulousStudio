@@ -33,6 +33,7 @@ glass atrium
 government office lobby
 graveyard path
 green room
+greenhouse
 greenhouse aisle
 greenhouse entrance
 greenhouse work area
@@ -61,4 +62,5 @@ gymnasium entrance hall
 gymnasium floor
 gymnasium hallway
 gymnasium side door
+gymnasium side entrance
 gymnasium upper landing

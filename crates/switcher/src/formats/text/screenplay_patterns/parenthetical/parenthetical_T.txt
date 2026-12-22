@@ -74,6 +74,7 @@ turning to them
 turning toward the door
 
 [delivery_variants]
+taking a breath before answering
 taking a moment
 taking a moment before answering
 taking a moment to answer
@@ -153,6 +154,7 @@ turning their attention back to the speaker
 turning to face the door
 turning to the window
 turning toward the doorway
+turning toward the sound
 
 [delivery_fragments]
 takes a breath
@@ -201,6 +203,7 @@ through their teeth
 tighter
 tired
 to assistant
+to everyone
 to parents
 to the boys
 to the children

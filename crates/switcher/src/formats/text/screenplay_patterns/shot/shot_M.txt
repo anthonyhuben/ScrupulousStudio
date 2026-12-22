@@ -43,6 +43,7 @@ medium close-up shot
 medium closeup
 medium framing across the table
 medium framing at the doorway
+medium shot across the desk
 medium shot through the doorway
 medium two-shot across the desk
 medium wide shot
@@ -57,6 +58,7 @@ medium long shot
 medium shot
 medium wide
 medium wide shot
+medium-long shot
 medium-wide shot
 
 [shot_labels]

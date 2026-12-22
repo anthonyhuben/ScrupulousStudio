@@ -40,6 +40,7 @@ before the bell rings
 before the other can answer
 before the other person answers
 before the reply
+before the reply comes
 before the silence stretches
 before the thought is complete
 before the thought is finished
@@ -79,6 +80,7 @@ before they can answer
 before they reply
 bitter
 breath catches
+breath catching
 breath held
 breathing hard
 breathless

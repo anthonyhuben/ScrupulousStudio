@@ -8,6 +8,7 @@ whip pan transition to
 white out
 white-out
 whiteout
+wipe back to
 wipe to
 WIPE TO BLACK
 wipe to the next scene

@@ -42,6 +42,7 @@ saw what
 say again
 say what now
 see what
+she said what
 should I
 should I be concerned
 should I come back
@@ -60,9 +61,80 @@ still there
 
 [dialogue_responses]
 see you tomorrow
+she came here
+she came home
+she came in second
+she can do that
+she could be there already
+she couldn't see his face
+she did fine
+she didn't go home
+she didn't know
+she didn't leave
+she didn't leave a message
+she goes home
+she got on a train
+she had a brother
+she has a point
+she has no idea
+she has nothing to do with this
+she has to go back
+she has to know
+she hasn't come back yet
+she hasn't got time
+she is all right
+she is the one
+she knew it wasn't working
+she knew what she was doing
+she knows so much
+she knows something
+she knows what she's doing
+she knows what this means
+she must have kept records somewhere
+she said she couldn't narrow it down
+she said she didn't know them
+she said she was coming
+she saw something
+she should go
+she shouldn't be here
+she shouldn't have been there
+she thought they were her parents
+she was a student
+she was already here
+she was fine
+she was here
+she was just a friend
+she was just confused
+she was listening
+she was okay
+she was reading a book
+she was right here
+she was supposed to be back by now
+she was trying to get out
+she was wrong
+she went back
+she's at home
+she's been fine
+she's coming home
+she's coming over
+she's doing it again
+she's doing okay now
+she's going to be fine
 she's going to be okay
 she's good
+she's in here
+she's in the bedroom
+she's in the dining room
+she's in the kitchen
+she's in the waiting room
+she's just a girl
+she's just a kid
 she's not here
+she's on her way here
+she's right here
+she's right outside
+she's still there
+she's there now
 since when
 so do i
 so far so good
@@ -109,6 +181,7 @@ slow down a little
 speak a little louder
 speak up
 stand over by the door
+start from there
 start with the part you remember
 start with what you remember
 stay a minute

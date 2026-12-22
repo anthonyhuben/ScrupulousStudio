@@ -64,6 +64,8 @@ how's
 have you got a minute
 haven't we met before
 haven't you heard
+he's coming, right
+he's okay, right
 hear what
 how about now
 how about this
@@ -77,15 +79,22 @@ how can I help
 how can you be so sure
 how can you tell
 how come it took so long
+how come nobody asked
 how come nobody told me
+how come she was there
 how come that never came up
+how come they left early
 how come we are still here
+how come we are still waiting
 how come we have to wait
 how come you are here
 how come you are leaving
+how come you came back
 how come you did not tell me
 how come you know that
 how come you never asked
+how come you never mentioned it
+how come you never told me
 how come you said that
 how could
 how could I possibly
@@ -94,6 +103,7 @@ how could you tell
 how did
 how did everybody get here
 how did it get here
+how did it get there
 how did it go
 how did it happen
 how did that come about
@@ -165,11 +175,13 @@ how does it feel
 how does it get there
 how does it work
 how does that feel
+how does that go
 how does that help
 how does that make you feel
 how does that sound
 how does that sound to you
 how does that work
+how far do we have to go
 how is
 how is he
 how is she
@@ -185,6 +197,7 @@ how long does it take
 how long has it been
 how long has it been since
 how long has that been going on
+how long have we been here
 how long have we got
 how long have you
 how long have you been
@@ -236,17 +249,69 @@ hard to tell
 he barely knows you're here
 he came in in the middle
 he can't go anywhere else
+he could be anywhere
 he could be right outside
 he could be with her now
 he could come along any minute
+he could come back
+he could do that
+he didn't answer
+he didn't really say that
+he didn't take anything
 he didn't tell her where
 he doesn't have to know
 he doesn't know what he's doing
+he had a reason
+he had no right
 he had something to do with this
 he had to see something was wrong
+he has a point
 he has to be there
+he hasn't been here
+he hasn't gone anywhere
+he knew something
+he knew the answer, though
+he might come back
+he must be here for some reason
+he must be out somewhere
+he needs someone
+he said something about leaving
+he says no
+he should be back by now
+he should be here
+he thinks he can do anything
+he thought this one out
+he was a good customer
+he was a little short
+he was an old friend
+he was better than that
+he was fine
+he was on our side
+he was on the floor
+he was really good
+he was right
+he was talking to them
+he was trying to stop
+he was walking away
+he was wrong
+he was young
+he's been through enough
+he's come back
+he's coming back
+he's going to be fine
 he's gone
 he's here
+he's just a friend
+he's just a little nervous
+he's just confused
+he's just the driver
+he's on the team
+he's over there
+he's right outside
+he's still here
+he's still looking
+he's talking to someone
+he's the only one
 help me
 how you doing
 
@@ -273,6 +338,7 @@ hold on, I have a question
 hold on, I need to
 hold on, let me finish
 hold on, what happened
+hold still
 hold that thought
 hold the bus for a second
 hold the line
@@ -305,6 +371,8 @@ he knows
 he knows everything
 he left
 he never said that
+he said that
+he was good
 he was here
 he was there
 he won't
@@ -318,10 +386,12 @@ he's gone
 he's got a point
 he's here
 he's inside
+he's just a kid
 he's leaving
 he's new
 he's not
 he's not here
+he's out of control
 he's out there
 he's right
 hear you loud and clear
@@ -332,6 +402,7 @@ here she comes
 here we go
 here we go again
 here you go
+hold up
 how about it
 how about that
 how come

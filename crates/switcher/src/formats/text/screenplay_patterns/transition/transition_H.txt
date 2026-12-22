@@ -9,6 +9,7 @@ hard cut to
 HARD CUT TO BLACK
 hard cut to the next scene
 HARD CUT TO WHITE
+hard-cut from
 hard-cut to
 horizontal wipe to
 
@@ -16,6 +17,7 @@ horizontal wipe to
 hard cut back to the scene
 hard cut from the hallway
 hard cut from the reflection
+hard cut from the window
 hard cut on the beat
 hard cut on the last word
 hard cut on the sound

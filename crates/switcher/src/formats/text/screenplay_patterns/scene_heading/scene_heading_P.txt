@@ -13,6 +13,7 @@ park
 park bench
 park entrance
 park shelter
+parking
 parking booth
 parking garage
 parking garage elevator

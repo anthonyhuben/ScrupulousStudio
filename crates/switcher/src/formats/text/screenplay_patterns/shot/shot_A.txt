@@ -282,6 +282,8 @@ a tighter view of the doorway
 a view along the line of desks
 a view down the stairwell
 a view from the adjoining room
+a view from the stair landing
+a view through the frosted glass
 a view through the half-open door
 aerial view of the street grid
 angle - a table

@@ -61,11 +61,15 @@ can I have a minute
 can I have another look
 can I have another minute
 can I have my seat back
+can i have the rest
 can I help
+can i leave this here
+can i put it there
 can I see that for a second
 can I see the other one
 can I see the other side
 can I sit here
+can i speak freely
 can I speak to you privately
 can I take a look for myself
 can I take another look
@@ -90,10 +94,14 @@ can we have lunch now
 can we have the room for a minute
 can we just go home
 can we just leave now
+can we keep this between us
+can we leave it at that
 can we leave that for later
+can we pick this up later
 can we start from the beginning
 can we start over
 can we start with the beginning
+can we take a break
 can we talk about
 can we talk about it later
 can we talk about the first part
@@ -107,10 +115,13 @@ can you do that
 can you explain that
 can you explain that again
 can you get out
+can you get to the point
 can you give me a minute
 can you give me a ride
+can you give us a minute
 can you give us a moment
 can you go over that again
+can you hear anything
 can you hear me
 can you hear me from there
 can you hear me in the back
@@ -119,6 +130,7 @@ can you hear the difference
 can you hear what I'm saying
 can you help
 can you help me remember
+can you hold this
 can you just answer the question
 can you just tell me what happened
 can you keep this between us
@@ -128,6 +140,7 @@ can you put it another way
 can you read the rest
 can you remember how it began
 can you remember when
+can you remind me again
 can you remind me where it was
 can you say that again
 can you say the last bit again
@@ -161,15 +174,21 @@ can you understand why I ask
 can you wait a second
 come again
 could I
+could i be mistaken
 could I talk to you
+could it be something else
+could it have been anyone
 could it have been something else
 could it mean something different
 could that be a coincidence
 could this get any worse
 could we have a moment
+could we talk privately
 could we talk somewhere else
 could you be a little more specific
 could you be more specific
+could you check the time
+could you come a little closer
 could you come with me
 could you describe it another way
 could you explain
@@ -181,22 +200,30 @@ could you give me a moment
 could you give us some space
 could you give us some time
 could you help
+could you hold the door
+could you keep it down
 could you look at this
+could you make room
 could you please
 could you possibly
 could you read that back
 could you read that back to me
+could you read the last line
+could you say it again
 could you say it more slowly
 could you say that a little slower
 could you say that again
 could you say that more slowly
+could you show me where
 could you speak a little louder
 could you speak up
 could you tell me
+could you tell me the rest
 could you tell me what happened
 could you tell me when
 could you tell me where
 could you wait here
+could you wait over there
 
 [dialogue_responses]
 can't argue with that
@@ -228,6 +255,7 @@ carry on
 check the date on the back
 check the time for me
 come a little closer
+come and get it
 come and sit down
 come back and listen
 come back here
@@ -244,6 +272,7 @@ come here for a second
 come home
 come inside
 come look at this
+come now
 come on
 come on in
 come on in and sit down
@@ -259,6 +288,7 @@ come with me for a minute
 consider another possibility
 consider that for a moment
 could I have a minute
+could we have a minute
 could you do me a favor
 could you give me a straight answer
 could you hold on a moment

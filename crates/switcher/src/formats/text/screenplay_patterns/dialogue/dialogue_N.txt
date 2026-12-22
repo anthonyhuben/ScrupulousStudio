@@ -81,6 +81,7 @@ no, that's not what I meant
 no, that's not what I said
 no, we have time
 no, we haven't got time
+no, what i meant was
 no, you go
 no, you're missing the point
 no, you're right about that
@@ -128,6 +129,7 @@ no matter
 no more
 no need for that
 no no
+no no no no
 no offense taken
 no one
 no one else
@@ -172,6 +174,7 @@ no, thank you
 no, thanks
 no, that's okay
 no, they won't
+no, wait
 no, we can't
 no, we didn't
 no, you don't

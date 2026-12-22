@@ -36,6 +36,7 @@ library circulation worker
 library desk attendant
 library page
 library patron
+library reference clerk
 library researcher
 library volunteer
 lieutenant

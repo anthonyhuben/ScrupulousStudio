@@ -5,17 +5,22 @@
 excuse me
 
 [dialogue_responses]
+either way, i'll be here
 either way, it is too late
 either way, we have to go
 even if he comes back
 even if I am wrong
 even if it is not true
 even if it is true
+even if it takes a while
 even if nobody else knows
+even if nobody remembers
 even if she comes back
 even if they agree
+even if they come back
 even if we have time
 even if we leave now
+even if we wait here
 even if you are right
 everything okay
 

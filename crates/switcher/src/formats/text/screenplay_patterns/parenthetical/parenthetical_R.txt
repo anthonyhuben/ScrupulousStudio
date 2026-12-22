@@ -20,6 +20,7 @@ reading from the screen
 reading it back
 reading off the page
 reading off the paper
+reading over the last line
 reading the expression
 reading the label aloud
 reading the last line again

@@ -30,6 +30,7 @@ DAY - SOME TIME LATER
 DAY - THE NEXT DAY
 DAY - YEARS EARLIER
 day to night
+day to night to day
 DAYBREAK
 DAYLIGHT
 DAYS EARLIER
@@ -75,6 +76,7 @@ dining room doorway
 dining room doorway to the hall
 dining room entrance
 dining room of the hotel
+dining room side entrance
 dining room sideboard
 dining room table
 dining room table setting

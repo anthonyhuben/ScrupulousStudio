@@ -133,6 +133,10 @@ end of closing sequence
 end of cold open
 end of cold open sequence
 end of commercial break
+end of commercial break four
+end of commercial break one
+end of commercial break three
+end of commercial break two
 end of commercial interval
 end of dream sequence
 end of end credits
@@ -192,6 +196,7 @@ end of programme
 end of prologue
 end of prologue sequence
 end of recap
+end of recap sequence
 end of scene
 end of second act
 end of second commercial break

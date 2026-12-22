@@ -99,15 +99,18 @@ to tell you the truth
 [dialogue_questions]
 tell me, why
 then who did
+they're what now
 
 [dialogue_responses]
 tell me about it
+that came out wrong
 that can't be right
 that could explain it
 that depends on
 that depends on the timing
 that depends on what you mean
 that depends on who is asking
+that didn't come out right
 that does it
 that doesn't follow
 that doesn't make it right
@@ -120,9 +123,11 @@ that doesn't tell me much
 that doesn't tell us much
 that explains a lot
 that figures
+that goes without saying
 that has nothing to do with
 that has nothing to do with it
 that has to be a coincidence
+that has to come first
 that has yet to be explained
 that is one possibility
 that isn't quite how it happened
@@ -134,17 +139,37 @@ that makes no sense
 that makes sense
 that makes sense to me
 that may be so
+that means a lot
 that must be it
 that must have been
 that remains to be seen
 that right
+that should be enough
 that sounds about right
 that sounds like a question
+that was a good one
+that was a surprise
+that was all right
 that was before you got here
+that was close
 that was different
+that was fast
+that was fine
+that was just right
+that was my first thought
 that was my point
 that was my question
+that was nothing
+that was probably a good idea
+that was quick
+that was something else
+that was the front door
+that was the last one
+that was the point
+that was the sound
+that was the wrong book
 that was you
+that was your doing
 that wasn't what I asked
 that would be fine
 that would explain it
@@ -165,6 +190,7 @@ that's all I can say
 that's all I can tell you
 that's all I know
 that's all I meant
+that's all i remember
 that's all I wanted
 that's all there is to it
 that's as far as
@@ -225,6 +251,7 @@ that's what I mean
 that's what I thought
 that's what I was afraid of
 that's what I was going to say
+that's what i was told
 that's what I was trying to say
 that's what I was wondering
 that's what I'm saying
@@ -238,8 +265,10 @@ the thing is, I don't know
 the thing is, we already tried
 then again, maybe not
 then again, we could wait
+there has to be a reason
 there has to be another way
 there isn't much
+there might be a way
 there you are
 there's a difference
 there's a difference between
@@ -250,6 +279,7 @@ there's more I could tell you
 there's more to it
 there's more to it than that
 there's no answer
+there's no hurry
 there's no need to
 there's no point
 there's no point in asking
@@ -272,12 +302,43 @@ there's only one way
 there's something about it
 there's something else
 there's something else to consider
+there's something i forgot
 there's something I forgot to mention
 there's something I need
 there's something I need to tell you
 there's something to that
 there's something wrong
 there's that
+they came last night
+they can wait
+they can't all be wrong
+they can't see this
+they did it a lot better this morning
+they don't know yet
+they got a point
+they got that right
+they have it here
+they know what's what
+they must be somewhere
+they need to know
+they should be back by now
+they were all there
+they were good people
+they were out all night
+they were talking about that
+they wouldn't do all that
+they're almost here
+they're both fine
+they're coming again
+they're coming here
+they're coming home
+they're getting better
+they're getting worse
+they're just in the next room
+they're on the way
+they're on their way back
+they're still here
+they're working together
 this could be important
 this is getting serious
 this is going to be great
@@ -286,6 +347,7 @@ this is not the time
 this is the last thing
 this isn't what I meant
 this way
+to be honest, i don't
 to be honest, I don't know
 to be honest, I forgot
 to be honest, I never asked
@@ -323,10 +385,12 @@ tell me how you got there
 tell me how you know
 tell me how you remember it
 tell me if I'm wrong
+tell me more
 tell me one more time
 tell me one thing
 tell me straight
 tell me the part you remember
+tell me the rest
 tell me the truth
 tell me this
 tell me what happened
@@ -412,6 +476,7 @@ that's exactly it
 that's fine
 that's funny
 that's good news
+that's good, right
 that's her
 that's him
 that's it
@@ -423,6 +488,7 @@ that's new
 that's odd
 that's right
 that's something
+that's something, right
 that's the idea
 that's the point
 that's the problem
@@ -445,9 +511,13 @@ there it is
 there she comes
 there she is
 there there
+there was a voice
 there we are
+there we go
 there you are
 there you go
+there's nothing here
+there's nothing there
 there, there
 they are
 they did
