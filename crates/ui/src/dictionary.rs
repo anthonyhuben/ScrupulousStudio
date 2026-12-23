@@ -137,7 +137,10 @@ impl DictionaryThesaurus {
             ];
         } else {
             let mut suggestions = wn.suggest(q, 8);
-            for word in scrupulous_suggest::webster::suggest(q, 8) {
+            for word in scrupulous_suggest::webster::suggest(q, 8)
+                .into_iter()
+                .chain(scrupulous_suggest::roget::suggest(q, 8))
+            {
                 if !suggestions
                     .iter()
                     .any(|suggestion| suggestion.eq_ignore_ascii_case(&word))
@@ -301,9 +304,11 @@ impl ScriptApp {
                 ui.horizontal(|ui| {
                     ui.heading("Dictionary & Thesaurus");
                     ui.label(
-                        RichText::new("·  WordNet · Webster’s 1913 · Wiktionary · Names")
-                            .small()
-                            .weak(),
+                        RichText::new(
+                            "·  WordNet · Webster’s 1913 · Roget’s 1911 · Wiktionary · Names",
+                        )
+                        .small()
+                        .weak(),
                     );
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -549,6 +554,9 @@ impl ScriptApp {
                         if !res.senses.is_empty() {
                             sources.push(format!("{} WordNet sense(s)", res.senses.len()));
                         }
+                        if !res.roget.is_empty() {
+                            sources.push("Roget 1911".to_string());
+                        }
                         if res
                             .webster
                             .as_ref()
@@ -643,7 +651,7 @@ fn render_lookup_result(
         let syns = res.all_synonyms();
         let ants = res.all_antonyms();
 
-        if !syns.is_empty() || !ants.is_empty() {
+        if !syns.is_empty() || !ants.is_empty() || !res.roget.is_empty() {
             egui::Frame::group(ui.style())
                 .inner_margin(egui::Margin::same(10))
                 .show(ui, |ui| {
@@ -702,6 +710,37 @@ fn render_lookup_result(
                                 }
                             }
                         });
+                    }
+                    if !res.roget.is_empty() {
+                        ui.add_space(8.0);
+                        ui.label(RichText::new("Roget’s Thesaurus (1911)").strong());
+                        ui.label(RichText::new("Related words by concept").small().weak());
+                        for concept in &res.roget {
+                            ui.add_space(4.0);
+                            ui.label(
+                                RichText::new(format!("{}. {}", concept.number, concept.title))
+                                    .italics(),
+                            );
+                            ui.horizontal_wrapped(|ui| {
+                                for term in concept.related_terms(&res.lemma, 24) {
+                                    let response = ui.add(egui::Button::new(
+                                        RichText::new(term).size(13.0 * text_scale),
+                                    ));
+                                    if response.clicked() {
+                                        *navigate_to_word = Some(term.to_owned());
+                                    }
+                                    if response.double_clicked()
+                                        && let Some(tgt) = target
+                                    {
+                                        *replace_with = Some((tgt, term.to_owned()));
+                                    }
+                                }
+                            });
+                        }
+                        ui.hyperlink_to(
+                            "Roget source notes",
+                            "https://www.gutenberg.org/ebooks/22",
+                        );
                     }
                 });
 
@@ -1086,24 +1125,22 @@ fn numbered_webster_sense(text: &str) -> Option<(usize, &str)> {
 }
 
 pub(crate) fn webster_quick_definition(entry: &str) -> Option<&str> {
-    for paragraph in entry
+    let paragraph = entry
         .split('\n')
         .map(str::trim)
         .filter(|line| !line.is_empty())
+        .next()?;
+    if let Some(header) = parse_webster_header(paragraph)
+        && !header.body.is_empty()
     {
-        if let Some(header) = parse_webster_header(paragraph)
-            && !header.body.is_empty()
-        {
-            return Some(header.body);
-        }
-        if let Some((_, definition)) = numbered_webster_sense(paragraph)
-            && !definition.is_empty()
-        {
-            return Some(definition);
-        }
-        return Some(paragraph);
+        return Some(header.body);
     }
-    None
+    if let Some((_, definition)) = numbered_webster_sense(paragraph)
+        && !definition.is_empty()
+    {
+        return Some(definition);
+    }
+    Some(paragraph)
 }
 
 fn render_webster_entry(ui: &mut egui::Ui, entry: &str, text_scale: f32) {

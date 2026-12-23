@@ -102,6 +102,7 @@ pub struct LookupResult {
     pub senses: Vec<SynsetEntry>,
     pub wiktionary: Option<super::wiktionary::WiktionaryEntry>,
     pub webster: Option<super::webster::WebsterEntry>,
+    pub roget: Vec<super::roget::RogetConcept>,
     pub name_info: Option<CharacterNameInfo>,
 }
 
@@ -265,6 +266,7 @@ impl WordNet {
         let name_info = self.lookup_name(trimmed);
         let wiktionary_exact = super::wiktionary::lookup(trimmed);
         let webster_exact = super::webster::lookup(trimmed);
+        let roget_exact = super::roget::lookup(trimmed, 8);
 
         // First attempt: exact match in WordNet
         let senses = self.lookup_senses(&q_norm);
@@ -276,6 +278,7 @@ impl WordNet {
                 senses,
                 wiktionary: wiktionary_exact,
                 webster: webster_exact,
+                roget: roget_exact,
                 name_info,
             });
         }
@@ -297,6 +300,11 @@ impl WordNet {
                     senses: candidate_senses,
                     wiktionary,
                     webster,
+                    roget: if roget_exact.is_empty() {
+                        super::roget::lookup(&candidate.replace('_', " "), 8)
+                    } else {
+                        roget_exact
+                    },
                     name_info,
                 });
             }
@@ -310,6 +318,7 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: wiktionary_exact,
                 webster: webster_exact,
+                roget: roget_exact,
                 name_info,
             });
         }
@@ -326,6 +335,7 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: None,
                 webster: webster_exact.clone(),
+                roget: roget_exact,
                 name_info: Some(info),
             });
         }
@@ -338,10 +348,23 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: None,
                 webster: Some(entry),
+                roget: roget_exact,
                 name_info: None,
             });
         }
 
+        if !roget_exact.is_empty() {
+            return Some(LookupResult {
+                query: trimmed.to_string(),
+                lemma: trimmed.to_string(),
+                is_inflection: false,
+                senses: Vec::new(),
+                wiktionary: None,
+                webster: None,
+                roget: roget_exact,
+                name_info: None,
+            });
+        }
         None
     }
 

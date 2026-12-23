@@ -10,7 +10,7 @@ use std::{collections::HashSet, ops::Range};
 
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
-const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, or /webster with a word to choose a dictionary. /clear removes earlier answers.";
+const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
 const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
 
 pub(crate) enum QuickQueryMutation {
@@ -403,6 +403,7 @@ fn answer(request: &str) -> Answer {
         "wordnet" => "wordnet",
         "wiktionary" => "wiktionary",
         "webster" => "webster",
+        "roget" => "roget",
         "clear" => {
             return (
                 "Enter /clear by itself to remove earlier answers.".into(),
@@ -455,6 +456,21 @@ fn answer_command(command: &str, term: &str) -> Answer {
                     .first()
                     .map(|text| definition(text, "Wiktionary")),
             })
+        }
+        "roget" => {
+            let concepts = scrupulous_suggest::roget::lookup(term, 3);
+            let lines: Vec<_> = concepts
+                .iter()
+                .map(|concept| {
+                    format!(
+                        "{}. {} · {}",
+                        concept.number,
+                        concept.title,
+                        concept.related_terms(term, 8).join(", ")
+                    )
+                })
+                .collect();
+            (!lines.is_empty()).then(|| (lines.join("\n"), Some("Roget’s Thesaurus (1911)")))
         }
         "webster" => webster::lookup(term).and_then(|entry| {
             entry

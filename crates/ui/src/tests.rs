@@ -13920,6 +13920,7 @@ fn quick_query_preserves_other_lines_and_routes_to_bundled_sources() {
         ("/what does serendipity mean?", "WordNet"),
         ("/pronounce epitome", "Wiktionary"),
         ("/webster apple", "Webster’s 1913"),
+        ("/roget beautiful", "Roget’s Thesaurus (1911)"),
         ("/name Akala", "Names"),
         ("/words moon", "Moby word list"),
     ] {

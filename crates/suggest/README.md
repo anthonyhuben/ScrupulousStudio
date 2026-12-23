@@ -1,6 +1,6 @@
 # Scrupulous-Suggest
 
-Suggest is the Studio workspace crate for offline English spelling and grammar checks. It includes screenplay and novel rules, spelling suggestions, custom dictionaries, word completion, and WordNet and Wiktionary lookup. The editor uses Suggest for proofing, and Switcher uses its word lists for PDF OCR.
+Suggest is the Studio workspace crate for offline English spelling and grammar checks. It includes screenplay and novel rules, spelling suggestions, custom dictionaries, word completion, and WordNet, Webster, Roget and Wiktionary lookup. The editor uses Suggest for proofing, and Switcher uses its word lists for PDF OCR.
 
 Other applications can use Suggest as a path dependency from a directory alongside Studio.
 
@@ -32,3 +32,5 @@ cargo test --locked -p scrupulous-suggest
 Run the dictionary maintenance scripts from `crates/suggest` so their relative asset paths resolve to the crate. Rebuilding the Wiktionary and Webster dictionary shards requires the `brotli` command-line tool. Cargo compresses the character names and spelling text shards at build time. Spelling records store a shared prefix and suffix before zlib compression.
 
 The code is dual-licensed under MIT and Apache-2.0. [Bundled data licenses and rule attribution](ATTRIBUTION.md)
+
+Roget’s 1911 thesaurus uses alphabetized plain-text word lists and compressed per-letter indexes. See [source notes](assets/roget/README.md) for regeneration and licensing.
