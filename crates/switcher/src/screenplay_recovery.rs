@@ -44,6 +44,8 @@ impl Recovery {
     }
 }
 
+// These expressions are fixed or assembled exclusively from escaped constants.
+#[allow(clippy::unwrap_used)]
 fn scene_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
     PATTERN.get_or_init(|| Regex::new(
@@ -51,11 +53,13 @@ fn scene_pattern() -> &'static Regex {
     ).unwrap())
 }
 
+#[allow(clippy::unwrap_used)]
 fn numbered_scene_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
     PATTERN.get_or_init(|| Regex::new(r"(?i)^scene\s+(\d+[a-z]?)\s*[:.\-–—]\s*(.+)$").unwrap())
 }
 
+#[allow(clippy::unwrap_used)]
 fn time_pattern() -> &'static Regex {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
     PATTERN.get_or_init(|| {

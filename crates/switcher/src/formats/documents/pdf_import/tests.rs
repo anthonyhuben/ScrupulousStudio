@@ -59,14 +59,23 @@ fn cover_credit_and_day_first_dates_are_recognized() {
 fn cover_ownership_notice_keeps_nearby_contact_separate() {
     let lines = [
         (260.0, 220.0, "SAMPLE SCRIPT"),
-        (84.0, 630.0, "This material is the property of Example Company."),
+        (
+            84.0,
+            630.0,
+            "This material is the property of Example Company.",
+        ),
         (82.0, 645.0, "Authorized distribution in writing only."),
         (90.0, 660.0, "Retain this notice with every reproduction."),
         (255.0, 674.0, "Restricted."),
         (129.0, 690.0, "© Example Company. All rights reserved."),
         (84.0, 712.0, "writer@example.test"),
-    ].map(|(min_x, y, text)| LineFragment {
-        min_x, y, text: text.into(), style: Default::default(), style_ranges: Vec::new(),
+    ]
+    .map(|(min_x, y, text)| LineFragment {
+        min_x,
+        y,
+        text: text.into(),
+        style: Default::default(),
+        style_ranges: Vec::new(),
     });
     let mut doc = Document::default();
     extract_title_page(&lines, &mut doc);
@@ -535,13 +544,23 @@ fn full_range_unicode_maps_keep_high_codes_in_searchable_covers() {
         1,
         b"<< /BaseFont /GlyphLessFont /Encoding /Identity-H /Subtype /Type0 /ToUnicode 2 0 R /Type /Font >>".to_vec(),
     )]);
-    let fonts = BTreeMap::from([("F1".into(), build_font_object_info_map(&objects).remove(&1).unwrap())]);
+    let fonts = BTreeMap::from([(
+        "F1".into(),
+        build_font_object_info_map(&objects).remove(&1).unwrap(),
+    )]);
     let cmaps = BTreeMap::from([(
         2,
-        parse_single_cmap(b"1 begincodespacerange <0000> <FFFF> endcodespacerange
-            1 beginbfrange <0000> <FFFF> <0000> endbfrange"),
+        parse_single_cmap(
+            b"1 begincodespacerange <0000> <FFFF> endcodespacerange
+            1 beginbfrange <0000> <FFFF> <0000> endbfrange",
+        ),
     )]);
-    let tokens = parse_content_stream(b"BT /F1 92 Tf 3 Tr 1 0 0 1 100 400 Tm <00416F22> Tj ET", &fonts, &cmaps, 792.0);
+    let tokens = parse_content_stream(
+        b"BT /F1 92 Tf 3 Tr 1 0 0 1 100 400 Tm <00416F22> Tj ET",
+        &fonts,
+        &cmaps,
+        792.0,
+    );
     assert_eq!(tokens.len(), 1);
     assert_eq!(tokens[0].text, "A漢");
 }

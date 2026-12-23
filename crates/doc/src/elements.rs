@@ -634,6 +634,7 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
 
 /// MLA-style paragraph presets for Academic Writing documents.
 pub fn academic_elements() -> Vec<ElementDefinition> {
+    #[allow(clippy::too_many_arguments)]
     fn entry(
         name: &str,
         paginate_as: Element,

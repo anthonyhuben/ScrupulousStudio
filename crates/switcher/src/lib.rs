@@ -2115,9 +2115,7 @@ fn sniff_document_traced(
             doc.validate()?;
             return Ok(doc);
         }
-        if text.contains("<w:document")
-            || text.contains("wordprocessingml/")
-        {
+        if text.contains("<w:document") || text.contains("wordprocessingml/") {
             let doc = trace.attempt(Content, ImportFormat::Docx, docx::read_xml(&text))?;
             doc.validate()?;
             return Ok(doc);

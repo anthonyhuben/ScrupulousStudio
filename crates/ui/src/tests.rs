@@ -2002,8 +2002,10 @@ fn uncensored_completion_requires_acknowledgment_and_dismissal_keeps_it_off() {
     let mut app = ScriptApp::new(Session::sample().unwrap());
     app.writer_preferences.screenplay_completion_mode =
         scrupulous_studio_doc::ScreenplayCompletionMode::Words;
-    app.session.document.writer_preferences.screenplay_completion_mode =
-        scrupulous_studio_doc::ScreenplayCompletionMode::Words;
+    app.session
+        .document
+        .writer_preferences
+        .screenplay_completion_mode = scrupulous_studio_doc::ScreenplayCompletionMode::Words;
     let ctx = egui::Context::default();
     ScriptApp::configure(&ctx, false);
     app.open_writer_preferences();
@@ -3089,8 +3091,8 @@ fn word_completion_popup_opens_after_three_letters() {
     for kind in [Element::Action, Element::Dialogue] {
         for (first_two, third) in [("la", "n"), ("éc", "l")] {
             let mut document = scrupulous_studio_doc::Document::default();
-        document.writer_preferences.screenplay_completion_mode =
-            scrupulous_studio_doc::ScreenplayCompletionMode::Words;
+            document.writer_preferences.screenplay_completion_mode =
+                scrupulous_studio_doc::ScreenplayCompletionMode::Words;
             document.paragraphs[0] = scrupulous_studio_doc::Paragraph::new(1, kind, "");
             document.writer_preferences.personal_dictionary = vec!["éclair".into()];
             let mut app = ScriptApp::new(Session::new(document).unwrap());
@@ -13854,7 +13856,10 @@ fn quick_query_answers_inline_and_clears_in_one_undo_step() {
 
     frame(&mut app, &ctx, vec![Event::Text(request.into())], 0.1);
     let before_answer = format!("Café.\n{request}");
-    assert_eq!(app.session.document.paragraph(2).unwrap().text, before_answer);
+    assert_eq!(
+        app.session.document.paragraph(2).unwrap().text,
+        before_answer
+    );
     let preview = typing_frame(&mut app, &ctx, 0.15, vec![]);
     let job = &painted_galley(&preview, &before_answer).job;
     let prose = job.sections.first().unwrap().format.color;
@@ -13869,14 +13874,31 @@ fn quick_query_answers_inline_and_clears_in_one_undo_step() {
     );
     let continuation = app.session.selected;
     assert_ne!(continuation, 2);
-    assert!(app.session.document.paragraph(continuation).unwrap().text.is_empty());
+    assert!(
+        app.session
+            .document
+            .paragraph(continuation)
+            .unwrap()
+            .text
+            .is_empty()
+    );
     frame(&mut app, &ctx, vec![], 0.3);
     assert!(ctx.memory(|m| m.has_focus(egui::Id::unique(("paragraph", continuation)))));
     frame(&mut app, &ctx, vec![Event::Text("/clear".into())], 0.4);
     frame(&mut app, &ctx, vec![key(Key::Enter)], 0.5);
-    assert_eq!(app.session.document.paragraph(1).unwrap().text, "First  line.");
+    assert_eq!(
+        app.session.document.paragraph(1).unwrap().text,
+        "First  line."
+    );
     assert_eq!(app.session.document.paragraph(2).unwrap().text, "Café.");
-    assert!(app.session.document.paragraph(continuation).unwrap().text.is_empty());
+    assert!(
+        app.session
+            .document
+            .paragraph(continuation)
+            .unwrap()
+            .text
+            .is_empty()
+    );
     assert!(app.session.undo());
     assert_eq!(app.session.document.paragraph(2).unwrap().text, answer);
     assert_eq!(
@@ -13885,7 +13907,10 @@ fn quick_query_answers_inline_and_clears_in_one_undo_step() {
     );
     assert!(app.session.undo());
     assert!(app.session.undo());
-    assert_eq!(app.session.document.paragraph(2).unwrap().text, before_answer);
+    assert_eq!(
+        app.session.document.paragraph(2).unwrap().text,
+        before_answer
+    );
 }
 
 #[test]
@@ -13918,9 +13943,8 @@ fn quick_query_preserves_other_lines_and_routes_to_bundled_sources() {
 fn quick_query_fact_routing_preserves_dictionary_answers_and_requires_opt_in() {
     use crate::quick_query::QuickQueryMutation::{self, Answer, Fact, Settings};
 
-    let prepare = |text: &str, ready| {
-        QuickQueryMutation::prepare(text, text.chars().count(), true, ready)
-    };
+    let prepare =
+        |text: &str, ready| QuickQueryMutation::prepare(text, text.chars().count(), true, ready);
     let request = "/Who invented the telephone?";
     assert!(matches!(prepare(request, false), Some(Answer { .. })));
     assert!(matches!(prepare(request, true), Some(Fact { question, .. })
@@ -13929,15 +13953,15 @@ fn quick_query_fact_routing_preserves_dictionary_answers_and_requires_opt_in() {
         prepare("/what is serendipity?", true),
         Some(Answer { answer, .. }) if answer.ends_with("WordNet%%")
     ));
-    assert!(matches!(
-        prepare("/rhyme qzxq", true),
-        Some(Answer { .. })
-    ));
+    assert!(matches!(prepare("/rhyme qzxq", true), Some(Answer { .. })));
     assert!(matches!(
         prepare("/what does qzxq mean?", true),
         Some(Answer { .. })
     ));
-    assert!(matches!(prepare("/fact settings", false), Some(Settings(_))));
+    assert!(matches!(
+        prepare("/fact settings", false),
+        Some(Settings(_))
+    ));
 }
 
 #[test]
@@ -13957,13 +13981,19 @@ fn quick_query_settings_download_is_explicit_and_fact_answers_stay_inline() {
     }
 
     impl QuickQueryProvider for Arc<Model> {
-        fn enabled(&self) -> bool { self.enabled.load(Relaxed) }
+        fn enabled(&self) -> bool {
+            self.enabled.load(Relaxed)
+        }
         fn set_enabled(&self, enabled: bool) -> Result<(), String> {
             self.enabled.store(enabled, Relaxed);
             Ok(())
         }
-        fn installed(&self) -> bool { self.installed.load(Relaxed) }
-        fn download_size(&self) -> u64 { 10 }
+        fn installed(&self) -> bool {
+            self.installed.load(Relaxed)
+        }
+        fn download_size(&self) -> u64 {
+            10
+        }
         fn download(&self, _: &AtomicBool, progress: &(dyn Fn(u64) + Sync)) -> Result<(), String> {
             self.downloads.fetch_add(1, Relaxed);
             progress(10);
@@ -14014,13 +14044,21 @@ fn quick_query_settings_download_is_explicit_and_fact_answers_stay_inline() {
     frame(&mut app, &ctx, vec![], 0.6);
     frame(&mut app, &ctx, vec![key(Key::Enter)], 0.7);
     wait(&mut app, 0.8, &|app| {
-        app.session.document.paragraph(1).unwrap().text.contains("Local model · unverified")
+        app.session
+            .document
+            .paragraph(1)
+            .unwrap()
+            .text
+            .contains("Local model · unverified")
     });
     assert_eq!(
         app.session.document.paragraph(1).unwrap().text,
         "Unrelated prose.\n%%Alexander Graham Bell. — Local model · unverified%%"
     );
-    assert_eq!(&*model.questions.lock().unwrap(), &["Who invented the telephone?"]);
+    assert_eq!(
+        &*model.questions.lock().unwrap(),
+        &["Who invented the telephone?"]
+    );
     assert_ne!(app.session.selected, 1);
 }
 
@@ -14079,7 +14117,10 @@ fn contextual_sentence_completion_accepts_tab_at_the_paragraph_end() {
     frame(&mut app, &ctx, vec![], 0.05);
     assert!(app.completion_rect.is_some());
     frame(&mut app, &ctx, vec![key(Key::Tab)], 0.1);
-    assert_eq!(app.session.document.paragraphs[0].text, "She opens the door. ");
+    assert_eq!(
+        app.session.document.paragraphs[0].text,
+        "She opens the door. "
+    );
 
     app.pending_cursor = Some((1, 1));
     frame(&mut app, &ctx, vec![], 0.15);

@@ -1017,7 +1017,10 @@ fn sequence_alignment<T: Eq>(before: &[T], after: &[T]) -> (Vec<SequenceEdit>, b
             .chain((prefix..before.len() - suffix).map(Remove))
             .chain((prefix..after.len() - suffix).map(Add))
             .chain((0..suffix).map(|offset| {
-                Match(before.len() - suffix + offset, after.len() - suffix + offset)
+                Match(
+                    before.len() - suffix + offset,
+                    after.len() - suffix + offset,
+                )
             }))
             .collect();
         return (changes, prefix + suffix < before.len().min(after.len()));
@@ -2502,7 +2505,10 @@ fn write_svg_pages_zip(
 fn convert(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     let options = parse_convert_options(args)?;
     let input = options.input.as_deref().ok_or("Missing conversion input")?;
-    let output = options.output.as_deref().ok_or("Missing conversion output")?;
+    let output = options
+        .output
+        .as_deref()
+        .ok_or("Missing conversion output")?;
     let from_extension = options
         .from_format
         .as_deref()

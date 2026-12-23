@@ -16,6 +16,34 @@ fn production_label(text: &str) -> bool {
     })
 }
 
+fn matches_cover_title(cover: &str, text: &str) -> bool {
+    let candidate = compact(text);
+    if one_edit(cover, &candidate) {
+        return true;
+    }
+    // A damaged opening quote can become a short word and a middle word can
+    // disappear. Require both ends of a sufficiently long cover title.
+    let words = text
+        .split_whitespace()
+        .map(compact)
+        .filter(|w| !w.is_empty())
+        .collect::<Vec<_>>();
+    let Some(first) = words.first() else {
+        return false;
+    };
+    let Some(last) = words.last() else {
+        return false;
+    };
+    words.len() >= 3
+        && first.len() <= 3
+        && cover.len() >= 10
+        && candidate.strip_prefix(first).is_some_and(|rest| {
+            rest.len() >= 6
+                && cover.starts_with(&rest[..rest.len().min(3)])
+                && cover.ends_with(last)
+        })
+}
+
 pub(super) fn remove_repeated_titles(pages: &mut [Vec<LineFragment>], ocr_pages: &BTreeSet<usize>) {
     let Some(cover) = pages.first() else { return };
     if !cover.iter().any(|l| {
@@ -87,7 +115,7 @@ pub(super) fn remove_repeated_titles(pages: &mut [Vec<LineFragment>], ocr_pages:
         let title_match = prefix.iter().any(|line| {
             titles
                 .iter()
-                .any(|title| one_edit(title, &compact(&line.text)))
+                .any(|title| matches_cover_title(title, &line.text))
         });
         let production = prefix.iter().any(|line| production_label(&line.text));
         let act = is_centered_or_act_break(&page[start].text, page[start].min_x);
@@ -97,7 +125,9 @@ pub(super) fn remove_repeated_titles(pages: &mut [Vec<LineFragment>], ocr_pages:
                 let text = compact(&line.text);
                 text.is_empty()
                     || production_label(&line.text)
-                    || titles.iter().any(|title| one_edit(title, &text))
+                    || titles
+                        .iter()
+                        .any(|title| matches_cover_title(title, &line.text))
             })
         {
             page.drain(..start);

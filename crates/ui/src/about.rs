@@ -168,7 +168,11 @@ mod tests {
                 .textures_delta
                 .set
                 .iter()
-                .find(|(_, deltas)| deltas.iter().any(|delta| delta.image.size() == [128, 128]))
+                .find(|(_, deltas)| {
+                    deltas
+                        .iter()
+                        .any(|delta| delta.image.resolution() == [128, 128])
+                })
                 .map(|(id, _)| *id);
             first.textures_delta.clear();
             let icon = icon.expect("the About icon should be uploaded to this context");

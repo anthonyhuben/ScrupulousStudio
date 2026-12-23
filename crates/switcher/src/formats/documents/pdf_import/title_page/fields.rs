@@ -882,9 +882,14 @@ fn is_legal_notice_line(text: &str) -> bool {
     lowercase.starts_with('©')
         || lowercase.starts_with("(c)")
         || trimmed.starts_with('|')
-        || (["this material", "this script", "this screenplay", "this document"]
-            .iter()
-            .any(|prefix| lowercase.starts_with(prefix))
+        || ([
+            "this material",
+            "this script",
+            "this screenplay",
+            "this document",
+        ]
+        .iter()
+        .any(|prefix| lowercase.starts_with(prefix))
             && lowercase.contains("is the property of"))
         || lowercase.contains("prior written consent")
         || lowercase.contains("may be performed, reproduced")

@@ -177,7 +177,10 @@ pub(super) fn extract_pdf_pages(
                     )?
                 };
                 used_ocr = select_ocr_text(
-                    &mut page_lines, ocr_lines, (view_width, view_height), progress,
+                    &mut page_lines,
+                    ocr_lines,
+                    (view_width, view_height),
+                    progress,
                 )?;
             }
             #[cfg(not(target_arch = "wasm32"))]
@@ -203,7 +206,10 @@ pub(super) fn extract_pdf_pages(
                             progress,
                         )?;
                         used_ocr = select_ocr_text(
-                            &mut page_lines, recognized, (view_width, view_height), progress,
+                            &mut page_lines,
+                            recognized,
+                            (view_width, view_height),
+                            progress,
                         )?;
                     }
                 }
@@ -479,7 +485,9 @@ fn select_ocr_text(
     page_size: (f32, f32),
     progress: &mut ImportProgress<'_>,
 ) -> Result<bool> {
-    let ScannedPage { lines, rotation, .. } = recognized;
+    let ScannedPage {
+        lines, rotation, ..
+    } = recognized;
     if lines.is_empty() {
         return Ok(false);
     }
@@ -679,17 +687,32 @@ mod tests {
     #[test]
     fn fragmented_supplemental_ocr_does_not_pollute_native_cover_text() -> Result<()> {
         let fragments = || ScannedPage {
-            lines: (0..8).map(|index| {
-                line(if index == 3 { "ABC D" } else { "I" }, 100.0 + index as f32 * 12.0)
-            }).collect(),
+            lines: (0..8)
+                .map(|index| {
+                    line(
+                        if index == 3 { "ABC D" } else { "I" },
+                        100.0 + index as f32 * 12.0,
+                    )
+                })
+                .collect(),
             ..Default::default()
         };
         let mut progress = ImportProgress::default();
         let mut native = vec![line("SAMPLE COVER", 100.0)];
-        assert!(!select_ocr_text(&mut native, fragments(), (612.0, 792.0), &mut progress)?);
+        assert!(!select_ocr_text(
+            &mut native,
+            fragments(),
+            (612.0, 792.0),
+            &mut progress
+        )?);
         assert_eq!(native.len(), 1);
         native.clear();
-        assert!(select_ocr_text(&mut native, fragments(), (612.0, 792.0), &mut progress)?);
+        assert!(select_ocr_text(
+            &mut native,
+            fragments(),
+            (612.0, 792.0),
+            &mut progress
+        )?);
         assert_eq!(native.len(), 8);
         Ok(())
     }

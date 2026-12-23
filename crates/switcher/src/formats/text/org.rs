@@ -202,10 +202,9 @@ pub fn read(source: &str) -> Result<Document> {
             let (text, style) = inline_text(text);
             let (kind, definition) = heading_element(&doc, level, &text);
             let paragraph_id = add_paragraph(&mut doc, kind, text, definition)?;
-            doc.paragraphs
-                .last_mut()
-                .expect("paragraph was appended")
-                .style = style;
+            if let Some(paragraph) = doc.paragraphs.last_mut() {
+                paragraph.style = style;
+            }
             current_heading = Some(paragraph_id);
             for tag in tags {
                 add_tag(&mut doc, paragraph_id, "Org", tag)?;
@@ -328,10 +327,9 @@ fn add_text_paragraph(
             }
         });
     let paragraph_id = add_paragraph(doc, kind, text, definition)?;
-    doc.paragraphs
-        .last_mut()
-        .expect("paragraph was appended")
-        .style = style;
+    if let Some(paragraph) = doc.paragraphs.last_mut() {
+        paragraph.style = style;
+    }
     for (text, resolved) in notes {
         add_note(doc, paragraph_id, text, resolved)?;
     }

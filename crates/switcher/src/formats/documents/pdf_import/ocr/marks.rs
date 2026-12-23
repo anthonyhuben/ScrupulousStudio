@@ -136,8 +136,8 @@ pub(super) fn clean_scan_marks(words: &mut Vec<Word>, image: &GrayImage, points:
                 .filter(|character| character.is_alphanumeric())
                 .count();
             let short_fragment = alphanumeric <= 4 && word.text.chars().count() <= 4;
-            let outside_left = word.rect[0] < 48.0;
-            let outside_right = word.rect[0] > points.0 - 80.0;
+            let outside_left = word.rect[0] < 24.0;
+            let outside_right = word.rect[0] > points.0 - 24.0;
             let outside_body_edge = if outside_right {
                 word.baseline > 100.0
             } else {

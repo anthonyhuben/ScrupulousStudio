@@ -425,7 +425,7 @@ fn has_highland_include(line: &str) -> bool {
 
 fn has_highland_highlight(text: &str) -> bool {
     let mut pluses = text.match_indices('+').map(|(index, _)| index);
-    while let Some(start) = pluses.next()
+    if let Some(start) = pluses.next()
         && let Some(end) = pluses.next()
         && end > start + 1
         && !text[start + 1..end].trim().is_empty()

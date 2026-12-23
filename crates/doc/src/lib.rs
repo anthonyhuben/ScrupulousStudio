@@ -352,11 +352,12 @@ impl Paragraph {
         next.style_ranges.clear();
         next.revision_ranges.clear();
         next.deletion_marks.clear();
-        let selected_variant = {
-            let alternatives = self.alternate_dialogue.as_mut().expect("created above");
+        let Some(selected_variant) = self.alternate_dialogue.as_mut().map(|alternatives| {
             alternatives.variants.push(next);
             alternatives.selected = alternatives.variants.len() - 1;
             alternatives.variants[alternatives.selected].clone()
+        }) else {
+            return;
         };
         selected_variant.load_into(self);
     }

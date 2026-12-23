@@ -2576,30 +2576,24 @@ impl Desktop {
             {
                 active.preview.snapshot = snapshot;
             }
-            loop {
-                match active.receiver.try_recv() {
-                    Ok(PdfLoadMessage::Finished(result)) => {
-                        finished = Some(result);
-                        break;
-                    }
-                    Err(TryRecvError::Empty) => break,
-                    Err(TryRecvError::Disconnected) => {
-                        let snapshot = &active.preview.snapshot;
-                        let context = if snapshot.total_pages > 0 {
-                            format!(
-                                " on page {} of {} while {}",
-                                snapshot.page_index + 1,
-                                snapshot.total_pages,
-                                snapshot.stage.label()
-                            )
-                        } else {
-                            String::new()
-                        };
-                        finished = Some(Err(format!("Import stopped unexpectedly{context}")));
-                        break;
-                    }
+            finished = match active.receiver.try_recv() {
+                Ok(PdfLoadMessage::Finished(result)) => Some(result),
+                Err(TryRecvError::Empty) => None,
+                Err(TryRecvError::Disconnected) => {
+                    let snapshot = &active.preview.snapshot;
+                    let context = if snapshot.total_pages > 0 {
+                        format!(
+                            " on page {} of {} while {}",
+                            snapshot.page_index + 1,
+                            snapshot.total_pages,
+                            snapshot.stage.label()
+                        )
+                    } else {
+                        String::new()
+                    };
+                    Some(Err(format!("Import stopped unexpectedly{context}")))
                 }
-            }
+            };
         }
 
         if let Some(result) = finished {
@@ -3997,6 +3991,9 @@ mod tests {
         Desktop {
             app,
             clipboard: clipboard::Clipboard::default(),
+            finder_open_receiver: std::sync::mpsc::channel().1,
+            #[cfg(target_os = "macos")]
+            _finder_open_handler: None,
             pending: None,
             pdf_load: None,
             adaptive_load: None,
@@ -4424,7 +4421,7 @@ mod tests {
         let mut desktop = desktop(ScriptApp::new(Session::sample().unwrap()));
         let ctx = egui::Context::default();
         edit(&mut desktop);
-        let edited = desktop.app.session.document.clone();
+        let edited = desktop.app.session.document_with_cursor_position();
         desktop.app.create_script("Second script".into());
         desktop.last_recovery = Instant::now() - Duration::from_secs(16);
         desktop.recovery_tick();

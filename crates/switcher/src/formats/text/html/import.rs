@@ -434,7 +434,6 @@ fn clean_html_title(raw: &str) -> String {
         title = title.trim().to_owned();
     }
 
-
     title
         .trim_matches(['\"', '\'', '\u{201c}', '\u{201d}', '\u{2018}', '\u{2019}'])
         .trim()
@@ -1710,7 +1709,9 @@ fn read_tagged_html(html: &str, mut doc: Document, has_title: bool) -> Result<Do
             && *title_seen
             && !section
             && (is_title_page_artifact(&final_text)
-                || clean_html_title(&final_text).eq_ignore_ascii_case(&doc.title_page.title))
+                || (doc.title_page.author.is_empty()
+                    && doc.title_page.draft_date.is_empty()
+                    && clean_html_title(&final_text).eq_ignore_ascii_case(&doc.title_page.title)))
         {
             return Ok(());
         }

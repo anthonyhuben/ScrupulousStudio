@@ -823,9 +823,6 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
                     .get(sentence_cuts.partition_point(|cut| *cut <= source_start))
                     .copied()
                     .filter(|cut| *cut < source_end)
-                // Screenplay reflow uses semicolon cuts; ordinary sentence cuts keep their wrapped rows.
-                && (!doc.kind.is_screenplay()
-                    || p.text.chars().nth(cut.saturating_sub(1)) == Some(';'))
                 && should_reflow_at_sentence(
                     doc,
                     p,
@@ -886,6 +883,11 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
             if available == 0
                 || break_before_sentence
                 || break_before_parenthetical
+                || (flowing_speech
+                    && paginate_as == Element::Dialogue
+                    && continues.dialogue_more
+                    && available == 1
+                    && n + 1 < rows.len())
                 || (inline_more && available == 1 && n + 1 < rows.len() && !ends_sentence)
             {
                 let cue = speaker
@@ -1137,6 +1139,7 @@ fn continued_character_name(name: &str, continued_text: &str) -> String {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn action_associated_rows(
     doc: &Document,
     index: usize,
@@ -1179,7 +1182,7 @@ fn action_associated_rows(
     let opening_rows = if cache.metrics.break_at_sentences {
         let first_sentence_rows = prepared
             .as_ref()
-            .map_or(2, |prepared| rows_through_sentence(prepared, 0).max(2));
+            .map_or(2, |prepared| rows_through_sentence(prepared, 0).max(1));
         if first_sentence_rows > page_capacity {
             2
         } else if first_sentence_rows < rows {
@@ -1190,7 +1193,12 @@ fn action_associated_rows(
                 && has_following_sentence
                 && available_rows == before_rows + first_sentence_rows;
             // Keep a following row with the opening sentence, except at scene openings.
-            first_sentence_rows + usize::from(!(follows_scene_marker || exact_two_row_opening))
+            let opening_fits_at_edge = available_rows <= before_rows + first_sentence_rows + 1
+                && available_rows >= before_rows + first_sentence_rows;
+            first_sentence_rows
+                + usize::from(
+                    !(follows_scene_marker || exact_two_row_opening || opening_fits_at_edge),
+                )
         } else {
             rows.min(2)
         }
@@ -2035,7 +2043,7 @@ fn normalize_display_map<'a>(
         if let (Some(source_styles), Some(styles)) = (&original_styles, &mut styles)
             && let Some(style) = source_styles.get(display_index)
         {
-            styles.push(style.clone());
+            styles.push(*style);
         }
         previous_space = character == ' ';
     }

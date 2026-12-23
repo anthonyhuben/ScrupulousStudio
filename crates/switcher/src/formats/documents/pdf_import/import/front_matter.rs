@@ -69,7 +69,13 @@ fn is_isolated_cover_title(line: &LineFragment) -> bool {
     (165.0..=385.0).contains(&line.min_x)
         && (160.0..=560.0).contains(&line.y)
         && line.text.chars().count() <= 80
-        && line.text.chars().filter(|c| c.is_alphabetic()).take(4).count() == 4
+        && line
+            .text
+            .chars()
+            .filter(|c| c.is_alphabetic())
+            .take(4)
+            .count()
+            == 4
         && !line.text.trim_end().ends_with(['.', '!', '?', ':'])
         && has_readable_title_text(&line.text)
 }

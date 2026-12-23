@@ -585,7 +585,9 @@ fn parse_sub(input: &str) -> Vec<SubtitleCue> {
     {
         let mut fps = 25.0;
         let mut cues = Vec::new();
-        let pattern = Regex::new(r"^\s*\{(\d+)\}\{(\d+)\}(.*)$").unwrap();
+        let Ok(pattern) = Regex::new(r"^\s*\{(\d+)\}\{(\d+)\}(.*)$") else {
+            return Vec::new();
+        };
         for line in input.lines() {
             let Some(captures) = pattern.captures(line) else {
                 continue;
@@ -739,10 +741,15 @@ fn parse_json(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_sami(input: &str) -> Vec<SubtitleCue> {
-    let pattern =
-        Regex::new(r"(?is)<sync\b([^>]*)>(.*?)(?=<sync\b|</body\s*>|</sami\s*>|$)").unwrap();
+    let Ok(pattern) = Regex::new(r"(?is)<sync\b([^>]*)>") else {
+        return Vec::new();
+    };
+    let Ok(end_tag) = Regex::new(r"(?is)</(?:body|sami)\s*>") else {
+        return Vec::new();
+    };
     let mut entries = Vec::new();
-    for captures in pattern.captures_iter(input) {
+    let mut tags = pattern.captures_iter(input).peekable();
+    while let Some(captures) = tags.next() {
         let attributes = parse_attributes(&captures[1]);
         let Some(start) = attributes
             .get("start")
@@ -750,7 +757,16 @@ fn parse_sami(input: &str) -> Vec<SubtitleCue> {
         else {
             continue;
         };
-        let text = clean_text(&captures[2].replace("&nbsp;", " ").replace("&nbsp", " "));
+        let Some(tag) = captures.get(0) else { continue };
+        let end = tags
+            .peek()
+            .and_then(|next| next.get(0))
+            .map_or(input.len(), |next| next.start());
+        let body = &input[tag.end()..end];
+        let body = end_tag
+            .find(body)
+            .map_or(body, |closing| &body[..closing.start()]);
+        let text = clean_text(&body.replace("&nbsp;", " ").replace("&nbsp", " "));
         entries.push((start, text));
     }
     entries
@@ -771,7 +787,9 @@ fn parse_sami(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_ttml(input: &str) -> Vec<SubtitleCue> {
-    let pattern = Regex::new(r"(?is)<p\b([^>]*)>(.*?)</p\s*>").unwrap();
+    let Ok(pattern) = Regex::new(r"(?is)<p\b([^>]*)>(.*?)</p\s*>") else {
+        return Vec::new();
+    };
     pattern
         .captures_iter(input)
         .filter_map(|captures| {
@@ -806,12 +824,17 @@ fn parse_xml(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_lrc(input: &str) -> Vec<SubtitleCue> {
-    let pattern = Regex::new(r"\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]").unwrap();
+    let Ok(pattern) = Regex::new(r"\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]") else {
+        return Vec::new();
+    };
     let mut entries = Vec::new();
     for line in input.lines() {
         let matches = pattern.captures_iter(line).collect::<Vec<_>>();
         let Some(last) = matches.last() else { continue };
-        let text = clean_text(&line[last.get(0).unwrap().end()..]);
+        let Some(last_match) = last.get(0) else {
+            continue;
+        };
+        let text = clean_text(&line[last_match.end()..]);
         if text.is_empty() {
             continue;
         }
@@ -845,7 +868,9 @@ fn parse_lrc(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_mpl2(input: &str) -> Vec<SubtitleCue> {
-    let pattern = Regex::new(r"^\s*\[(\d+)\]\[(\d+)\](.*)$").unwrap();
+    let Ok(pattern) = Regex::new(r"^\s*\[(\d+)\]\[(\d+)\](.*)$") else {
+        return Vec::new();
+    };
     input
         .lines()
         .filter_map(|line| {
@@ -1063,10 +1088,13 @@ fn parse_scc(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_realtext(input: &str) -> Vec<SubtitleCue> {
-    let pattern = Regex::new(r"(?is)<time\b([^>]*)>(.*?)(?=<time\b|$)").unwrap();
-    let entries = pattern
-        .captures_iter(input)
-        .filter_map(|captures| {
+    let Ok(pattern) = Regex::new(r"(?is)<time\b([^>]*)>") else {
+        return Vec::new();
+    };
+    let mut tags = pattern.captures_iter(input).peekable();
+    let mut entries = Vec::new();
+    while let Some(captures) = tags.next() {
+        let entry = (|| {
             let attributes = parse_attributes(&captures[1]);
             let start = attributes
                 .get("begin")
@@ -1075,13 +1103,25 @@ fn parse_realtext(input: &str) -> Vec<SubtitleCue> {
                 .get("end")
                 .and_then(|value| parse_timestamp(value))
                 .unwrap_or(start.saturating_add(4_000));
+            let tag = captures.get(0)?;
+            let end_offset = tags
+                .peek()
+                .and_then(|next| next.get(0))
+                .map_or(input.len(), |next| next.start());
             Some((
                 start,
                 end,
-                clean_text(&captures[2].replace("<clear/>", "").replace("<clear />", "")),
+                clean_text(
+                    &input[tag.end()..end_offset]
+                        .replace("<clear/>", "")
+                        .replace("<clear />", ""),
+                ),
             ))
-        })
-        .collect::<Vec<_>>();
+        })();
+        if let Some(entry) = entry {
+            entries.push(entry);
+        }
+    }
     entries
         .into_iter()
         .filter_map(|(start, end, text)| {
@@ -1091,7 +1131,9 @@ fn parse_realtext(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_quicktime_text(input: &str) -> Vec<SubtitleCue> {
-    let pattern = Regex::new(r"\[(\d{1,3}:\d{2}:\d{2}(?:[.:]\d{1,3})?)\]").unwrap();
+    let Ok(pattern) = Regex::new(r"\[(\d{1,3}:\d{2}:\d{2}(?:[.:]\d{1,3})?)\]") else {
+        return Vec::new();
+    };
     let mut entries = Vec::new();
     let mut current: Option<(u64, Vec<String>)> = None;
     for line in input.lines().map(str::trim) {
@@ -1228,8 +1270,10 @@ fn parse_dks(input: &str) -> Vec<SubtitleCue> {
 }
 
 fn parse_ttxt(input: &str) -> Vec<SubtitleCue> {
-    let pattern =
-        Regex::new(r"(?is)<textsample\b([^>]*?)(?:>(.*?)</textsample\s*>|/\s*>)").unwrap();
+    let Ok(pattern) = Regex::new(r"(?is)<textsample\b([^>]*?)(?:>(.*?)</textsample\s*>|/\s*>)")
+    else {
+        return Default::default();
+    };
     let mut entries = Vec::new();
     for captures in pattern.captures_iter(input) {
         let attributes = parse_attributes(&captures[1]);
@@ -1646,8 +1690,10 @@ fn clean_text(text: &str) -> String {
 }
 
 fn parse_attributes(input: &str) -> std::collections::HashMap<String, String> {
-    let pattern =
-        Regex::new(r#"(?i)([a-z_:][a-z0-9_:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')"#).unwrap();
+    let Ok(pattern) = Regex::new(r#"(?i)([a-z_:][a-z0-9_:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')"#)
+    else {
+        return Default::default();
+    };
     pattern
         .captures_iter(input)
         .filter_map(|captures| {
@@ -1680,7 +1726,9 @@ fn split_csv_fields(input: &str, field_count: usize) -> Vec<String> {
 }
 
 fn strip_microdvd_styles(text: &str) -> String {
-    let pattern = Regex::new(r"\{[^}]*\}").unwrap();
+    let Ok(pattern) = Regex::new(r"\{[^}]*\}") else {
+        return text.to_owned();
+    };
     pattern.replace_all(text, "").into_owned()
 }
 
@@ -1704,5 +1752,28 @@ fn finite_ms(milliseconds: f64) -> u64 {
         0
     } else {
         milliseconds.min(u64::MAX as f64).round() as u64
+    }
+}
+
+#[cfg(test)]
+mod timed_markup_tests {
+    use super::*;
+
+    #[test]
+    fn sami_and_realtext_split_at_the_next_time_tag() {
+        let sami = parse_sami(
+            "<SAMI><BODY><SYNC Start=\"1000\"><P>First<SYNC Start=\"2500\"><P>Second</BODY></SAMI>",
+        );
+        assert_eq!(sami.len(), 2);
+        assert_eq!(sami[0].text, "First");
+        assert_eq!(sami[0].end_ms, 2500);
+        assert_eq!(sami[1].text, "Second");
+
+        let realtext = parse_realtext(
+            "<time begin=\"00:00:01.000\" end=\"00:00:02.000\"/>First<time begin=\"00:00:03.000\"/>Second",
+        );
+        assert_eq!(realtext.len(), 2);
+        assert_eq!(realtext[0].text, "First");
+        assert_eq!(realtext[1].text, "Second");
     }
 }

@@ -123,8 +123,13 @@ impl<'a> RevisionText<'a> {
             if let Some(styles) = &self.display.styles
                 && let Some(&markup) = styles.get(at)
             {
-                for offset in at + 1..next.min(styles.len()) {
-                    if styles[offset] != markup {
+                for (offset, style) in styles
+                    .iter()
+                    .enumerate()
+                    .take(next.min(styles.len()))
+                    .skip(at + 1)
+                {
+                    if *style != markup {
                         next = offset;
                         break;
                     }

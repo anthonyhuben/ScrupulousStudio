@@ -100,7 +100,9 @@ fn novel_pdf_embeds_distinct_novel_styles_for_identical_text() {
     assert_eq!(pdf.matches("/FontFile2 ").count(), 4);
     for style in ["Regular", "Bold", "Italic", "BoldItalic"] {
         assert!(
-            pdf.contains(&format!("+Scrupulous-Novel-{style}/Encoding/Identity-H")),
+            pdf.contains(&format!(
+                "+Scrupulous-Novel-Sans-{style}/Encoding/Identity-H"
+            )),
             "Missing PDF font resource for {style}"
         );
     }
@@ -151,7 +153,7 @@ fn current_revised_pages_exclude_an_older_full_draft() {
 #[test]
 fn title_print_is_one_page_and_does_not_check_script_glyphs() {
     let mut d = Document::default();
-    d.paragraphs[0].text = "A body with an unsupported emoji: 🪴".into();
+    d.paragraphs[0].text = "A body with an unsupported character: \u{10FFFF}".into();
     d.title_page.title = "A NEW LEAF".into();
     d.title_page.author = "Anthony Huben".into();
     assert!(write(&d).is_err());
@@ -261,8 +263,25 @@ fn pdf_watermark_export() {
     let decompressed = decompress_pdf_streams(&bytes);
     // Watermark has rotation transform matrix matching -35 degrees: cos(-35) ~ 0.819152
     assert!(decompressed.contains("0.819152"));
-    // Watermark font size is 54pt (4.5 * 12pt)
-    assert!(decompressed.contains("54 Tf"));
+    // Automatic sizing fits the watermark to the page width.
+    let expected = watermark_font_size(
+        &WatermarkOptions::default(),
+        &["CONFIDENTIAL DRAFT"],
+        &d,
+        d.paper.size().0,
+    );
+    assert!(
+        decompressed
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .windows(2)
+            .any(|pair| {
+                pair[1] == "Tf"
+                    && pair[0]
+                        .parse::<f32>()
+                        .is_ok_and(|size| (size - expected).abs() < 0.01)
+            })
+    );
     // Transparency / ExtGState used for watermark opacity
     let raw_text = String::from_utf8_lossy(&bytes);
     assert!(raw_text.contains("/ca 0.15") || raw_text.contains("/CA 0.15"));

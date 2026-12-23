@@ -329,7 +329,6 @@ fn patch_gap(output: &mut Vec<Child>, before: &[Child], desired: &[Node], fallba
 mod tests {
     use super::super::{read, write, xml};
 
-
     #[test]
     fn final_draft_13_preserves_aligned_multiline_rows_and_native_run_formatting() {
         let input = r#"<FinalDraft DocumentType="Script" Version="6">

@@ -434,7 +434,8 @@ mod tests {
         fs::write(&path, crate::sample::FDX).unwrap();
         let mut s = Session::open(&path).unwrap();
         assert_eq!(s.path.as_deref(), Some(path.as_path()));
-        assert_eq!(s.document.page_goal, s.layout.pages.len().max(1));
+        // The sample declares a target length in its FDX source.
+        assert_eq!(s.document.page_goal, 120);
         let id = s.document.paragraphs[1].id;
         s.execute(crate::Command::SetText {
             id,

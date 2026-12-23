@@ -1611,4 +1611,3 @@ fn fdx_dual_dialogue_uses_native_paragraph_wrapper() {
     assert!(reopened.paragraphs[2].dual);
     assert!(!reopened.paragraphs[3].dual);
 }
-

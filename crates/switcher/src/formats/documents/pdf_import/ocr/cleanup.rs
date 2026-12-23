@@ -36,7 +36,7 @@ pub(super) fn clean_layout(lines: &mut Vec<LineFragment>, page_height: f32) {
             || (line.y > page_height - 40.0 && line.text.len() <= 32 && !structural)
             // Punctuation-only recognition in the page header is scan debris, even
             // when a real title line below it makes the fragment look attached.
-            || (line.y < 120.0 && letters == 0 && !structural)
+            || (line.y < 75.0 && letters == 0 && !structural)
             || orphan_character_mark
             || (letters <= 1 && !near_text);
         // Detached dots/ascenders can become a tiny "I" or "2 R" just above a

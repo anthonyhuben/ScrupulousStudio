@@ -260,9 +260,16 @@ pub(super) fn chatgpt_summary(bundle: &PdfDebugBundle) -> PdfDebugJsonlSummaryRe
 
     let mut diagnostic_signals = Vec::new();
     if let Some(extraction) = &bundle.pdf_extraction {
-        let suspicious_pages = bundle.pages.iter().filter_map(|page| {
-            extraction.suspicious_text_layer_pages.contains(&page.page_number).then_some(page.page_number)
-        }).collect::<Vec<_>>();
+        let suspicious_pages = bundle
+            .pages
+            .iter()
+            .filter_map(|page| {
+                extraction
+                    .suspicious_text_layer_pages
+                    .contains(&page.page_number)
+                    .then_some(page.page_number)
+            })
+            .collect::<Vec<_>>();
         if !suspicious_pages.is_empty() {
             diagnostic_signals.push(PdfDebugSignal {
                 code: "suspect_native_text_layer".into(),

@@ -1757,8 +1757,16 @@ fn write_mode(d: &Document, title_only: bool, options: &PdfExportOptions) -> Res
             Ok((font.bytes.into(), font.index))
         }
     };
-    let (bold, bold_index) = bold_data(upright, "Scrupulous-Bold")?;
-    let (bold_italic, bold_italic_index) = bold_data(italic, "Scrupulous-BoldItalic")?;
+    let (bold_name, bold_italic_name) = match font_name {
+        "Scrupulous Novel Sans" => (
+            "Scrupulous-Novel-Sans-Bold",
+            "Scrupulous-Novel-Sans-BoldItalic",
+        ),
+        "Scrupulous Academic" => ("Scrupulous-Academic-Bold", "Scrupulous-Academic-BoldItalic"),
+        _ => ("Scrupulous-Novel-Bold", "Scrupulous-Novel-BoldItalic"),
+    };
+    let (bold, bold_index) = bold_data(upright, bold_name)?;
+    let (bold_italic, bold_italic_index) = bold_data(italic, bold_italic_name)?;
     let [regular, bold, italic, bold_italic] = [
         (
             upright.bytes.into(),

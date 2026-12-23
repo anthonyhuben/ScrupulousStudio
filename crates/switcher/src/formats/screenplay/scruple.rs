@@ -130,7 +130,7 @@ pub fn read(source: &str) -> Result<Document> {
     }
     if header.version != FORMAT_VERSION {
         return Err(Error::Invalid(format!(
-            "Unsupported Scruple version {}; supported version is {FORMAT_VERSION}",
+            "Unsupported Scruple version {}; only version {FORMAT_VERSION} is supported",
             header.version
         )));
     }
@@ -234,7 +234,7 @@ mod tests {
         original.title_page.author = "Maya 雪".into();
         original.title_page.contact = "Line 1\nLine 2".into();
         for kind in Element::EDITABLE {
-            original.paragraphs.push_mut(Paragraph::new(
+            original.paragraphs.push(Paragraph::new(
                 original.paragraphs.len() as u64 + 1,
                 kind,
                 format!("{kind:?} — 雪"),
