@@ -101,6 +101,7 @@ pub struct LookupResult {
     pub is_inflection: bool,
     pub senses: Vec<SynsetEntry>,
     pub wiktionary: Option<super::wiktionary::WiktionaryEntry>,
+    pub webster: Option<super::webster::WebsterEntry>,
     pub name_info: Option<CharacterNameInfo>,
 }
 
@@ -263,6 +264,7 @@ impl WordNet {
         let q_norm = trimmed.replace(' ', "_").to_lowercase();
         let name_info = self.lookup_name(trimmed);
         let wiktionary_exact = super::wiktionary::lookup(trimmed);
+        let webster_exact = super::webster::lookup(trimmed);
 
         // First attempt: exact match in WordNet
         let senses = self.lookup_senses(&q_norm);
@@ -273,6 +275,7 @@ impl WordNet {
                 is_inflection: false,
                 senses,
                 wiktionary: wiktionary_exact,
+                webster: webster_exact,
                 name_info,
             });
         }
@@ -283,13 +286,17 @@ impl WordNet {
             let wiktionary = wiktionary_exact
                 .clone()
                 .or_else(|| super::wiktionary::lookup(&candidate.replace('_', " ")));
-            if !candidate_senses.is_empty() || wiktionary.is_some() {
+            let webster = webster_exact
+                .clone()
+                .or_else(|| super::webster::lookup(&candidate.replace('_', " ")));
+            if !candidate_senses.is_empty() || wiktionary.is_some() || webster.is_some() {
                 return Some(LookupResult {
                     query: trimmed.to_string(),
                     lemma: candidate.replace('_', " "),
                     is_inflection: true,
                     senses: candidate_senses,
                     wiktionary,
+                    webster,
                     name_info,
                 });
             }
@@ -302,19 +309,36 @@ impl WordNet {
                 is_inflection: false,
                 senses: Vec::new(),
                 wiktionary: wiktionary_exact,
+                webster: webster_exact,
                 name_info,
             });
         }
 
         // If not in WordNet senses, but found in character names:
         if let Some(info) = name_info.clone() {
+            let lemma = webster_exact
+                .as_ref()
+                .map_or_else(|| trimmed.to_string(), |entry| entry.word.clone());
             return Some(LookupResult {
                 query: trimmed.to_string(),
-                lemma: trimmed.to_string(),
+                lemma,
                 is_inflection: false,
                 senses: Vec::new(),
                 wiktionary: None,
+                webster: webster_exact.clone(),
                 name_info: Some(info),
+            });
+        }
+
+        if let Some(entry) = webster_exact {
+            return Some(LookupResult {
+                query: trimmed.to_string(),
+                lemma: entry.word.clone(),
+                is_inflection: false,
+                senses: Vec::new(),
+                wiktionary: None,
+                webster: Some(entry),
+                name_info: None,
             });
         }
 

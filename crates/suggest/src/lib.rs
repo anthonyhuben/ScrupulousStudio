@@ -12,11 +12,13 @@ pub mod cmudict;
 pub mod dict;
 mod dictionary_shard;
 pub mod grammar;
+pub mod webster;
 pub mod wiktionary;
 pub mod wordnet;
 
 pub use dict::format_completion_word;
 pub use grammar::{NovelContext, ProofingContext, ScreenplayContext};
+pub use webster::WebsterEntry;
 pub use wiktionary::WiktionaryEntry;
 pub use wordnet::{CharacterNameInfo, LookupResult, PartOfSpeech, SynsetEntry, WordNet};
 
