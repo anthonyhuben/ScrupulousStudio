@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the searchable Roget concept index from the bundled Gutenberg text."""
+"""Build the searchable Roget concept index from the Gutenberg text."""
+import argparse
 import hashlib
 import json
 import re
@@ -8,7 +9,9 @@ import string
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "assets" / "roget"
-source = (ROOT / "pg22.txt").read_bytes()
+parser = argparse.ArgumentParser()
+parser.add_argument("source", type=Path, help="downloaded Gutenberg pg22.txt")
+source = parser.parse_args().source.read_bytes()
 EXPECTED = "b4ba0c94a1212c8f92245f2c408e7272a9b0b2dcc1613fb315c8a3e04e6cd3be"
 if hashlib.sha256(source).hexdigest() != EXPECTED:
     raise SystemExit("Unexpected Gutenberg source checksum")
