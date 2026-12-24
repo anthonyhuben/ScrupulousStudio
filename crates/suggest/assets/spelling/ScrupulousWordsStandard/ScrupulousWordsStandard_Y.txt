@@ -75,8 +75,6 @@ yessiree
 yesterevenings
 yestermornings
 yesternights
-yeve
-yhere
 yieldabilities
 yieldability
 yieldingnesses
@@ -158,4 +156,3 @@ yutzes
 yuzu
 yuzukosho
 yw
-ywar

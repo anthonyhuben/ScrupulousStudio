@@ -98,7 +98,6 @@ galères
 gamays
 gambeers
 gamblings
-gambogiate
 gameboard
 gamebreaker
 gamebreakingbug
@@ -171,7 +170,6 @@ garbology
 gardai
 gardenfuls
 gardenings
-gardenship
 garderobes
 garibaldis
 garigues
@@ -349,7 +347,6 @@ genealogising
 genealogized
 genealogizes
 genealogizing
-gener
 generalisability
 generalisations
 generalisers
@@ -655,7 +652,6 @@ glacé
 glacéed
 glacéing
 glacés
-glader
 gladsomenesses
 gladstones
 glammed
@@ -707,7 +703,6 @@ glei
 gleis
 gleizations
 glenoids
-gleyd
 gleyed
 gleying
 gleyings
@@ -769,7 +764,6 @@ globosenesses
 globularities
 globularnesses
 glomerations
-glomerel
 glomerules
 glomerulonephritides
 glomeruluses
@@ -866,7 +860,6 @@ glyptographical
 glyptographies
 glyptographs
 gmelinas
-gnap
 gnatcatchers
 gng
 gnocchis
@@ -1116,10 +1109,8 @@ grandstanders
 grangerises
 grangerisms
 grangerizes
-granilite
 granitas
 granitewares
-granitin
 granodiorites
 granolas
 granoliths
@@ -1144,7 +1135,6 @@ graphitises
 graphitising
 graphitizations
 graphitizes
-graphiure
 grapholect
 grapholects
 graphrag
@@ -1196,7 +1186,6 @@ graysexual
 graywackes
 grazingboard
 grazingboards
-greade
 greaseballs
 greasepaints
 greaseproofs
@@ -1208,7 +1197,6 @@ greatnesses
 grecianized
 grecianizes
 grecianizing
-gredaline
 greedflation
 greedinesses
 greenbackers
@@ -1414,7 +1402,6 @@ grubbinesses
 grubstakers
 gruellingly
 gruesomenesses
-grufe
 gruffnesses
 grumblings
 grummeted
@@ -1427,7 +1414,6 @@ grunge
 grunges
 grungily
 grunginess
-gruper
 gruyeres
 grwm
 grwmroutine
@@ -1471,7 +1457,6 @@ guiltlessnesses
 guineafowls
 guiros
 gulags
-gulles
 gullibilities
 gullwings
 gullywasher
@@ -1584,5 +1569,4 @@ gyrostabiliser
 gyrostabilisers
 gyrostabilizers
 gyruses
-gysart
 gyttjas

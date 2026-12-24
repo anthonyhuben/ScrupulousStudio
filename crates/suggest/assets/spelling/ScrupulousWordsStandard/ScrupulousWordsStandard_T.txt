@@ -199,7 +199,6 @@ taphonomies
 taphonomist
 taphonomists
 taphonomy
-taplings
 tappedin
 tapto
 tapus
@@ -252,7 +251,6 @@ tasteslop
 tastinesses
 tattersail
 tattinesses
-tatusiid
 tauon
 tauons
 tauromachies
@@ -264,7 +262,6 @@ tautomerisms
 tavernas
 tawas
 tawdrinesses
-tawes
 tawninesses
 taxabilities
 taxablenesses
@@ -473,7 +470,6 @@ teleworking
 telicity
 teliospores
 tellerships
-tellinite
 tellins
 tellurates
 tellurians
@@ -632,7 +628,6 @@ terraforms
 terrepleins
 terrestrialnesses
 terriblenesses
-territoire
 territorialisations
 territorialises
 territorialisms
@@ -870,7 +865,6 @@ thermosyphons
 thermotaxes
 thermotherapies
 thermotropisms
-thes
 theurgists
 thiabendazoles
 thiaminases
@@ -887,7 +881,6 @@ thigmotropisms
 thimbleriggers
 thimblerigs
 thimbleweeds
-thime
 thimerosals
 thingamabobs
 thingamajigs
@@ -1167,7 +1160,6 @@ titch
 titches
 titchy
 titfers
-tithly
 titillaters
 titivations
 titjob
@@ -1238,7 +1230,6 @@ tolerablenesses
 tolerationists
 tolerations
 tollbridge
-tolletane
 tollkeepers
 tollwoman
 toluidines
@@ -1331,7 +1322,6 @@ torrs
 torsibilities
 tortellinis
 torticollises
-tortion
 tortoiseshells
 tortricids
 tortuousnesses
@@ -1379,7 +1369,6 @@ touché
 toughed
 toughing
 toughnesses
-touite
 toupe
 tourbillions
 tourbillons
@@ -1479,7 +1468,6 @@ trainspotter
 trainspotters
 trainspotting
 trainwoman
-trais
 traitoresses
 traitorousnesses
 trajections
@@ -1751,11 +1739,9 @@ trestletrees
 trestleworks
 tretinoin
 tretinoins
-tretys
 trevallies
 triablenesses
 triacetates
-triacle
 triacs
 triaged
 triaging
@@ -1839,7 +1825,6 @@ tricyclics
 tridimensionalities
 triennials
 trierarchs
-triet
 trifectas
 trifluoperazines
 trifluoromethane
@@ -2101,7 +2086,6 @@ tubulin
 tubulins
 tuckshops
 tudung
-tuf
 tuffest
 tuftings
 tughrik
@@ -2109,7 +2093,6 @@ tughriks
 tularaemias
 tularemias
 tulipwoods
-tuly
 tumblebugs
 tumblehomes
 tumblerfuls
@@ -2285,7 +2268,6 @@ turtleheads
 turtlenecked
 tusheries
 tusses
-tutel
 tutorships
 tutued
 tuxedoed
@@ -2319,7 +2301,6 @@ twiddliest
 twimbos
 twinflame
 twinflowers
-twing
 twinjets
 twinkie
 twinkies

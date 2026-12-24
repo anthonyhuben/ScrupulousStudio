@@ -111,7 +111,6 @@ kegged
 kegger
 keggers
 kegging
-keif
 keiretsu
 keiretsus
 kekw
@@ -411,7 +410,6 @@ knuckleballs
 kobo
 kobos
 kobs
-kod
 kohleria
 kois
 koji
@@ -424,7 +422,6 @@ kolbassi
 kolbassis
 kolkhozniki
 kolkhozniks
-kollyrite
 kollywood
 kombi
 kombis
@@ -464,7 +461,6 @@ krewe
 krewes
 kreygasm
 kriegspiels
-krioboly
 krugerrands
 krumhorns
 krumkake

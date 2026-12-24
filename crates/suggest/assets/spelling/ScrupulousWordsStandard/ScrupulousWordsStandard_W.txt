@@ -94,7 +94,6 @@ wantonnesses
 wapentakes
 wappenschawings
 wappenschaws
-wappentake
 warbonnets
 wardenships
 warderships
@@ -355,8 +354,6 @@ wejacks
 welcomenesses
 weldabilities
 weldings
-wele
-welew
 welfarisms
 welfarists
 wellie
@@ -378,7 +375,6 @@ wetsuits
 wettabilities
 wetware
 wetwares
-weyle
 wfh
 whackings
 whacko
@@ -447,7 +443,6 @@ whirlabouts
 whiskbrooms
 whisperers
 whistlings
-whitch
 whitebaits
 whitebeams
 whitebeards
@@ -510,7 +505,6 @@ whumptober
 whupped
 whupping
 whups
-whurt
 wiccan
 wiccans
 wiccas
@@ -666,12 +660,10 @@ withdrawnnesses
 witherings
 witherites
 withstanders
-witie
 witlessnesses
 wittednesses
 wittered
 witters
-witti
 wittinesses
 wizzes
 wlcm
@@ -768,7 +760,6 @@ woopses
 woopsing
 woot
 woozinesses
-wopen
 wordcel
 wordfinder
 wordinesses
@@ -837,7 +828,6 @@ worktops
 workwear
 workwellbeing
 workwife
-workyday
 worldie
 worldlinesses
 worldmodel

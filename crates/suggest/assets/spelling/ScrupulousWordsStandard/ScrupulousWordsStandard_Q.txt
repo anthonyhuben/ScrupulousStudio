@@ -19,7 +19,6 @@ qrt
 qrted
 qrting
 qrts
-quabmire
 quackgrass
 quacksalvers
 quadball
@@ -48,7 +47,6 @@ quadrupoles
 quaestionaries
 quaestionary
 quaestorships
-quafer
 quaffle
 quagginesses
 quaintnesses
@@ -93,7 +91,6 @@ quasicrystals
 quasiparticles
 quasiperiodicities
 quasiperiodicity
-quated
 quatercentenaries
 quatercentennial
 quaternions
@@ -124,13 +121,11 @@ queerplatonic
 queerplatonicism
 queerplatonicrelationship
 queerplatonicrelationships
-quele
 queleas
 quena
 quenas
 quercetins
 quercitrons
-quere
 querulousnesses
 queryfanout
 queryfanouts
@@ -150,7 +145,6 @@ quicky
 quidditch
 quiescences
 quietambition
-quietant
 quietcation
 quietcut
 quietcutters
@@ -192,7 +186,6 @@ quinquennials
 quinqueremes
 quinquevalences
 quinquevalencies
-quinquifid
 quintas
 quintessences
 quintipara

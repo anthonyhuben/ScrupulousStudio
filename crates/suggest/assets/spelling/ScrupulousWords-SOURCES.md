@@ -1,26 +1,5 @@
 # ScrupulousWords expansion sources
 
-## Oxford English Dictionary historical headwords
-
-The Standard lists include 349 selected headwords from the supplied
-Internet Archive OCR of the original *New English Dictionary on Historical
-Principles* volumes (1888–1928), commonly known as the Oxford English
-Dictionary. The spellings are stored in the Standard letter lists.
-
-Candidates were compared against all bundled spelling lists after lowercase
-NFC normalization and hyphen removal for comparison. The selection contains
-single Latin-alphabet words of 3–40 letters. Of the additions, 208 also occur
-in bundled historical dictionary or thesaurus headword lists and 141 have
-an explicit uppercase cross-reference in another supplied OED entry. Several
-suspected OCR errors and common misspellings were excluded.
-
-This is a conservative selection. Other extracted candidates remain unadded
-because the OCR makes their spelling uncertain. Some genuine historical
-spellings are therefore absent, and the selected OCR readings may still
-contain errors.
-
-## Earlier expansions
-
 The 2026-10-31 expansions preserve every previous entry and add spellings
 absent from all five bundled Moby Word II categories. Comparisons lowercase
 entries and remove Moby's hyphens, as documented in README.txt.
