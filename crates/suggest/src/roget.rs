@@ -25,13 +25,13 @@ fn decode<T: serde::de::DeserializeOwned>(bytes: &[u8]) -> Option<T> {
 fn concepts() -> Option<&'static Vec<RogetConcept>> {
     static CONCEPTS: OnceLock<Option<Vec<RogetConcept>>> = OnceLock::new();
     CONCEPTS
-        .get_or_init(|| decode(include_bytes!("../assets/roget/concepts.zlib")))
+        .get_or_init(|| decode(include_bytes!("../assets/roget1911/concepts.zlib")))
         .as_ref()
 }
 
 fn word_index(key: &str) -> Option<&'static WordIndex> {
     macro_rules! shards {
-        ($($letter:ident),* $(,)?) => { [$(include_bytes!(concat!("../assets/roget/index/", stringify!($letter), ".zlib")) as &[u8]),*] };
+        ($($letter:ident),* $(,)?) => { [$(include_bytes!(concat!("../assets/roget1911/index/", stringify!($letter), ".zlib")) as &[u8]),*] };
     }
     const SHARDS: [&[u8]; 27] = shards!(
         a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, other

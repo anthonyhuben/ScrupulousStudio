@@ -270,7 +270,7 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("assets/webster"),
+        default=Path("assets/webster1913"),
         help="directory for generated shards",
     )
     args = parser.parse_args()

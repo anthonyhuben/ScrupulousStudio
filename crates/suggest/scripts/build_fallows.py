@@ -9,7 +9,7 @@ import string
 import zlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "assets" / "fallows"
+ROOT = Path(__file__).resolve().parents[1] / "assets" / "fallows1898"
 SOURCE_SHA256 = "984027cf3c918c1bb1ebed47248ba58373fa8efdac78cef33eb886a26b920f0a"
 REFERENCE = re.compile(r"\[\s*see\s*([^\]]+)\]", re.I)
 HEADWORD = re.compile(r"^([A-Za-z]+(?:['’\-][A-Za-z]+)*(?: [A-Za-z]+(?:['’\-][A-Za-z]+)*)*)")

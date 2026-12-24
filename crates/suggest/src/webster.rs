@@ -3,7 +3,7 @@
 use crate::dictionary_shard::{Dictionary, dictionary_shards};
 use serde::Deserialize;
 
-const DICTIONARY: Dictionary = dictionary_shards!("webster");
+const DICTIONARY: Dictionary = dictionary_shards!("webster1913");
 
 /// One or more Webster 1913 text entries for a headword.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]

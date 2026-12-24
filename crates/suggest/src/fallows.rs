@@ -22,7 +22,7 @@ type Index = BTreeMap<String, FallowsEntry>;
 
 fn index(key: &str) -> Option<&'static Index> {
     macro_rules! shards {
-        ($($letter:ident),* $(,)?) => { [$(include_bytes!(concat!("../assets/fallows/index/", stringify!($letter), ".zlib")) as &[u8]),*] };
+        ($($letter:ident),* $(,)?) => { [$(include_bytes!(concat!("../assets/fallows1898/index/", stringify!($letter), ".zlib")) as &[u8]),*] };
     }
     const SHARDS: [&[u8]; 27] = shards!(
         a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, other

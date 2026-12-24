@@ -33,8 +33,8 @@ Run the dictionary maintenance scripts from `crates/suggest` so their relative a
 
 The code is dual-licensed under MIT and Apache-2.0. [Bundled data licenses and rule attribution](ATTRIBUTION.md)
 
-Roget’s 1911 thesaurus uses alphabetized plain-text word lists and compressed per-letter indexes. See [source notes](assets/roget/README.md) for regeneration and licensing.
+Roget’s 1911 thesaurus uses alphabetized plain-text word lists and compressed per-letter indexes. See [source notes](assets/roget1911/README.md) for regeneration and licensing.
 
 Webster’s 1828 dictionary has separate A–Z word lists and lookup shards alongside Webster’s 1913 edition. Use `webster1828::lookup` or `webster1828::suggest` for the earlier edition. See [source notes](assets/webster1828/README.md) for regeneration and licensing.
 
-Fallows’ 1898 synonym and antonym lists are split by first character. Use `fallows::lookup` or `fallows::suggest` for offline lookup. See [source notes](assets/fallows/README.md) for regeneration and attribution.
+Fallows’ 1898 synonym and antonym lists are split by first character. Use `fallows::lookup` or `fallows::suggest` for offline lookup. See [source notes](assets/fallows1898/README.md) for regeneration and attribution.
