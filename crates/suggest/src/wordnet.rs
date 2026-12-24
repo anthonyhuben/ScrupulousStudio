@@ -110,6 +110,41 @@ pub struct LookupResult {
 }
 
 impl LookupResult {
+    fn has_entry(&self) -> bool {
+        !self.senses.is_empty()
+            || self.wiktionary.is_some()
+            || self.webster.is_some()
+            || self.webster1828.is_some()
+            || self.fallows.is_some()
+            || self.ordway.is_some()
+            || !self.roget.is_empty()
+            || self.name_info.is_some()
+    }
+
+    fn fill_missing_sources(&mut self) {
+        let lemma = &self.lemma;
+        self.wiktionary = self
+            .wiktionary
+            .take()
+            .or_else(|| super::wiktionary::lookup_preferred(lemma));
+        self.webster = self
+            .webster
+            .take()
+            .or_else(|| super::webster::lookup(lemma));
+        self.webster1828 = self
+            .webster1828
+            .take()
+            .or_else(|| super::webster1828::lookup(lemma));
+        self.fallows = self
+            .fallows
+            .take()
+            .or_else(|| super::fallows::lookup(lemma));
+        self.ordway = self.ordway.take().or_else(|| super::ordway::lookup(lemma));
+        if self.roget.is_empty() {
+            self.roget = super::roget::lookup(lemma, 8);
+        }
+    }
+
     /// Collect all unique synonyms across all senses, excluding the query lemma.
     pub fn all_synonyms(&self) -> Vec<String> {
         let mut seen = HashSet::new();
@@ -296,197 +331,73 @@ impl WordNet {
         }
 
         let q_norm = trimmed.replace(' ', "_").to_lowercase();
-        let name_info = self.lookup_name(trimmed);
-        let wiktionary_exact = super::wiktionary::lookup(trimmed);
-        let webster_exact = super::webster::lookup(trimmed);
-        let webster1828_exact = super::webster1828::lookup(trimmed);
-        let fallows_exact = super::fallows::lookup(trimmed);
-        let ordway_exact = super::ordway::lookup(trimmed);
-        let roget_exact = super::roget::lookup(trimmed, 8);
-
-        // First attempt: exact match in WordNet
-        let senses = self.lookup_senses(&q_norm);
-        if !senses.is_empty() {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: q_norm.replace('_', " "),
-                is_inflection: false,
-                senses,
-                wiktionary: wiktionary_exact,
-                webster: webster_exact,
-                webster1828: webster1828_exact,
-                fallows: fallows_exact,
-                ordway: ordway_exact,
-                roget: roget_exact,
-                name_info,
-            });
+        let mut result = LookupResult {
+            query: trimmed.to_owned(),
+            lemma: q_norm.replace('_', " "),
+            is_inflection: false,
+            senses: self.lookup_senses(&q_norm),
+            wiktionary: super::wiktionary::lookup_preferred(trimmed),
+            webster: super::webster::lookup(trimmed),
+            webster1828: super::webster1828::lookup(trimmed),
+            fallows: super::fallows::lookup(trimmed),
+            ordway: super::ordway::lookup(trimmed),
+            roget: super::roget::lookup(trimmed, 8),
+            name_info: self.lookup_name(trimmed),
+        };
+        if !result.senses.is_empty() {
+            return Some(result);
         }
 
-        // Second attempt: lemmatization / morphology
-        for candidate in self.morph_candidates(&q_norm) {
-            let candidate_senses = self.lookup_senses(&candidate);
-            let wiktionary = wiktionary_exact
-                .clone()
-                .or_else(|| super::wiktionary::lookup(&candidate.replace('_', " ")));
-            let webster = webster_exact
-                .clone()
-                .or_else(|| super::webster::lookup(&candidate.replace('_', " ")));
-            let webster1828 = webster1828_exact
-                .clone()
-                .or_else(|| super::webster1828::lookup(&candidate.replace('_', " ")));
-            let fallows = fallows_exact
-                .clone()
-                .or_else(|| super::fallows::lookup(&candidate.replace('_', " ")));
-            let ordway = ordway_exact
-                .clone()
-                .or_else(|| super::ordway::lookup(&candidate.replace('_', " ")));
-            if !candidate_senses.is_empty()
-                || wiktionary.is_some()
-                || webster.is_some()
-                || webster1828.is_some()
-                || fallows.is_some()
-                || ordway.is_some()
-            {
-                return Some(LookupResult {
-                    query: trimmed.to_string(),
-                    lemma: candidate.replace('_', " "),
-                    is_inflection: true,
-                    senses: candidate_senses,
-                    wiktionary,
-                    webster,
-                    webster1828,
-                    fallows,
-                    ordway,
-                    roget: if roget_exact.is_empty() {
-                        super::roget::lookup(&candidate.replace('_', " "), 8)
-                    } else {
-                        roget_exact
-                    },
-                    name_info,
-                });
+        // An exact entry in another dictionary (e.g. "boxes") says nothing
+        // about whether a proposed WordNet lemma ("boxe") actually exists.
+        let candidates = self.morph_candidates(&q_norm);
+        for candidate in &candidates {
+            let senses = self.lookup_senses(candidate);
+            if !senses.is_empty() {
+                result.senses = senses;
+                result.lemma = candidate.replace('_', " ");
+                result.is_inflection = true;
+                result.fill_missing_sources();
+                return Some(result);
             }
         }
 
-        if wiktionary_exact.is_some() {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: trimmed.to_string(),
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: wiktionary_exact,
-                webster: webster_exact,
-                webster1828: webster1828_exact,
-                fallows: fallows_exact,
-                ordway: ordway_exact,
-                roget: roget_exact,
-                name_info,
-            });
+        if result.has_entry() {
+            return Some(result);
         }
-
-        // If not in WordNet senses, but found in character names:
-        if let Some(info) = name_info.clone() {
-            let lemma = webster_exact
-                .as_ref()
-                .map_or_else(|| trimmed.to_string(), |entry| entry.word.clone());
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma,
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: None,
-                webster: webster_exact.clone(),
-                webster1828: webster1828_exact,
-                fallows: fallows_exact,
-                ordway: ordway_exact,
-                roget: roget_exact,
-                name_info: Some(info),
-            });
-        }
-
-        if let Some(entry) = webster_exact {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: entry.word.clone(),
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: None,
-                webster: Some(entry),
-                webster1828: webster1828_exact,
-                fallows: fallows_exact,
-                ordway: ordway_exact,
-                roget: roget_exact,
-                name_info: None,
-            });
-        }
-
-        if let Some(entry) = webster1828_exact {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: entry.word.clone(),
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: None,
-                webster: None,
-                webster1828: Some(entry),
-                fallows: fallows_exact,
-                ordway: ordway_exact,
-                roget: roget_exact,
-                name_info: None,
-            });
-        }
-
-        if let Some(entry) = fallows_exact {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: entry.word.clone(),
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: None,
-                webster: None,
-                webster1828: None,
-                fallows: Some(entry),
-                ordway: ordway_exact,
-                roget: roget_exact,
-                name_info: None,
-            });
-        }
-
-        if let Some(entry) = ordway_exact {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: entry.word.clone(),
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: None,
-                webster: None,
-                webster1828: None,
-                fallows: None,
-                ordway: Some(entry),
-                roget: roget_exact,
-                name_info: None,
-            });
-        }
-
-        if !roget_exact.is_empty() {
-            return Some(LookupResult {
-                query: trimmed.to_string(),
-                lemma: trimmed.to_string(),
-                is_inflection: false,
-                senses: Vec::new(),
-                wiktionary: None,
-                webster: None,
-                webster1828: None,
-                fallows: None,
-                ordway: None,
-                roget: roget_exact,
-                name_info: None,
-            });
+        for candidate in candidates {
+            result.lemma = candidate.replace('_', " ");
+            result.is_inflection = true;
+            result.fill_missing_sources();
+            if result.has_entry() {
+                return Some(result);
+            }
         }
         None
     }
 
-    /// Autocomplete / prefix word suggestions (fast binary search).
-    pub fn suggest(&self, prefix: &str, max: usize) -> Vec<String> {
+    /// Alphabetical name matches, independent of the randomized hash order.
+    pub fn suggest_names(&self, prefix: &str, max: usize) -> Vec<String> {
+        let prefix = prefix.trim().to_lowercase();
+        if prefix.is_empty() || max == 0 {
+            return Vec::new();
+        }
+        let mut matches: Vec<_> = self
+            .names()
+            .entries
+            .iter()
+            .filter(|(key, _)| key.starts_with(&prefix))
+            .collect();
+        matches.sort_unstable_by_key(|(key, _)| *key);
+        matches
+            .into_iter()
+            .take(max)
+            .map(|(_, info)| info.name.to_owned())
+            .collect()
+    }
+
+    /// Prefix suggestions restricted to WordNet headwords.
+    pub fn suggest_lemmas(&self, prefix: &str, max: usize) -> Vec<String> {
         let p_norm = prefix.trim().replace(' ', "_").to_lowercase();
         if p_norm.is_empty() || max == 0 {
             return Vec::new();
@@ -504,7 +415,7 @@ impl WordNet {
         ] {
             let start_idx = find_prefix_start(index_data, lines, &p_norm);
             for &off in lines.get(start_idx..).unwrap_or(&[]) {
-                if results.len() >= max * 2 {
+                if results.len() >= max {
                     break;
                 }
                 let Some(line) = get_line(index_data, off as usize) else {
@@ -522,6 +433,18 @@ impl WordNet {
                 }
             }
         }
+
+        results
+    }
+
+    /// Autocomplete / prefix word suggestions (fast binary search).
+    pub fn suggest(&self, prefix: &str, max: usize) -> Vec<String> {
+        let p_norm = prefix.trim().replace(' ', "_").to_lowercase();
+        if p_norm.is_empty() || max == 0 {
+            return Vec::new();
+        }
+        let mut results = self.suggest_lemmas(prefix, max.saturating_mul(2));
+        let mut seen: HashSet<_> = results.iter().map(|word| word.to_lowercase()).collect();
 
         // 2. Collect from Character Names
         if results.len() < max.saturating_mul(3) {
@@ -1087,5 +1010,39 @@ fn empty_files() -> WordNetFiles {
         comp_data_adv: &[],
         data_adv: OnceLock::new(),
         adv_exc: Vec::new(),
+    }
+}
+
+#[cfg(test)]
+mod lookup_tests {
+    use super::*;
+
+    #[test]
+    fn exact_dictionary_spelling_does_not_validate_a_bad_lemma() {
+        let result = WordNet::get().lookup("boxes");
+        assert!(result.is_some_and(|r| {
+            r.lemma == "box"
+                && r.is_inflection
+                && !r.senses.is_empty()
+                && r.wiktionary.is_some_and(|wiki| wiki.word == "boxes")
+        }));
+    }
+
+    #[test]
+    fn source_specific_prefixes_are_bounded_and_repeatable() {
+        let wn = WordNet::get();
+        let names = wn.suggest_names(" Aka ", 6);
+        assert_eq!(names.len(), 6);
+        assert_eq!(names, wn.suggest_names("aka", 6));
+        assert!(names.iter().all(|name| wn.lookup_name(name).is_some()));
+        assert!(wn.suggest_names("", 2).is_empty());
+        assert!(wn.suggest_lemmas("quiet", 0).is_empty());
+        let lemmas = wn.suggest_lemmas("quiet", 6);
+        assert_eq!(lemmas.len(), 6);
+        assert!(
+            lemmas
+                .iter()
+                .all(|s| !wn.lookup_senses(&s.replace(' ', "_")).is_empty())
+        );
     }
 }

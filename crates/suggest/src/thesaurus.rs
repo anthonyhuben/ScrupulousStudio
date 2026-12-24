@@ -1,14 +1,14 @@
 //! Collect attributed thesaurus terms across the bundled dictionaries.
 
 use crate::{LookupResult, roget};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// A list of unique terms and the sources that supplied them.
 #[derive(Debug, Default)]
 pub struct TermList {
     pub terms: Vec<String>,
     pub sources: Vec<&'static str>,
-    seen: HashSet<String>,
+    evidence: HashMap<String, Vec<&'static str>>,
     excluded: HashSet<String>,
 }
 
@@ -31,6 +31,20 @@ pub fn term_key(term: &str) -> String {
 }
 
 impl TermList {
+    /// Sources that actually list this term, counted once across all senses.
+    pub fn sources_for(&self, term: &str) -> &[&'static str] {
+        self.evidence
+            .get(&term_key(term))
+            .map_or(&[], Vec::as_slice)
+    }
+
+    fn rank_by_agreement(&mut self) {
+        // Preserve the original sense order among equally supported words.
+        self.terms.sort_by_cached_key(|term| {
+            std::cmp::Reverse(self.evidence.get(&term_key(term)).map_or(0, Vec::len))
+        });
+    }
+
     fn excluding(query: &str, lemma: &str) -> Self {
         Self {
             excluded: [term_key(query), term_key(lemma)].into_iter().collect(),
@@ -50,8 +64,12 @@ impl TermList {
             let key = term_key(&term);
             if !key.is_empty() && !self.excluded.contains(&key) {
                 contributed = true;
-                if self.seen.insert(key) {
+                let sources = self.evidence.entry(key).or_default();
+                if sources.is_empty() {
                     self.terms.push(term);
+                }
+                if !sources.contains(&source) {
+                    sources.push(source);
                 }
             }
         }
@@ -97,6 +115,8 @@ impl Thesaurus {
             antonyms.add("Webster 1828", ant);
         }
 
+        synonyms.rank_by_agreement();
+        antonyms.rank_by_agreement();
         if !include_related {
             return Self {
                 synonyms,
@@ -108,8 +128,8 @@ impl Thesaurus {
         // Roget groups concepts rather than asserting synonymy or antonymy.
         // Webster's numbered glosses likewise provide related candidates only.
         let mut related = TermList::excluding(&result.query, &result.lemma);
-        related.excluded.extend(synonyms.seen.iter().cloned());
-        related.excluded.extend(antonyms.seen.iter().cloned());
+        related.excluded.extend(synonyms.evidence.keys().cloned());
+        related.excluded.extend(antonyms.evidence.keys().cloned());
         let mut concepts = roget::lookup(&result.query, usize::MAX);
         if concepts.is_empty() && result.is_inflection {
             concepts = roget::lookup(&result.lemma, usize::MAX);
@@ -156,8 +176,8 @@ fn labeled_terms(entries: &[String]) -> (Vec<String>, Vec<String>) {
     (synonyms, antonyms)
 }
 
-// Only short, explicitly separated glosses are useful as related candidates.
-fn short_glosses(entries: &[String]) -> Vec<String> {
+/// Short, separately listed associations from the 1828 definitions.
+pub fn short_glosses(entries: &[String]) -> Vec<String> {
     entries
         .iter()
         .flat_map(|entry| entry.lines())
@@ -196,4 +216,21 @@ fn clean_term(term: &str) -> Option<String> {
         return None;
     }
     Some(term.to_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn agreement_counts_sources_not_repeated_senses_or_spellings() {
+        let mut terms = TermList::excluding("roamed", "roam");
+        terms.add("First", ["wander", "walk_around", "wander", "roam"]);
+        terms.add("Second", ["Walk around", "walk around", "roamed"]);
+        terms.rank_by_agreement();
+        assert_eq!(terms.terms, ["walk around", "wander"]);
+        assert_eq!(terms.sources_for("WALK_AROUND"), ["First", "Second"]);
+        assert_eq!(terms.sources_for("wander"), ["First"]);
+        assert!(terms.sources_for("roam").is_empty());
+    }
 }

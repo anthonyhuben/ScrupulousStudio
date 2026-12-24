@@ -1,20 +1,33 @@
 mod facts;
+mod reference;
+mod sounds;
 pub(crate) use facts::QuickQueryFacts;
 pub use facts::QuickQueryProvider;
 
-use crate::{ScriptApp, dictionary};
+use crate::ScriptApp;
 use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
-use scrupulous_suggest::{
-    CharacterNameInfo, WordNet, cmudict, dict, fallows, ordway, thesaurus, webster, webster1828,
-    wiktionary,
-};
+use scrupulous_suggest::{CharacterNameInfo, WordNet, dict, thesaurus};
 use std::{collections::HashSet, ops::Range};
 
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
-const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /thesaurus quiet, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, /webster1828, /fallows, /ordway, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
-const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
+const HELP: &str = "Start a line with / and press Return. /clear removes answers.
+Overview · /all quiet · /compare drift · /sources
+Meanings · /define bank · /senses bank · /sense 2 bank · /verb drift · /examples drift · /forms swim
+Word choice · /consensus quiet · /thesaurus quiet · /synonym quiet · /antonym sparse · /related raven · /hypernyms raven
+Sounds · /sound night · /pronounce epitome · /syllables a quiet night · /rhyme design · /rhyme 2 design · /near-rhyme cat · /homophones lead · /alliterate knight
+Discovery · /browse moon · /words moon · /spell beleive · /name Akala · /names Aka
+Questions · /what rhymes with design? · /what is another word for quiet?";
+const FACT_HELP: &str = "\nLocal facts · /fact Who invented the telephone? · /fact settings";
+const SOURCES: &str = "Choose a source by putting a word after its command.
+WordNet · /wordnet drift for numbered senses, examples and word relations. Filter with /noun, /verb, /adjective or /adverb.
+Wiktionary · /wiktionary swim for meanings, pronunciation, forms and related words.
+Historical dictionaries · /webster1828 apple · /webster1913 apple
+Historical thesauruses · /fallows quiet (1898) · /roget quiet (1911) · /ordway quiet (1913)
+Sound · /sound night combines CMUdict and Wiktionary.
+Word lists · /words moon (Moby) · /names Aka (character names) · /browse moon across sources
+Use /all quiet for a summary or /compare quiet for definitions side by side.";
 
 pub(crate) enum QuickQueryMutation {
     Clear(Range<usize>),
@@ -49,7 +62,8 @@ impl QuickQueryMutation {
         if request.eq_ignore_ascii_case("clear") {
             return Some(Self::Clear(line));
         }
-        if model_available && request.eq_ignore_ascii_case("fact settings") {
+        let normalized = request.split_whitespace().collect::<Vec<_>>().join(" ");
+        if model_available && normalized.eq_ignore_ascii_case("fact settings") {
             return Some(Self::Settings(line));
         }
         let (keyword, tail) = request
@@ -57,15 +71,24 @@ impl QuickQueryMutation {
             .unwrap_or((request, ""));
         let question = tail.trim();
         let explicit = keyword.eq_ignore_ascii_case("fact");
+        let (command, term) = parse(normalized.trim_end_matches(['?', '!', '.']).trim());
         let (mut answer, source) = if explicit {
             (
                 "Enter /fact followed by a short factual question.".into(),
                 None,
             )
+        } else if normalized.chars().count() > MAX_TERM_CHARS {
+            (
+                "Try a word or a short phrase. Enter /help for examples.".into(),
+                None,
+            )
         } else {
-            answer(request)
+            answer_command(command, term)
         };
-        let implicit = model_ready && source.is_none() && looks_like_fact(request);
+        // Only unclassified questions and generic “what is …?” lookups
+        // can fall through to the model. An explicit dictionary miss stays local.
+        let implicit =
+            model_ready && command == "lookup" && source.is_none() && looks_like_fact(&normalized);
         if explicit && !question.is_empty() || implicit {
             let question = if explicit { question } else { request };
             if question.chars().count() <= MAX_TERM_CHARS {
@@ -76,7 +99,7 @@ impl QuickQueryMutation {
             }
             answer = "Enter a factual question of 120 characters or fewer.".into();
         }
-        if model_available && answer == HELP {
+        if model_available && command == "help" {
             answer.push_str(FACT_HELP);
         }
         Some(Self::Answer {
@@ -88,21 +111,10 @@ impl QuickQueryMutation {
 
 fn looks_like_fact(request: &str) -> bool {
     let request = request.to_ascii_lowercase();
-    let Some((first, rest)) = request.split_once(char::is_whitespace) else {
+    let Some((first, _)) = request.split_once(char::is_whitespace) else {
         return false;
     };
-    if request.starts_with("what if ")
-        || request.starts_with("what rhymes ")
-        || request.starts_with("what sounds like ")
-        || request.starts_with("what alliterates with ")
-        || request.starts_with("what near-rhymes with ")
-        || request.starts_with("what slant-rhymes with ")
-        || request.starts_with("what is the meaning of ")
-        || request.starts_with("how many syllables ")
-        || (first == "what" && rest.trim_end_matches('?').ends_with(" mean"))
-        || request.starts_with("how do you pronounce ")
-        || request.starts_with("how to pronounce ")
-    {
+    if request.starts_with("what if ") {
         return false;
     }
     matches!(first, "who" | "when" | "where" | "why" | "what" | "which")
@@ -195,7 +207,9 @@ impl ScriptApp {
                         removals.push(line.clone());
                     }
                     let removals = merge_ranges(removals);
-                    if paragraph.id != id && removals.as_slice() == [0..text.len()] {
+                    if paragraph.id != id
+                        && matches!(removals.as_slice(), [range] if *range == (0..text.len()))
+                    {
                         commands.push(Command::Delete { id: paragraph.id });
                         continue;
                     }
@@ -301,6 +315,7 @@ fn answer_removals(text: &str) -> Vec<Range<usize>> {
     }
     let mut removals = Vec::new();
     let mut start = 0;
+    let mut block_start = None;
     for line in text.split_inclusive('\n') {
         let end = start + line.len();
         let pairs = emphasis::pairs(line)
@@ -318,13 +333,21 @@ fn answer_removals(text: &str) -> Vec<Range<usize>> {
             })
             && line[cursor..].trim().is_empty()
         {
-            let start = if end == text.len() && !line.ends_with('\n') {
-                start.saturating_sub(1)
-            } else {
-                start
-            };
-            removals.push(start..end);
+            let first = *block_start.get_or_insert(start);
+            if end == text.len() {
+                // With no following line break, remove the one before the
+                // entire block, leaving any earlier blank lines untouched.
+                let first = if line.ends_with('\n') {
+                    first
+                } else {
+                    first.saturating_sub(1)
+                };
+                removals.push(first..end);
+            }
         } else {
+            if let Some(first) = block_start.take() {
+                removals.push(first..start);
+            }
             removals.extend(
                 ranges
                     .into_iter()
@@ -353,58 +376,79 @@ fn merge_ranges(mut ranges: Vec<Range<usize>>) -> Vec<Range<usize>> {
 
 type Answer = (String, Option<&'static str>);
 
-fn answer(request: &str) -> Answer {
-    let request = request.trim_end_matches(['?', '!', '.']).trim();
-    if request.is_empty() || matches!(request.to_ascii_lowercase().as_str(), "help" | "commands") {
-        return (HELP.into(), None);
+fn parse(request: &str) -> (&'static str, &str) {
+    let normalized = request.to_ascii_lowercase();
+    if normalized.starts_with("what does ")
+        && normalized.ends_with(" mean")
+        && let Some(term) = request.get(10..request.len() - 5)
+    {
+        return ("define", term);
     }
-
-    let normalized = request.to_lowercase();
-    if request.chars().count() > MAX_TERM_CHARS {
-        return (
-            "Try a word or a short phrase. Enter /help for examples.".into(),
-            None,
-        );
-    }
-
     for (prefix, command) in [
         ("what rhymes with ", "rhyme"),
+        ("rhymes with ", "rhyme"),
         ("what near-rhymes with ", "near-rhyme"),
         ("what slant-rhymes with ", "near-rhyme"),
         ("what sounds like ", "homophones"),
         ("what alliterates with ", "alliterate"),
         ("how many syllables in ", "syllables"),
+        ("how many syllables are in ", "syllables"),
         ("number of syllables in ", "syllables"),
+        ("what is another word for ", "synonym"),
         ("another word for ", "synonym"),
+        ("what is a synonym for ", "synonym"),
+        ("what are synonyms for ", "synonym"),
+        ("synonyms for ", "synonym"),
+        ("synonym for ", "synonym"),
+        ("what is the opposite of ", "antonym"),
         ("opposite of ", "antonym"),
+        ("what is an antonym for ", "antonym"),
+        ("what are antonyms for ", "antonym"),
+        ("antonyms for ", "antonym"),
+        ("antonym for ", "antonym"),
         ("synonyms and antonyms for ", "thesaurus"),
         ("thesaurus for ", "thesaurus"),
         ("how do you pronounce ", "pronounce"),
         ("how to pronounce ", "pronounce"),
+        ("how do you spell ", "spell"),
+        ("words starting with ", "browse"),
+        ("words beginning with ", "browse"),
+        ("names starting with ", "names"),
+        ("words related to ", "related"),
+        ("examples of ", "example"),
+        ("forms of ", "forms"),
         ("what is the meaning of ", "define"),
+        ("what is the definition of ", "define"),
         ("definition of ", "define"),
         ("meaning of ", "define"),
-        ("what is ", "define"),
-        ("what are ", "define"),
+        ("what is ", "lookup"),
+        ("what are ", "lookup"),
     ] {
         if normalized.starts_with(prefix) {
-            return answer_command(command, &request[prefix.len()..]);
+            return (command, &request[prefix.len()..]);
+        }
+        if normalized == prefix.trim_end() {
+            return (command, "");
         }
     }
-    if normalized.starts_with("what does ")
-        && normalized.ends_with(" mean")
-        && let Some(term) = request.get(10..request.len() - 5)
-    {
-        return answer_command("define", term);
-    }
-
-    let end = request.find(char::is_whitespace).unwrap_or(request.len());
-    let (keyword, term) = request.split_at(end);
+    let (keyword, term) = request.split_once(' ').unwrap_or((request, ""));
     let command = match keyword.to_ascii_lowercase().as_str() {
-        "quick" | "define" | "definition" => "define",
+        "" | "help" | "commands" => "help",
+        "sources" => "sources",
+        "all" | "overview" => "all",
+        "compare" | "definitions" => "compare",
+        "quick" | "define" | "definition" | "meaning" => "define",
+        "sense" => "sense",
+        "senses" | "meanings" | "wordnet" => "wordnet",
+        "noun" => "noun",
+        "verb" => "verb",
+        "adj" | "adjective" => "adjective",
+        "adv" | "adverb" => "adverb",
         "synonym" | "synonyms" | "similar" => "synonym",
         "antonym" | "antonyms" | "opposite" => "antonym",
         "thesaurus" => "thesaurus",
+        "consensus" => "consensus",
+        "sound" | "sounds" | "wordplay" => "sound",
         "rhyme" | "rhymes" => "rhyme",
         "near-rhyme" | "near-rhymes" | "nearrhyme" | "nearrhymes" | "slant-rhyme" | "slant" => {
             "near-rhyme"
@@ -415,218 +459,56 @@ fn answer(request: &str) -> Answer {
         "pronounce" | "pronunciation" | "ipa" => "pronounce",
         "example" | "examples" | "usage" => "example",
         "forms" | "inflections" => "forms",
-        "related" | "hypernyms" => "related",
+        "related" => "related",
+        "hypernym" | "hypernyms" | "categories" => "hypernyms",
         "name" | "origin" => "name",
-        "words" | "prefix" => "words",
-        "wordnet" => "wordnet",
+        "names" => "names",
+        "words" | "prefix" | "moby" => "words",
+        "browse" => "browse",
+        "spell" | "spelling" => "spell",
         "wiktionary" => "wiktionary",
-        "webster" => "webster",
+        "webster" | "webster1913" | "webster-1913" => "webster",
         "webster1828" | "webster-1828" => "webster1828",
-        "fallows" => "fallows",
-        "ordway" => "ordway",
-        "roget" => "roget",
+        "fallows" | "fallows1898" => "fallows",
+        "ordway" | "ordway1913" => "ordway",
+        "roget" | "roget1911" => "roget",
+        "clear" => "clear",
+        _ => return ("lookup", request),
+    };
+    (command, term)
+}
+
+fn answer_command(command: &str, term: &str) -> Answer {
+    let term = term.trim_matches(['"', '\'', '“', '”', '‘', '’']).trim();
+    match command {
+        "help" => return (HELP.into(), None),
+        "sources" => return (SOURCES.into(), None),
         "clear" => {
             return (
                 "Enter /clear by itself to remove earlier answers.".into(),
                 None,
             );
         }
-        _ => return answer_command("define", request),
-    };
-    answer_command(command, term.trim())
-}
-
-fn answer_command(command: &str, term: &str) -> Answer {
-    let term = term.trim_matches(['"', '\'', '“', '”', '‘', '’']).trim();
-    if term.is_empty() {
-        return (
-            format!("Add a word or phrase after /{command}. Enter /help for examples."),
-            None,
-        );
+        _ if term.is_empty() => {
+            return (
+                format!("Add a word or phrase after /{command}. Enter /help for examples."),
+                None,
+            );
+        }
+        _ => {}
     }
-
-    let definition = |text: &str, source| (concise(text, 320), Some(source));
     let result = match command {
         "synonym" | "antonym" | "thesaurus" => WordNet::get()
             .lookup(term)
             .and_then(|result| thesaurus_answer(command, &result)),
         "name" => WordNet::get().lookup_name(term).map(name_answer),
+        "names" => choices(WordNet::get().suggest_names(term, MAX_CHOICES), "Names"),
         "words" => choices(dict::moby_suggest(term, MAX_CHOICES), "Moby word list"),
-        "rhyme" => {
-            let (words, source) = cmudict::rhymes(term, MAX_CHOICES);
-            choices(words, source)
-        }
-        "near-rhyme" => choices(cmudict::near_rhymes(term, MAX_CHOICES), "CMUdict"),
-        "homophones" => choices(cmudict::homophones(term, MAX_CHOICES), "CMUdict"),
-        "alliterate" => choices(cmudict::alliterative(term, MAX_CHOICES), "CMUdict"),
-        "syllables" => cmudict::syllable_counts(term).and_then(|counts| {
-            let minimum = *counts.first()?;
-            let maximum = counts.last().copied().unwrap_or(minimum);
-            let answer = if minimum == maximum {
-                format!("{term} · {minimum} {}", syllable_word(minimum))
-            } else {
-                format!("{term} · {minimum}–{maximum} syllables (varies by pronunciation)")
-            };
-            Some((answer, Some("CMUdict")))
-        }),
-        "wiktionary" | "pronounce" | "forms" => {
-            wiktionary::lookup(term).and_then(|entry| match command {
-                "pronounce" => entry
-                    .pronunciation
-                    .map(|ipa| (format!("{} · {ipa}", entry.word), Some("Wiktionary"))),
-                "forms" => choices(entry.forms, "Wiktionary"),
-                _ => entry
-                    .definitions
-                    .first()
-                    .map(|text| definition(text, "Wiktionary")),
-            })
-        }
-        "fallows" | "ordway" => (|| {
-            let (synonyms, antonyms, refs, source) = if command == "fallows" {
-                let entry = fallows::lookup(term)?;
-                (
-                    entry.synonyms(),
-                    entry.antonyms(),
-                    entry
-                        .senses
-                        .into_iter()
-                        .flat_map(|sense| sense.references)
-                        .collect::<Vec<_>>(),
-                    "Samuel Fallows (1898)",
-                )
-            } else {
-                let entry = ordway::lookup(term)?;
-                (
-                    entry.synonyms(),
-                    entry.antonyms(),
-                    entry
-                        .senses
-                        .into_iter()
-                        .flat_map(|sense| sense.references)
-                        .collect::<Vec<_>>(),
-                    "Edith B. Ordway (1913)",
-                )
-            };
-            let mut lines = Vec::new();
-            if !synonyms.is_empty() {
-                lines.push(format!(
-                    "Synonyms · {}",
-                    synonyms
-                        .iter()
-                        .take(10)
-                        .map(String::as_str)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ));
-            }
-            if !antonyms.is_empty() {
-                lines.push(format!(
-                    "Antonyms · {}",
-                    antonyms
-                        .iter()
-                        .take(10)
-                        .map(String::as_str)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ));
-            }
-            if lines.is_empty() {
-                if !refs.is_empty() {
-                    lines.push(format!(
-                        "See · {}",
-                        refs.iter()
-                            .map(String::as_str)
-                            .collect::<Vec<_>>()
-                            .join(", ")
-                    ));
-                }
-            }
-            (!lines.is_empty()).then(|| (lines.join(" · "), Some(source)))
-        })(),
-        "roget" => {
-            let concepts = scrupulous_suggest::roget::lookup(term, 3);
-            let lines: Vec<_> = concepts
-                .iter()
-                .map(|concept| {
-                    format!(
-                        "{}. {} · {}",
-                        concept.number,
-                        concept.title,
-                        concept.related_terms(term, 8).join(", ")
-                    )
-                })
-                .collect();
-            (!lines.is_empty()).then(|| (lines.join("\n"), Some("Roget’s Thesaurus (1911)")))
-        }
-        "webster1828" => webster1828::lookup(term).and_then(|entry| {
-            entry
-                .entries
-                .first()
-                .map(|text| definition(text, "Webster’s 1828"))
-        }),
-        "webster" => webster::lookup(term).and_then(|entry| {
-            entry
-                .entries
-                .iter()
-                .find_map(|entry| dictionary::webster_quick_definition(entry))
-                .map(|text| definition(text, "Webster’s 1913"))
-        }),
-        _ => WordNet::get()
-            .lookup(term)
-            .and_then(|result| match command {
-                "related" => choices(
-                    result.senses.iter().flat_map(|sense| &sense.hypernyms),
-                    "WordNet",
-                ),
-                "example" => result
-                    .senses
-                    .iter()
-                    .flat_map(|sense| &sense.examples)
-                    .find(|example| !example.trim().is_empty())
-                    .map(|text| definition(text, "WordNet")),
-                _ => {
-                    let sense = result
-                        .senses
-                        .iter()
-                        .find(|sense| !sense.definition.trim().is_empty());
-                    if let Some(sense) = sense {
-                        return Some((
-                            format!(
-                                "{} · {}",
-                                sense.pos.as_str(),
-                                concise(&sense.definition, 320)
-                            ),
-                            Some("WordNet"),
-                        ));
-                    }
-                    if command == "wordnet" {
-                        return None;
-                    }
-                    if let Some(text) = result
-                        .wiktionary
-                        .as_ref()
-                        .and_then(|entry| entry.definitions.first())
-                    {
-                        return Some(definition(text, "Wiktionary"));
-                    }
-                    if let Some(text) = result.webster.as_ref().and_then(|entry| {
-                        entry
-                            .entries
-                            .iter()
-                            .find_map(|entry| dictionary::webster_quick_definition(entry))
-                    }) {
-                        return Some(definition(text, "Webster’s 1913"));
-                    }
-                    if let Some(text) = result
-                        .webster1828
-                        .as_ref()
-                        .and_then(|entry| entry.entries.first())
-                    {
-                        return Some(definition(text, "Webster’s 1828"));
-                    }
-                    result.name_info.map(name_answer)
-                }
-            }),
+        "browse" => reference::browse(term),
+        "spell" => reference::spell(term),
+        "sound" | "rhyme" | "near-rhyme" | "homophones" | "alliterate" | "syllables"
+        | "pronounce" => sounds::answer(command, term),
+        _ => reference::answer(command, term),
     };
     result.unwrap_or_else(|| {
         let missing = match command {
@@ -638,22 +520,26 @@ fn answer_command(command: &str, term: &str) -> Answer {
             "synonym" => "synonyms",
             "antonym" => "antonyms",
             "thesaurus" => "thesaurus entries",
+            "consensus" => "relations shared by multiple sources",
             "example" => "examples",
             "forms" => "word forms",
             "related" => "related words",
+            "hypernyms" => "categories",
             "pronounce" => "pronunciation",
             "name" => "name profile",
+            "names" => "matching names",
+            "spell" => "spelling suggestions",
+            "noun" | "verb" | "adjective" | "adverb" => "senses for that part of speech",
             _ => "matching entry",
         };
-        (
-            format!("No {missing} found for “{term}”. Enter /help for other ways to ask."),
-            None,
-        )
+        let hint =
+            if matches!(command, "lookup" | "define") && term.chars().all(char::is_alphabetic) {
+                format!("Try /spell {term} or /browse with the first few letters.")
+            } else {
+                "Enter /help for other ways to ask.".to_owned()
+            };
+        (format!("No {missing} found for “{term}”. {hint}"), None)
     })
-}
-
-fn syllable_word(count: u8) -> &'static str {
-    if count == 1 { "syllable" } else { "syllables" }
 }
 
 fn thesaurus_answer(command: &str, result: &scrupulous_suggest::LookupResult) -> Option<Answer> {
@@ -785,3 +671,6 @@ fn concise(text: &str, max_chars: usize) -> String {
     }
     output
 }
+
+#[cfg(test)]
+mod tests;

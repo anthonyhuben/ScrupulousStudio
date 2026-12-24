@@ -1199,23 +1199,35 @@ fn numbered_webster_sense(text: &str) -> Option<(usize, &str)> {
     Some((number, definition))
 }
 
-pub(crate) fn webster_quick_definition(entry: &str) -> Option<&str> {
-    let paragraph = entry
-        .split('\n')
+/// Entries can contain several headwords, each with an inline definition
+/// or a standalone pronunciation/etymology followed by numbered senses.
+pub(crate) fn webster_definitions(entry: &str) -> impl Iterator<Item = &str> {
+    let mut after_header = true;
+    entry
+        .split("\n\n")
         .map(str::trim)
-        .filter(|line| !line.is_empty())
-        .next()?;
-    if let Some(header) = parse_webster_header(paragraph)
-        && !header.body.is_empty()
-    {
-        return Some(header.body);
-    }
-    if let Some((_, definition)) = numbered_webster_sense(paragraph)
-        && !definition.is_empty()
-    {
-        return Some(definition);
-    }
-    Some(paragraph)
+        .filter(|p| !p.is_empty())
+        .filter_map(move |paragraph| {
+            if let Some((_, definition)) = numbered_webster_sense(paragraph) {
+                after_header = false;
+                return (!definition.is_empty()).then_some(definition);
+            }
+            if paragraph.contains('/')
+                && let Some(header) = parse_webster_header(paragraph)
+            {
+                // A usage label such as [Poetic] can follow the definition.
+                let body = if header.metadata.starts_with(char::is_uppercase)
+                    && !header.metadata.contains(';')
+                {
+                    header.metadata
+                } else {
+                    header.body
+                };
+                after_header = body.is_empty();
+                return (!after_header).then_some(body);
+            }
+            std::mem::take(&mut after_header).then_some(paragraph)
+        })
 }
 
 fn render_webster_entry(ui: &mut egui::Ui, entry: &str, text_scale: f32) {

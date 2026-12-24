@@ -13,11 +13,12 @@ choose **Download model**. Scrupulous verifies the download before caching it.
 Each answer runs offline and uses only the question on the slash line.
 Disabling the model leaves the downloaded weights available for later use.
 
-Quick Query also provides offline dictionary and wordplay commands such as
-`/define`, `/synonym`, `/antonym`, `/example`, `/forms`, `/related`, `/rhyme`,
-`/near-rhyme`, `/homophones`, `/alliterate`, and `/syllables`. Rhyme results
-combine Wiktionary's recorded English pronunciations with CMUdict; the other
-pronunciation-based tools use CMUdict. The bundled source, build recipe, and
+The editor’s [offline Quick Query commands](../../docs/user-manual.html#quick-query)
+work independently of the model. Try `/all quiet`, `/compare drift`,
+`/consensus quiet`, `/sense 2 bank` or `/browse moon`. Use `/sound night` for
+wordplay across CMUdict and Wiktionary. CMUdict supplies the syllable filter
+for `/rhyme 2 design` and phrase counts for `/syllables a quiet night`.
+The bundled source, build recipe, and
 redistribution terms are documented in
 [`crates/suggest/assets/cmudict/README.md`](../suggest/assets/cmudict/README.md).
 

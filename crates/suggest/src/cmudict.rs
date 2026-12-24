@@ -98,6 +98,16 @@ fn indexed_words<'a>(index: &'a Groups, word: &str) -> impl Iterator<Item = &'st
 
 /// Return common and alternate perfect rhymes, ranked by agreement and familiarity.
 pub fn rhymes(word: &str, max: usize) -> (Vec<&'static str>, &'static str) {
+    rhymes_with_syllables(word, max, None)
+}
+
+/// Apply a CMUdict syllable constraint before ranking and attribution, so
+/// less common matches are not lost when the first page has a different meter.
+pub fn rhymes_with_syllables(
+    word: &str,
+    max: usize,
+    count: Option<u8>,
+) -> (Vec<&'static str>, &'static str) {
     if max == 0 || word.is_empty() || !word.chars().all(char::is_alphabetic) {
         return (Vec::new(), "CMUdict · Wiktionary");
     }
@@ -112,6 +122,11 @@ pub fn rhymes(word: &str, max: usize) -> (Vec<&'static str>, &'static str) {
         if candidate != word {
             *candidates.entry(candidate).or_default() |= 2;
         }
+    }
+    if let Some(count) = count {
+        candidates.retain(|candidate, _| {
+            syllable_counts(candidate).is_some_and(|counts| counts.contains(&count))
+        });
     }
     let mut candidates = candidates.into_iter().collect::<Vec<_>>();
     candidates.sort_unstable_by_key(|(candidate, sources)| {

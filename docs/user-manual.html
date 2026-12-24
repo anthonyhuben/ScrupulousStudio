@@ -708,20 +708,30 @@
         <div class="table-wrap"><table>
           <thead><tr><th>Try this</th><th>What it finds</th></tr></thead>
           <tbody>
-            <tr><td><code>/define drift</code></td><td>Definitions for the word.</td></tr>
-            <tr><td><code>/thesaurus quiet</code></td><td>Complete, deduplicated synonyms, antonyms and broader related terms from the bundled sources.</td></tr>
-            <tr><td><code>/synonym quiet</code> or <code>/antonym sparse</code></td><td>Similar or opposite words to consider in context. Synonym results also include separately labeled broader terms from Roget and Webster’s 1828 glosses.</td></tr>
-            <tr><td><code>/example drift</code> or <code>/forms swim</code></td><td>Usage examples or inflected forms.</td></tr>
-            <tr><td><code>/related raven</code> or <code>/words moon</code></td><td>Related terms or a word list.</td></tr>
-            <tr><td><code>/rhyme design</code> or <code>/near-rhyme cat</code></td><td>Perfect or near rhymes based on recorded pronunciations.</td></tr>
-            <tr><td><code>/homophones lead</code> or <code>/alliterate knight</code></td><td>Words with matching sounds or initial sounds.</td></tr>
-            <tr><td><code>/pronounce epitome</code> or <code>/syllables beautiful</code></td><td>Pronunciation or syllable information.</td></tr>
-            <tr><td><code>/name Akala</code></td><td>Information about a name.</td></tr>
-            <tr><td><code>/wordnet quiet</code> or <code>/wiktionary quiet</code></td><td>Explicitly choose a dictionary source.</td></tr>
-            <tr><td><code>/help</code> or <code>/clear</code></td><td>Show command help or remove previous answers.</td></tr>
+            <tr><td><code>/define drift</code> or <code>/drift</code></td><td>Get a short definition. The answer shows the headword, including the base form when available.</td></tr>
+            <tr><td><code>/compare apple</code></td><td>Read one definition from each available dictionary, including both Webster editions.</td></tr>
+            <tr><td><code>/all quiet</code></td><td>See a short selection of definitions, usage, forms, synonyms, antonyms, concepts, name information, syllables and rhymes where available.</td></tr>
+            <tr><td><code>/senses bank</code> and <code>/sense 2 bank</code></td><td>List the first eight WordNet senses, then request any numbered sense for its examples, synonyms, opposites and categories.</td></tr>
+            <tr><td><code>/verb drift</code> or <code>/noun drift</code></td><td>Filter WordNet senses by part of speech. <code>/adjective</code> and <code>/adverb</code> also work. Sense numbers stay the same across filters.</td></tr>
+            <tr><td><code>/consensus quiet</code></td><td>Find up to ten synonyms and ten antonyms each supported by at least two sources. Each word lists its sources. Words listed on both sides are omitted here.</td></tr>
+            <tr><td><code>/thesaurus quiet</code></td><td>See complete, deduplicated lists. Words listed by more sources come first. Words with opposite roles in different senses have their own section.</td></tr>
+            <tr><td><code>/synonym quiet</code> or <code>/antonym sparse</code></td><td>Find similar or opposite words. Synonym results also include separately labeled broader terms from Roget and Webster’s 1828 glosses.</td></tr>
+            <tr><td><code>/examples drift</code> or <code>/forms swam</code></td><td>Read up to six WordNet examples with sense numbers or check Wiktionary inflections. Examples can use a synonym from the same sense.</td></tr>
+            <tr><td><code>/related quiet</code> or <code>/hypernyms raven</code></td><td>Explore WordNet categories and similar words, Roget concepts and short Webster glosses. Use <code>/hypernyms</code> for WordNet categories alone.</td></tr>
+            <tr><td><code>/sound night</code> or <code>/pronounce epitome</code></td><td>Explore pronunciation and wordplay together, or look up Wiktionary’s phonetic transcription.</td></tr>
+            <tr><td><code>/rhyme design</code>, <code>/rhyme 2 design</code> or <code>/near-rhyme cat</code></td><td>Find perfect or near rhymes. The optional number after <code>/rhyme</code> filters results by a syllable count recorded in CMUdict.</td></tr>
+            <tr><td><code>/homophones lead</code> or <code>/alliterate knight</code></td><td>Look up identical pronunciations or matching initial sounds.</td></tr>
+            <tr><td><code>/syllables a quiet night</code></td><td>Count a word or phrase. Alternate pronunciations can give a range. When CMUdict lacks a word, the answer identifies it and leaves out the total.</td></tr>
+            <tr><td><code>/browse moon</code> or <code>/words moon</code></td><td>See up to eight prefix matches per dictionary, thesaurus and word list, or search the Moby lists alone with <code>/words</code>.</td></tr>
+            <tr><td><code>/spell beleive</code></td><td>Check a spelling or get close matches from Moby and the Scrupulous spelling lists.</td></tr>
+            <tr><td><code>/names Akal</code> or <code>/name Akala</code></td><td>Browse character names by prefix or check the gender and cultural labels recorded for a name.</td></tr>
+            <tr><td><code>/help</code>, <code>/sources</code> or <code>/clear</code></td><td>Show command examples, list the available references or remove answers. Undo restores cleared answers in one step.</td></tr>
           </tbody>
         </table></div>
-        <p>Natural-language forms such as <code>/what rhymes with design</code> and <code>/how many syllables in orange</code> also work. Pronunciation-based results use bundled resources, including CMUdict. Try another spelling or a more specific word if a result is unavailable.</p>
+        <h3>Choose a reference</h3>
+        <p>Use <code>/wordnet bank</code> for numbered senses or <code>/wiktionary swim</code> for definitions, pronunciation, forms and word relations. Try <code>/webster1828 apple</code> and <code>/webster1913 apple</code> for historical meanings. The shorter <code>/webster</code> selects 1913.</p>
+        <p>For historical word choices, try <code>/fallows quiet</code> (1898), <code>/roget quiet</code> (1911) or <code>/ordway quiet</code> (1913). Fallows and Ordway separate parts of speech where recorded. Roget groups words by concept. Check the meaning and period before substituting a historical term.</p>
+        <p>You can also ask <code>/what is another word for quiet?</code>, <code>/what rhymes with design?</code> or <code>/how many syllables are in a quiet night?</code> Dictionary and wordplay commands stay offline even if the optional fact model is enabled.</p>
         <h3 id="optional-local-factual-answers">Optional local factual answers</h3>
         <p>The desktop app can run a separate local model for short factual questions. The model is optional and answers are labeled as unverified. Check important facts against a reliable source.</p>
         <ol class="steps">

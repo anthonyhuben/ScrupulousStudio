@@ -49,11 +49,26 @@ fn merge_entry(target: &mut WiktionaryEntry, source: WiktionaryEntry) {
 
 /// Query an exact word from the compact dictionary. Case variants are combined.
 pub fn lookup(query: &str) -> Option<WiktionaryEntry> {
+    lookup_ordered(query, false)
+}
+
+/// Prefer the requested capitalization for definitions and pronunciation,
+/// keeping the remaining case variants as additional senses.
+pub fn lookup_preferred(query: &str) -> Option<WiktionaryEntry> {
+    lookup_ordered(query, true)
+}
+
+fn lookup_ordered(query: &str, prefer_case: bool) -> Option<WiktionaryEntry> {
     let query = query.trim();
     if query.is_empty() || query.chars().any(char::is_whitespace) {
         return None;
     }
-    let mut entries = DICTIONARY.lookup(query, usize::MAX)?.into_iter();
+    let mut entries: Vec<WiktionaryEntry> = DICTIONARY.lookup(query, usize::MAX)?;
+    if prefer_case {
+        let lower = query.to_lowercase();
+        entries.sort_by_key(|entry| (entry.word != query, entry.word != lower));
+    }
+    let mut entries = entries.into_iter();
     let mut result = entries.next()?;
     for entry in entries {
         merge_entry(&mut result, entry);

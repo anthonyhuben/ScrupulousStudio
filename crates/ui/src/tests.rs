@@ -13836,9 +13836,25 @@ fn transcription_library_switches_files_and_jumps_to_a_distant_search_match() {
 
 #[test]
 fn quick_query_answers_inline_and_clears_in_one_undo_step() {
+    let answer = quick_query_round_trip("/what rhymes with design?");
+    assert!(
+        answer.contains("sign") && answer.ends_with("CMUdict · Wiktionary%%"),
+        "{answer}"
+    );
+}
+
+#[test]
+fn quick_query_multiline_overview_preserves_focus_and_undo() {
+    let answer = quick_query_round_trip("/all quiet");
+    assert!(
+        answer.contains("%%\n%%Wiktionary") && answer.contains("%%\n%%CMUdict"),
+        "{answer}"
+    );
+}
+
+fn quick_query_round_trip(request: &str) -> String {
     use scrupulous_studio_doc::Paragraph;
 
-    let request = "/what rhymes with design?";
     let mut document = Document::default();
     document.include_title_page = false;
     document.paragraphs = vec![
@@ -13868,10 +13884,6 @@ fn quick_query_answers_inline_and_clears_in_one_undo_step() {
     frame(&mut app, &ctx, vec![key(Key::Enter)], 0.2);
     let answer = app.session.document.paragraph(2).unwrap().text.clone();
     assert!(answer.starts_with("Café.\n%%"), "{answer}");
-    assert!(
-        answer.contains("sign") && answer.ends_with("CMUdict · Wiktionary%%"),
-        "{answer}"
-    );
     let continuation = app.session.selected;
     assert_ne!(continuation, 2);
     assert!(
@@ -13911,6 +13923,7 @@ fn quick_query_answers_inline_and_clears_in_one_undo_step() {
         app.session.document.paragraph(2).unwrap().text,
         before_answer
     );
+    answer
 }
 
 #[test]
