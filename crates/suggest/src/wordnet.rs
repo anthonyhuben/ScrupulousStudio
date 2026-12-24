@@ -102,6 +102,7 @@ pub struct LookupResult {
     pub senses: Vec<SynsetEntry>,
     pub wiktionary: Option<super::wiktionary::WiktionaryEntry>,
     pub webster: Option<super::webster::WebsterEntry>,
+    pub webster1828: Option<super::webster1828::Webster1828Entry>,
     pub roget: Vec<super::roget::RogetConcept>,
     pub name_info: Option<CharacterNameInfo>,
 }
@@ -266,6 +267,7 @@ impl WordNet {
         let name_info = self.lookup_name(trimmed);
         let wiktionary_exact = super::wiktionary::lookup(trimmed);
         let webster_exact = super::webster::lookup(trimmed);
+        let webster1828_exact = super::webster1828::lookup(trimmed);
         let roget_exact = super::roget::lookup(trimmed, 8);
 
         // First attempt: exact match in WordNet
@@ -278,6 +280,7 @@ impl WordNet {
                 senses,
                 wiktionary: wiktionary_exact,
                 webster: webster_exact,
+                webster1828: webster1828_exact,
                 roget: roget_exact,
                 name_info,
             });
@@ -292,7 +295,14 @@ impl WordNet {
             let webster = webster_exact
                 .clone()
                 .or_else(|| super::webster::lookup(&candidate.replace('_', " ")));
-            if !candidate_senses.is_empty() || wiktionary.is_some() || webster.is_some() {
+            let webster1828 = webster1828_exact
+                .clone()
+                .or_else(|| super::webster1828::lookup(&candidate.replace('_', " ")));
+            if !candidate_senses.is_empty()
+                || wiktionary.is_some()
+                || webster.is_some()
+                || webster1828.is_some()
+            {
                 return Some(LookupResult {
                     query: trimmed.to_string(),
                     lemma: candidate.replace('_', " "),
@@ -300,6 +310,7 @@ impl WordNet {
                     senses: candidate_senses,
                     wiktionary,
                     webster,
+                    webster1828,
                     roget: if roget_exact.is_empty() {
                         super::roget::lookup(&candidate.replace('_', " "), 8)
                     } else {
@@ -318,6 +329,7 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: wiktionary_exact,
                 webster: webster_exact,
+                webster1828: webster1828_exact,
                 roget: roget_exact,
                 name_info,
             });
@@ -335,6 +347,7 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: None,
                 webster: webster_exact.clone(),
+                webster1828: webster1828_exact,
                 roget: roget_exact,
                 name_info: Some(info),
             });
@@ -348,6 +361,21 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: None,
                 webster: Some(entry),
+                webster1828: webster1828_exact,
+                roget: roget_exact,
+                name_info: None,
+            });
+        }
+
+        if let Some(entry) = webster1828_exact {
+            return Some(LookupResult {
+                query: trimmed.to_string(),
+                lemma: entry.word.clone(),
+                is_inflection: false,
+                senses: Vec::new(),
+                wiktionary: None,
+                webster: None,
+                webster1828: Some(entry),
                 roget: roget_exact,
                 name_info: None,
             });
@@ -361,6 +389,7 @@ impl WordNet {
                 senses: Vec::new(),
                 wiktionary: None,
                 webster: None,
+                webster1828: None,
                 roget: roget_exact,
                 name_info: None,
             });

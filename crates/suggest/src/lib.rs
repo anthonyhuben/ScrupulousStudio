@@ -14,6 +14,7 @@ mod dictionary_shard;
 pub mod grammar;
 pub mod roget;
 pub mod webster;
+pub mod webster1828;
 pub mod wiktionary;
 pub mod wordnet;
 
@@ -21,6 +22,7 @@ pub use dict::format_completion_word;
 pub use grammar::{NovelContext, ProofingContext, ScreenplayContext};
 pub use roget::RogetConcept;
 pub use webster::WebsterEntry;
+pub use webster1828::Webster1828Entry;
 pub use wiktionary::WiktionaryEntry;
 pub use wordnet::{CharacterNameInfo, LookupResult, PartOfSpeech, SynsetEntry, WordNet};
 

@@ -139,6 +139,7 @@ impl DictionaryThesaurus {
             let mut suggestions = wn.suggest(q, 8);
             for word in scrupulous_suggest::webster::suggest(q, 8)
                 .into_iter()
+                .chain(scrupulous_suggest::webster1828::suggest(q, 8))
                 .chain(scrupulous_suggest::roget::suggest(q, 8))
             {
                 if !suggestions
@@ -305,7 +306,7 @@ impl ScriptApp {
                     ui.heading("Dictionary & Thesaurus");
                     ui.label(
                         RichText::new(
-                            "·  WordNet · Webster’s 1913 · Roget’s 1911 · Wiktionary · Names",
+                            "·  WordNet · Webster’s 1828 · Webster’s 1913 · Roget’s 1911 · Wiktionary · Names",
                         )
                         .small()
                         .weak(),
@@ -557,6 +558,9 @@ impl ScriptApp {
                         if !res.roget.is_empty() {
                             sources.push("Roget 1911".to_string());
                         }
+                        if res.webster1828.is_some() {
+                            sources.push("Webster 1828".to_string());
+                        }
                         if res
                             .webster
                             .as_ref()
@@ -754,7 +758,11 @@ fn render_lookup_result(
             .wiktionary
             .as_ref()
             .is_some_and(|entry| !entry.definitions.is_empty());
-        if res.senses.is_empty() && !has_wiktionary_definitions && res.webster.is_none() {
+        if res.senses.is_empty()
+            && !has_wiktionary_definitions
+            && res.webster.is_none()
+            && res.webster1828.is_none()
+        {
             if tab == DictionaryTab::Dictionary {
                 ui.label(
                     RichText::new("No dictionary definitions found for this entry.")
@@ -880,6 +888,30 @@ fn render_lookup_result(
                         .weak(),
                     );
                 }
+            }
+
+            if let Some(entry) = &res.webster1828 {
+                ui.add_space(6.0);
+                ui.label(
+                    RichText::new("Webster’s American Dictionary (1828)")
+                        .small()
+                        .weak(),
+                );
+                for (index, definition) in entry.entries.iter().enumerate() {
+                    if index > 0 {
+                        ui.add_space(8.0);
+                    }
+                    for paragraph in definition.split("\n\n") {
+                        ui.label(RichText::new(paragraph).size(14.0 * text_scale));
+                        ui.add_space(3.0);
+                    }
+                }
+                ui.hyperlink_to(
+                    RichText::new("Webster 1828 data by akaitsurugi · CC BY-SA 4.0")
+                        .small()
+                        .weak(),
+                    "https://github.com/akaitsurugi/webster1828",
+                );
             }
 
             if let Some(entry) = &res.webster

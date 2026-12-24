@@ -5,12 +5,14 @@ pub use facts::QuickQueryProvider;
 use crate::{ScriptApp, dictionary};
 use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
-use scrupulous_suggest::{CharacterNameInfo, WordNet, cmudict, dict, webster, wiktionary};
+use scrupulous_suggest::{
+    CharacterNameInfo, WordNet, cmudict, dict, webster, webster1828, wiktionary,
+};
 use std::{collections::HashSet, ops::Range};
 
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
-const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
+const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, /webster1828, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
 const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
 
 pub(crate) enum QuickQueryMutation {
@@ -403,6 +405,7 @@ fn answer(request: &str) -> Answer {
         "wordnet" => "wordnet",
         "wiktionary" => "wiktionary",
         "webster" => "webster",
+        "webster1828" | "webster-1828" => "webster1828",
         "roget" => "roget",
         "clear" => {
             return (
@@ -472,6 +475,12 @@ fn answer_command(command: &str, term: &str) -> Answer {
                 .collect();
             (!lines.is_empty()).then(|| (lines.join("\n"), Some("Roget’s Thesaurus (1911)")))
         }
+        "webster1828" => webster1828::lookup(term).and_then(|entry| {
+            entry
+                .entries
+                .first()
+                .map(|text| definition(text, "Webster’s 1828"))
+        }),
         "webster" => webster::lookup(term).and_then(|entry| {
             entry
                 .entries
@@ -560,6 +569,13 @@ fn answer_command(command: &str, term: &str) -> Answer {
                             .find_map(|entry| dictionary::webster_quick_definition(entry))
                     }) {
                         return Some(definition(text, "Webster’s 1913"));
+                    }
+                    if let Some(text) = result
+                        .webster1828
+                        .as_ref()
+                        .and_then(|entry| entry.entries.first())
+                    {
+                        return Some(definition(text, "Webster’s 1828"));
                     }
                     result.name_info.map(name_answer)
                 }
