@@ -6,13 +6,14 @@ use crate::{ScriptApp, dictionary};
 use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
 use scrupulous_suggest::{
-    CharacterNameInfo, WordNet, cmudict, dict, fallows, ordway, webster, webster1828, wiktionary,
+    CharacterNameInfo, WordNet, cmudict, dict, fallows, ordway, thesaurus, webster, webster1828,
+    wiktionary,
 };
 use std::{collections::HashSet, ops::Range};
 
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
-const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, /webster1828, /fallows, /ordway, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
+const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /thesaurus quiet, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, /webster1828, /fallows, /ordway, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
 const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
 
 pub(crate) enum QuickQueryMutation {
@@ -122,21 +123,33 @@ fn looks_like_fact(request: &str) -> bool {
 }
 
 fn marked_answer(answer: &str, source: Option<&str>) -> String {
-    // Protect the enclosing answer markup and keep it on a single logical line.
-    let answer = answer
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
-        .replace("%%", "% %");
-    let answer = answer
-        .chars()
-        .flat_map(|c| {
-            let escape = matches!(c, '\\' | '*' | '_' | '~' | '+');
-            escape.then_some('\\').into_iter().chain(std::iter::once(c))
+    // Mark each line separately so clearing and editing remain reliable.
+    let lines = answer
+        .lines()
+        .map(|line| {
+            line.split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .replace("%%", "% %")
+                .chars()
+                .flat_map(|c| {
+                    let escape = matches!(c, '\\' | '*' | '_' | '~' | '+');
+                    escape.then_some('\\').into_iter().chain(std::iter::once(c))
+                })
+                .collect::<String>()
         })
-        .collect::<String>();
+        .collect::<Vec<_>>();
     let credit = source.map_or_else(String::new, |name| format!(" — {name}"));
-    format!("%%{answer}{credit}%%")
+    let last = lines.len().saturating_sub(1);
+    lines
+        .into_iter()
+        .enumerate()
+        .map(|(index, line)| {
+            let credit = if index == last { credit.as_str() } else { "" };
+            format!("%%{line}{credit}%%")
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 impl ScriptApp {
@@ -364,6 +377,8 @@ fn answer(request: &str) -> Answer {
         ("number of syllables in ", "syllables"),
         ("another word for ", "synonym"),
         ("opposite of ", "antonym"),
+        ("synonyms and antonyms for ", "thesaurus"),
+        ("thesaurus for ", "thesaurus"),
         ("how do you pronounce ", "pronounce"),
         ("how to pronounce ", "pronounce"),
         ("what is the meaning of ", "define"),
@@ -389,6 +404,7 @@ fn answer(request: &str) -> Answer {
         "quick" | "define" | "definition" => "define",
         "synonym" | "synonyms" | "similar" => "synonym",
         "antonym" | "antonyms" | "opposite" => "antonym",
+        "thesaurus" => "thesaurus",
         "rhyme" | "rhymes" => "rhyme",
         "near-rhyme" | "near-rhymes" | "nearrhyme" | "nearrhymes" | "slant-rhyme" | "slant" => {
             "near-rhyme"
@@ -431,6 +447,9 @@ fn answer_command(command: &str, term: &str) -> Answer {
 
     let definition = |text: &str, source| (concise(text, 320), Some(source));
     let result = match command {
+        "synonym" | "antonym" | "thesaurus" => WordNet::get()
+            .lookup(term)
+            .and_then(|result| thesaurus_answer(command, &result)),
         "name" => WordNet::get().lookup_name(term).map(name_answer),
         "words" => choices(dict::moby_suggest(term, MAX_CHOICES), "Moby word list"),
         "rhyme" => {
@@ -555,94 +574,6 @@ fn answer_command(command: &str, term: &str) -> Answer {
         _ => WordNet::get()
             .lookup(term)
             .and_then(|result| match command {
-                "synonym" | "antonym" => {
-                    let mut seen =
-                        HashSet::from([result.query.to_lowercase(), result.lemma.to_lowercase()]);
-                    let wordnet = result
-                        .senses
-                        .iter()
-                        .flat_map(|sense| {
-                            if command == "synonym" {
-                                sense.words.iter().chain(&sense.similar)
-                            } else {
-                                sense.antonyms.iter().chain(&[])
-                            }
-                        })
-                        .filter(|word| seen.insert(word.to_lowercase()))
-                        .take(MAX_CHOICES)
-                        .collect::<Vec<_>>();
-                    let wiki = result
-                        .wiktionary
-                        .iter()
-                        .flat_map(|entry| {
-                            if command == "synonym" {
-                                &entry.synonyms
-                            } else {
-                                &entry.antonyms
-                            }
-                        })
-                        .filter(|word| seen.insert(word.to_lowercase()))
-                        .take(MAX_CHOICES - wordnet.len())
-                        .collect::<Vec<_>>();
-                    let fallows = result
-                        .fallows
-                        .as_ref()
-                        .map_or_else(Vec::new, |entry| {
-                            if command == "synonym" {
-                                entry.synonyms()
-                            } else {
-                                entry.antonyms()
-                            }
-                        })
-                        .into_iter()
-                        .filter(|word| seen.insert(word.to_lowercase()))
-                        .take(MAX_CHOICES - wordnet.len() - wiki.len())
-                        .collect::<Vec<_>>();
-                    let ordway = result
-                        .ordway
-                        .as_ref()
-                        .map_or_else(Vec::new, |entry| {
-                            if command == "synonym" {
-                                entry.synonyms()
-                            } else {
-                                entry.antonyms()
-                            }
-                        })
-                        .into_iter()
-                        .filter(|word| seen.insert(word.to_lowercase()))
-                        .take(MAX_CHOICES - wordnet.len() - wiki.len() - fallows.len())
-                        .collect::<Vec<_>>();
-                    let source = if !ordway.is_empty() {
-                        match (wordnet.is_empty(), wiki.is_empty(), fallows.is_empty()) {
-                            (false, false, false) => "WordNet · Wiktionary · Fallows · Ordway",
-                            (false, false, true) => "WordNet · Wiktionary · Ordway",
-                            (false, true, false) => "WordNet · Fallows · Ordway",
-                            (true, false, false) => "Wiktionary · Fallows · Ordway",
-                            (false, true, true) => "WordNet · Ordway",
-                            (true, false, true) => "Wiktionary · Ordway",
-                            (true, true, false) => "Fallows · Ordway",
-                            _ => "Ordway",
-                        }
-                    } else {
-                        match (wordnet.is_empty(), wiki.is_empty(), fallows.is_empty()) {
-                            (false, false, false) => "WordNet · Wiktionary · Fallows",
-                            (false, false, true) => "WordNet · Wiktionary",
-                            (false, true, false) => "WordNet · Fallows",
-                            (true, false, false) => "Wiktionary · Fallows",
-                            (true, true, false) => "Fallows",
-                            (true, false, true) => "Wiktionary",
-                            _ => "WordNet",
-                        }
-                    };
-                    choices(
-                        wordnet
-                            .into_iter()
-                            .chain(wiki)
-                            .chain(fallows.iter())
-                            .chain(ordway.iter()),
-                        source,
-                    )
-                }
                 "related" => choices(
                     result.senses.iter().flat_map(|sense| &sense.hypernyms),
                     "WordNet",
@@ -706,6 +637,7 @@ fn answer_command(command: &str, term: &str) -> Answer {
             "syllables" => "syllable count",
             "synonym" => "synonyms",
             "antonym" => "antonyms",
+            "thesaurus" => "thesaurus entries",
             "example" => "examples",
             "forms" => "word forms",
             "related" => "related words",
@@ -722,6 +654,86 @@ fn answer_command(command: &str, term: &str) -> Answer {
 
 fn syllable_word(count: u8) -> &'static str {
     if count == 1 { "syllable" } else { "syllables" }
+}
+
+fn thesaurus_answer(command: &str, result: &scrupulous_suggest::LookupResult) -> Option<Answer> {
+    let thesaurus = thesaurus::Thesaurus::from_lookup(result, command != "antonym");
+    let mut lines = Vec::new();
+    let both: HashSet<_> = if command == "thesaurus" {
+        let synonyms: HashSet<_> = thesaurus
+            .synonyms
+            .terms
+            .iter()
+            .map(|s| thesaurus::term_key(s))
+            .collect();
+        thesaurus
+            .antonyms
+            .terms
+            .iter()
+            .map(|s| thesaurus::term_key(s))
+            .filter(|key| synonyms.contains(key))
+            .collect()
+    } else {
+        HashSet::new()
+    };
+    if command != "antonym" {
+        let terms: Vec<_> = thesaurus
+            .synonyms
+            .terms
+            .iter()
+            .filter(|s| !both.contains(&thesaurus::term_key(s)))
+            .map(String::as_str)
+            .collect();
+        add_thesaurus_section(&mut lines, "Synonyms", &terms, &thesaurus.synonyms.sources);
+    }
+    if command != "synonym" {
+        let terms: Vec<_> = thesaurus
+            .antonyms
+            .terms
+            .iter()
+            .filter(|s| !both.contains(&thesaurus::term_key(s)))
+            .map(String::as_str)
+            .collect();
+        add_thesaurus_section(&mut lines, "Antonyms", &terms, &thesaurus.antonyms.sources);
+    }
+    if !both.is_empty() {
+        let terms: Vec<_> = thesaurus
+            .synonyms
+            .terms
+            .iter()
+            .filter(|s| both.contains(&thesaurus::term_key(s)))
+            .map(String::as_str)
+            .collect();
+        add_thesaurus_section(
+            &mut lines,
+            "Synonyms and antonyms in different senses",
+            &terms,
+            &[],
+        );
+    }
+    if command != "antonym" {
+        let terms: Vec<_> = thesaurus.related.terms.iter().map(String::as_str).collect();
+        add_thesaurus_section(
+            &mut lines,
+            "Broader related terms",
+            &terms,
+            &thesaurus.related.sources,
+        );
+    }
+    (!lines.is_empty()).then(|| (lines.join("\n"), Some("Thesaurus")))
+}
+
+fn add_thesaurus_section(lines: &mut Vec<String>, label: &str, terms: &[&str], sources: &[&str]) {
+    if terms.is_empty() {
+        return;
+    }
+    let credit = if sources.is_empty() {
+        String::new()
+    } else {
+        format!(" · {}", sources.join(", "))
+    };
+    lines.push(format!("{label} ({}){credit}", terms.len()));
+    lines.extend(terms.chunks(24).map(|chunk| chunk.join(" · ")));
 }
 
 fn name_answer(profile: CharacterNameInfo) -> Answer {

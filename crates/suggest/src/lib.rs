@@ -15,6 +15,7 @@ pub mod fallows;
 pub mod grammar;
 pub mod ordway;
 pub mod roget;
+pub mod thesaurus;
 pub mod webster;
 pub mod webster1828;
 pub mod wiktionary;
