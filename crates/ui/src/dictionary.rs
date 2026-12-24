@@ -140,6 +140,7 @@ impl DictionaryThesaurus {
             for word in scrupulous_suggest::webster::suggest(q, 8)
                 .into_iter()
                 .chain(scrupulous_suggest::webster1828::suggest(q, 8))
+                .chain(scrupulous_suggest::fallows::suggest(q, 8))
                 .chain(scrupulous_suggest::roget::suggest(q, 8))
             {
                 if !suggestions
@@ -306,7 +307,7 @@ impl ScriptApp {
                     ui.heading("Dictionary & Thesaurus");
                     ui.label(
                         RichText::new(
-                            "·  WordNet · Webster’s 1828 · Webster’s 1913 · Roget’s 1911 · Wiktionary · Names",
+                            "·  WordNet · Webster’s 1828 · Webster’s 1913 · Roget’s 1911 · Fallows’ 1898 · Wiktionary · Names",
                         )
                         .small()
                         .weak(),
@@ -558,6 +559,9 @@ impl ScriptApp {
                         if !res.roget.is_empty() {
                             sources.push("Roget 1911".to_string());
                         }
+                        if res.fallows.is_some() {
+                            sources.push("Fallows 1898".to_string());
+                        }
                         if res.webster1828.is_some() {
                             sources.push("Webster 1828".to_string());
                         }
@@ -655,7 +659,7 @@ fn render_lookup_result(
         let syns = res.all_synonyms();
         let ants = res.all_antonyms();
 
-        if !syns.is_empty() || !ants.is_empty() || !res.roget.is_empty() {
+        if !syns.is_empty() || !ants.is_empty() || !res.roget.is_empty() || res.fallows.is_some() {
             egui::Frame::group(ui.style())
                 .inner_margin(egui::Margin::same(10))
                 .show(ui, |ui| {
@@ -711,6 +715,21 @@ fn render_lookup_result(
                                         .fill(Color32::from_rgb(60, 40, 50));
                                 if ui.add(btn).clicked() {
                                     *navigate_to_word = Some(ant.clone());
+                                }
+                            }
+                        });
+                    }
+                    if let Some(entry) = &res.fallows {
+                        ui.add_space(6.0);
+                        ui.hyperlink_to(
+                            "Samuel Fallows’ Synonyms and Antonyms (1898)",
+                            "https://www.gutenberg.org/ebooks/51155",
+                        );
+                        ui.horizontal_wrapped(|ui| {
+                            for reference in entry.senses.iter().flat_map(|sense| &sense.references)
+                            {
+                                if ui.small_button(format!("See {reference}")).clicked() {
+                                    *navigate_to_word = Some(reference.clone());
                                 }
                             }
                         });

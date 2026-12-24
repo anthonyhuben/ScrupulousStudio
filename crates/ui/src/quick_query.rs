@@ -6,13 +6,13 @@ use crate::{ScriptApp, dictionary};
 use scrupulous_studio_doc::{Id, Paragraph, emphasis};
 use scrupulous_studio_engine::Command;
 use scrupulous_suggest::{
-    CharacterNameInfo, WordNet, cmudict, dict, webster, webster1828, wiktionary,
+    CharacterNameInfo, WordNet, cmudict, dict, fallows, webster, webster1828, wiktionary,
 };
 use std::{collections::HashSet, ops::Range};
 
 const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
-const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, /webster1828, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
+const HELP: &str = "Start a line with / and press Return. Try /define serendipity, /synonym quiet, /antonym sparse, /rhyme design, /near-rhyme cat, /homophones lead, /alliterate moon, /syllables beautiful, /pronounce epitome, /example drift, /forms swim, /related raven, /name Akala, or /words moon. Also try /what rhymes with design or /how many syllables in orange. Use /wordnet, /wiktionary, /webster, /webster1828, /fallows, or /roget with a word to choose a dictionary. /clear removes earlier answers.";
 const FACT_HELP: &str = " Try /fact Who invented the telephone? for a factual question, or /fact settings to manage the desktop model.";
 
 pub(crate) enum QuickQueryMutation {
@@ -406,6 +406,7 @@ fn answer(request: &str) -> Answer {
         "wiktionary" => "wiktionary",
         "webster" => "webster",
         "webster1828" | "webster-1828" => "webster1828",
+        "fallows" => "fallows",
         "roget" => "roget",
         "clear" => {
             return (
@@ -460,6 +461,50 @@ fn answer_command(command: &str, term: &str) -> Answer {
                     .map(|text| definition(text, "Wiktionary")),
             })
         }
+        "fallows" => fallows::lookup(term).and_then(|entry| {
+            let mut lines = Vec::new();
+            let synonyms = entry.synonyms();
+            let antonyms = entry.antonyms();
+            if !synonyms.is_empty() {
+                lines.push(format!(
+                    "Synonyms · {}",
+                    synonyms
+                        .iter()
+                        .take(10)
+                        .map(String::as_str)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ));
+            }
+            if !antonyms.is_empty() {
+                lines.push(format!(
+                    "Antonyms · {}",
+                    antonyms
+                        .iter()
+                        .take(10)
+                        .map(String::as_str)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ));
+            }
+            if lines.is_empty() {
+                let refs: Vec<_> = entry
+                    .senses
+                    .iter()
+                    .flat_map(|sense| &sense.references)
+                    .collect();
+                if !refs.is_empty() {
+                    lines.push(format!(
+                        "See · {}",
+                        refs.into_iter()
+                            .map(String::as_str)
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    ));
+                }
+            }
+            (!lines.is_empty()).then(|| (lines.join(" · "), Some("Samuel Fallows (1898)")))
+        }),
         "roget" => {
             let concepts = scrupulous_suggest::roget::lookup(term, 3);
             let lines: Vec<_> = concepts
@@ -520,12 +565,33 @@ fn answer_command(command: &str, term: &str) -> Answer {
                         .filter(|word| seen.insert(word.to_lowercase()))
                         .take(MAX_CHOICES - wordnet.len())
                         .collect::<Vec<_>>();
-                    let source = match (wordnet.is_empty(), wiki.is_empty()) {
-                        (false, false) => "WordNet · Wiktionary",
-                        (true, _) => "Wiktionary",
+                    let fallows = result
+                        .fallows
+                        .as_ref()
+                        .map_or_else(Vec::new, |entry| {
+                            if command == "synonym" {
+                                entry.synonyms()
+                            } else {
+                                entry.antonyms()
+                            }
+                        })
+                        .into_iter()
+                        .filter(|word| seen.insert(word.to_lowercase()))
+                        .take(MAX_CHOICES - wordnet.len() - wiki.len())
+                        .collect::<Vec<_>>();
+                    let source = match (wordnet.is_empty(), wiki.is_empty(), fallows.is_empty()) {
+                        (false, false, false) => "WordNet · Wiktionary · Fallows",
+                        (false, false, true) => "WordNet · Wiktionary",
+                        (false, true, false) => "WordNet · Fallows",
+                        (true, false, false) => "Wiktionary · Fallows",
+                        (true, true, false) => "Fallows",
+                        (true, false, true) => "Wiktionary",
                         _ => "WordNet",
                     };
-                    choices(wordnet.into_iter().chain(wiki), source)
+                    choices(
+                        wordnet.into_iter().chain(wiki).chain(fallows.iter()),
+                        source,
+                    )
                 }
                 "related" => choices(
                     result.senses.iter().flat_map(|sense| &sense.hypernyms),

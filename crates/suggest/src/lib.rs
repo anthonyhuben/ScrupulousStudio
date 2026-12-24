@@ -11,6 +11,7 @@
 pub mod cmudict;
 pub mod dict;
 mod dictionary_shard;
+pub mod fallows;
 pub mod grammar;
 pub mod roget;
 pub mod webster;
@@ -19,6 +20,7 @@ pub mod wiktionary;
 pub mod wordnet;
 
 pub use dict::format_completion_word;
+pub use fallows::FallowsEntry;
 pub use grammar::{NovelContext, ProofingContext, ScreenplayContext};
 pub use roget::RogetConcept;
 pub use webster::WebsterEntry;
