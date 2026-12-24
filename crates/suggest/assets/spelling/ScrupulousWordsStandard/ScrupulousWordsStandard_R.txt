@@ -1,3 +1,4 @@
+rabanet
 rabats
 rabbinisms
 rabbinists
@@ -35,6 +36,8 @@ racketball
 racketeered
 racketeerings
 rackfuls
+rackleness
+racle
 raconteuse
 racquetballs
 radder
@@ -163,6 +166,7 @@ rainsqualls
 rainwaters
 raita
 raitas
+raith
 rajanya
 rakable
 rakeable
@@ -177,9 +181,12 @@ ramblas
 rambotan
 rambouillets
 rambunctiousnesses
+ramell
 ramen
 ramens
+ramicle
 ramipril
+ramish
 ramonas
 ramontchi
 rampageousnesses
@@ -207,6 +214,7 @@ randomising
 randomizations
 randomizers
 randomnesses
+ranedeer
 rangatiratanga
 rangeanxiety
 rangeextender
@@ -303,6 +311,7 @@ rattleboxes
 rattlepates
 rattlier
 rattliest
+rauc
 raucousnesses
 raunch
 raunches
@@ -312,6 +321,7 @@ rauwolfias
 ravagements
 ravelments
 ravenousnesses
+ravet
 ravigotte
 rawdog
 rawdogged
@@ -700,6 +710,7 @@ redditposters
 redditposting
 redditposts
 redditworthy
+reddour
 redecorations
 redecorators
 rededications
@@ -719,6 +730,7 @@ redialled
 redialling
 redials
 redigestions
+redily
 redingotes
 redintegrates
 redintegrations
@@ -773,6 +785,7 @@ reductivists
 reductors
 reduplicates
 reduplications
+redy
 reeboks
 reechier
 reechiest
@@ -828,6 +841,7 @@ refactor
 refactored
 refactoring
 refactors
+refar
 refections
 refeels
 refenced
@@ -918,6 +932,7 @@ regionality
 regionalizations
 regionalizes
 registerers
+regne
 regnellidium
 regoes
 regram
@@ -1072,6 +1087,7 @@ rejuggles
 rejuggling
 rejuvenators
 rejuvenescences
+reke
 rekeyboard
 rekeyboarded
 rekeyboarding
@@ -1170,6 +1186,8 @@ remediates
 remediations
 rememberabilities
 remembrancers
+remeve
+remewe
 remilitarisation
 remilitarisations
 remilitarise
@@ -1248,6 +1266,7 @@ renationalizations
 renationalizes
 renaturations
 rendang
+rendles
 renegociate
 renest
 renested
@@ -1255,6 +1274,8 @@ renesting
 renests
 renewabilities
 renewables
+reng
+renge
 renitences
 renitencies
 renminbi
@@ -1321,6 +1342,7 @@ repatching
 repatterned
 repatterning
 repatterns
+repe
 repeatabilities
 repeatably
 repeatings
@@ -1416,6 +1438,7 @@ repressurize
 repressurized
 repressurizes
 repressurizing
+repreve
 reprievals
 reprinters
 repristinated
@@ -1477,6 +1500,7 @@ reputabilities
 reputational
 requalifications
 requalifies
+requere
 requiescats
 requisitenesses
 requitements
@@ -1530,6 +1554,7 @@ resculpt
 resculpted
 resculpting
 resculpts
+reseant
 researchagent
 researchists
 reseasoned
@@ -1560,6 +1585,7 @@ reshowering
 reshowers
 residentiaries
 residentships
+resiege
 resighted
 resighting
 resights
@@ -1622,6 +1648,7 @@ resolvednesses
 resolvents
 resorcinols
 resorptions
+resoun
 resourced
 resourcefulnesses
 resourcing
@@ -1816,6 +1843,7 @@ retroversions
 retroviral
 retrovirus
 retroviruses
+rette
 returnables
 returnship
 returnships
@@ -1841,6 +1869,7 @@ reutilisation
 reutilises
 revaccinates
 revaccinations
+revale
 revalidates
 revalidations
 revalorisation
@@ -2205,6 +2234,8 @@ roentgenotherapies
 rofecoxib
 rofl
 roflmao
+rogatian
+rogatist
 rogered
 rogering
 roguelite
@@ -2248,6 +2279,8 @@ romanticisms
 romanticizations
 romeldales
 romeos
+ronnen
+roody
 roofie
 roofies
 rooibos
@@ -2280,7 +2313,10 @@ rosemalings
 roseslugs
 rosewaters
 roshis
+rosil
+rosilly
 rosinweeds
+rosset
 rostellums
 rostered
 rostering
@@ -2339,6 +2375,7 @@ rowdinesses
 royalcore
 royaller
 royallest
+royne
 rpf
 rpfic
 rpfing
@@ -2390,6 +2427,7 @@ rudery
 rudimentarinesses
 ruefulnesses
 rueing
+ruet
 rufescences
 ruffianisms
 rufflier
@@ -2463,6 +2501,7 @@ rutins
 ruttinesses
 ruttishnesses
 ryokans
+rys
 réchauffé
 réchauffés
 récit

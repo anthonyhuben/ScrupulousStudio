@@ -72,6 +72,7 @@ hafizes
 haftara
 haftaras
 haftoros
+hagard
 haggadas
 haggadists
 haggadot
@@ -131,6 +132,7 @@ halftracks
 halfwits
 halier
 haliers
+halk
 hallal
 hallstand
 hallucinant
@@ -544,6 +546,7 @@ heinousnesses
 heishi
 heleniums
 heliborne
+helicite
 heliclines
 helicographs
 helicoptered
@@ -584,6 +587,7 @@ heliozoans
 helis
 heliskiing
 heliskiings
+helk
 hellacious
 hellaciously
 hellbenders
@@ -683,6 +687,7 @@ hendecasyllabics
 hendecasyllables
 hendiadyses
 henges
+hengle
 henleys
 henlo
 hennins
@@ -806,6 +811,7 @@ heterozygoses
 heterozygosities
 hets
 heucheras
+heue
 heulandites
 heveas
 hexachlorethanes
@@ -890,6 +896,7 @@ hipbaths
 hiphop
 hiplines
 hiply
+hippelaph
 hippiedoms
 hippiehoods
 hippieness
@@ -1110,6 +1117,7 @@ homologizes
 homologues
 homolyses
 homomorphies
+homony
 homoousians
 homophobe
 homophobes
@@ -1244,6 +1252,7 @@ horseshow
 horseweeds
 horsewhippers
 horsinesses
+horsly
 horticulturalists
 horticultures
 hosannah
@@ -1354,6 +1363,7 @@ hovea
 hoverboard
 hoverboards
 howlings
+howp
 howzit
 hoyas
 hru
@@ -1370,6 +1380,7 @@ huemuls
 huffers
 huffinesses
 huffishnesses
+hugge
 huggermuggered
 huggermuggering
 huggermuggers
@@ -1587,6 +1598,7 @@ hygrophytes
 hygroscopes
 hygroscopicities
 hygrostats
+hyll
 hylozoisms
 hylozoists
 hymenopterans

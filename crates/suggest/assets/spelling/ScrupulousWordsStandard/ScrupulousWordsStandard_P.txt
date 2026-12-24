@@ -68,6 +68,7 @@ paganizers
 pagefuls
 paginations
 pagings
+pagle
 pahoehoes
 pahs
 paidpartnership
@@ -459,6 +460,7 @@ parcenaries
 parcloses
 pardonablenesses
 paregorics
+parement
 parenchymas
 parenchymata
 parentages
@@ -690,6 +692,7 @@ patternmakings
 patulousnesses
 patzer
 patzers
+pauhaugen
 paulownias
 paunchinesses
 pauperisations
@@ -700,6 +703,7 @@ paupiette
 paupiettes
 pauropods
 pausings
+paviin
 pavingstone
 pavingstones
 pavisses
@@ -731,6 +735,7 @@ payphones
 payrange
 payranges
 payrise
+paysan
 paysheet
 payslip
 payslips
@@ -770,10 +775,12 @@ pebibit
 pebibyte
 pec
 peccabilities
+pece
 peckerhead
 peckerwoods
 pecorini
 pecorinos
+pect
 pectinations
 pectinesterases
 pectise
@@ -796,6 +803,7 @@ pedestrianizes
 pedestrianly
 pediculates
 pediculoses
+pedireme
 pedodontias
 pedodontics
 pedodontists
@@ -828,6 +836,7 @@ pegleg
 pegmatites
 pehs
 pejorations
+pek
 pekepoo
 pekepoos
 pekineses
@@ -835,6 +844,7 @@ pekingeses
 pelargoniums
 pelecypods
 pelhams
+pelicoid
 pellagrins
 pelletisation
 pelletisations
@@ -878,6 +888,7 @@ penetrometers
 penfriend
 penfriends
 penholders
+peni
 penicillamine
 penicillamines
 penicillations
@@ -925,6 +936,7 @@ pentastomid
 pentastyles
 pentathletes
 pentazocines
+pente
 pentenes
 pentlandites
 pentobarbitals
@@ -1151,6 +1163,7 @@ perpetuals
 perpetuations
 perphenazines
 perps
+perre
 persecutees
 perseverances
 perseverated
@@ -1718,6 +1731,7 @@ phrenitises
 phthaleins
 phthalocyanines
 phthiriases
+phthisozoics
 phubbed
 phubber
 phubbing
@@ -1894,6 +1908,7 @@ pigouts
 pigstickers
 pikestaffs
 pikis
+pikk
 pilatescore
 pilatesgirlie
 pilatesprincess
@@ -1975,6 +1990,7 @@ pipul
 piquances
 piquante
 piquantnesses
+piquier
 piraña
 pirañas
 pirogies
@@ -2010,6 +2026,7 @@ pitchpoling
 pitchstones
 pitchwoman
 pitchwomen
+pite
 piteousnesses
 pithecanthropines
 pithinesses
@@ -2076,6 +2093,7 @@ plainclotheswoman
 plainnesses
 plainsongs
 plainspokennesses
+plainteous
 plaintivenesses
 planarians
 planarities
@@ -2235,6 +2253,7 @@ pleochroisms
 pleomorphisms
 pleons
 plerocercoids
+plesh
 plesiosaurs
 plethodont
 plethysmograms
@@ -2402,6 +2421,7 @@ polarisers
 polarizabilities
 polarizers
 polarographies
+polayn
 polemicise
 polemicised
 polemicises
@@ -2438,6 +2458,7 @@ politickings
 pollenated
 pollenates
 pollenating
+pollenger
 polleniser
 pollenizers
 pollenoses
@@ -2593,6 +2614,7 @@ polyvalences
 polyvalencies
 polyvinylidenes
 polywaters
+polyzome
 pomicultures
 pommie
 pomologists
@@ -2730,6 +2752,7 @@ pootled
 pootles
 pootling
 pooves
+popet
 popishnesses
 popoffs
 poppadoms
@@ -3002,6 +3025,7 @@ pothunters
 pothuntings
 potlines
 potometers
+pottain
 pottinesses
 potzer
 potzers
@@ -3011,6 +3035,7 @@ poultrywoman
 poundings
 pourpoints
 poussettes
+poust
 poutine
 poutines
 povpost
@@ -3037,6 +3062,7 @@ powerlifting
 powerliftings
 powertrain
 powerwash
+poynd
 pozzolanas
 pozzuolanas
 ppriv
@@ -3740,6 +3766,7 @@ privatists
 privatives
 privatizations
 privatizes
+prive
 privs
 prizefightings
 prizegivings
@@ -4352,6 +4379,7 @@ pubstomp
 pubstomper
 pubstomping
 pucked
+puckeridge
 pucking
 puckishnesses
 puddingstones
@@ -4373,6 +4401,7 @@ pulchritudes
 pullulates
 pullulations
 pullups
+pulmonad
 pulmonates
 pulpinesses
 pulpiteers
@@ -4406,8 +4435,10 @@ punctuators
 punctulations
 puncturable
 puncturers
+pundle
 pungles
 pungling
+punice
 punishabilities
 punishingly
 punitivenesses
@@ -4470,6 +4501,7 @@ pustulants
 pustulates
 pustulations
 putdownable
+pute
 putrefactions
 putrefiers
 putrescences
@@ -4525,6 +4557,7 @@ pyridoxals
 pyridoxamines
 pyridoxines
 pyridoxins
+pyrie
 pyrilamine
 pyrimethamines
 pyrimidines
@@ -4573,6 +4606,7 @@ pyroxylins
 pyrrhotines
 pyrrhotites
 pyrrhuloxias
+pyth
 pythonesses
 pzazz
 père

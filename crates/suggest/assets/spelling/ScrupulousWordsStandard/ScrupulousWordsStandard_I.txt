@@ -359,6 +359,7 @@ impetrates
 impetrations
 impetrators
 impetuousnesses
+impier
 impignorates
 impiousnesses
 impishnesses
@@ -389,6 +390,7 @@ importunatenesses
 importuners
 impossiblenesses
 imposthumes
+impostorous
 impostumes
 impoundages
 impounders
@@ -451,6 +453,7 @@ inanenesses
 inanimacy
 inanimatenesses
 inanimations
+inanitiate
 inanitions
 inappetences
 inappetencies
@@ -957,6 +960,7 @@ ingenuousnesses
 ingestions
 inglenooks
 ingloriousnesses
+ingrace
 ingrainednesses
 ingratiations
 ingratitudes
@@ -1164,6 +1168,7 @@ insularisms
 insularities
 insulas
 insulative
+insulite
 insuperabilities
 insuperablenesses
 insupportablenesses
@@ -1518,6 +1523,7 @@ intolerances
 intolerantnesses
 intonements
 intorsions
+intraclitellian
 intractabilities
 intractablenesses
 intraday
