@@ -38,3 +38,5 @@ Roget’s 1911 thesaurus uses alphabetized plain-text word lists and compressed 
 Webster’s 1828 dictionary has separate A–Z word lists and lookup shards alongside Webster’s 1913 edition. Use `webster1828::lookup` or `webster1828::suggest` for the earlier edition. See [source notes](assets/webster1828/README.md) for regeneration and licensing.
 
 Fallows’ 1898 synonym and antonym lists are split by first character. Use `fallows::lookup` or `fallows::suggest` for offline lookup. See [source notes](assets/fallows1898/README.md) for regeneration and attribution.
+
+Ordway’s 1913 lists use the same letter layout. Use `ordway::lookup` or `ordway::suggest` for offline lookup. See [source notes](assets/ordway1913/README.md).
