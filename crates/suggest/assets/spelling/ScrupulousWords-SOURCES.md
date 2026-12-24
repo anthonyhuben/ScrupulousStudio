@@ -5,8 +5,7 @@
 The Standard lists include 349 selected headwords from the supplied
 Internet Archive OCR of the original *New English Dictionary on Historical
 Principles* volumes (1888–1928), commonly known as the Oxford English
-Dictionary. The additions are recorded in [ScrupulousWords-OED.txt](ScrupulousWords-OED.txt).
-Only spellings are included.
+Dictionary. The spellings are stored in the Standard letter lists.
 
 Candidates were compared against all bundled spelling lists after lowercase
 NFC normalization and hyphen removal for comparison. The selection contains
