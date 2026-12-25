@@ -763,6 +763,8 @@ impl NativeMenus {
             None,
         )?;
         let window = self.submenu("Window")?;
+        self.check(&window, "Library", MenuAction::Library, None)?;
+        separator(&window)?;
         window.append(&PredefinedMenuItem::minimize(None))?;
         window.append(&PredefinedMenuItem::maximize(None))?;
         self.item(

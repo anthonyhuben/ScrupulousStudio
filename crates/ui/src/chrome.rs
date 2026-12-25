@@ -4019,6 +4019,18 @@ impl ScriptApp {
             ui.close();
         }
         ui.separator();
+        let library_action = MenuAction::Library;
+        let library_state = self.menu_action_state(library_action, ui.ctx());
+        let library_response = ui.add_enabled(
+            library_state.enabled,
+            egui::Button::selectable(library_state.checked, "Library…"),
+        );
+        self.control_rects
+            .insert("Menu Library".into(), library_response.rect);
+        if library_response.clicked() {
+            self.run_menu_action(library_action, ui.ctx());
+            ui.close();
+        }
         let library = MenuAction::View(View::TranscriptionLibrary);
         if ui
             .selectable_label(

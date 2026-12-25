@@ -194,6 +194,9 @@ impl ScriptApp {
             if self.home_action_button(ui, "Browse Projects", Icon::Documents, palette, icon_ink) {
                 self.view = View::Projects;
             }
+            if self.home_action_button(ui, "Library", Icon::BookOpen, palette, icon_ink) {
+                self.run_menu_action(crate::MenuAction::Library, ui.ctx());
+            }
             if self.has_document()
                 && self.home_action_button(
                     ui,

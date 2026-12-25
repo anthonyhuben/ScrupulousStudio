@@ -21,6 +21,7 @@ mod icons;
 pub mod inspector;
 pub use inspector::InspectorMode;
 mod invisibles;
+mod library_window;
 mod menu;
 mod more_continues;
 mod names;
@@ -534,6 +535,7 @@ impl std::ops::Index<&str> for ControlRects {
 }
 
 pub struct ScriptApp {
+    pub(crate) library_window: Option<library_window::LibraryWindow>,
     storyboard_state: storyboard::StoryboardState,
     transcription_library: transcription_library::LibraryView,
     pitch_deck_state: pitch_deck::PitchDeckState,
@@ -832,6 +834,7 @@ impl ScriptApp {
             d.path = session.path.clone();
         }
         Self {
+            library_window: None,
             library: library.clone(),
             storyboard_state: storyboard::StoryboardState::default(),
             transcription_library: Default::default(),
@@ -2338,6 +2341,7 @@ impl ScriptApp {
         self.header_footer_window(&ctx);
         self.draft_compare_window(&ctx);
         self.backup_vault_window(&ctx);
+        self.library_window(&ctx);
         self.utility_dialogs(&ctx);
         self.script_note_window(&ctx);
         self.quick_elements(&ctx);

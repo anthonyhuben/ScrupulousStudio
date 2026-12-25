@@ -49,6 +49,7 @@ pub enum MenuAction {
     Toggle(MenuToggle),
     Appearance(ThemeMode),
     Themes,
+    Library,
     Elements,
     SmartTypes,
     NamesDatabase,
@@ -174,6 +175,7 @@ impl ScriptApp {
             || (!blocked && workstation_input)
             || (in_transcriptions && !blocked && self.transcription_input_focused(ctx));
         let enabled = match action {
+            Library => !blocked,
             About => self.close_dialog.is_none(),
             Fullscreen => !cfg!(target_arch = "wasm32") && self.close_dialog.is_none(),
             Emojis => (document || in_transcriptions) && !blocked,
@@ -438,6 +440,7 @@ impl ScriptApp {
             _ => document && !blocked,
         };
         let checked = match action {
+            Library => self.library_window.is_some(),
             Fullscreen => ctx.input(|input| input.viewport().fullscreen.unwrap_or(false)),
             View(view) => self.view == view,
             Cards(mode) => self.view == crate::View::Cards && self.card_mode == mode,
@@ -478,6 +481,7 @@ impl ScriptApp {
             || matches!(
                 action,
                 About
+                    | Library
                     | Emojis
                     | Undo
                     | Redo
@@ -517,6 +521,7 @@ impl ScriptApp {
             || matches!(
                 action,
                 About
+                    | Library
                     | Emojis
                     | Cut
                     | Copy
@@ -566,6 +571,13 @@ impl ScriptApp {
         }
         match action {
             MenuAction::File(action) => self.file_action = Some(action),
+            MenuAction::Library => {
+                if self.library_window.is_some() {
+                    self.library_window = None;
+                } else {
+                    self.library_window = Some(Default::default());
+                }
+            }
             MenuAction::Fullscreen => {
                 let fullscreen = ctx.input(|input| input.viewport().fullscreen.unwrap_or(false));
                 ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(!fullscreen));
@@ -860,6 +872,7 @@ impl ScriptApp {
         hasher.write_u8(self.elements_editor.is_some() as u8);
         hasher.write_u8(self.smart_types_editor.is_some() as u8);
         hasher.write_u8(self.themes_open as u8);
+        hasher.write_u8(self.library_window.is_some() as u8);
         hasher.write_u8(self.production_dialog.is_some() as u8);
         hasher.write_u8(self.names_database.is_some() as u8);
         hasher.write_u8(self.dictionary.is_some() as u8);
