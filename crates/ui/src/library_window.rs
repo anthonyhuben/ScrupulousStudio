@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Treasure Island",
+        author: "Robert Louis Stevenson",
+        year: "1883",
+        form: "Novel",
+        description: "Jim Hawkins sets sail in search of buried treasure and encounters the formidable Long John Silver.",
+        credit: "Text from Project Gutenberg. Includes the dedication, introductory verse, six parts, 34 chapters, letters, and italic emphasis. Illustrations are omitted.",
+        filename: "treasure-island.scrupulous",
+    },
+    LibraryEntry {
         title: "Anne of Green Gables",
         author: "L. M. Montgomery",
         year: "1908",
@@ -678,6 +687,45 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn treasure_island_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "Treasure Island")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "Robert Louis Stevenson");
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(chapters.len(), 34);
+        assert_eq!(chapters[0], "I");
+        assert_eq!(chapters[33], "XXXIV");
+        let count = |name| {
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some(name))
+                .count()
+        };
+        assert_eq!(count("Part Heading"), 6);
+        assert_eq!(count("Chapter Subtitle"), 34);
+        assert_eq!(count("Poetry / Verse"), 7);
+        assert!(count("Dedication") > 0 && count("Block Quote") > 0);
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
