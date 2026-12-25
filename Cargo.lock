@@ -3617,6 +3617,7 @@ dependencies = [
  "scrupulous-switcher",
  "serde_json",
  "tempfile",
+ "ureq",
 ]
 
 [[package]]

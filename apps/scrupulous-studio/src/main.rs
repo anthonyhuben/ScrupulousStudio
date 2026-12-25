@@ -160,6 +160,7 @@ struct Desktop {
     pdf_load: Option<ActivePdfLoad>,
     adaptive_load: Option<ActiveAdaptiveLoad>,
     transcription_load: Option<Receiver<Result<(PathBuf, TranscriptionLibrary), String>>>,
+    library_download: Option<(u64, Receiver<Result<Vec<u8>, String>>)>,
     transcription_folder: Option<PathBuf>,
     transcription_bookmarks_file: PathBuf,
     pdf_review: Option<ActivePdfReview>,
@@ -202,7 +203,63 @@ struct Desktop {
     mac_ctrl_click_active: bool,
 }
 
+fn download_library_document(url: &str) -> Result<Vec<u8>, String> {
+    use std::io::Read;
+    let timeout = Some(Duration::from_secs(30));
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .https_only(true)
+        .timeout_resolve(timeout)
+        .timeout_connect(timeout)
+        .timeout_recv_response(timeout)
+        .timeout_per_read(timeout)
+        .build()
+        .into();
+    let mut response = agent
+        .get(url)
+        .call()
+        .map_err(|error| format!("Download failed. {error}"))?;
+    let mut bytes = Vec::new();
+    response
+        .body_mut()
+        .as_reader()
+        .take(scrupulous_studio_doc::MAX_FILE_BYTES as u64 + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|error| format!("Could not read download. {error}"))?;
+    if bytes.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
+        return Err("The downloaded document exceeds the file size limit.".into());
+    }
+    Ok(bytes)
+}
+
 impl Desktop {
+    fn update_library_download(&mut self, ctx: &egui::Context) {
+        if let Some((id, receiver)) = &self.library_download {
+            let id = *id;
+            match receiver.try_recv() {
+                Ok(result) => {
+                    self.library_download = None;
+                    self.app.finish_library_download(id, result);
+                }
+                Err(TryRecvError::Disconnected) => {
+                    self.library_download = None;
+                    self.app
+                        .finish_library_download(id, Err("The download was interrupted.".into()));
+                }
+                Err(TryRecvError::Empty) => {}
+            }
+        }
+        if let Some(request) = self.app.take_library_download_request() {
+            let (tx, rx) = mpsc::channel();
+            let ctx = ctx.clone();
+            thread::spawn(move || {
+                let result = download_library_document(&request.url);
+                let _ = tx.send(result);
+                ctx.request_repaint();
+            });
+            self.library_download = Some((request.id, rx));
+        }
+    }
+
     fn new(
         session: Option<Session>,
         ctx: &egui::Context,
@@ -307,6 +364,7 @@ impl Desktop {
             pdf_load: None,
             adaptive_load: None,
             transcription_load: None,
+            library_download: None,
             transcription_folder: None,
             transcription_bookmarks_file,
             pdf_review: None,
@@ -3348,6 +3406,7 @@ impl eframe::App for Desktop {
     }
 
     fn logic(&mut self, ctx: &egui::Context, _: &mut eframe::Frame) {
+        self.update_library_download(ctx);
         self.poll_pdf_load(ctx);
         self.poll_adaptive_document_load(ctx);
         self.poll_finder_open_document(ctx);
@@ -3417,6 +3476,7 @@ impl eframe::App for Desktop {
         self.update_audio();
         self.update_table_read(ui.ctx());
         let ctx = ui.ctx().clone();
+        self.update_library_download(&ctx);
         if let Some(action) = self.app.file_action.take() {
             self.request(action, &ctx);
         }
@@ -3998,6 +4058,7 @@ mod tests {
             pdf_load: None,
             adaptive_load: None,
             transcription_load: None,
+            library_download: None,
             transcription_folder: None,
             transcription_bookmarks_file: dir.join("transcription-bookmarks.json"),
             pdf_review: None,

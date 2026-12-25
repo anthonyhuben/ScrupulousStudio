@@ -22,6 +22,7 @@ pub mod inspector;
 pub use inspector::InspectorMode;
 mod invisibles;
 mod library_window;
+pub use library_window::LibraryDownloadRequest;
 mod menu;
 mod more_continues;
 mod names;
@@ -536,6 +537,7 @@ impl std::ops::Index<&str> for ControlRects {
 
 pub struct ScriptApp {
     pub(crate) library_window: Option<library_window::LibraryWindow>,
+    library_download_id: u64,
     storyboard_state: storyboard::StoryboardState,
     transcription_library: transcription_library::LibraryView,
     pitch_deck_state: pitch_deck::PitchDeckState,
@@ -835,6 +837,7 @@ impl ScriptApp {
         }
         Self {
             library_window: None,
+            library_download_id: 0,
             library: library.clone(),
             storyboard_state: storyboard::StoryboardState::default(),
             transcription_library: Default::default(),

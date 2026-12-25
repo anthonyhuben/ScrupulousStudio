@@ -1,4 +1,4 @@
-//! Bundled documents available from the Library window.
+//! Catalog and on-demand downloads for the Library window.
 use crate::ScriptApp;
 use scrupulous_studio_engine::Session;
 use std::path::Path;
@@ -11,10 +11,9 @@ struct LibraryEntry {
     description: &'static str,
     credit: &'static str,
     filename: &'static str,
-    bytes: &'static [u8],
 }
 
-// Keep the catalog independent of the filesystem at runtime, including on the web.
+// Only metadata is compiled into the app. Documents live in the GitHub repository.
 const ENTRIES: &[LibraryEntry] = &[
     LibraryEntry {
         title: "His Girl Friday",
@@ -24,7 +23,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "A newspaper editor tries to keep his star reporter from leaving the newsroom.",
         credit: "Shooting draft based on The Front Page by Ben Hecht and Charles MacArthur. Source contains a missing-page marker.",
         filename: "his-girl-friday.scrupulous",
-        bytes: include_bytes!("../../../library/screenplays/his-girl-friday.scrupulous"),
     },
     LibraryEntry {
         title: "Meet John Doe",
@@ -34,7 +32,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "A fabricated letter creates a national sensation and draws a reporter into a growing movement.",
         credit: "Based on a story by Richard Connell and Robert Presnell. Source from IMSDb.",
         filename: "meet-john-doe.scrupulous",
-        bytes: include_bytes!("../../../library/screenplays/meet-john-doe.scrupulous"),
     },
     LibraryEntry {
         title: "The Stranger",
@@ -44,7 +41,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "An investigator follows a fugitive to a small Connecticut town.",
         credit: "Adapted by Victor Trivas and Decla Dunning from a story by Trivas. The shooting script retains alternate pages and setup numbers.",
         filename: "the-stranger.scrupulous",
-        bytes: include_bytes!("../../../library/screenplays/the-stranger.scrupulous"),
     },
     LibraryEntry {
         title: "Alice’s Adventures in Wonderland",
@@ -54,7 +50,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "Alice follows a White Rabbit into a world of curious creatures and impossible events.",
         credit: "Text from Project Gutenberg. Chapter headings, verse, and italic emphasis are retained. Illustrations are omitted.",
         filename: "alices-adventures-in-wonderland.scrupulous",
-        bytes: include_bytes!("../../../library/novels/alices-adventures-in-wonderland.scrupulous"),
     },
     LibraryEntry {
         title: "Moby-Dick, or The Whale",
@@ -64,7 +59,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "Ishmael recounts the voyage of the Pequod and Captain Ahab’s pursuit of the white whale.",
         credit: "Text from Project Gutenberg. Includes the etymology, extracts, 135 chapters, and epilogue.",
         filename: "moby-dick-or-the-whale.scrupulous",
-        bytes: include_bytes!("../../../library/novels/moby-dick-or-the-whale.scrupulous"),
     },
     LibraryEntry {
         title: "The Wonderful Wizard of Oz",
@@ -74,7 +68,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "Dorothy and her friends travel through Oz in search of the great Wizard.",
         credit: "Text from Project Gutenberg. Includes the dedication, introduction, and 24 chapters. Illustrations are omitted.",
         filename: "the-wonderful-wizard-of-oz.scrupulous",
-        bytes: include_bytes!("../../../library/novels/the-wonderful-wizard-of-oz.scrupulous"),
     },
     LibraryEntry {
         title: "Little Women; Or, Meg, Jo, Beth, and Amy",
@@ -84,7 +77,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "The four March sisters grow up together, facing the joys and hardships of family life.",
         credit: "Text from Project Gutenberg. Includes both parts, all 47 chapters, and embedded verse and letters. Illustrations are omitted.",
         filename: "little-women.scrupulous",
-        bytes: include_bytes!("../../../library/novels/little-women.scrupulous"),
     },
     LibraryEntry {
         title: "The Count of Monte Cristo",
@@ -94,7 +86,6 @@ const ENTRIES: &[LibraryEntry] = &[
         description: "Edmond Dantès escapes imprisonment and returns under a new identity to pursue those who betrayed him.",
         credit: "Text from Project Gutenberg. Includes five volumes, 117 chapters, and footnotes. Illustrations are omitted.",
         filename: "the-count-of-monte-cristo.scrupulous",
-        bytes: include_bytes!("../../../library/novels/the-count-of-monte-cristo.scrupulous"),
     },
 ];
 
@@ -103,6 +94,16 @@ pub(crate) struct LibraryWindow {
     query: String,
     form: String,
     selected: usize,
+    pending: Option<(u64, usize)>,
+    request: Option<LibraryDownloadRequest>,
+    error: Option<String>,
+}
+
+/// A document to fetch from the public Library repository.
+#[derive(Clone)]
+pub struct LibraryDownloadRequest {
+    pub id: u64,
+    pub url: String,
 }
 
 impl LibraryEntry {
@@ -114,25 +115,79 @@ impl LibraryEntry {
                     .any(|field| field.to_lowercase().contains(query)))
     }
 
-    fn session(&self) -> Result<Session, String> {
-        let document = scrupulous_switcher::decode(Path::new(self.filename), self.bytes)
+    fn url(&self) -> String {
+        let folder = match self.form {
+            "Screenplay" => "screenplays",
+            "Novel" => "novels",
+            _ => unreachable!("Unknown Library form"),
+        };
+        format!(
+            "https://raw.githubusercontent.com/anthonyhuben/ScrupulousStudio/main/library/{folder}/{}",
+            self.filename
+        )
+    }
+
+    fn session(&self, bytes: &[u8]) -> Result<Session, String> {
+        if bytes.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
+            return Err("The downloaded document exceeds the file size limit.".into());
+        }
+        let document = scrupulous_switcher::decode(Path::new(self.filename), bytes)
             .map_err(|error| error.to_string())?;
         Session::new(document).map_err(|error| error.to_string())
     }
 }
 
 impl ScriptApp {
-    fn open_library_entry(&mut self, index: usize) -> bool {
-        let Some(entry) = ENTRIES.get(index) else {
-            return false;
+    fn request_library_entry(&mut self, index: usize) {
+        let (Some(entry), Some(window)) = (ENTRIES.get(index), self.library_window.as_mut()) else {
+            return;
         };
-        let session = match entry.session() {
-            Ok(session) => session,
+        if window.pending.is_some() {
+            return;
+        }
+        self.library_download_id += 1;
+        let id = self.library_download_id;
+        window.pending = Some((id, index));
+        window.error = None;
+        window.request = Some(LibraryDownloadRequest {
+            id,
+            url: entry.url(),
+        });
+        window.selected = index;
+    }
+
+    /// Take the next download request for the platform host to execute.
+    pub fn take_library_download_request(&mut self) -> Option<LibraryDownloadRequest> {
+        self.library_window.as_mut()?.request.take()
+    }
+
+    /// Deliver a completed download on the UI thread. Closed windows discard stale results.
+    pub fn finish_library_download(&mut self, id: u64, result: Result<Vec<u8>, String>) {
+        let Some(window) = self.library_window.as_mut() else {
+            return;
+        };
+        let Some((pending_id, index)) = window.pending else {
+            return;
+        };
+        if pending_id != id {
+            return;
+        }
+        window.pending = None;
+        window.request = None;
+        let result = result.and_then(|bytes| self.open_library_entry(index, &bytes));
+        match result {
+            Ok(()) => self.library_window = None,
             Err(error) => {
-                self.error = Some(format!("Could not open {} — {error}", entry.title));
-                return false;
+                if let Some(window) = self.library_window.as_mut() {
+                    window.error = Some(error);
+                }
             }
-        };
+        }
+    }
+
+    fn open_library_entry(&mut self, index: usize, bytes: &[u8]) -> Result<(), String> {
+        let entry = ENTRIES.get(index).ok_or("Unknown Library document.")?;
+        let session = entry.session(bytes)?;
         if !self
             .library
             .projects
@@ -150,12 +205,12 @@ impl ScriptApp {
                 self.create_project("Library".into());
             }
         }
-        // The session has no file path, so saving cannot overwrite the bundled original.
+        // The downloaded copy has no local file path until the user saves it.
         if self.adopt_session(session) {
             self.status = format!("Opened {} from Library", entry.title);
-            true
+            Ok(())
         } else {
-            false
+            Err("Could not open the downloaded document.".into())
         }
     }
 
@@ -175,33 +230,35 @@ impl ScriptApp {
                 ui.label(egui::RichText::new("Public domain collection").strong());
                 ui.label(
                     egui::RichText::new(
-                        "Open a copy in your workspace. Rights may vary by jurisdiction.",
+                        "Download a copy from GitHub to open it. Internet access is required. Rights may vary by jurisdiction.",
                     )
                     .color(palette.muted),
                 );
                 ui.add_space(6.0);
-                ui.add(
-                    egui::TextEdit::singleline(&mut state.query)
-                        .hint_text("Search titles, authors, or years")
-                        .desired_width(f32::INFINITY),
-                );
-                let mut forms: Vec<_> = ENTRIES.iter().map(|entry| entry.form).collect();
-                forms.sort_unstable();
-                forms.dedup();
-                ui.horizontal(|ui| {
-                    ui.label("Form");
-                    egui::ComboBox::from_id_salt("library-form")
-                        .selected_text(if state.form.is_empty() {
-                            "All forms"
-                        } else {
-                            &state.form
-                        })
-                        .show_ui(ui, |ui| {
-                            ui.selectable_value(&mut state.form, String::new(), "All forms");
-                            for form in forms {
-                                ui.selectable_value(&mut state.form, form.into(), form);
-                            }
-                        });
+                ui.add_enabled_ui(state.pending.is_none(), |ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut state.query)
+                            .hint_text("Search titles, authors, or years")
+                            .desired_width(f32::INFINITY),
+                    );
+                    let mut forms: Vec<_> = ENTRIES.iter().map(|entry| entry.form).collect();
+                    forms.sort_unstable();
+                    forms.dedup();
+                    ui.horizontal(|ui| {
+                        ui.label("Form");
+                        egui::ComboBox::from_id_salt("library-form")
+                            .selected_text(if state.form.is_empty() {
+                                "All forms"
+                            } else {
+                                &state.form
+                            })
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(&mut state.form, String::new(), "All forms");
+                                for form in forms {
+                                    ui.selectable_value(&mut state.form, form.into(), form);
+                                }
+                            });
+                    });
                 });
                 let query = state.query.trim().to_lowercase();
                 let visible: Vec<_> = ENTRIES
@@ -238,7 +295,7 @@ impl ScriptApp {
                                 });
                         });
                         ui.separator();
-                        ui.vertical(|ui| library_details(ui, state.selected, &mut open_entry));
+                        ui.vertical(|ui| library_details(ui, state.selected, state.pending.is_some(), state.error.as_deref(), &mut open_entry));
                     });
                 } else {
                     egui::ScrollArea::vertical()
@@ -248,16 +305,14 @@ impl ScriptApp {
                             library_list(ui, &visible, &mut state, &mut open_entry)
                         });
                     ui.separator();
-                    library_details(ui, state.selected, &mut open_entry);
+                    library_details(ui, state.selected, state.pending.is_some(), state.error.as_deref(), &mut open_entry);
                 }
             });
-        if let Some(index) = open_entry
-            && self.open_library_entry(index)
-        {
-            return;
-        }
         if open {
             self.library_window = Some(state);
+            if let Some(index) = open_entry {
+                self.request_library_entry(index);
+            }
         }
     }
 }
@@ -274,16 +329,23 @@ fn library_list(
             state.selected == index,
             format!("{}\n{} · {}", entry.title, entry.author, entry.year),
         );
-        if response.clicked() {
+        if state.pending.is_none() && response.clicked() {
             state.selected = index;
+            state.error = None;
         }
-        if response.double_clicked() {
+        if state.pending.is_none() && response.double_clicked() {
             *open = Some(index);
         }
     }
 }
 
-fn library_details(ui: &mut egui::Ui, index: usize, open: &mut Option<usize>) {
+fn library_details(
+    ui: &mut egui::Ui,
+    index: usize,
+    downloading: bool,
+    error: Option<&str>,
+    open: &mut Option<usize>,
+) {
     let entry = &ENTRIES[index];
     ui.heading(entry.title);
     ui.label(format!(
@@ -295,8 +357,17 @@ fn library_details(ui: &mut egui::Ui, index: usize, open: &mut Option<usize>) {
     ui.add_space(6.0);
     ui.label(entry.credit);
     ui.add_space(10.0);
-    if ui.button("Open document").clicked() {
+    if ui
+        .add_enabled(!downloading, egui::Button::new("Download and open"))
+        .clicked()
+    {
         *open = Some(index);
+    }
+    if downloading {
+        ui.label("Downloading…");
+    }
+    if let Some(error) = error {
+        ui.colored_label(egui::Color32::LIGHT_RED, error);
     }
 }
 
@@ -304,10 +375,29 @@ fn library_details(ui: &mut egui::Ui, index: usize, open: &mut Option<usize>) {
 mod tests {
     use super::*;
 
+    fn bytes(entry: &LibraryEntry) -> Vec<u8> {
+        let folder = if entry.form == "Screenplay" {
+            "screenplays"
+        } else {
+            "novels"
+        };
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../library")
+            .join(folder)
+            .join(entry.filename);
+        std::fs::read(path).unwrap()
+    }
+
+    impl LibraryEntry {
+        fn test_session(&self) -> Result<Session, String> {
+            self.session(&bytes(self))
+        }
+    }
+
     #[test]
-    fn bundled_entries_open_as_unsaved_documents() {
+    fn repository_entries_open_as_unsaved_documents() {
         for entry in ENTRIES {
-            let session = entry.session().unwrap();
+            let session = entry.test_session().unwrap();
             assert_eq!(session.document.title_page.title, entry.title);
             match entry.form {
                 "Screenplay" => assert!(session.document.kind.is_screenplay()),
@@ -325,7 +415,7 @@ mod tests {
             .iter()
             .find(|entry| entry.author == "Lewis Carroll")
             .unwrap()
-            .session()
+            .test_session()
             .unwrap()
             .document;
         assert_eq!(document.title_page.author, "Lewis Carroll");
@@ -357,7 +447,7 @@ mod tests {
             .iter()
             .find(|entry| entry.author == "Herman Melville")
             .unwrap()
-            .session()
+            .test_session()
             .unwrap()
             .document;
         assert_eq!(document.title_page.author, "Herman Melville");
@@ -387,7 +477,7 @@ mod tests {
             .iter()
             .find(|entry| entry.author == "L. Frank Baum")
             .unwrap()
-            .session()
+            .test_session()
             .unwrap()
             .document;
         assert_eq!(document.title_page.author, "L. Frank Baum");
@@ -419,7 +509,7 @@ mod tests {
             .iter()
             .find(|entry| entry.author == "Louisa May Alcott")
             .unwrap()
-            .session()
+            .test_session()
             .unwrap()
             .document;
         assert_eq!(document.title_page.author, "Louisa May Alcott");
@@ -457,7 +547,7 @@ mod tests {
             .iter()
             .find(|entry| entry.title == "The Count of Monte Cristo")
             .unwrap()
-            .session()
+            .test_session()
             .unwrap()
             .document;
         assert_eq!(
@@ -502,10 +592,10 @@ mod tests {
             app.menu_action_state(crate::MenuAction::Library, &ctx)
                 .enabled
         );
-        assert!(app.open_library_entry(0));
+        assert!(app.open_library_entry(0, &bytes(&ENTRIES[0])).is_ok());
         let first = app.active_document;
         assert!(app.session.path.is_none());
-        assert!(app.open_library_entry(1));
+        assert!(app.open_library_entry(1, &bytes(&ENTRIES[1])).is_ok());
         assert_ne!(first, app.active_document);
         assert_eq!(app.session.document.title_page.title, ENTRIES[1].title);
         assert!(app.library.projects.iter().any(|project| {
@@ -514,22 +604,74 @@ mod tests {
                 .iter()
                 .any(|document| document.id == first && document.title == ENTRIES[0].title)
         }));
-        assert!(app.open_library_entry(3));
+        assert!(app.open_library_entry(3, &bytes(&ENTRIES[3])).is_ok());
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
-        assert!(app.open_library_entry(4));
+        assert!(app.open_library_entry(4, &bytes(&ENTRIES[4])).is_ok());
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
-        assert!(app.open_library_entry(5));
+        assert!(app.open_library_entry(5, &bytes(&ENTRIES[5])).is_ok());
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
-        assert!(app.open_library_entry(6));
+        assert!(app.open_library_entry(6, &bytes(&ENTRIES[6])).is_ok());
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
-        assert!(app.open_library_entry(7));
+        assert!(app.open_library_entry(7, &bytes(&ENTRIES[7])).is_ok());
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.unsaved());
+    }
+
+    #[test]
+    fn downloads_use_catalog_urls_and_open_only_after_success() {
+        let mut app = ScriptApp::without_document();
+        app.library_window = Some(LibraryWindow::default());
+        assert!(app.take_library_download_request().is_none());
+        app.request_library_entry(3);
+        let request = app.take_library_download_request().unwrap();
+        assert_eq!(
+            request.url,
+            "https://raw.githubusercontent.com/anthonyhuben/ScrupulousStudio/main/library/novels/alices-adventures-in-wonderland.scrupulous"
+        );
+        assert!(app.take_library_download_request().is_none());
+        app.finish_library_download(request.id, Err("Network unavailable".into()));
+        let window = app.library_window.as_ref().unwrap();
+        assert_eq!(window.error.as_deref(), Some("Network unavailable"));
+        assert!(window.pending.is_none());
+
+        app.request_library_entry(3);
+        let retry = app.take_library_download_request().unwrap();
+        assert_ne!(request.id, retry.id);
+        app.finish_library_download(request.id, Ok(bytes(&ENTRIES[0])));
+        assert!(app.library_window.as_ref().unwrap().pending.is_some());
+        app.finish_library_download(retry.id, Ok(bytes(&ENTRIES[3])));
+        assert!(app.library_window.is_none());
+        assert_eq!(app.session.document.title_page.title, ENTRIES[3].title);
+        assert!(app.session.path.is_none());
+    }
+
+    #[test]
+    fn closing_window_discards_downloads_and_oversized_files_can_be_retried() {
+        let mut app = ScriptApp::without_document();
+        app.library_window = Some(LibraryWindow::default());
+        app.request_library_entry(0);
+        let old = app.take_library_download_request().unwrap();
+        app.library_window = None;
+        app.library_window = Some(LibraryWindow::default());
+        app.request_library_entry(1);
+        let current = app.take_library_download_request().unwrap();
+        app.finish_library_download(old.id, Ok(bytes(&ENTRIES[0])));
+        assert_eq!(
+            app.library_window.as_ref().unwrap().pending,
+            Some((current.id, 1))
+        );
+        app.finish_library_download(
+            current.id,
+            Ok(vec![0; scrupulous_studio_doc::MAX_FILE_BYTES + 1]),
+        );
+        assert!(app.library_window.as_ref().unwrap().error.is_some());
+        app.request_library_entry(1);
+        assert!(app.take_library_download_request().is_some());
     }
 
     #[test]

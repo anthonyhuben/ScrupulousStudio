@@ -37,6 +37,10 @@ const STORAGE_TOOLBAR_ICON_COLOR: &str = "scriptcraft_toolbar_icon_color";
 const STORAGE_TRANSCRIPTION_BOOKMARKS: &str = "scriptcraft_transcription_bookmarks";
 
 enum WebMsg {
+    LibraryDownloaded {
+        id: u64,
+        result: Result<Vec<u8>, String>,
+    },
     TranscriptionFolderOpened(Result<Option<(String, TranscriptionLibrary)>, String>),
     AmbientAudioError(String),
     TypewriterSoundsLoaded(Result<(AudioBuffer, AudioBuffer), String>),
@@ -451,6 +455,27 @@ async fn load_typewriter_sounds(
     let key = load_audio_buffer(context, "keyany.wav").await?;
     let carriage_return = load_audio_buffer(context, "keyenter.wav").await?;
     Ok((key, carriage_return))
+}
+
+async fn download_library_document(url: &str) -> Result<Vec<u8>, String> {
+    let window = web_sys::window().ok_or("The browser window is unavailable.")?;
+    let response = wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(url))
+        .await
+        .map_err(|error| format!("Download failed. {}", audio_error(error)))?
+        .dyn_into::<Response>()
+        .map_err(audio_error)?;
+    if !response.ok() {
+        return Err(format!("Download failed. HTTP {}.", response.status()));
+    }
+    let buffer =
+        wasm_bindgen_futures::JsFuture::from(response.array_buffer().map_err(audio_error)?)
+            .await
+            .map_err(audio_error)?;
+    let bytes = js_sys::Uint8Array::new(&buffer);
+    if bytes.length() as usize > scrupulous_studio_doc::MAX_FILE_BYTES {
+        return Err("The downloaded document exceeds the file size limit.".into());
+    }
+    Ok(bytes.to_vec())
 }
 
 async fn load_audio_buffer(context: &AudioContext, file: &str) -> Result<AudioBuffer, String> {
@@ -1930,6 +1955,9 @@ impl eframe::App for WebApp {
         let ctx = ui.ctx().clone();
         while let Ok(msg) = self.rx.try_recv() {
             match msg {
+                WebMsg::LibraryDownloaded { id, result } => {
+                    self.app.finish_library_download(id, result)
+                }
                 WebMsg::TranscriptionFolderOpened(result) => {
                     self.app.finish_transcription_load(result)
                 }
@@ -2154,6 +2182,18 @@ impl eframe::App for WebApp {
         }
 
         self.app.ui(ui);
+        if let Some(request) = self.app.take_library_download_request() {
+            let tx = self.tx.clone();
+            let ctx = ctx.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let result = download_library_document(&request.url).await;
+                let _ = tx.send(WebMsg::LibraryDownloaded {
+                    id: request.id,
+                    result,
+                });
+                ctx.request_repaint();
+            });
+        }
         let cancel_pdf_import = self
             .pdf_import
             .as_mut()

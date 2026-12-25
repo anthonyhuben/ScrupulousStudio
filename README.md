@@ -402,6 +402,12 @@ apps/
 
 <br>
 
+## Library
+
+The Library window lists public-domain screenplays and novels. Choose **Download and open** to fetch an editable copy from the [GitHub library](https://github.com/anthonyhuben/ScrupulousStudio/tree/main/library). Internet access is required for each download. Save the opened document to keep a local copy.
+
+The catalog is included in the app, while the Library documents remain in the repository and are excluded from application packages. See [attribution and rights information](ATTRIBUTION.md) for individual works.
+
 ## Get started
 
 [Download Scrupulous for macOS, Windows, or Linux](https://github.com/anthonyhuben/ScrupulousStudio/releases/latest).
