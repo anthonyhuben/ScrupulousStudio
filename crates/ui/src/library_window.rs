@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+        author: "Charles Dickens",
+        year: "1843",
+        form: "Novel",
+        description: "Ebenezer Scrooge encounters the spirits of Christmas and reconsiders his life.",
+        credit: "Text from Project Gutenberg. Includes the preface, five staves, verse, and italic emphasis. Illustrations are omitted.",
+        filename: "a-christmas-carol.scrupulous",
+    },
+    LibraryEntry {
         title: "The Count of Monte Cristo",
         author: "Alexandre Dumas and Auguste Maquet",
         year: "1844–1846",
@@ -660,6 +669,56 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn christmas_carol_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.author == "Charles Dickens")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "Charles Dickens");
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(
+            chapters,
+            [
+                "STAVE ONE.",
+                "STAVE TWO.",
+                "STAVE THREE.",
+                "STAVE FOUR.",
+                "STAVE FIVE."
+            ]
+        );
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Subtitle"))
+                .count(),
+            5
+        );
+        assert!(document.paragraphs.iter().any(|p| p.text == "PREFACE"));
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Poetry / Verse"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
