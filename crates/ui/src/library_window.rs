@@ -52,7 +52,7 @@ const ENTRIES: &[LibraryEntry] = &[
         year: "1865",
         form: "Novel",
         description: "Alice follows a White Rabbit into a world of curious creatures and impossible events.",
-        credit: "Text from Project Gutenberg eBook 11. Chapter headings, verse, and italic emphasis are retained. Illustrations are omitted.",
+        credit: "Text from Project Gutenberg. Chapter headings, verse, and italic emphasis are retained. Illustrations are omitted.",
         filename: "alices-adventures-in-wonderland.scrupulous",
         bytes: include_bytes!("../../../library/novels/alices-adventures-in-wonderland.scrupulous"),
     },
