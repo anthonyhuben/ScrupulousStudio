@@ -56,6 +56,16 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "alices-adventures-in-wonderland.scrupulous",
         bytes: include_bytes!("../../../library/novels/alices-adventures-in-wonderland.scrupulous"),
     },
+    LibraryEntry {
+        title: "Moby-Dick, or The Whale",
+        author: "Herman Melville",
+        year: "1851",
+        form: "Novel",
+        description: "Ishmael recounts the voyage of the Pequod and Captain Ahab’s pursuit of the white whale.",
+        credit: "Text from Project Gutenberg. Includes the etymology, extracts, 135 chapters, and epilogue.",
+        filename: "moby-dick-or-the-whale.scrupulous",
+        bytes: include_bytes!("../../../library/novels/moby-dick-or-the-whale.scrupulous"),
+    },
 ];
 
 #[derive(Default)]
@@ -283,7 +293,7 @@ mod tests {
     fn alice_retains_novel_structure() {
         let document = ENTRIES
             .iter()
-            .find(|entry| entry.form == "Novel")
+            .find(|entry| entry.author == "Lewis Carroll")
             .unwrap()
             .session()
             .unwrap()
@@ -308,6 +318,36 @@ mod tests {
                 .paragraphs
                 .iter()
                 .any(|p| !p.style_ranges.is_empty())
+        );
+    }
+
+    #[test]
+    fn moby_dick_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.author == "Herman Melville")
+            .unwrap()
+            .session()
+            .unwrap()
+            .document;
+        assert_eq!(document.title_page.author, "Herman Melville");
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(chapters.len(), 138);
+        assert!(chapters[0].starts_with("ETYMOLOGY."));
+        assert!(chapters[137].eq_ignore_ascii_case("Epilogue"));
+        for (number, chapter) in chapters[2..137].iter().enumerate() {
+            assert!(chapter.starts_with(&format!("CHAPTER {}.", number + 1)));
+        }
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Poetry / Verse"))
         );
     }
 
@@ -339,6 +379,9 @@ mod tests {
                 .any(|document| document.id == first && document.title == ENTRIES[0].title)
         }));
         assert!(app.open_library_entry(3));
+        assert!(app.session.document.kind.is_novel());
+        assert!(app.session.path.is_none());
+        assert!(app.open_library_entry(4));
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.unsaved());
