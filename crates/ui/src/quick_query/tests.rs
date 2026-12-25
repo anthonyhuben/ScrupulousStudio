@@ -187,3 +187,34 @@ fn clearing_blocks_preserves_intentional_line_breaks_and_inline_prose() {
         assert_eq!(retained, expected);
     }
 }
+
+#[test]
+fn source_discovery_and_cross_reference_views() {
+    let sources = ask("/sources quiet");
+    for label in [
+        "WordNet",
+        "Wiktionary",
+        "Webster’s 1913",
+        "Webster’s 1828",
+        "Fallows",
+        "Ordway",
+        "Roget",
+        "CMUdict",
+    ] {
+        assert!(sources.contains(label), "{label} in {sources}");
+    }
+    assert_eq!(ask("/which sources cover quiet?"), sources);
+    assert!(ask("/sources qzxq").contains("No exact source coverage"));
+    assert!(ask("/explore swam").contains("base form swim"));
+    let evidence = ask("/evidence quiet");
+    assert!(evidence.contains("Synonym · calm —") && evidence.contains("Antonym"));
+    let relation = ask("/relate night | knight");
+    assert!(relation.contains("Homophones — CMUdict"), "{relation}");
+    assert!(ask("/relate quiet").contains("quiet | silent"));
+    let concepts = ask("/concepts quiet");
+    assert!(concepts.contains("Roget’s Thesaurus (1911)"));
+    let number = scrupulous_suggest::roget::lookup("quiet", 1)[0].number;
+    let concept = ask(&format!("/concept {number}"));
+    assert!(concept.starts_with(&format!("{number}.")));
+    assert!(ask("/concept 0").contains("concept number"));
+}

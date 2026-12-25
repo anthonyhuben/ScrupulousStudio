@@ -1,3 +1,4 @@
+mod explore;
 mod facts;
 mod reference;
 mod sounds;
@@ -14,6 +15,7 @@ const MAX_CHOICES: usize = 30;
 const MAX_TERM_CHARS: usize = 120;
 const HELP: &str = "Start a line with / and press Return. /clear removes answers.
 Overview · /all quiet · /compare drift · /sources
+Explore · /explore quiet · /sources quiet · /evidence quiet · /relate quiet | silent · /concept 1 · /concepts quiet
 Meanings · /define bank · /senses bank · /sense 2 bank · /verb drift · /examples drift · /forms swim
 Word choice · /consensus quiet · /thesaurus quiet · /synonym quiet · /antonym sparse · /related raven · /hypernyms raven
 Sounds · /sound night · /pronounce epitome · /syllables a quiet night · /rhyme design · /rhyme 2 design · /near-rhyme cat · /homophones lead · /alliterate knight
@@ -21,6 +23,8 @@ Discovery · /browse moon · /words moon · /spell beleive · /name Akala · /na
 Questions · /what rhymes with design? · /what is another word for quiet?";
 const FACT_HELP: &str = "\nLocal facts · /fact Who invented the telephone? · /fact settings";
 const SOURCES: &str = "Choose a source by putting a word after its command.
+Inspect coverage with /sources quiet or /explore quiet. Compare two words with /relate quiet | silent.
+Inspect source agreement with /evidence quiet. Browse Roget concepts with /concepts quiet or /concept 1.
 WordNet · /wordnet drift for numbered senses, examples and word relations. Filter with /noun, /verb, /adjective or /adverb.
 Wiktionary · /wiktionary swim for meanings, pronunciation, forms and related words.
 Historical dictionaries · /webster1828 apple · /webster1913 apple
@@ -417,6 +421,11 @@ fn parse(request: &str) -> (&'static str, &str) {
         ("words related to ", "related"),
         ("examples of ", "example"),
         ("forms of ", "forms"),
+        ("which sources cover ", "sources"),
+        ("which dictionaries contain ", "sources"),
+        ("where is the word ", "sources"),
+        ("explore the word ", "explore"),
+        ("what concepts include ", "concepts"),
         ("what is the meaning of ", "define"),
         ("what is the definition of ", "define"),
         ("definition of ", "define"),
@@ -435,6 +444,11 @@ fn parse(request: &str) -> (&'static str, &str) {
     let command = match keyword.to_ascii_lowercase().as_str() {
         "" | "help" | "commands" => "help",
         "sources" => "sources",
+        "explore" | "profile" => "explore",
+        "evidence" => "evidence",
+        "relate" | "connection" | "connections" => "relate",
+        "concept" => "concept",
+        "concepts" => "concepts",
         "all" | "overview" => "all",
         "compare" | "definitions" => "compare",
         "quick" | "define" | "definition" | "meaning" => "define",
@@ -482,7 +496,7 @@ fn answer_command(command: &str, term: &str) -> Answer {
     let term = term.trim_matches(['"', '\'', '“', '”', '‘', '’']).trim();
     match command {
         "help" => return (HELP.into(), None),
-        "sources" => return (SOURCES.into(), None),
+        "sources" if term.is_empty() => return (SOURCES.into(), None),
         "clear" => {
             return (
                 "Enter /clear by itself to remove earlier answers.".into(),
@@ -498,6 +512,9 @@ fn answer_command(command: &str, term: &str) -> Answer {
         _ => {}
     }
     let result = match command {
+        "sources" | "explore" | "evidence" | "relate" | "concept" | "concepts" => {
+            explore::answer(command, term)
+        }
         "synonym" | "antonym" | "thesaurus" => WordNet::get()
             .lookup(term)
             .and_then(|result| thesaurus_answer(command, &result)),

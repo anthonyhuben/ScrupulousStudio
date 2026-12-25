@@ -29,6 +29,14 @@ fn concepts() -> Option<&'static Vec<RogetConcept>> {
         .as_ref()
 }
 
+/// Look up a numbered concept in the 1911 edition.
+pub fn concept(number: usize) -> Option<RogetConcept> {
+    concepts()?
+        .iter()
+        .find(|concept| concept.number == number)
+        .cloned()
+}
+
 fn word_index(key: &str) -> Option<&'static WordIndex> {
     macro_rules! shards {
         ($($letter:ident),* $(,)?) => { [$(include_bytes!(concat!("../assets/roget1911/index/", stringify!($letter), ".zlib")) as &[u8]),*] };

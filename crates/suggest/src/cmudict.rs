@@ -217,3 +217,31 @@ pub fn syllable_counts(word: &str) -> Option<&'static [u8]> {
         .get(word.to_lowercase().as_str())
         .map(Vec::as_slice)
 }
+
+/// Describe sound relationships between two words without ranking whole lists.
+pub fn sound_links(left: &str, right: &str) -> Vec<&'static str> {
+    let left = left.to_lowercase();
+    let right = right.to_lowercase();
+    if left == right
+        || !left.chars().all(char::is_alphabetic)
+        || !right.chars().all(char::is_alphabetic)
+        || left.is_empty()
+        || right.is_empty()
+    {
+        return Vec::new();
+    }
+    [
+        ("Rhyme — CMUdict", cmu_rhyme_index()),
+        ("Rhyme — Wiktionary", wiktionary_rhyme_index()),
+        ("Near rhyme — CMUdict", near_rhyme_index()),
+        ("Homophones — CMUdict", homophone_index()),
+        ("Alliteration — CMUdict", alliteration_index()),
+    ]
+    .into_iter()
+    .filter_map(|(label, index)| {
+        indexed_words(index, &left)
+            .any(|word| word == right)
+            .then_some(label)
+    })
+    .collect()
+}
