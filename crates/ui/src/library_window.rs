@@ -66,6 +66,16 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "moby-dick-or-the-whale.scrupulous",
         bytes: include_bytes!("../../../library/novels/moby-dick-or-the-whale.scrupulous"),
     },
+    LibraryEntry {
+        title: "The Wonderful Wizard of Oz",
+        author: "L. Frank Baum",
+        year: "1900",
+        form: "Novel",
+        description: "Dorothy and her friends travel through Oz in search of the great Wizard.",
+        credit: "Text from Project Gutenberg. Includes the dedication, introduction, and 24 chapters. Illustrations are omitted.",
+        filename: "the-wonderful-wizard-of-oz.scrupulous",
+        bytes: include_bytes!("../../../library/novels/the-wonderful-wizard-of-oz.scrupulous"),
+    },
 ];
 
 #[derive(Default)]
@@ -352,6 +362,38 @@ mod tests {
     }
 
     #[test]
+    fn wizard_of_oz_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.author == "L. Frank Baum")
+            .unwrap()
+            .session()
+            .unwrap()
+            .document;
+        assert_eq!(document.title_page.author, "L. Frank Baum");
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Subtitle"))
+                .count(),
+            24
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Dedication"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Poetry / Verse"))
+        );
+    }
+
+    #[test]
     fn catalog_search_filters_by_form_and_author() {
         assert!(ENTRIES[0].matches("lederer", "Screenplay"));
         assert!(!ENTRIES[0].matches("lederer", "Novel"));
@@ -382,6 +424,9 @@ mod tests {
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.open_library_entry(4));
+        assert!(app.session.document.kind.is_novel());
+        assert!(app.session.path.is_none());
+        assert!(app.open_library_entry(5));
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.unsaved());
