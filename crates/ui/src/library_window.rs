@@ -76,6 +76,16 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "the-wonderful-wizard-of-oz.scrupulous",
         bytes: include_bytes!("../../../library/novels/the-wonderful-wizard-of-oz.scrupulous"),
     },
+    LibraryEntry {
+        title: "Little Women; Or, Meg, Jo, Beth, and Amy",
+        author: "Louisa May Alcott",
+        year: "1868–1869",
+        form: "Novel",
+        description: "The four March sisters grow up together, facing the joys and hardships of family life.",
+        credit: "Text from Project Gutenberg. Includes both parts, all 47 chapters, and embedded verse and letters. Illustrations are omitted.",
+        filename: "little-women.scrupulous",
+        bytes: include_bytes!("../../../library/novels/little-women.scrupulous"),
+    },
 ];
 
 #[derive(Default)]
@@ -394,6 +404,44 @@ mod tests {
     }
 
     #[test]
+    fn little_women_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.author == "Louisa May Alcott")
+            .unwrap()
+            .session()
+            .unwrap()
+            .document;
+        assert_eq!(document.title_page.author, "Louisa May Alcott");
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+                .count(),
+            47
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Part Heading"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Poetry / Verse"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
+    }
+
+    #[test]
     fn catalog_search_filters_by_form_and_author() {
         assert!(ENTRIES[0].matches("lederer", "Screenplay"));
         assert!(!ENTRIES[0].matches("lederer", "Novel"));
@@ -427,6 +475,9 @@ mod tests {
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.open_library_entry(5));
+        assert!(app.session.document.kind.is_novel());
+        assert!(app.session.path.is_none());
+        assert!(app.open_library_entry(6));
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.unsaved());
