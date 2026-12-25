@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Wuthering Heights",
+        author: "Emily Brontë",
+        year: "1847",
+        form: "Novel",
+        description: "The lives of two families on the Yorkshire moors are bound together by Heathcliff and Catherine.",
+        credit: "Text from Project Gutenberg. Includes all 34 chapters, scene breaks, verse, and italic emphasis. Illustrations are omitted.",
+        filename: "wuthering-heights.scrupulous",
+    },
+    LibraryEntry {
         title: "The Odyssey",
         author: "Homer",
         year: "c. 8th century BCE",
@@ -714,6 +723,43 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn wuthering_heights_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "Wuthering Heights")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "Emily Brontë");
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(chapters.len(), 34);
+        assert_eq!(chapters[0], "CHAPTER I");
+        assert_eq!(chapters[33], "CHAPTER XXXIV");
+        let count = |name| {
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some(name))
+                .count()
+        };
+        assert_eq!(count("Scene Break"), 11);
+        assert_eq!(count("Poetry / Verse"), 1);
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
