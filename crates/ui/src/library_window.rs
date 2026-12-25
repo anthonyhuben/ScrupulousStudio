@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "The Odyssey",
+        author: "Homer",
+        year: "c. 8th century BCE",
+        form: "Novel",
+        description: "Ulysses struggles to return to Ithaca after the Trojan War.",
+        credit: "English prose translation by Samuel Butler. Includes both prefaces, all 24 books, and footnotes. Illustrations are omitted.",
+        filename: "the-odyssey.scrupulous",
+    },
+    LibraryEntry {
         title: "Grimms’ Fairy Tales",
         author: "Jacob Grimm and Wilhelm Grimm",
         year: "1812",
