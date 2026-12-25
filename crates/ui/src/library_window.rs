@@ -86,6 +86,16 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
         bytes: include_bytes!("../../../library/novels/little-women.scrupulous"),
     },
+    LibraryEntry {
+        title: "The Count of Monte Cristo",
+        author: "Alexandre Dumas and Auguste Maquet",
+        year: "1844–1846",
+        form: "Novel",
+        description: "Edmond Dantès escapes imprisonment and returns under a new identity to pursue those who betrayed him.",
+        credit: "Text from Project Gutenberg. Includes five volumes, 117 chapters, and footnotes. Illustrations are omitted.",
+        filename: "the-count-of-monte-cristo.scrupulous",
+        bytes: include_bytes!("../../../library/novels/the-count-of-monte-cristo.scrupulous"),
+    },
 ];
 
 #[derive(Default)]
@@ -442,6 +452,42 @@ mod tests {
     }
 
     #[test]
+    fn monte_cristo_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "The Count of Monte Cristo")
+            .unwrap()
+            .session()
+            .unwrap()
+            .document;
+        assert_eq!(
+            document.title_page.author,
+            "Alexandre Dumas and Auguste Maquet"
+        );
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+                .count(),
+            117
+        );
+        assert!(document.paragraphs.iter().any(|p| p.text == "FOOTNOTES:"));
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.text.starts_with("[30]"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
+    }
+
+    #[test]
     fn catalog_search_filters_by_form_and_author() {
         assert!(ENTRIES[0].matches("lederer", "Screenplay"));
         assert!(!ENTRIES[0].matches("lederer", "Novel"));
@@ -478,6 +524,9 @@ mod tests {
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.open_library_entry(6));
+        assert!(app.session.document.kind.is_novel());
+        assert!(app.session.path.is_none());
+        assert!(app.open_library_entry(7));
         assert!(app.session.document.kind.is_novel());
         assert!(app.session.path.is_none());
         assert!(app.unsaved());
