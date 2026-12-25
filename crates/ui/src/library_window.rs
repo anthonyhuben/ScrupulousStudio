@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "The War of the Worlds",
+        author: "H. G. Wells",
+        year: "1898",
+        form: "Novel",
+        description: "A narrator recounts the Martian invasion of Earth and the collapse of familiar society.",
+        credit: "Text from Project Gutenberg. Includes the epigraph, both books, 27 chapters, and italic emphasis. Illustrations are omitted.",
+        filename: "the-war-of-the-worlds.scrupulous",
+    },
+    LibraryEntry {
         title: "Treasure Island",
         author: "Robert Louis Stevenson",
         year: "1883",
@@ -687,6 +696,71 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn war_of_the_worlds_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "The War of the Worlds")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "H. G. Wells");
+        let parts: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Part Heading"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(
+            parts,
+            [
+                "BOOK ONE
+THE COMING OF THE MARTIANS",
+                "BOOK TWO
+THE EARTH UNDER THE MARTIANS."
+            ]
+        );
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(chapters.len(), 27);
+        assert_eq!(chapters[0], "I.");
+        assert_eq!(chapters[16], "XVII.");
+        assert_eq!(chapters[17], "I.");
+        assert_eq!(chapters[26], "X.");
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Subtitle"))
+                .count(),
+            27
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.text == "THE EPILOGUE.")
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Epigraph"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
