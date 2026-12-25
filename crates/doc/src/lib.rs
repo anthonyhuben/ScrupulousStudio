@@ -719,6 +719,35 @@ impl Default for Document {
 }
 
 impl Document {
+    /// Resolve the original novel header to the chapter and page number layout.
+    pub fn running_header_template(&self) -> &str {
+        if self.kind.is_novel() && self.header_footer.header == "\t\t{{Page}}" {
+            "\t{{Chapter}}\t{{Page}}"
+        } else {
+            &self.header_footer.header
+        }
+    }
+
+    /// The chapter label and optional subtitle in a combined chapter heading.
+    pub fn chapter_heading_parts<'a>(&self, text: &'a str) -> (&'a str, Option<&'a str>) {
+        let text = text.trim();
+        if let Some((label, subtitle)) = text.split_once(". ") {
+            let mut words = label.split_whitespace();
+            let prefix = words.next().unwrap_or("");
+            if (prefix.eq_ignore_ascii_case("chapter")
+                || prefix.eq_ignore_ascii_case("book")
+                || prefix.eq_ignore_ascii_case("stave"))
+                && words.count() == 1
+                && !subtitle.trim().is_empty()
+            {
+                return (label.trim(), Some(subtitle.trim()));
+            }
+        }
+        (text, None)
+    }
+}
+
+impl Document {
     pub fn new_novel() -> Self {
         Self {
             kind: DocumentKind::Novel,
@@ -729,7 +758,7 @@ impl Document {
                 ..TitlePage::default()
             },
             header_footer: HeaderFooterSettings {
-                header: "\t\t{{Page}}".into(),
+                header: "\t{{Chapter}}\t{{Page}}".into(),
                 footer: String::new(),
                 show_header: true,
                 header_first_page: false,
@@ -754,10 +783,6 @@ impl Document {
                     kind: Element::SceneHeading,
                     definition: Some("Chapter Title".into()),
                     text: "Chapter One".into(),
-                    style: TextStyle {
-                        bold: true,
-                        ..Default::default()
-                    },
                     ..Paragraph::default()
                 },
                 Paragraph {

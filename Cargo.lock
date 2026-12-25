@@ -3761,7 +3761,9 @@ version = "0.6.0"
 dependencies = [
  "quick-xml 0.42.0",
  "scrupulous-studio-doc",
+ "scrupulous-studio-fonts",
  "serde",
+ "ttf-parser",
  "unicode-segmentation",
  "unicode-width",
 ]

@@ -872,14 +872,6 @@ impl ScriptApp {
                             )
                         };
                     let revisions = self.session.document.revisions.as_slice();
-                    let body_indent = if is_novel {
-                        self.session
-                            .document
-                            .element_definition("Body Text")
-                            .map_or(0.5, |d| d.first_line_indent)
-                    } else {
-                        format.first_line_indent
-                    };
                     let hanging_indent_px = if format.alignment
                         == scrupulous_studio_doc::TitleAlignment::Left
                     {
@@ -925,24 +917,13 @@ impl ScriptApp {
                         job.halign = align;
                         job.justify = format.alignment == scrupulous_studio_doc::TitleAlignment::Justify;
                         let s = buffer.as_str();
-                        let opens_with_dialogue = s.trim_start().starts_with('"')
-                            || s.trim_start().starts_with('“')
-                            || s.trim_start().starts_with('\'')
-                            || s.trim_start().starts_with('‘');
-                        let effective_indent_px =
-                            if format.alignment == scrupulous_studio_doc::TitleAlignment::Left {
-                                if is_novel && format.name == "First Paragraph" {
-                                    if opens_with_dialogue {
-                                        body_indent * 72.0 * scale
-                                    } else {
-                                        0.0
-                                    }
-                                } else {
-                                    format.first_line_indent.max(0.0) * 72.0 * scale
-                                }
-                            } else {
-                                0.0
-                            };
+                        let effective_indent_px = if matches!(format.alignment,
+                            scrupulous_studio_doc::TitleAlignment::Left | scrupulous_studio_doc::TitleAlignment::Justify)
+                        {
+                            format.first_line_indent.max(0.0) * 72.0 * scale
+                        } else {
+                            0.0
+                        };
                         if s.is_empty() {
                             // Empty paragraph (e.g. a brand-new line): a section-less job has a
                             // zero-height row, which made the caret invisible.
@@ -1025,41 +1006,79 @@ impl ScriptApp {
                             && !has_partial_selection
                             && !has_table_read_highlight
                         {
-                            let is_first_para = is_novel && format.name == "First Paragraph";
-                            if is_first_para
-                                && !opens_with_dialogue
-                                && let Some(first_char) = s.chars().next()
-                                && first_char.is_alphabetic()
+                            if is_novel && format.name == "First Paragraph" && !focused
+                                && !is_all_selected && s == p.text && paragraph_index > 0
+                                && matches!(self.session.document.element_name(
+                                    &self.session.document.paragraphs[paragraph_index - 1]
+                                ), "Chapter Title" | "Chapter Subtitle")
                             {
-                                let first_len = first_char.len_utf8();
-                                let mut initial_style = style;
-                                initial_style.bold = true;
-                                let initial_fmt = span_format(
-                                    SpanStyle::default(),
-                                    font_size * 1.35,
-                                    &initial_style,
-                                    line_height,
-                                    foreground,
-                                    scale,
-                                    &self.session.document,
+                                let end = scrupulous_studio_layout::paragraph_line_ends(
+                                    &self.session.document, p
+                                ).first().copied().unwrap_or(0);
+                                let mut normal = String::new();
+                                let mut reduced = String::new();
+                                let normal_fmt = span_format(
+                                    SpanStyle::default(), font_size, &style, line_height,
+                                    foreground, scale, &self.session.document,
                                 );
-                                let mut rest_fmt = span_format(
-                                    SpanStyle::default(),
-                                    font_size,
-                                    &style,
-                                    line_height,
-                                    foreground,
-                                    scale,
-                                    &self.session.document,
+                                let reduced_fmt = span_format(
+                                    SpanStyle::default(), font_size * 0.8, &style, line_height,
+                                    foreground, scale, &self.session.document,
                                 );
-                                if is_all_selected {
-                                    rest_fmt.background = sel_bg;
+                                for ch in s.chars().take(end) {
+                                    let upper: String = ch.to_uppercase().collect();
+                                    if ch.is_lowercase() && upper.chars().count() == 1 {
+                                        if !normal.is_empty() {
+                                            job.append(&normal, 0.0, normal_fmt.clone());
+                                            normal.clear();
+                                        }
+                                        reduced.push_str(&upper);
+                                    } else {
+                                        if !reduced.is_empty() {
+                                            job.append(&reduced, 0.0, reduced_fmt.clone());
+                                            reduced.clear();
+                                        }
+                                        normal.push(ch);
+                                    }
                                 }
-                                job.append(&s[..first_len], effective_indent_px, initial_fmt);
-                                job.append(&s[first_len..], 0.0, rest_fmt);
+                                if !normal.is_empty() { job.append(&normal, 0.0, normal_fmt.clone()); }
+                                if !reduced.is_empty() { job.append(&reduced, 0.0, reduced_fmt); }
+                                let rest: String = s.chars().skip(end).collect();
+                                job.append(&rest, 0.0, normal_fmt);
                                 return layout_job(ui, job);
                             }
-
+                            if is_novel && format.name == "Chapter Title" && s.is_ascii() {
+                                let (label, subtitle) = self.session.document.chapter_heading_parts(s);
+                                // Keep the number of display characters equal to the source so
+                                // TextEdit cursor offsets remain valid.
+                                if !label.is_empty() && s == s.trim() {
+                                    let title_fmt = span_format(
+                                        SpanStyle::default(), font_size, &style, line_height,
+                                        foreground, scale, &self.session.document,
+                                    );
+                                    job.append(&label.to_ascii_uppercase(), 0.0, title_fmt);
+                                    if let Some(subtitle) = subtitle
+                                        && s == format!("{label}. {subtitle}")
+                                    {
+                                        let subtitle_fmt = span_format(
+                                            SpanStyle::default(), 16.0 * scale,
+                                            &Default::default(), line_height, foreground, scale,
+                                            &self.session.document,
+                                        );
+                                        job.append("\n ", 0.0, subtitle_fmt.clone());
+                                        job.append(subtitle, 0.0, subtitle_fmt);
+                                        let mut galley = layout_job(ui, job);
+                                        let galley_mut = std::sync::Arc::make_mut(&mut galley);
+                                        for row in galley_mut.rows.iter_mut().skip(1) {
+                                            row.pos.y += 35.0 * scale;
+                                        }
+                                        galley_mut.rect.max.y += 35.0 * scale;
+                                        galley_mut.mesh_bounds.max.y += 35.0 * scale;
+                                        return galley;
+                                    }
+                                    return layout_job(ui, job);
+                                }
+                            }
                             let mut fmt = span_format(
                                 SpanStyle::default(),
                                 font_size,
@@ -2938,10 +2957,16 @@ impl ScriptApp {
                 let mut paragraph_pages = std::collections::BTreeMap::new();
                 let mut paragraph_rows = std::collections::BTreeMap::<Id, usize>::new();
                 for page in &self.session.layout.pages {
+                    let mut previous_row: Option<(Id, f32)> = None;
                     for line in &page.lines {
                         paragraph_pages.entry(line.paragraph).or_insert(page.number);
-                        if !line.generated {
+                        if !line.generated
+                            && previous_row.is_none_or(|(id, y)| {
+                                id != line.paragraph || (y - line.y).abs() > 4.0
+                            })
+                        {
                             *paragraph_rows.entry(line.paragraph).or_default() += 1;
+                            previous_row = Some((line.paragraph, line.y));
                         }
                     }
                 }
@@ -3386,6 +3411,18 @@ impl ScriptApp {
                                     );
                                     ui.style_mut().spacing.item_spacing = Vec2::ZERO;
                                     ui.add_space(metrics.top_margin * scale);
+                                    if self.session.document.kind.is_novel()
+                                        && group.first().is_some_and(|&index| {
+                                            self.session.document.element_name(
+                                                &self.session.document.paragraphs[index],
+                                            ) == "Chapter Title"
+                                        })
+                                    {
+                                        ui.add_space(
+                                            (paper_height * 0.255 - metrics.top_margin).max(0.0)
+                                                * scale,
+                                        );
+                                    }
                                     let col_w =
                                         ((paper_width - 180.0 - 18.0) / 2.0 * scale).max(50.0);
                                     let gutter_w = 18.0 * scale;
@@ -3552,20 +3589,32 @@ impl ScriptApp {
                                             let p = self.session.document.paragraphs[p_meta.index]
                                                 .clone();
                                             let format = self.session.document.element_format(&p);
-                                            let effective_space_before =
-                                                if self.session.document.kind
-                                                    == scrupulous_studio_doc::DocumentKind::Novel
-                                                    && format.name == "Poetry / Verse"
+                                            let follows_chapter =
+                                                self.session.document.kind.is_novel()
+                                                    && format.name == "First Paragraph"
                                                     && p_meta.index > 0
-                                                    && self.session.document.element_name(
-                                                        &self.session.document.paragraphs
-                                                            [p_meta.index - 1],
-                                                    ) == "Poetry / Verse"
-                                                {
-                                                    0.0
-                                                } else {
-                                                    format.space_before
-                                                };
+                                                    && matches!(
+                                                        self.session.document.element_name(
+                                                            &self.session.document.paragraphs
+                                                                [p_meta.index - 1]
+                                                        ),
+                                                        "Chapter Title" | "Chapter Subtitle"
+                                                    );
+                                            let effective_space_before = if follows_chapter {
+                                                2.5
+                                            } else if self.session.document.kind
+                                                == scrupulous_studio_doc::DocumentKind::Novel
+                                                && format.name == "Poetry / Verse"
+                                                && p_meta.index > 0
+                                                && self.session.document.element_name(
+                                                    &self.session.document.paragraphs
+                                                        [p_meta.index - 1],
+                                                ) == "Poetry / Verse"
+                                            {
+                                                0.0
+                                            } else {
+                                                format.space_before
+                                            };
                                             let space_before = if p_idx > 0 {
                                                 effective_space_before
                                                     * format.font_size
@@ -3619,23 +3668,36 @@ impl ScriptApp {
                         let pr = paper.response.rect;
                         let headers = &self.session.document.header_footer;
                         if headers.show_header && (page_num > 1 || headers.header_first_page) {
-                            let page_label = self
-                                .session
-                                .layout
-                                .pages
-                                .get(page_idx)
-                                .map_or_else(|| page_num.to_string(), |p| p.label.clone());
-                            ui.painter().text(
-                                pr.min + Vec2::new(width - 90.0 * scale, 36.0 * scale),
-                                Align2::RIGHT_TOP,
-                                format!("{page_label}."),
-                                document_display_font(
+                            if self.session.document.kind.is_novel()
+                                && let Some(page) = self.session.layout.pages.get(page_idx)
+                            {
+                                paint_novel_header(
+                                    ui.painter(),
+                                    pr.min,
+                                    scale,
                                     &self.session.document,
-                                    FONT_SIZE * scale,
-                                    &scrupulous_studio_doc::TextStyle::default(),
-                                ),
-                                foreground,
-                            );
+                                    page,
+                                    foreground,
+                                );
+                            } else {
+                                let page_label = self
+                                    .session
+                                    .layout
+                                    .pages
+                                    .get(page_idx)
+                                    .map_or_else(|| page_num.to_string(), |p| p.label.clone());
+                                ui.painter().text(
+                                    pr.min + Vec2::new(width - 90.0 * scale, 36.0 * scale),
+                                    Align2::RIGHT_TOP,
+                                    format!("{page_label}."),
+                                    document_display_font(
+                                        &self.session.document,
+                                        FONT_SIZE * scale,
+                                        &scrupulous_studio_doc::TextStyle::default(),
+                                    ),
+                                    foreground,
+                                );
+                            }
                         }
                         if paged
                             && self.session.document.revision_settings.show_page_colors
@@ -4102,17 +4164,28 @@ impl ScriptApp {
                         );
                         let headers = &self.session.document.header_footer;
                         if headers.show_header && (page.number > 1 || headers.header_first_page) {
-                            painter.text(
-                                r.min + Vec2::new((page.width - 90.0) * scale, 36.0 * scale),
-                                Align2::RIGHT_TOP,
-                                format!("{}.", page.label),
-                                document_display_font(
+                            if self.session.document.kind.is_novel() {
+                                paint_novel_header(
+                                    &painter,
+                                    r.min,
+                                    scale,
                                     &self.session.document,
-                                    FONT_SIZE * scale,
-                                    &scrupulous_studio_doc::TextStyle::default(),
-                                ),
-                                foreground,
-                            );
+                                    page,
+                                    foreground,
+                                );
+                            } else {
+                                painter.text(
+                                    r.min + Vec2::new((page.width - 90.0) * scale, 36.0 * scale),
+                                    Align2::RIGHT_TOP,
+                                    format!("{}.", page.label),
+                                    document_display_font(
+                                        &self.session.document,
+                                        FONT_SIZE * scale,
+                                        &scrupulous_studio_doc::TextStyle::default(),
+                                    ),
+                                    foreground,
+                                );
+                            }
                         }
                         for (line_index, line) in page.lines.iter().enumerate() {
                             let foreground = if !line.generated
@@ -5774,5 +5847,46 @@ fn draw_squiggle(painter: &egui::Painter, x_start: f32, x_end: f32, y: f32, colo
             points,
             Stroke::new(1.2, color),
         ));
+    }
+}
+
+/// Draw the three running-head zones at the novel's text margins.
+fn paint_novel_header(
+    painter: &egui::Painter,
+    origin: egui::Pos2,
+    scale: f32,
+    document: &scrupulous_studio_doc::Document,
+    page: &scrupulous_studio_layout::Page,
+    color: egui::Color32,
+) {
+    let parts: Vec<_> = document.running_header_template().split('\t').collect();
+    let (left, center, right) = match parts.as_slice() {
+        [single] if single.contains("{{Page") => ("", "", *single),
+        [single] => (*single, "", ""),
+        [first, second] if second.contains("{{Page") => (*first, "", *second),
+        [first, second] => (*first, *second, ""),
+        [left, center, right] => (*left, *center, *right),
+        [left, rest @ ..] => (
+            *left,
+            rest[rest.len() / 2],
+            rest.last().copied().unwrap_or(""),
+        ),
+        [] => ("", "", ""),
+    };
+    for (template, x, align) in [
+        (left, 108.0, egui::Align2::LEFT_TOP),
+        (center, page.width * 0.5, egui::Align2::CENTER_TOP),
+        (right, page.width - 108.0, egui::Align2::RIGHT_TOP),
+    ] {
+        if !template.trim().is_empty() {
+            let text = crate::snapshot::expand_page_tokens(template, document, page, None);
+            painter.text(
+                origin + egui::vec2(x * scale, 36.0 * scale),
+                align,
+                text,
+                document_display_font(document, FONT_SIZE * scale, &Default::default()),
+                color,
+            );
+        }
     }
 }

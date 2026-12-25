@@ -1,6 +1,8 @@
 //! Deterministic document pagination in typographic points, shared by screen and export.
 use scrupulous_studio_doc::{Document, Element, Id, TextStyle};
 use serde::Serialize;
+mod book_type;
+pub use book_type::book_text_width;
 mod page_metrics;
 mod revision_layout;
 pub use page_metrics::{PageMetrics, PrintSettings, RunningTextMetrics};
@@ -73,6 +75,8 @@ pub struct LineRun {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Page {
     pub label: String,
+    /// Active chapter label for running heads in novels.
+    pub chapter: String,
     pub revision: Option<Id>,
     pub number: usize,
     pub width: f32,
@@ -342,6 +346,7 @@ impl Builder {
         };
         self.layout.pages.push(Page {
             label,
+            chapter: String::new(),
             revision: None,
             number: self.number,
             width: self.width,
@@ -420,6 +425,12 @@ struct TextLayoutKey {
     dialogue: bool,
     screenplay: bool,
     sentences: bool,
+    book: Option<(
+        scrupulous_studio_doc::NovelFont,
+        scrupulous_studio_doc::DisplayFontWeights,
+        u32,
+        TextStyle,
+    )>,
     markup: scrupulous_studio_doc::markup::MarkupPreferences,
 }
 
@@ -505,6 +516,12 @@ impl PaginationCache {
             omitted_heading: p.omitted && p.kind == Element::SceneHeading,
             dialogue: format.paginate_as == Element::Dialogue,
             screenplay: doc.kind.is_screenplay(),
+            book: doc.kind.is_novel().then_some((
+                doc.writer_preferences.novel_font,
+                doc.writer_preferences.novel_font_weights,
+                format.font_size.to_bits(),
+                doc.paragraph_style(p),
+            )),
             sentences: self.metrics.break_at_sentences
                 && matches!(format.paginate_as, Element::Dialogue | Element::Action),
         };
@@ -635,6 +652,14 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
         if format.start_new_page && b.y > metrics.top_margin {
             b.next_page();
         }
+        let chapter_opening = doc.kind.is_novel()
+            && format.name == "Chapter Title"
+            && format.start_new_page
+            && b.y == metrics.top_margin;
+        if chapter_opening {
+            // Chapter openings sit about one quarter of the way down a letter page.
+            b.y += (b.height * 0.255 - metrics.top_margin).max(0.0);
+        }
         if paginate_as == Element::SceneHeading {
             speaker = None;
             last_speaker_in_scene = None;
@@ -680,7 +705,18 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
         let prepared = cache.prepare(doc, p, columns, first_columns);
         // Only page-edge sentence reflow needs a private copy of the rows.
         let mut rows = Cow::Borrowed(prepared.rows.as_slice());
-        let effective_space_before = if doc.kind.is_novel()
+        let follows_chapter_heading = doc.kind.is_novel()
+            && format.name == "First Paragraph"
+            && doc.paragraphs[..i]
+                .iter()
+                .rev()
+                .find(|p| p.kind.is_printed() && !p.omitted)
+                .is_some_and(|p| {
+                    matches!(doc.element_name(p), "Chapter Title" | "Chapter Subtitle")
+                });
+        let effective_space_before = if follows_chapter_heading {
+            2.5
+        } else if doc.kind.is_novel()
             && format.name == "Poetry / Verse"
             && i > 0
             && doc.element_name(&doc.paragraphs[i - 1]) == "Poetry / Verse"
@@ -689,7 +725,9 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
         } else {
             format.space_before
         };
-        let before = if b.y > metrics.top_margin {
+        let before = if chapter_opening {
+            0.0
+        } else if b.y > metrics.top_margin {
             metrics.advance(effective_space_before * format.font_size)
         } else {
             0.0
@@ -966,10 +1004,31 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
                     }
                 }
             }
+            let subtitle_start = if doc.kind.is_novel() && format.name == "Chapter Title" {
+                let (_, subtitle) = doc.chapter_heading_parts(&p.text);
+                subtitle
+                    .and_then(|subtitle| p.text.rfind(subtitle))
+                    .map(|byte| p.text[..byte].chars().count())
+            } else {
+                None
+            };
+            let subtitle_row = subtitle_start.is_some_and(|start| source_start >= start);
+            if subtitle_row
+                && n > 0
+                && !rows
+                    .get(n - 1)
+                    .is_some_and(|row| subtitle_start.is_some_and(|start| row.1 >= start))
+            {
+                b.y += 35.0;
+            }
             let first_indent = effective_first_line_indent(doc, p, &format);
             let is_first_line = n == 0
                 && first_indent.abs() > f32::EPSILON
-                && format.alignment == scrupulous_studio_doc::TitleAlignment::Left;
+                && matches!(
+                    format.alignment,
+                    scrupulous_studio_doc::TitleAlignment::Left
+                        | scrupulous_studio_doc::TitleAlignment::Justify
+                );
             let row_x = if is_first_line {
                 x + first_indent * 72.0
             } else {
@@ -1001,9 +1060,17 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
                 x: tx,
                 y: b.y,
                 width: row_w,
-                style: doc.paragraph_style(p),
-                font_size: format.font_size,
-                line_height: advance,
+                style: if subtitle_row {
+                    TextStyle::default()
+                } else {
+                    doc.paragraph_style(p)
+                },
+                font_size: if subtitle_row { 16.0 } else { format.font_size },
+                line_height: if subtitle_row {
+                    metrics.advance(16.0)
+                } else {
+                    advance
+                },
                 source_start,
                 source_end,
                 revisions: Vec::new(),
@@ -1019,7 +1086,8 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
             } else {
                 Vec::new()
             };
-            if format.alignment == scrupulous_studio_doc::TitleAlignment::Justify
+            if !doc.kind.is_novel()
+                && format.alignment == scrupulous_studio_doc::TitleAlignment::Justify
                 && n + 1 < rows.len()
                 && words.len() > 1
             {
@@ -1066,7 +1134,11 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
                     });
                 }
             }
-            b.y += advance;
+            b.y += if subtitle_row {
+                metrics.advance(16.0)
+            } else {
+                advance
+            };
             n += 1;
         }
         if paginate_as == Element::Dialogue
@@ -1081,6 +1153,9 @@ fn paginate_cached(doc: &Document, cache: &mut PaginationCache) -> Layout {
         b.begin(p.id, p.text.chars().count());
     }
     finish_revisions(doc, &mut b.layout);
+    if doc.kind.is_novel() {
+        book_type::finish_book_pages(doc, &mut b.layout);
+    }
     b.layout
 }
 
@@ -1448,21 +1523,8 @@ fn effective_first_line_indent(
     p: &scrupulous_studio_doc::Paragraph,
     format: &scrupulous_studio_doc::ElementDefinition,
 ) -> f32 {
-    if doc.kind.is_novel() && format.name == "First Paragraph" {
-        let trimmed = p.text.trim_start();
-        if trimmed.starts_with('"')
-            || trimmed.starts_with('“')
-            || trimmed.starts_with('\'')
-            || trimmed.starts_with('‘')
-        {
-            doc.element_definition("Body Text")
-                .map_or(0.5, |d| d.first_line_indent)
-        } else {
-            0.0
-        }
-    } else {
-        format.first_line_indent
-    }
+    let _ = (doc, p);
+    format.first_line_indent
 }
 
 fn paragraph_layout(
@@ -2092,6 +2154,59 @@ fn source_rows_with_locks(
         .map(|offset| dm.display_pos(offset))
         .collect();
 
+    if doc.kind.is_novel()
+        && cuts.is_empty()
+        && doc.element_name(p) == "Chapter Title"
+        && text == p.text
+    {
+        let (label, subtitle) = doc.chapter_heading_parts(text);
+        if let Some(subtitle) = subtitle {
+            let format = doc.element_format_ref(p);
+            let width = (format.right - format.left) * 72.0;
+            let mut rows = Vec::new();
+            for (part, size, style) in [
+                (label, format.font_size, doc.paragraph_style(p)),
+                (subtitle, 16.0, TextStyle::default()),
+            ] {
+                let Some(byte) = (if part == label {
+                    text.find(part)
+                } else {
+                    text.rfind(part)
+                }) else {
+                    continue;
+                };
+                let offset = text[..byte].chars().count();
+                let mut cursor = 0;
+                for line in wrap_book_rows(doc, part, width, width, size, style, false) {
+                    let found = part[cursor..].find(&line).unwrap_or(0) + cursor;
+                    let start = offset + part[..found].chars().count();
+                    let end = start + line.chars().count();
+                    rows.push((line, dm.source_at(start, len), dm.source_at(end, len)));
+                    cursor = found + rows.last().map_or(0, |row| row.0.len());
+                }
+            }
+            return rows;
+        }
+    }
+
+    let wrap_display = |text: &str, first: usize, rest: usize| {
+        if doc.kind.is_novel() {
+            let format = doc.element_format_ref(p);
+            let cell = character_width(doc, format.font_size);
+            wrap_book_rows(
+                doc,
+                text,
+                first as f32 * cell,
+                rest as f32 * cell,
+                format.font_size,
+                doc.paragraph_style(p),
+                format.name == "First Paragraph",
+            )
+        } else {
+            wrap_rows(text, first, rest, slack, screenplay)
+        }
+    };
+
     // Most screenplay paragraphs are single-line and have no locked-page split.
     // Wrap them directly from the display string instead of materializing a Vec<char>
     // and a second String for the entire paragraph on every reflow.
@@ -2099,7 +2214,7 @@ fn source_rows_with_locks(
         let mut rows = Vec::new();
         let mut byte_cursor = 0;
         let mut display_cursor = 0;
-        for line in wrap_rows(text, first_columns, columns, slack, screenplay) {
+        for line in wrap_display(text, first_columns, columns) {
             let found = text
                 .get(byte_cursor..)
                 .and_then(|remaining| remaining.find(&line))
@@ -2136,7 +2251,7 @@ fn source_rows_with_locks(
         } else {
             columns
         };
-        for line in wrap_rows(&chunk, chunk_first_cols, columns, slack, screenplay) {
+        for line in wrap_display(&chunk, chunk_first_cols, columns) {
             let found = chunk[cursor..].find(&line).unwrap_or(0) + cursor;
             chunk_char_offset += chunk[cursor..found].chars().count();
             let start = chunk_start + chunk_char_offset;
@@ -2147,6 +2262,77 @@ fn source_rows_with_locks(
             cursor = found + rows.last().map_or(0, |r| r.0.len());
         }
         chunk_start = stop;
+    }
+    rows
+}
+
+/// Wrap proportional text at word boundaries, splitting only oversized words.
+fn wrap_book_rows(
+    doc: &Document,
+    text: &str,
+    first: f32,
+    rest: f32,
+    size: f32,
+    style: TextStyle,
+    small_caps_first: bool,
+) -> Vec<String> {
+    let mut rows = Vec::new();
+    for source in text.split('\n') {
+        let start_count = rows.len();
+        let mut row = String::new();
+        let mut width = 0.0;
+        let mut last_break = None;
+        for grapheme in source.graphemes(true) {
+            let limit = if rows.len() == start_count {
+                first
+            } else {
+                rest
+            };
+            let measure = |text: &str, first_line: bool| {
+                if small_caps_first && first_line {
+                    text.chars()
+                        .map(|ch| {
+                            if ch.is_lowercase() {
+                                book_text_width(
+                                    doc,
+                                    &ch.to_uppercase().collect::<String>(),
+                                    size * 0.8,
+                                    style,
+                                )
+                            } else {
+                                book_text_width(doc, &ch.to_string(), size, style)
+                            }
+                        })
+                        .sum()
+                } else {
+                    book_text_width(doc, text, size, style)
+                }
+            };
+            let mut advance = measure(grapheme, rows.len() == start_count);
+            if width + advance > limit && !row.is_empty() {
+                if let Some(at) = last_break.take() {
+                    let remainder = row[at..].trim_start().to_owned();
+                    rows.push(row[..at].trim_end().to_owned());
+                    row = remainder;
+                    width = measure(&row, rows.len() == start_count);
+                } else {
+                    rows.push(std::mem::take(&mut row));
+                    width = 0.0;
+                }
+                if row.is_empty() && grapheme.chars().all(char::is_whitespace) {
+                    continue;
+                }
+                advance = measure(grapheme, rows.len() == start_count);
+            }
+            if grapheme.chars().all(char::is_whitespace) {
+                last_break = Some(row.len());
+            }
+            row.push_str(grapheme);
+            width += advance;
+        }
+        if rows.len() == start_count || !row.is_empty() {
+            rows.push(row);
+        }
     }
     rows
 }

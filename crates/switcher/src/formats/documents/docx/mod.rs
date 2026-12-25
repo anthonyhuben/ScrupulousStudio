@@ -67,8 +67,9 @@ fn page_section_properties(doc: &Document, width: u32, height: u32) -> String {
             ));
         }
     }
+    let horizontal_margin = if doc.kind.is_novel() { 2160 } else { 1440 };
     section.push_str(&format!(
-        "<w:pgSz w:w=\"{width}\" w:h=\"{height}\"/><w:pgMar w:top=\"1440\" w:right=\"1440\" w:bottom=\"1440\" w:left=\"1440\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/><w:pgNumType w:start=\"{}\"/>",
+        "<w:pgSz w:w=\"{width}\" w:h=\"{height}\"/><w:pgMar w:top=\"1440\" w:right=\"{horizontal_margin}\" w:bottom=\"1440\" w:left=\"{horizontal_margin}\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/><w:pgNumType w:start=\"{}\"/>",
         settings.starting_page.max(1)
     ));
     if separate_first_page {
@@ -86,7 +87,8 @@ fn empty_header_footer_xml(footer: bool) -> String {
 
 fn header_footer_xml(template: &str, doc: &Document, footer: bool) -> String {
     let fields = template_slots(template);
-    let content_width = ((doc.paper.size().0 - 144.0).max(72.0) * 20.0).round() as u32;
+    let margins = if doc.kind.is_novel() { 216.0 } else { 144.0 };
+    let content_width = ((doc.paper.size().0 - margins).max(72.0) * 20.0).round() as u32;
     let center = content_width / 2;
     let mut paragraph = format!(
         "<w:p><w:pPr><w:tabs><w:tab w:val=\"center\" w:pos=\"{center}\"/><w:tab w:val=\"right\" w:pos=\"{content_width}\"/></w:tabs><w:spacing w:after=\"0\"/></w:pPr>"
@@ -145,7 +147,9 @@ fn append_header_text(out: &mut String, text: &str, doc: &Document) {
             return;
         };
         let key = token_start[..end].trim();
-        if matches!(key, "Page" | "Page #" | "Label") {
+        if key == "Chapter" && doc.kind.is_novel() {
+            out.push_str("<w:fldSimple w:instr=\" STYLEREF &quot;Heading 1&quot; \\* Upper \"><w:r><w:t>CHAPTER</w:t></w:r></w:fldSimple>");
+        } else if matches!(key, "Page" | "Page #" | "Label") {
             out.push_str(&format!(
                 "<w:fldSimple w:instr=\" PAGE \"><w:r><w:t>{}</w:t></w:r></w:fldSimple>",
                 doc.header_footer.starting_page.max(1)
@@ -583,7 +587,7 @@ fn write_novel(doc: &Document) -> Result<Vec<u8>> {
     }
 
     let mut has_content = false;
-    for paragraph in &doc.paragraphs {
+    for (index, paragraph) in doc.paragraphs.iter().enumerate() {
         if paragraph.kind == Element::PageBreak {
             body.push_str("<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n");
             has_content = false;
@@ -612,8 +616,10 @@ fn write_novel(doc: &Document) -> Result<Vec<u8>> {
             TitleAlignment::Justify => "both",
         };
         p_properties.push_str(&format!("<w:jc w:val=\"{align}\"/>"));
-        let left = ((format.left - 1.0).max(0.0) * 1440.0).round() as u32;
-        let right = ((paper_width_inches - format.right - 1.0).max(0.0) * 1440.0).round() as u32;
+        let base_margin = if doc.kind.is_novel() { 1.5 } else { 1.0 };
+        let left = ((format.left - base_margin).max(0.0) * 1440.0).round() as u32;
+        let right =
+            ((paper_width_inches - format.right - base_margin).max(0.0) * 1440.0).round() as u32;
         let first_line = (format.first_line_indent * 1440.0).round() as i32;
         if left > 0 || right > 0 || first_line != 0 {
             if first_line < 0 {
@@ -627,31 +633,94 @@ fn write_novel(doc: &Document) -> Result<Vec<u8>> {
                 ));
             }
         }
-        let before =
-            (format.space_before.max(0.0) * format.font_size.max(0.0) * 20.0).round() as u32;
+        let follows_chapter = doc.kind.is_novel()
+            && name == "First Paragraph"
+            && index > 0
+            && matches!(
+                doc.element_name(&doc.paragraphs[index - 1]),
+                "Chapter Title" | "Chapter Subtitle"
+            );
+        let before = if doc.kind.is_novel() && name == "Chapter Title" {
+            2600
+        } else if follows_chapter {
+            600
+        } else {
+            (format.space_before.max(0.0) * format.font_size.max(0.0) * 20.0).round() as u32
+        };
         let line = (format.spacing.max(0.5) * 240.0).round() as u32;
         p_properties.push_str(&format!(
-            "<w:spacing w:before=\"{before}\" w:after=\"{}\" w:line=\"{line}\" w:lineRule=\"auto\"/>",
-            if doc.kind.is_academic_writing() { 0 } else { 160 }
+            "<w:spacing w:before=\"{before}\" w:after=\"0\" w:line=\"{line}\" w:lineRule=\"auto\"/>"
         ));
         p_properties.push_str("</w:pPr>");
         body.push_str("<w:p>");
         body.push_str(&p_properties);
-        for (text, style) in crate::export_style_runs(doc, paragraph, style) {
-            body.push_str(&docx_run(
-                &text,
-                style,
-                false,
-                format.uppercase,
-                (format.font_size * 2.0).round() as u16,
-            ));
+        let runs = crate::export_style_runs(doc, paragraph, style);
+        let combined = if doc.kind.is_novel()
+            && name == "Chapter Title"
+            && !scrupulous_studio_doc::emphasis::may_contain(&paragraph.text)
+        {
+            let (label, subtitle) = doc.chapter_heading_parts(&paragraph.text);
+            subtitle.map(|subtitle| (label, subtitle))
+        } else {
+            None
+        };
+        if let Some((label, subtitle)) = combined {
+            // Keep the chapter label in Heading 1 so the running head can use STYLEREF.
+            let split = label.chars().count();
+            let subtitle_start = split + 2;
+            for (text, style) in slice_runs(&runs, 0, split) {
+                body.push_str(&docx_run(
+                    &text,
+                    style,
+                    false,
+                    true,
+                    (format.font_size * 2.0).round() as u16,
+                ));
+            }
+            body.push_str("</w:p>\n");
+            body.push_str("<w:p><w:pPr><w:pStyle w:val=\"Heading2\"/><w:jc w:val=\"center\"/><w:spacing w:before=\"700\" w:after=\"0\"/></w:pPr>");
+            let end = subtitle_start + subtitle.chars().count();
+            for (text, mut style) in slice_runs(&runs, subtitle_start, end) {
+                style.italic = false;
+                style.bold = false;
+                body.push_str(&docx_run(&text, style, false, false, 32));
+            }
+            body.push_str("</w:p>\n");
+        } else {
+            for (text, style) in runs {
+                body.push_str(&docx_run(
+                    &text,
+                    style,
+                    false,
+                    format.uppercase || (doc.kind.is_novel() && name == "Chapter Title"),
+                    (format.font_size * 2.0).round() as u16,
+                ));
+            }
+            body.push_str("</w:p>\n");
         }
-        body.push_str("</w:p>\n");
         has_content = true;
     }
 
     let document_xml = document_xml(doc, &body);
     pack_docx(&document_xml, &novel_styles_xml(), doc)
+}
+
+fn slice_runs(runs: &[(String, TextStyle)], start: usize, end: usize) -> Vec<(String, TextStyle)> {
+    let mut offset = 0;
+    let mut result = Vec::new();
+    for (text, style) in runs {
+        let length = text.chars().count();
+        let from = start.saturating_sub(offset).min(length);
+        let to = end.saturating_sub(offset).min(length);
+        if from < to {
+            result.push((text.chars().skip(from).take(to - from).collect(), *style));
+        }
+        offset += length;
+        if offset >= end {
+            break;
+        }
+    }
+    result
 }
 
 fn novel_styles_xml() -> String {
@@ -727,7 +796,7 @@ fn pack_docx(document_xml: &str, styles_xml: &str, doc: &Document) -> Result<Vec
         content_types = content_types.replace("</Types>", "<Override PartName=\"/word/header1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml\"/></Types>");
         extra_parts.push((
             "word/header1.xml".into(),
-            header_footer_xml(&settings.header, doc, false).into_bytes(),
+            header_footer_xml(doc.running_header_template(), doc, false).into_bytes(),
         ));
         if !settings.header_first_page {
             relationships.push_str("<Relationship Id=\"rId4\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/header\" Target=\"headerFirst1.xml\"/>");
@@ -836,4 +905,19 @@ fn is_transition(text: &str) -> bool {
         || upper == "CUT TO BLACK."
         || upper == "DISSOLVE TO:"
         || upper == "SMASH CUT TO:"
+}
+
+#[cfg(test)]
+mod novel_running_head_tests {
+    use super::*;
+
+    #[test]
+    fn novel_header_uses_chapter_and_page_fields() {
+        let doc = Document::new_novel();
+        let header = header_footer_xml(doc.running_header_template(), &doc, false);
+        assert!(header.contains("STYLEREF &quot;Heading 1&quot;"));
+        assert!(header.contains(" PAGE "));
+        assert!(!header.contains("{{Chapter}}"));
+        assert!(page_section_properties(&doc, 12240, 15840).contains("w:left=\"2160\""));
+    }
 }

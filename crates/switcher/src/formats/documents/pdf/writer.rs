@@ -265,6 +265,7 @@ fn running_pages(doc: &Document, pages: &mut [Page]) -> Vec<RunningPage> {
         }
     }
     let mut settings = doc.header_footer.clone();
+    settings.header = doc.running_header_template().to_owned();
     let mut section = String::new();
     let mut next_label: Option<i64> = None;
     let mut fixed_label: Option<String> = None;
@@ -372,10 +373,16 @@ fn running_text(
             }
         });
         let left_x = metrics.left.unwrap_or(if screenplay { 90.0 } else { 54.0 });
-        let right_x = metrics
-            .right_tab
-            .or(right_indent)
-            .unwrap_or(page.width - if screenplay { 90.0 } else { 72.0 });
+        let right_x = metrics.right_tab.or(right_indent).unwrap_or(
+            page.width
+                - if screenplay {
+                    90.0
+                } else if doc.kind.is_novel() {
+                    108.0
+                } else {
+                    72.0
+                },
+        );
         for (template, anchor, align) in [
             (left, left_x, 0.0),
             (center, metrics.center_tab.unwrap_or(page.width * 0.5), 0.5),
@@ -383,7 +390,8 @@ fn running_text(
         ] {
             let template = template
                 .replace("{{Pages}}", &page_count.to_string())
-                .replace("{{Section}}", &context.section);
+                .replace("{{Section}}", &context.section)
+                .replace("{{Chapter}}", &page.chapter);
             let text = expand_tokens(
                 &template,
                 doc,
@@ -413,6 +421,8 @@ fn running_text(
 fn pdf_text_width(doc: &Document, text: &str, font_size: f32) -> f32 {
     if doc.kind.is_screenplay() {
         UnicodeWidthStr::width(text) as f32 * character_width(doc, font_size)
+    } else if doc.kind.is_novel() {
+        scrupulous_studio_layout::book_text_width(doc, text, font_size, Default::default())
     } else {
         text.graphemes(true)
             .map(|grapheme| {

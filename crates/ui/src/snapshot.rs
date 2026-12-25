@@ -481,9 +481,13 @@ fn draw_body_page(
             painter,
             document,
             page,
-            &document.header_footer.header,
+            document.running_header_template(),
             45.0,
-            54.0,
+            if document.kind.is_novel() {
+                108.0
+            } else {
+                54.0
+            },
             page_scene_number,
         );
     }
@@ -615,12 +619,26 @@ fn draw_header_or_footer(
     };
     let values = [left, center, right]
         .map(|text| expand_page_tokens(text, document, page, page_scene_number));
-    let right_margin = page.width - 72.0;
+    let right_margin = page.width
+        - if document.kind.is_novel() {
+            108.0
+        } else {
+            72.0
+        };
     for (index, text) in values.into_iter().enumerate() {
         if text.trim().is_empty() {
             continue;
         }
-        let text_width = text.chars().count() as f32 * CHAR_WIDTH;
+        let text_width = if document.kind.is_novel() {
+            scrupulous_studio_layout::book_text_width(
+                document,
+                &text,
+                FONT_SIZE,
+                Default::default(),
+            )
+        } else {
+            text.chars().count() as f32 * CHAR_WIDTH
+        };
         let x = match index {
             0 => left_margin,
             1 => (page.width - text_width) * 0.5,
@@ -636,13 +654,13 @@ fn draw_header_or_footer(
     }
 }
 
-fn expand_page_tokens(
+pub(crate) fn expand_page_tokens(
     template: &str,
     document: &Document,
     page: &scrupulous_studio_layout::Page,
     page_scene_number: Option<&str>,
 ) -> String {
-    let mut text = template.to_owned();
+    let mut text = template.replace("{{Chapter}}", &page.chapter);
     for token in ["{{Page}}", "{{Page #}}", "{{Label}}"] {
         text = text.replace(token, &page.label);
     }

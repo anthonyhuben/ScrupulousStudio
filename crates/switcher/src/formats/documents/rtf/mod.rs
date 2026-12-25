@@ -212,7 +212,7 @@ fn write_novel(doc: &Document, scrivener_split: bool) -> String {
         }
         let style = doc.paragraph_style(paragraph);
         let size = (format.font_size * 2.0).round() as u16;
-        let before = (format.space_before.max(0.0) * 1440.0).round() as u32;
+        let before = (format.space_before.max(0.0) * format.font_size * 20.0).round() as u32;
         let line_spacing = (format.spacing.max(0.5) * 240.0).round() as i32;
         let formatted = crate::export_style_runs(doc, paragraph, style)
             .into_iter()
@@ -227,11 +227,7 @@ fn write_novel(doc: &Document, scrivener_split: bool) -> String {
         let left = ((format.left - 1.0).max(0.0) * 1440.0).round() as u32;
         let right = ((page_width_inches - format.right - 1.0).max(0.0) * 1440.0).round() as u32;
         let first_line = (format.first_line_indent * 1440.0).round() as i32;
-        let paragraph_after = if doc.kind.is_academic_writing() {
-            0
-        } else {
-            160
-        };
+        let paragraph_after = 0;
         out.push_str(&format!(
             "\\pard{align}\\sb{before}\\sa{paragraph_after}\\li{left}\\ri{right}\\fi{first_line}\\sl{line_spacing}\\slmult1\\fs{size} "
         ));

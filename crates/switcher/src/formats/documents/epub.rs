@@ -787,7 +787,7 @@ body {
 }
 "#;
     let novel_css = r#"
-body { font-family: Georgia, "Times New Roman", serif; font-size: 1em; line-height: 1.5;
+body { font-family: Georgia, "Times New Roman", serif; font-size: 1em; line-height: 1.7;
   margin: 1.25em; color: #111; background-color: #fff; }
 .title-page { text-align: center; margin-top: 25%; page-break-after: always; }
 .title-page h1 { font-size: 1.8em; margin-bottom: 1.5em; }
@@ -795,11 +795,12 @@ body { font-family: Georgia, "Times New Roman", serif; font-size: 1em; line-heig
 .align-left { text-align: left; } .align-center { text-align: center; }
 .align-right { text-align: right; } .align-justify { text-align: justify; }
 .chapter-title, .part-heading { text-align: center; margin: 2em 0; }
-.chapter-title { font-size: 1.5em; }
+.chapter-title { font-size: 1.65em; font-style: italic; text-transform: uppercase; }
 .part-heading { font-size: 1.8em; }
-.chapter-subtitle { text-align: center; font-style: italic; margin: 1em 0 2em; }
-.first-paragraph, .flush-paragraph { text-indent: 0; margin: 0 0 .75em; }
-.body-text { text-indent: 1.25em; margin: 0 0 .75em; }
+.chapter-subtitle { text-align: center; font-style: normal; margin: 1em 0 2em; }
+.first-paragraph, .flush-paragraph { text-indent: 0; margin: 0; }
+.first-paragraph::first-line { font-variant: small-caps; }
+.body-text { text-indent: 1.5em; margin: 0; text-align: justify; }
 .poetry { margin: 1em 0 1em 2em; white-space: pre-wrap; }
 .block-quote, .epigraph { margin: 1em 2em; }
 .attribution { text-align: right; margin: 0 2em 1em; }
@@ -1040,15 +1041,19 @@ fn write_novel_epub_body(doc: &Document, toc_entries: &mut Vec<(String, String)>
             .replace('\n', "<br/>\n");
         let class = epub_novel_class(name);
         let mut inline_style = format!(
-            "font-size:{:.1}pt;text-align:{};margin-top:{:.2}in;",
+            "font-size:{:.1}pt;text-align:{};margin-top:{:.2}pt;",
             format.font_size,
             epub_alignment_css(format.alignment),
-            format.space_before.max(0.0)
+            if name == "Chapter Title" {
+                130.0
+            } else {
+                format.space_before.max(0.0) * format.font_size
+            }
         );
         if format.first_line_indent > 0.0 {
             inline_style.push_str(&format!(
                 "text-indent:{:.2}em;",
-                format.first_line_indent * 2.5
+                format.first_line_indent * 6.0
             ));
         }
         if format.start_new_page && !first_printed_paragraph {
@@ -1059,9 +1064,27 @@ fn write_novel_epub_body(doc: &Document, toc_entries: &mut Vec<(String, String)>
             "Chapter Title" | "Part Heading" => {
                 heading_index += 1;
                 let id = format!("chapter-{heading_index}");
-                out.push_str(&format!(
-                    "<h1 id=\"{id}\" class=\"{class}\" style=\"{inline_style}\">{content}</h1>\n"
-                ));
+                let (label, subtitle) = doc.chapter_heading_parts(&paragraph.text);
+                if name == "Chapter Title"
+                    && subtitle.is_some()
+                    && paragraph.style_ranges.is_empty()
+                    && !scrupulous_studio_doc::emphasis::may_contain(&paragraph.text)
+                {
+                    let label = styled_html_text(&label.to_uppercase(), style);
+                    out.push_str(&format!(
+                        "<h1 id=\"{id}\" class=\"{class}\" style=\"{inline_style}\">{label}</h1>\n"
+                    ));
+                    if let Some(subtitle) = subtitle {
+                        out.push_str(&format!(
+                            "<h2 class=\"chapter-subtitle\">{}</h2>\n",
+                            styled_html_text(subtitle, Default::default())
+                        ));
+                    }
+                } else {
+                    out.push_str(&format!(
+                        "<h1 id=\"{id}\" class=\"{class}\" style=\"{inline_style}\">{content}</h1>\n"
+                    ));
+                }
                 toc_entries.push((id, runs.iter().map(|(text, _)| text.as_str()).collect()));
             }
             "Chapter Subtitle" => out.push_str(&format!(

@@ -367,17 +367,17 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             next_element: "First Paragraph".into(),
             start_new_page: true,
             shortcut: Some(1),
-            font_size: 18.0,
+            font_size: 20.0,
             style: TextStyle {
-                bold: true,
+                italic: true,
                 ..Default::default()
             },
             uppercase: false,
             alignment: TitleAlignment::Center,
             spacing: 1.0,
             space_before: 3.0,
-            left: 1.0,
-            right: 7.5,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -387,17 +387,17 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             next_element: "First Paragraph".into(),
             start_new_page: false,
             shortcut: Some(2),
-            font_size: 14.0,
+            font_size: 16.0,
             style: TextStyle {
-                italic: true,
+                italic: false,
                 ..Default::default()
             },
             uppercase: false,
             alignment: TitleAlignment::Center,
             spacing: 1.0,
-            space_before: 1.0,
-            left: 1.0,
-            right: 7.5,
+            space_before: 2.5,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -416,8 +416,8 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             alignment: TitleAlignment::Center,
             spacing: 1.0,
             space_before: 4.0,
-            left: 1.0,
-            right: 7.5,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -430,11 +430,11 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             font_size: 12.0,
             style: TextStyle::default(),
             uppercase: false,
-            alignment: TitleAlignment::Left,
-            spacing: 1.15,
-            space_before: 1.0,
-            left: 1.0,
-            right: 7.5,
+            alignment: TitleAlignment::Justify,
+            spacing: 1.7,
+            space_before: 0.0,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -447,12 +447,12 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             font_size: 12.0,
             style: TextStyle::default(),
             uppercase: false,
-            alignment: TitleAlignment::Left,
-            spacing: 1.15,
+            alignment: TitleAlignment::Justify,
+            spacing: 1.7,
             space_before: 0.0,
-            left: 1.0,
-            right: 7.5,
-            first_line_indent: 1.0,
+            left: 1.5,
+            right: 7.0,
+            first_line_indent: 0.25,
             outline: None,
         },
         ElementDefinition {
@@ -484,11 +484,11 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             font_size: 12.0,
             style: TextStyle::default(),
             uppercase: false,
-            alignment: TitleAlignment::Left,
-            spacing: 1.15,
+            alignment: TitleAlignment::Justify,
+            spacing: 1.7,
             space_before: 0.5,
-            left: 1.0,
-            right: 7.5,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -507,8 +507,8 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             alignment: TitleAlignment::Center,
             spacing: 1.0,
             space_before: 1.8,
-            left: 1.0,
-            right: 7.5,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -604,8 +604,8 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
             alignment: TitleAlignment::Center,
             spacing: 1.0,
             space_before: 3.0,
-            left: 1.0,
-            right: 7.5,
+            left: 1.5,
+            right: 7.0,
             first_line_indent: 0.0,
             outline: None,
         },
@@ -633,6 +633,55 @@ pub fn novel_elements() -> Vec<ElementDefinition> {
 }
 
 /// MLA-style paragraph presets for Academic Writing documents.
+/// The previous novel defaults, used to recognize unchanged styles in older files.
+fn previous_novel_elements() -> Vec<ElementDefinition> {
+    let mut elements = novel_elements();
+    for d in &mut elements {
+        if d.left == 1.5 && d.right == 7.0 {
+            d.left = 1.0;
+            d.right = 7.5;
+        }
+        match d.name.as_str() {
+            "Chapter Title" => {
+                d.font_size = 18.0;
+                d.style = TextStyle {
+                    bold: true,
+                    ..Default::default()
+                };
+            }
+            "Chapter Subtitle" => {
+                d.font_size = 14.0;
+                d.style.italic = true;
+                d.space_before = 1.0;
+            }
+            "First Paragraph" => {
+                d.alignment = TitleAlignment::Left;
+                d.spacing = 1.15;
+                d.space_before = 1.0;
+            }
+            "Body Text" => {
+                d.alignment = TitleAlignment::Left;
+                d.spacing = 1.15;
+                d.first_line_indent = 1.0;
+            }
+            "Flush Paragraph" => {
+                d.alignment = TitleAlignment::Left;
+                d.spacing = 1.15;
+            }
+            _ => {}
+        }
+    }
+    elements
+}
+
+fn updated_novel_element(definition: &ElementDefinition) -> Option<ElementDefinition> {
+    use std::sync::OnceLock;
+    static DEFAULTS: OnceLock<(Vec<ElementDefinition>, Vec<ElementDefinition>)> = OnceLock::new();
+    let (old, new) = DEFAULTS.get_or_init(|| (previous_novel_elements(), novel_elements()));
+    let index = old.iter().position(|d| d == definition)?;
+    (old[index] != new[index]).then(|| new[index].clone())
+}
+
 pub fn academic_elements() -> Vec<ElementDefinition> {
     #[allow(clippy::too_many_arguments)]
     fn entry(
@@ -847,7 +896,15 @@ impl Document {
             .element_definitions
             .iter()
             .find(|d| d.name == self.element_name(p))
-            .map(std::borrow::Cow::Borrowed)
+            .map(|d| {
+                if self.kind.is_novel()
+                    && let Some(updated) = updated_novel_element(d)
+                {
+                    std::borrow::Cow::Owned(updated)
+                } else {
+                    std::borrow::Cow::Borrowed(d)
+                }
+            })
             .unwrap_or_else(|| {
                 std::borrow::Cow::Owned(ElementDefinition {
                     name: p.kind.label().into(),
@@ -929,8 +986,9 @@ impl Document {
         style
     }
     fn uses_scene_heading_preferences(&self, p: &Paragraph) -> bool {
-        p.kind == Element::SceneHeading
-            && (!self.kind.is_screenplay() || self.element_name(p) == Element::SceneHeading.label())
+        self.kind.is_screenplay()
+            && p.kind == Element::SceneHeading
+            && self.element_name(p) == Element::SceneHeading.label()
     }
     pub fn paragraph_text(&self, p: &Paragraph) -> String {
         if self.element_format_ref(p).uppercase {
@@ -988,5 +1046,32 @@ impl Document {
             ));
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod novel_style_tests {
+    use super::*;
+
+    #[test]
+    fn unchanged_legacy_styles_upgrade_without_overwriting_custom_styles() {
+        let mut doc = Document::new_novel();
+        doc.element_definitions = previous_novel_elements();
+        let mut paragraph = Paragraph::new(10, Element::Action, "Text");
+        paragraph.definition = Some("Body Text".into());
+        let format = doc.element_format_ref(&paragraph);
+        assert_eq!(format.alignment, TitleAlignment::Justify);
+        assert_eq!(format.first_line_indent, 0.25);
+        drop(format);
+        if let Some(body) = doc
+            .element_definitions
+            .iter_mut()
+            .find(|d| d.name == "Body Text")
+        {
+            body.font_size = 13.0;
+        }
+        let format = doc.element_format_ref(&paragraph);
+        assert_eq!(format.font_size, 13.0);
+        assert_eq!(format.alignment, TitleAlignment::Left);
     }
 }

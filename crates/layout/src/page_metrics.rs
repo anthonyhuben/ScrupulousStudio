@@ -71,6 +71,10 @@ impl PrintSettings {
         let mut metrics = self.metrics;
         // Final Draft's Normal screenplay pitch advances the 12 pt Courier grid by 12 pt.
         metrics.leading_scale = self.leading.unwrap_or(1.0);
+        // Book prose flows across pages at the line boundary.
+        if doc.kind.is_novel() {
+            metrics.break_at_sentences = false;
+        }
         if metrics.body_height(doc.paper.size().1) < 72.0 {
             metrics.top_margin = 72.0;
             metrics.bottom_margin = 72.0;
