@@ -404,9 +404,11 @@ apps/
 
 ## Library
 
-The Library window lists public-domain screenplays and novels. Choose **Download and open** to fetch an editable copy from the [GitHub library](https://github.com/anthonyhuben/ScrupulousStudio/tree/main/library). Internet access is required for each download. Save the opened document to keep a local copy.
+The Library window lists public-domain screenplays and novels from the [GitHub library](https://github.com/anthonyhuben/ScrupulousStudio/tree/main/library). Choose **Download and open** for one document or **Download all** for the collection. Downloads are stored locally and can be opened offline after restarting Scrupulous.
 
-The catalog is included in the app, while the Library documents remain in the repository and are excluded from application packages. See [attribution and rights information](ATTRIBUTION.md) for individual works.
+Choose **Check for updates** to compare downloaded copies with GitHub, then **Download updates** to replace changed copies. Save edits to a separate document if you want to keep them. **Import folder…** copies recognized Library files from a selected folder into local storage, replacing matching cached copies. Desktop storage lives in the application data directory under `library`. The web app uses browser IndexedDB, which can be cleared by browser settings.
+
+The catalog is included in the app, while Library downloads are excluded from application packages. See [attribution and rights information](ATTRIBUTION.md) for individual works.
 
 ## Get started
 

@@ -7,9 +7,11 @@ use scrupulous_studio_engine::{
 };
 use scrupulous_studio_ui::snapshot::{RasterPdfExport, RasterPdfProgress};
 use scrupulous_studio_ui::{
-    Appearance, CloseDialogChoice, FileAction, MusicalInstrument, MusicalNote, PdfImportPreview,
+    Appearance, CloseDialogChoice, FileAction, LIBRARY_TREE_URL, LibraryOperation, LibraryRequest,
+    LibraryResponse, LibraryStoredFile, MusicalInstrument, MusicalNote, PdfImportPreview,
     PdfImportReview, PdfImportReviewAction, PdfImportSnapshot, PdfPreviewImage, ScriptApp,
-    SoundscapeSettings, ThemeMode, ToolbarIconColor, View,
+    SoundscapeSettings, ThemeMode, ToolbarIconColor, View, library_blob_hash, library_files,
+    parse_library_tree, validate_library_file,
 };
 use scrupulous_switcher::ExportFormat;
 use scrupulous_switcher::pdf::{PdfExportOptions, RasterPdfMode};
@@ -37,9 +39,10 @@ const STORAGE_TOOLBAR_ICON_COLOR: &str = "scriptcraft_toolbar_icon_color";
 const STORAGE_TRANSCRIPTION_BOOKMARKS: &str = "scriptcraft_transcription_bookmarks";
 
 enum WebMsg {
-    LibraryDownloaded {
+    LibraryRestored(Result<Vec<LibraryStoredFile>, String>),
+    LibraryFinished {
         id: u64,
-        result: Result<Vec<u8>, String>,
+        result: Result<LibraryResponse, String>,
     },
     TranscriptionFolderOpened(Result<Option<(String, TranscriptionLibrary)>, String>),
     AmbientAudioError(String),
@@ -457,6 +460,42 @@ async fn load_typewriter_sounds(
     Ok((key, carriage_return))
 }
 
+#[wasm_bindgen(module = "/src/library_storage.js")]
+extern "C" {
+    #[wasm_bindgen(js_name = readLibrary)]
+    fn read_library_storage() -> js_sys::Promise;
+    #[wasm_bindgen(js_name = writeLibrary)]
+    fn write_library_storage(path: &str, bytes: &[u8]) -> js_sys::Promise;
+}
+
+async fn restore_library_storage() -> Result<Vec<LibraryStoredFile>, String> {
+    let value = wasm_bindgen_futures::JsFuture::from(read_library_storage())
+        .await
+        .map_err(|error| format!("Could not read Library storage. {}", audio_error(error)))?;
+    let entries = js_sys::Array::from(&value);
+    let mut files = Vec::new();
+    for entry in entries.iter() {
+        let pair = js_sys::Array::from(&entry);
+        if let Some(path) = pair.get(0).as_string() {
+            let bytes = js_sys::Uint8Array::new(&pair.get(1));
+            if bytes.length() as usize <= scrupulous_studio_doc::MAX_FILE_BYTES {
+                files.push(LibraryStoredFile {
+                    path,
+                    bytes: bytes.to_vec(),
+                });
+            }
+        }
+    }
+    Ok(files)
+}
+
+async fn save_library_storage(file: &LibraryStoredFile) -> Result<(), String> {
+    wasm_bindgen_futures::JsFuture::from(write_library_storage(&file.path, &file.bytes))
+        .await
+        .map_err(|error| format!("Could not save Library document. {}", audio_error(error)))?;
+    Ok(())
+}
+
 async fn download_library_document(url: &str) -> Result<Vec<u8>, String> {
     let window = web_sys::window().ok_or("The browser window is unavailable.")?;
     let response = wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(url))
@@ -476,6 +515,133 @@ async fn download_library_document(url: &str) -> Result<Vec<u8>, String> {
         return Err("The downloaded document exceeds the file size limit.".into());
     }
     Ok(bytes.to_vec())
+}
+
+async fn import_library_folder() -> Result<Option<Vec<LibraryStoredFile>>, String> {
+    use wasm_bindgen_futures::JsFuture;
+    let document = web_sys::window()
+        .and_then(|window| window.document())
+        .ok_or("The browser document is unavailable.")?;
+    let input = document
+        .create_element("input")
+        .map_err(audio_error)?
+        .dyn_into::<web_sys::HtmlInputElement>()
+        .map_err(|error| audio_error(error.into()))?;
+    input.set_type("file");
+    input
+        .set_attribute("webkitdirectory", "")
+        .map_err(audio_error)?;
+    input.set_hidden(true);
+    let body = document
+        .body()
+        .ok_or("The browser document body is unavailable.")?;
+    body.append_child(&input).map_err(audio_error)?;
+    let picked = js_sys::Promise::new(&mut |resolve, _| {
+        input.set_onchange(Some(&resolve));
+        input.set_oncancel(Some(&resolve));
+    });
+    if let Err(error) = input.show_picker() {
+        input.remove();
+        return Err(format!("Could not select a folder. {}", audio_error(error)));
+    }
+    let outcome = JsFuture::from(picked).await;
+    let selected = input.files();
+    input.set_onchange(None);
+    input.set_oncancel(None);
+    input.remove();
+    outcome.map_err(audio_error)?;
+    let Some(selected) = selected.filter(|files| files.length() > 0) else {
+        return Ok(None);
+    };
+    let catalog = library_files();
+    let mut files = Vec::new();
+    let mut seen = std::collections::BTreeSet::new();
+    for file in (0..selected.length()).filter_map(|index| selected.item(index)) {
+        let name = file.name();
+        let Some(known) = catalog
+            .iter()
+            .find(|known| known.path.rsplit('/').next() == Some(name.as_str()))
+        else {
+            continue;
+        };
+        if !seen.insert(known.path.clone()) {
+            continue;
+        }
+        if file.size() > scrupulous_studio_doc::MAX_FILE_BYTES as f64 {
+            return Err(format!("{} exceeds the file size limit.", name));
+        }
+        let buffer = JsFuture::from(file.array_buffer())
+            .await
+            .map_err(audio_error)?;
+        files.push(LibraryStoredFile {
+            path: known.path.clone(),
+            bytes: js_sys::Uint8Array::new(&buffer).to_vec(),
+        });
+    }
+    Ok(Some(files))
+}
+
+async fn run_library_request(request: LibraryRequest) -> Result<LibraryResponse, String> {
+    match request.operation {
+        LibraryOperation::CheckUpdates => {
+            let tree = parse_library_tree(&download_library_document(LIBRARY_TREE_URL).await?)?;
+            Ok(LibraryResponse::Checked(tree))
+        }
+        LibraryOperation::Download(files) => {
+            let tree = parse_library_tree(&download_library_document(LIBRARY_TREE_URL).await?)?;
+            let mut saved = Vec::new();
+            let mut errors = Vec::new();
+            for file in files {
+                let result: Result<LibraryStoredFile, String> = async {
+                    let sha = tree.get(&file.path).ok_or("File is missing from GitHub.")?;
+                    let bytes = download_library_document(&file.url).await?;
+                    if library_blob_hash(&bytes) != *sha {
+                        return Err("GitHub changed during the download. Please retry.".into());
+                    }
+                    validate_library_file(&file.path, &bytes)?;
+                    let stored = LibraryStoredFile {
+                        path: file.path.clone(),
+                        bytes,
+                    };
+                    save_library_storage(&stored).await?;
+                    Ok(stored)
+                }
+                .await;
+                match result {
+                    Ok(file) => saved.push(file),
+                    Err(error) => errors.push(format!("{}: {error}", file.path)),
+                }
+            }
+            Ok(LibraryResponse::Downloaded {
+                files: saved,
+                errors,
+            })
+        }
+        LibraryOperation::ImportFolder => {
+            let Some(files) = import_library_folder().await? else {
+                return Ok(LibraryResponse::Cancelled);
+            };
+            let mut saved = Vec::new();
+            let mut errors = Vec::new();
+            for file in files {
+                let result = match validate_library_file(&file.path, &file.bytes) {
+                    Ok(()) => save_library_storage(&file).await,
+                    Err(error) => Err(error),
+                };
+                match result {
+                    Ok(()) => saved.push(file),
+                    Err(error) => errors.push(format!("{}: {error}", file.path)),
+                }
+            }
+            if saved.is_empty() && errors.is_empty() {
+                errors.push("No catalog documents were found in the selected folder.".into());
+            }
+            Ok(LibraryResponse::Imported {
+                files: saved,
+                errors,
+            })
+        }
+    }
 }
 
 async fn load_audio_buffer(context: &AudioContext, file: &str) -> Result<AudioBuffer, String> {
@@ -639,6 +805,16 @@ impl WebApp {
         app.toolbar_icon_color = saved_toolbar_icon_color;
 
         let (tx, rx) = channel();
+        app.begin_library_restore();
+        {
+            let tx = tx.clone();
+            let ctx = cc.egui_ctx.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let result = restore_library_storage().await;
+                let _ = tx.send(WebMsg::LibraryRestored(result));
+                ctx.request_repaint();
+            });
+        }
 
         Self {
             app,
@@ -1955,8 +2131,9 @@ impl eframe::App for WebApp {
         let ctx = ui.ctx().clone();
         while let Ok(msg) = self.rx.try_recv() {
             match msg {
-                WebMsg::LibraryDownloaded { id, result } => {
-                    self.app.finish_library_download(id, result)
+                WebMsg::LibraryRestored(result) => self.app.restore_library_files(result),
+                WebMsg::LibraryFinished { id, result } => {
+                    self.app.finish_library_request(id, result)
                 }
                 WebMsg::TranscriptionFolderOpened(result) => {
                     self.app.finish_transcription_load(result)
@@ -2182,15 +2359,13 @@ impl eframe::App for WebApp {
         }
 
         self.app.ui(ui);
-        if let Some(request) = self.app.take_library_download_request() {
+        if let Some(request) = self.app.take_library_request() {
             let tx = self.tx.clone();
             let ctx = ctx.clone();
             wasm_bindgen_futures::spawn_local(async move {
-                let result = download_library_document(&request.url).await;
-                let _ = tx.send(WebMsg::LibraryDownloaded {
-                    id: request.id,
-                    result,
-                });
+                let id = request.id;
+                let result = run_library_request(request).await;
+                let _ = tx.send(WebMsg::LibraryFinished { id, result });
                 ctx.request_repaint();
             });
         }

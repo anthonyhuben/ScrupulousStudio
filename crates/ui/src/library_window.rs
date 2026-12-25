@@ -1,7 +1,10 @@
 //! Catalog and on-demand downloads for the Library window.
 use crate::ScriptApp;
 use scrupulous_studio_engine::Session;
-use std::path::Path;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::Path,
+};
 
 struct LibraryEntry {
     title: &'static str,
@@ -89,21 +92,69 @@ const ENTRIES: &[LibraryEntry] = &[
     },
 ];
 
+pub const LIBRARY_TREE_URL: &str =
+    "https://api.github.com/repos/anthonyhuben/ScrupulousStudio/git/trees/main?recursive=1";
+
 #[derive(Default)]
 pub(crate) struct LibraryWindow {
     query: String,
     form: String,
     selected: usize,
-    pending: Option<(u64, usize)>,
-    request: Option<LibraryDownloadRequest>,
-    error: Option<String>,
 }
 
-/// A document to fetch from the public Library repository.
-#[derive(Clone)]
-pub struct LibraryDownloadRequest {
-    pub id: u64,
+#[derive(Clone, Debug)]
+pub struct LibraryFile {
+    /// Path relative to the Library folder.
+    pub path: String,
     pub url: String,
+}
+
+#[derive(Clone)]
+pub struct LibraryStoredFile {
+    pub path: String,
+    pub bytes: Vec<u8>,
+}
+
+pub enum LibraryOperation {
+    Download(Vec<LibraryFile>),
+    CheckUpdates,
+    ImportFolder,
+}
+
+pub struct LibraryRequest {
+    pub id: u64,
+    pub operation: LibraryOperation,
+}
+
+pub enum LibraryResponse {
+    Downloaded {
+        files: Vec<LibraryStoredFile>,
+        errors: Vec<String>,
+    },
+    Checked(BTreeMap<String, String>),
+    Imported {
+        files: Vec<LibraryStoredFile>,
+        errors: Vec<String>,
+    },
+    Cancelled,
+}
+
+enum JobKind {
+    Download { open: Option<usize> },
+    Check,
+    Import,
+}
+
+#[derive(Default)]
+pub(crate) struct LibraryCache {
+    files: BTreeMap<String, Vec<u8>>,
+    updates: BTreeMap<usize, String>,
+    job: Option<(u64, JobKind)>,
+    request: Option<LibraryRequest>,
+    next_id: u64,
+    loading: bool,
+    message: Option<String>,
+    error: Option<String>,
 }
 
 impl LibraryEntry {
@@ -115,16 +166,17 @@ impl LibraryEntry {
                     .any(|field| field.to_lowercase().contains(query)))
     }
 
-    fn url(&self) -> String {
+    fn file(&self) -> LibraryFile {
         let folder = match self.form {
             "Screenplay" => "screenplays",
             "Novel" => "novels",
             _ => unreachable!("Unknown Library form"),
         };
-        format!(
-            "https://raw.githubusercontent.com/anthonyhuben/ScrupulousStudio/main/library/{folder}/{}",
-            self.filename
-        )
+        let path = format!("{folder}/{}", self.filename);
+        let url = format!(
+            "https://raw.githubusercontent.com/anthonyhuben/ScrupulousStudio/main/library/{path}"
+        );
+        LibraryFile { path, url }
     }
 
     fn session(&self, bytes: &[u8]) -> Result<Session, String> {
@@ -137,51 +189,210 @@ impl LibraryEntry {
     }
 }
 
+/// The catalog is the authority for all paths accepted by Library storage.
+pub fn library_files() -> Vec<LibraryFile> {
+    ENTRIES.iter().map(LibraryEntry::file).collect()
+}
+
+/// Validate a file imported from a user-selected folder before storing it.
+pub fn validate_library_file(path: &str, bytes: &[u8]) -> Result<(), String> {
+    let entry = ENTRIES
+        .iter()
+        .find(|entry| entry.file().path == path)
+        .ok_or("Unknown Library path.")?;
+    if bytes.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
+        return Err("The document exceeds the file size limit.".into());
+    }
+    scrupulous_switcher::decode(Path::new(entry.filename), bytes)
+        .map(|_| ())
+        .map_err(|error| error.to_string())
+}
+
+/// Compute the Git blob ID used by GitHub's tree API.
+pub fn library_blob_hash(bytes: &[u8]) -> String {
+    use sha1::{Digest, Sha1};
+    let mut hash = Sha1::new();
+    hash.update(format!("blob {}\0", bytes.len()).as_bytes());
+    hash.update(bytes);
+    format!("{:x}", hash.finalize())
+}
+
+/// Extract the catalog's blob IDs from a GitHub tree response.
+pub fn parse_library_tree(bytes: &[u8]) -> Result<BTreeMap<String, String>, String> {
+    let tree: serde_json::Value = serde_json::from_slice(bytes)
+        .map_err(|error| format!("Invalid GitHub tree response. {error}"))?;
+    if tree["truncated"].as_bool() != Some(false) {
+        return Err("GitHub returned an incomplete repository tree.".into());
+    }
+    let entries = tree["tree"]
+        .as_array()
+        .ok_or("GitHub returned no repository tree.")?;
+    let mut result = BTreeMap::new();
+    for entry in entries {
+        let (Some(path), Some(sha)) = (entry["path"].as_str(), entry["sha"].as_str()) else {
+            continue;
+        };
+        if let Some(path) = path.strip_prefix("library/") {
+            if sha.len() == 40 && sha.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+                result.insert(path.to_owned(), sha.to_owned());
+            }
+        }
+    }
+    Ok(result)
+}
+
 impl ScriptApp {
-    fn request_library_entry(&mut self, index: usize) {
-        let (Some(entry), Some(window)) = (ENTRIES.get(index), self.library_window.as_mut()) else {
-            return;
-        };
-        if window.pending.is_some() {
-            return;
-        }
-        self.library_download_id += 1;
-        let id = self.library_download_id;
-        window.pending = Some((id, index));
-        window.error = None;
-        window.request = Some(LibraryDownloadRequest {
-            id,
-            url: entry.url(),
-        });
-        window.selected = index;
+    /// Delay Library actions until the host has loaded its persistent storage.
+    pub fn begin_library_restore(&mut self) {
+        self.library_cache.loading = true;
     }
 
-    /// Take the next download request for the platform host to execute.
-    pub fn take_library_download_request(&mut self) -> Option<LibraryDownloadRequest> {
-        self.library_window.as_mut()?.request.take()
-    }
-
-    /// Deliver a completed download on the UI thread. Closed windows discard stale results.
-    pub fn finish_library_download(&mut self, id: u64, result: Result<Vec<u8>, String>) {
-        let Some(window) = self.library_window.as_mut() else {
-            return;
-        };
-        let Some((pending_id, index)) = window.pending else {
-            return;
-        };
-        if pending_id != id {
-            return;
-        }
-        window.pending = None;
-        window.request = None;
-        let result = result.and_then(|bytes| self.open_library_entry(index, &bytes));
+    /// Restore managed copies from disk or browser storage.
+    pub fn restore_library_files(&mut self, result: Result<Vec<LibraryStoredFile>, String>) {
+        self.library_cache.loading = false;
         match result {
-            Ok(()) => self.library_window = None,
-            Err(error) => {
-                if let Some(window) = self.library_window.as_mut() {
-                    window.error = Some(error);
+            Ok(files) => self.store_library_files(files),
+            Err(error) => self.library_cache.error = Some(error),
+        }
+    }
+
+    fn store_library_files(&mut self, files: Vec<LibraryStoredFile>) {
+        let known: BTreeSet<_> = library_files().into_iter().map(|file| file.path).collect();
+        for file in files {
+            if known.contains(&file.path)
+                && file.bytes.len() <= scrupulous_studio_doc::MAX_FILE_BYTES
+            {
+                self.library_cache.files.insert(file.path, file.bytes);
+            }
+        }
+    }
+
+    fn start_library_job(&mut self, operation: LibraryOperation, kind: JobKind) {
+        if self.library_cache.loading || self.library_cache.job.is_some() {
+            return;
+        }
+        self.library_cache.next_id += 1;
+        let id = self.library_cache.next_id;
+        self.library_cache.job = Some((id, kind));
+        self.library_cache.request = Some(LibraryRequest { id, operation });
+        self.library_cache.error = None;
+        self.library_cache.message = None;
+    }
+
+    fn download_library_indices(
+        &mut self,
+        indices: impl IntoIterator<Item = usize>,
+        open: Option<usize>,
+    ) {
+        let files: Vec<_> = indices
+            .into_iter()
+            .filter_map(|index| ENTRIES.get(index).map(LibraryEntry::file))
+            .collect();
+        if !files.is_empty() {
+            self.start_library_job(
+                LibraryOperation::Download(files),
+                JobKind::Download { open },
+            );
+        }
+    }
+
+    /// Take the next Library operation for the platform host to execute.
+    pub fn take_library_request(&mut self) -> Option<LibraryRequest> {
+        self.library_cache.request.take()
+    }
+
+    /// Apply a completed host operation. Downloaded files have already been saved by the host.
+    pub fn finish_library_request(&mut self, id: u64, result: Result<LibraryResponse, String>) {
+        if !self
+            .library_cache
+            .job
+            .as_ref()
+            .is_some_and(|(pending, _)| *pending == id)
+        {
+            return;
+        }
+        let (_, kind) = self.library_cache.job.take().unwrap();
+        self.library_cache.request = None;
+        match (kind, result) {
+            (_, Err(error)) => self.library_cache.error = Some(error),
+            (JobKind::Check, Ok(LibraryResponse::Checked(tree))) => {
+                self.library_cache.updates.clear();
+                for (index, entry) in ENTRIES.iter().enumerate() {
+                    let file = entry.file();
+                    if let Some(bytes) = self.library_cache.files.get(&file.path) {
+                        match tree.get(&file.path) {
+                            Some(sha) if *sha != library_blob_hash(bytes) => {
+                                self.library_cache.updates.insert(index, sha.clone());
+                            }
+                            None => {
+                                self.library_cache.error =
+                                    Some(format!("{} is missing from GitHub.", entry.title))
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+                if !self.library_cache.updates.is_empty() {
+                    self.library_cache.message = Some(format!(
+                        "{} update(s) available.",
+                        self.library_cache.updates.len()
+                    ));
+                } else if self.library_cache.error.is_none() {
+                    self.library_cache.message = Some("No updates found.".into());
                 }
             }
+            (JobKind::Download { open }, Ok(LibraryResponse::Downloaded { files, errors })) => {
+                let count = files.len();
+                // The host verified each download against the latest GitHub tree.
+                self.library_cache.updates.retain(|index, _| {
+                    !files
+                        .iter()
+                        .any(|file| file.path == ENTRIES[*index].file().path)
+                });
+                self.store_library_files(files);
+                self.library_cache.message = Some(format!("Downloaded {count} document(s)."));
+                if !errors.is_empty() {
+                    self.library_cache.error = Some(errors.join("\n"));
+                }
+                if let Some(index) = open
+                    && self.library_window.is_some()
+                {
+                    self.open_cached_library_entry(index);
+                }
+            }
+            (JobKind::Import, Ok(LibraryResponse::Imported { files, errors })) => {
+                let count = files.len();
+                self.store_library_files(files);
+                self.clear_current_library_updates();
+                self.library_cache.message = Some(format!("Imported {count} document(s)."));
+                if !errors.is_empty() {
+                    self.library_cache.error = Some(errors.join("\n"));
+                }
+            }
+            (_, Ok(LibraryResponse::Cancelled)) => {}
+            _ => self.library_cache.error = Some("Unexpected Library response.".into()),
+        }
+    }
+
+    fn clear_current_library_updates(&mut self) {
+        let files = &self.library_cache.files;
+        self.library_cache.updates.retain(|index, sha| {
+            files
+                .get(&ENTRIES[*index].file().path)
+                .is_none_or(|bytes| library_blob_hash(bytes) != *sha)
+        });
+    }
+
+    fn open_cached_library_entry(&mut self, index: usize) {
+        let Some(entry) = ENTRIES.get(index) else {
+            return;
+        };
+        let Some(bytes) = self.library_cache.files.get(&entry.file().path).cloned() else {
+            return;
+        };
+        match self.open_library_entry(index, &bytes) {
+            Ok(()) => self.library_window = None,
+            Err(error) => self.library_cache.error = Some(error),
         }
     }
 
@@ -220,121 +431,167 @@ impl ScriptApp {
         };
         let palette = self.palette();
         let mut open = true;
-        let mut open_entry = None;
+        let mut action = None;
+        let busy = self.library_cache.loading || self.library_cache.job.is_some();
+        let downloaded = |index: usize| {
+            self.library_cache
+                .files
+                .contains_key(&ENTRIES[index].file().path)
+        };
         egui::Window::new("Library")
             .open(&mut open)
-            .default_size([720.0, 460.0])
+            .default_size([760.0, 500.0])
             .min_size([320.0, 260.0])
             .collapsible(false)
             .show(ctx, |ui| {
                 ui.label(egui::RichText::new("Public domain collection").strong());
-                ui.label(
-                    egui::RichText::new(
-                        "Download a copy from GitHub to open it. Internet access is required. Rights may vary by jurisdiction.",
-                    )
-                    .color(palette.muted),
-                );
+                ui.label(egui::RichText::new("Downloaded documents remain available offline. Rights may vary by jurisdiction.").color(palette.muted));
+                ui.horizontal_wrapped(|ui| {
+                    if ui.add_enabled(!busy && ENTRIES.iter().enumerate().any(|(i, _)| !downloaded(i)), egui::Button::new("Download all")).clicked() {
+                        action = Some(LibraryAction::DownloadAll);
+                    }
+                    if ui.add_enabled(!busy && !self.library_cache.files.is_empty(), egui::Button::new("Check for updates")).clicked() {
+                        action = Some(LibraryAction::Check);
+                    }
+                    if ui.add_enabled(!busy && !self.library_cache.updates.is_empty(), egui::Button::new("Download updates")).clicked() {
+                        action = Some(LibraryAction::Update);
+                    }
+                    if ui.add_enabled(!busy, egui::Button::new("Import folder…")).clicked() {
+                        action = Some(LibraryAction::Import);
+                    }
+                });
+                ui.label(format!("{} of {} documents downloaded", self.library_cache.files.len(), ENTRIES.len()));
+                if busy { ui.label("Working…"); }
+                if let Some(message) = &self.library_cache.message { ui.label(message); }
+                if let Some(error) = &self.library_cache.error {
+                    ui.colored_label(egui::Color32::LIGHT_RED, error);
+                }
                 ui.add_space(6.0);
-                ui.add_enabled_ui(state.pending.is_none(), |ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut state.query)
-                            .hint_text("Search titles, authors, or years")
-                            .desired_width(f32::INFINITY),
-                    );
-                    let mut forms: Vec<_> = ENTRIES.iter().map(|entry| entry.form).collect();
-                    forms.sort_unstable();
-                    forms.dedup();
-                    ui.horizontal(|ui| {
-                        ui.label("Form");
-                        egui::ComboBox::from_id_salt("library-form")
-                            .selected_text(if state.form.is_empty() {
-                                "All forms"
-                            } else {
-                                &state.form
-                            })
-                            .show_ui(ui, |ui| {
-                                ui.selectable_value(&mut state.form, String::new(), "All forms");
-                                for form in forms {
-                                    ui.selectable_value(&mut state.form, form.into(), form);
-                                }
-                            });
-                    });
+                ui.add(egui::TextEdit::singleline(&mut state.query)
+                    .hint_text("Search titles, authors, or years").desired_width(f32::INFINITY));
+                let mut forms: Vec<_> = ENTRIES.iter().map(|entry| entry.form).collect();
+                forms.sort_unstable();
+                forms.dedup();
+                ui.horizontal(|ui| {
+                    ui.label("Form");
+                    egui::ComboBox::from_id_salt("library-form")
+                        .selected_text(if state.form.is_empty() { "All forms" } else { &state.form })
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(&mut state.form, String::new(), "All forms");
+                            for form in forms { ui.selectable_value(&mut state.form, form.into(), form); }
+                        });
                 });
                 let query = state.query.trim().to_lowercase();
-                let visible: Vec<_> = ENTRIES
-                    .iter()
-                    .enumerate()
+                let visible: Vec<_> = ENTRIES.iter().enumerate()
                     .filter(|(_, entry)| entry.matches(&query, &state.form))
-                    .map(|(index, _)| index)
-                    .collect();
+                    .map(|(index, _)| index).collect();
                 if !visible.contains(&state.selected) {
-                    if let Some(&first) = visible.first() {
-                        state.selected = first;
-                    }
+                    if let Some(&first) = visible.first() { state.selected = first; }
                 }
                 ui.separator();
                 if visible.is_empty() {
                     ui.label("No documents match your search.");
                     if ui.button("Clear search and filters").clicked() {
-                        state.query.clear();
-                        state.form.clear();
+                        state.query.clear(); state.form.clear();
                     }
                     return;
                 }
+                // Render details after the list so selection takes effect immediately.
                 let wide = ui.available_width() >= 560.0;
-                // In narrow windows the details appear beneath the list.
                 if wide {
                     ui.horizontal_top(|ui| {
                         ui.vertical(|ui| {
                             ui.set_width(225.0);
-                            egui::ScrollArea::vertical()
-                                .id_salt("library-list-wide")
-                                .max_height(300.0)
-                                .show(ui, |ui| {
-                                    library_list(ui, &visible, &mut state, &mut open_entry)
-                                });
+                            egui::ScrollArea::vertical().id_salt("library-list-wide")
+                                .max_height(300.0).show(ui, |ui| library_list(ui, &visible, &mut state.selected, &self.library_cache, busy, &mut action));
                         });
                         ui.separator();
-                        ui.vertical(|ui| library_details(ui, state.selected, state.pending.is_some(), state.error.as_deref(), &mut open_entry));
+                        library_details(ui, state.selected, downloaded(state.selected), busy, &mut action);
                     });
                 } else {
-                    egui::ScrollArea::vertical()
-                        .id_salt("library-list-narrow")
-                        .max_height(130.0)
-                        .show(ui, |ui| {
-                            library_list(ui, &visible, &mut state, &mut open_entry)
-                        });
+                    egui::ScrollArea::vertical().id_salt("library-list-narrow")
+                        .max_height(130.0).show(ui, |ui| library_list(ui, &visible, &mut state.selected, &self.library_cache, busy, &mut action));
                     ui.separator();
-                    library_details(ui, state.selected, state.pending.is_some(), state.error.as_deref(), &mut open_entry);
+                    library_details(ui, state.selected, downloaded(state.selected), busy, &mut action);
                 }
             });
-        if open {
-            self.library_window = Some(state);
-            if let Some(index) = open_entry {
-                self.request_library_entry(index);
+        if !open {
+            return;
+        }
+        self.library_window = Some(state);
+        match action {
+            Some(LibraryAction::Open(index)) => {
+                if self
+                    .library_cache
+                    .files
+                    .contains_key(&ENTRIES[index].file().path)
+                {
+                    self.open_cached_library_entry(index);
+                } else {
+                    self.download_library_indices([index], Some(index));
+                }
             }
+            Some(LibraryAction::DownloadAll) => {
+                let missing: Vec<_> = ENTRIES
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, entry)| !self.library_cache.files.contains_key(&entry.file().path))
+                    .map(|(index, _)| index)
+                    .collect();
+                self.download_library_indices(missing, None);
+            }
+            Some(LibraryAction::Check) => {
+                self.start_library_job(LibraryOperation::CheckUpdates, JobKind::Check)
+            }
+            Some(LibraryAction::Update) => {
+                let indices: Vec<_> = self.library_cache.updates.keys().copied().collect();
+                self.download_library_indices(indices, None);
+            }
+            Some(LibraryAction::Import) => {
+                self.start_library_job(LibraryOperation::ImportFolder, JobKind::Import)
+            }
+            None => {}
         }
     }
+}
+
+enum LibraryAction {
+    Open(usize),
+    DownloadAll,
+    Check,
+    Update,
+    Import,
 }
 
 fn library_list(
     ui: &mut egui::Ui,
     visible: &[usize],
-    state: &mut LibraryWindow,
-    open: &mut Option<usize>,
+    selected: &mut usize,
+    cache: &LibraryCache,
+    busy: bool,
+    action: &mut Option<LibraryAction>,
 ) {
     for &index in visible {
         let entry = &ENTRIES[index];
+        let status = if cache.updates.contains_key(&index) {
+            " · Update available"
+        } else if cache.files.contains_key(&entry.file().path) {
+            " · Downloaded"
+        } else {
+            ""
+        };
         let response = ui.selectable_label(
-            state.selected == index,
-            format!("{}\n{} · {}", entry.title, entry.author, entry.year),
+            *selected == index,
+            format!(
+                "{}\n{} · {}{}",
+                entry.title, entry.author, entry.year, status
+            ),
         );
-        if state.pending.is_none() && response.clicked() {
-            state.selected = index;
-            state.error = None;
+        if response.clicked() {
+            *selected = index;
         }
-        if state.pending.is_none() && response.double_clicked() {
-            *open = Some(index);
+        if response.double_clicked() && !busy {
+            *action = Some(LibraryAction::Open(index));
         }
     }
 }
@@ -342,9 +599,9 @@ fn library_list(
 fn library_details(
     ui: &mut egui::Ui,
     index: usize,
-    downloading: bool,
-    error: Option<&str>,
-    open: &mut Option<usize>,
+    downloaded: bool,
+    busy: bool,
+    action: &mut Option<LibraryAction>,
 ) {
     let entry = &ENTRIES[index];
     ui.heading(entry.title);
@@ -357,17 +614,13 @@ fn library_details(
     ui.add_space(6.0);
     ui.label(entry.credit);
     ui.add_space(10.0);
-    if ui
-        .add_enabled(!downloading, egui::Button::new("Download and open"))
-        .clicked()
-    {
-        *open = Some(index);
-    }
-    if downloading {
-        ui.label("Downloading…");
-    }
-    if let Some(error) = error {
-        ui.colored_label(egui::Color32::LIGHT_RED, error);
+    let label = if downloaded {
+        "Open document"
+    } else {
+        "Download and open"
+    };
+    if ui.add_enabled(!busy, egui::Button::new(label)).clicked() {
+        *action = Some(LibraryAction::Open(index));
     }
 }
 
@@ -623,55 +876,90 @@ mod tests {
     }
 
     #[test]
-    fn downloads_use_catalog_urls_and_open_only_after_success() {
-        let mut app = ScriptApp::without_document();
-        app.library_window = Some(LibraryWindow::default());
-        assert!(app.take_library_download_request().is_none());
-        app.request_library_entry(3);
-        let request = app.take_library_download_request().unwrap();
+    fn git_blob_hash_and_tree_parsing_match_github() {
         assert_eq!(
-            request.url,
-            "https://raw.githubusercontent.com/anthonyhuben/ScrupulousStudio/main/library/novels/alices-adventures-in-wonderland.scrupulous"
+            library_blob_hash(b"hello\n"),
+            "ce013625030ba8dba906f756967f9e9ca394464a"
         );
-        assert!(app.take_library_download_request().is_none());
-        app.finish_library_download(request.id, Err("Network unavailable".into()));
-        let window = app.library_window.as_ref().unwrap();
-        assert_eq!(window.error.as_deref(), Some("Network unavailable"));
-        assert!(window.pending.is_none());
-
-        app.request_library_entry(3);
-        let retry = app.take_library_download_request().unwrap();
-        assert_ne!(request.id, retry.id);
-        app.finish_library_download(request.id, Ok(bytes(&ENTRIES[0])));
-        assert!(app.library_window.as_ref().unwrap().pending.is_some());
-        app.finish_library_download(retry.id, Ok(bytes(&ENTRIES[3])));
-        assert!(app.library_window.is_none());
-        assert_eq!(app.session.document.title_page.title, ENTRIES[3].title);
-        assert!(app.session.path.is_none());
+        let tree = br#"{"truncated":false,"tree":[{"path":"library/novels/test.scrupulous","sha":"ce013625030ba8dba906f756967f9e9ca394464a"},{"path":"README.md","sha":"ce013625030ba8dba906f756967f9e9ca394464a"}]}"#;
+        let parsed = parse_library_tree(tree).unwrap();
+        assert_eq!(parsed.len(), 1);
+        assert!(parsed.contains_key("novels/test.scrupulous"));
+        assert!(parse_library_tree(br#"{"truncated":true,"tree":[]}"#).is_err());
+        assert!(parse_library_tree(b"not json").is_err());
     }
 
     #[test]
-    fn closing_window_discards_downloads_and_oversized_files_can_be_retried() {
+    fn restored_documents_open_offline_and_updates_are_explicit() {
         let mut app = ScriptApp::without_document();
+        let file = ENTRIES[0].file();
+        let original = bytes(&ENTRIES[0]);
+        app.restore_library_files(Ok(vec![
+            LibraryStoredFile {
+                path: file.path.clone(),
+                bytes: original.clone(),
+            },
+            LibraryStoredFile {
+                path: "../outside".into(),
+                bytes: vec![1],
+            },
+        ]));
+        assert_eq!(app.library_cache.files.len(), 1);
         app.library_window = Some(LibraryWindow::default());
-        app.request_library_entry(0);
-        let old = app.take_library_download_request().unwrap();
-        app.library_window = None;
-        app.library_window = Some(LibraryWindow::default());
-        app.request_library_entry(1);
-        let current = app.take_library_download_request().unwrap();
-        app.finish_library_download(old.id, Ok(bytes(&ENTRIES[0])));
+        app.start_library_job(LibraryOperation::CheckUpdates, JobKind::Check);
+        let check = app.take_library_request().unwrap();
+        let new_hash = library_blob_hash(b"new version");
+        let mut tree = BTreeMap::new();
+        tree.insert(file.path.clone(), new_hash.clone());
+        app.finish_library_request(check.id, Ok(LibraryResponse::Checked(tree)));
+        assert_eq!(app.library_cache.updates.get(&0), Some(&new_hash));
+        assert_eq!(app.library_cache.files.get(&file.path), Some(&original));
+        app.download_library_indices([0], None);
+        let download = app.take_library_request().unwrap();
+        assert!(matches!(download.operation, LibraryOperation::Download(_)));
+        app.finish_library_request(
+            download.id,
+            Ok(LibraryResponse::Downloaded {
+                files: vec![LibraryStoredFile {
+                    path: file.path.clone(),
+                    bytes: b"even newer version".to_vec(),
+                }],
+                errors: vec!["Another file failed".into()],
+            }),
+        );
+        assert!(app.library_cache.updates.is_empty());
+        assert!(app.library_cache.error.is_some());
+        // Restore the valid saved copy and open it without issuing a network request.
+        app.restore_library_files(Ok(vec![LibraryStoredFile {
+            path: file.path,
+            bytes: original,
+        }]));
+        app.open_cached_library_entry(0);
+        assert_eq!(app.session.document.title_page.title, ENTRIES[0].title);
+        assert!(app.take_library_request().is_none());
+    }
+
+    #[test]
+    fn bulk_download_requests_only_missing_files_and_ignores_stale_results() {
+        let mut app = ScriptApp::without_document();
+        app.restore_library_files(Ok(vec![LibraryStoredFile {
+            path: ENTRIES[0].file().path,
+            bytes: bytes(&ENTRIES[0]),
+        }]));
+        app.download_library_indices(1..ENTRIES.len(), None);
+        let request = app.take_library_request().unwrap();
+        let LibraryOperation::Download(files) = request.operation else {
+            panic!("Expected download");
+        };
+        assert_eq!(files.len(), ENTRIES.len() - 1);
+        app.finish_library_request(request.id + 1, Err("stale".into()));
+        assert!(app.library_cache.job.is_some());
+        app.finish_library_request(request.id, Err("Network unavailable".into()));
+        assert!(app.library_cache.job.is_none());
         assert_eq!(
-            app.library_window.as_ref().unwrap().pending,
-            Some((current.id, 1))
+            app.library_cache.error.as_deref(),
+            Some("Network unavailable")
         );
-        app.finish_library_download(
-            current.id,
-            Ok(vec![0; scrupulous_studio_doc::MAX_FILE_BYTES + 1]),
-        );
-        assert!(app.library_window.as_ref().unwrap().error.is_some());
-        app.request_library_entry(1);
-        assert!(app.take_library_download_request().is_some());
     }
 
     #[test]

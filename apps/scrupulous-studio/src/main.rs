@@ -8,7 +8,11 @@ use scrupulous_studio_engine::{
     Command, PitchDeckEdit, Session, io, transcription_library::TranscriptionLibrary,
 };
 use scrupulous_studio_ui::snapshot::{RasterPdfExport, RasterPdfProgress};
-use scrupulous_studio_ui::{Appearance, FileAction, ScriptApp, ToolbarIconColor};
+use scrupulous_studio_ui::{
+    Appearance, FileAction, LIBRARY_TREE_URL, LibraryFile, LibraryOperation, LibraryRequest,
+    LibraryResponse, LibraryStoredFile, ScriptApp, ToolbarIconColor, library_blob_hash,
+    library_files, parse_library_tree, validate_library_file,
+};
 use scrupulous_switcher::pdf::{PdfExportOptions, RasterPdfMode, WatermarkOptions};
 mod clipboard;
 mod mp4_export;
@@ -160,7 +164,7 @@ struct Desktop {
     pdf_load: Option<ActivePdfLoad>,
     adaptive_load: Option<ActiveAdaptiveLoad>,
     transcription_load: Option<Receiver<Result<(PathBuf, TranscriptionLibrary), String>>>,
-    library_download: Option<(u64, Receiver<Result<Vec<u8>, String>>)>,
+    library_download: Option<(u64, Receiver<Result<LibraryResponse, String>>)>,
     transcription_folder: Option<PathBuf>,
     transcription_bookmarks_file: PathBuf,
     pdf_review: Option<ActivePdfReview>,
@@ -231,6 +235,111 @@ fn download_library_document(url: &str) -> Result<Vec<u8>, String> {
     Ok(bytes)
 }
 
+fn read_library_folder(root: &Path) -> Result<Vec<LibraryStoredFile>, String> {
+    use std::io::Read;
+    let mut files = Vec::new();
+    for file in library_files() {
+        let relative = Path::new(&file.path);
+        let candidates = [
+            root.join(relative),
+            root.join(relative.file_name().unwrap()),
+        ];
+        let Some(path) = candidates.iter().find(|path| path.is_file()) else {
+            continue;
+        };
+        let mut bytes = Vec::new();
+        std::fs::File::open(path)
+            .and_then(|input| {
+                input
+                    .take(scrupulous_studio_doc::MAX_FILE_BYTES as u64 + 1)
+                    .read_to_end(&mut bytes)
+            })
+            .map_err(|error| format!("Could not read {}. {error}", path.display()))?;
+        if bytes.len() > scrupulous_studio_doc::MAX_FILE_BYTES {
+            return Err(format!("{} exceeds the file size limit.", path.display()));
+        }
+        files.push(LibraryStoredFile {
+            path: file.path,
+            bytes,
+        });
+    }
+    Ok(files)
+}
+
+fn save_library_file(root: &Path, file: &LibraryStoredFile) -> Result<(), String> {
+    // Paths come from the catalog, including when importing a folder.
+    if !library_files().iter().any(|known| known.path == file.path) {
+        return Err("Unknown Library path.".into());
+    }
+    let path = root.join(&file.path);
+    std::fs::create_dir_all(path.parent().unwrap()).map_err(|error| error.to_string())?;
+    io::atomic_write(&path, &file.bytes).map_err(|error| error.to_string())
+}
+
+fn run_library_request(
+    request: LibraryRequest,
+    root: PathBuf,
+    import: Option<PathBuf>,
+) -> Result<LibraryResponse, String> {
+    match request.operation {
+        LibraryOperation::CheckUpdates => {
+            let tree = parse_library_tree(&download_library_document(LIBRARY_TREE_URL)?)?;
+            Ok(LibraryResponse::Checked(tree))
+        }
+        LibraryOperation::Download(files) => {
+            let tree = parse_library_tree(&download_library_document(LIBRARY_TREE_URL)?)?;
+            let mut saved = Vec::new();
+            let mut errors = Vec::new();
+            for LibraryFile { path, url } in files {
+                let result: Result<LibraryStoredFile, String> = (|| {
+                    let sha = tree.get(&path).ok_or("File is missing from GitHub.")?;
+                    let bytes = download_library_document(&url)?;
+                    if library_blob_hash(&bytes) != *sha {
+                        return Err("GitHub changed during the download. Please retry.".into());
+                    }
+                    validate_library_file(&path, &bytes)?;
+                    let file = LibraryStoredFile {
+                        path: path.clone(),
+                        bytes,
+                    };
+                    save_library_file(&root, &file)?;
+                    Ok(file)
+                })();
+                match result {
+                    Ok(file) => saved.push(file),
+                    Err(error) => errors.push(format!("{path}: {error}")),
+                }
+            }
+            Ok(LibraryResponse::Downloaded {
+                files: saved,
+                errors,
+            })
+        }
+        LibraryOperation::ImportFolder => {
+            let Some(folder) = import else {
+                return Ok(LibraryResponse::Cancelled);
+            };
+            let mut saved = Vec::new();
+            let mut errors = Vec::new();
+            for file in read_library_folder(&folder)? {
+                match validate_library_file(&file.path, &file.bytes)
+                    .and_then(|()| save_library_file(&root, &file))
+                {
+                    Ok(()) => saved.push(file),
+                    Err(error) => errors.push(format!("{}: {error}", file.path)),
+                }
+            }
+            if saved.is_empty() && errors.is_empty() {
+                errors.push("No catalog documents were found in the selected folder.".into());
+            }
+            Ok(LibraryResponse::Imported {
+                files: saved,
+                errors,
+            })
+        }
+    }
+}
+
 impl Desktop {
     fn update_library_download(&mut self, ctx: &egui::Context) {
         if let Some((id, receiver)) = &self.library_download {
@@ -238,25 +347,35 @@ impl Desktop {
             match receiver.try_recv() {
                 Ok(result) => {
                     self.library_download = None;
-                    self.app.finish_library_download(id, result);
+                    self.app.finish_library_request(id, result);
                 }
                 Err(TryRecvError::Disconnected) => {
                     self.library_download = None;
-                    self.app
-                        .finish_library_download(id, Err("The download was interrupted.".into()));
+                    self.app.finish_library_request(
+                        id,
+                        Err("The Library operation was interrupted.".into()),
+                    );
                 }
                 Err(TryRecvError::Empty) => {}
             }
         }
-        if let Some(request) = self.app.take_library_download_request() {
+        if let Some(request) = self.app.take_library_request() {
+            let import = if matches!(request.operation, LibraryOperation::ImportFolder) {
+                rfd::FileDialog::new()
+                    .set_title("Import Library Folder")
+                    .pick_folder()
+            } else {
+                None
+            };
             let (tx, rx) = mpsc::channel();
             let ctx = ctx.clone();
+            let id = request.id;
             thread::spawn(move || {
-                let result = download_library_document(&request.url);
+                let result = run_library_request(request, app_data_dir().join("library"), import);
                 let _ = tx.send(result);
                 ctx.request_repaint();
             });
-            self.library_download = Some((request.id, rx));
+            self.library_download = Some((id, rx));
         }
     }
 
@@ -306,6 +425,7 @@ impl Desktop {
             })
             .max_by_key(|p| std::fs::metadata(p).and_then(|m| m.modified()).ok());
         let mut app = session.map_or_else(ScriptApp::without_document, ScriptApp::new);
+        app.restore_library_files(read_library_folder(&app_data_dir().join("library")));
         #[cfg(target_os = "macos")]
         app.set_window_minimize_handler(minimize_macos_window);
         app.mp4_export_available = true;
@@ -4035,6 +4155,31 @@ mod tests {
             2
         );
         assert_eq!(std::fs::read(nested.join("Episode.SRT")).unwrap(), srt);
+    }
+
+    #[test]
+    fn library_folder_round_trip_and_rejects_unknown_paths() {
+        let folder = tempfile::tempdir().unwrap();
+        let file = library_files().into_iter().next().unwrap();
+        let source = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../library")
+            .join(&file.path);
+        let original = std::fs::read(source).unwrap();
+        let stored = LibraryStoredFile {
+            path: file.path.clone(),
+            bytes: original.clone(),
+        };
+        save_library_file(folder.path(), &stored).unwrap();
+        let restored = read_library_folder(folder.path()).unwrap();
+        assert_eq!(restored.len(), 1);
+        assert_eq!(restored[0].path, file.path);
+        assert_eq!(restored[0].bytes, original);
+        let outside = LibraryStoredFile {
+            path: "../outside.scrupulous".into(),
+            bytes: vec![1],
+        };
+        assert!(save_library_file(folder.path(), &outside).is_err());
+        assert!(!folder.path().join("../outside.scrupulous").exists());
     }
 
     fn desktop(mut app: ScriptApp) -> Desktop {
