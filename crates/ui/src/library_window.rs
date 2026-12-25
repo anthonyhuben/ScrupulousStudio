@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Anne of Green Gables",
+        author: "L. M. Montgomery",
+        year: "1908",
+        form: "Novel",
+        description: "An imaginative orphan comes to live with the Cuthberts on Prince Edward Island.",
+        credit: "Text from Project Gutenberg. Includes all 38 chapters, verse, letters, and italic emphasis. Illustrations are omitted.",
+        filename: "anne-of-green-gables.scrupulous",
+    },
+    LibraryEntry {
         title: "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
         author: "Charles Dickens",
         year: "1843",
@@ -669,6 +678,56 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn anne_of_green_gables_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "Anne of Green Gables")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "L. M. Montgomery");
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(chapters.len(), 38);
+        assert_eq!(chapters[0], "CHAPTER I.");
+        assert_eq!(chapters[37], "CHAPTER XXXVIII.");
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Subtitle"))
+                .count(),
+            38
+        );
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Poetry / Verse"))
+                .count(),
+            9
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Block Quote"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
