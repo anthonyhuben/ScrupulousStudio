@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Grimms’ Fairy Tales",
+        author: "Jacob Grimm and Wilhelm Grimm",
+        year: "1812",
+        form: "Novel",
+        description: "A collection of traditional fairy tales, from The Golden Bird to Snow-White and Rose-Red.",
+        credit: "Text from Project Gutenberg, based on translations by Edgar Taylor and Marian Edwardes. Includes 62 tales, verse, and editorial notes. Illustrations are omitted.",
+        filename: "grimms-fairy-tales.scrupulous",
+    },
+    LibraryEntry {
         title: "The War of the Worlds",
         author: "H. G. Wells",
         year: "1898",
@@ -696,6 +705,43 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn grimms_fairy_tales_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "Grimms’ Fairy Tales")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "Jacob Grimm and Wilhelm Grimm");
+        let count = |name| {
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some(name))
+                .count()
+        };
+        let tales: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(tales.len(), 62);
+        assert_eq!(tales[0], "THE GOLDEN BIRD");
+        assert_eq!(tales[61], "SNOW-WHITE AND ROSE-RED");
+        assert_eq!(count("Poetry / Verse"), 94);
+        assert_eq!(count("Note"), 4);
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
