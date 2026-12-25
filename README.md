@@ -441,14 +441,14 @@ See [Packaging and releasing](docs/releasing.md) for local build commands and th
 
 ```sh
 # Inspect script elements, scenes, characters, and statistics
-cargo run -p scrupulous-studio-cli -- inspect examples/turning-over-a-new-leaf.scrupulous
+cargo run -p scrupulous-studio-cli -- inspect library/screenplays/turning-over-a-new-leaf.scrupulous
 
 # Convert between formats (Scrupulous, FDX, WriterDuet, Fountain, PDF)
-cargo run -p scrupulous-studio-cli -- convert examples/turning-over-a-new-leaf.scrupulous /tmp/screenplay.pdf
+cargo run -p scrupulous-studio-cli -- convert library/screenplays/turning-over-a-new-leaf.scrupulous /tmp/screenplay.pdf
 
 # Export production breakdown sheets and shooting schedules to CSV
-cargo run -p scrupulous-studio-cli -- breakdown examples/turning-over-a-new-leaf.scrupulous /tmp/breakdown.csv
-cargo run -p scrupulous-studio-cli -- schedule examples/turning-over-a-new-leaf.scrupulous /tmp/schedule.csv
+cargo run -p scrupulous-studio-cli -- breakdown library/screenplays/turning-over-a-new-leaf.scrupulous /tmp/breakdown.csv
+cargo run -p scrupulous-studio-cli -- schedule library/screenplays/turning-over-a-new-leaf.scrupulous /tmp/schedule.csv
 
 # Create a native .scrupulous file from Fountain or structured JSON on stdin
 cat draft.fountain | cargo run -p scrupulous-studio-cli -- screenplay write /tmp/draft.scrupulous
