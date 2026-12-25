@@ -46,6 +46,16 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "the-stranger.scrupulous",
         bytes: include_bytes!("../../../library/screenplays/the-stranger.scrupulous"),
     },
+    LibraryEntry {
+        title: "Alice’s Adventures in Wonderland",
+        author: "Lewis Carroll",
+        year: "1865",
+        form: "Novel",
+        description: "Alice follows a White Rabbit into a world of curious creatures and impossible events.",
+        credit: "Text from Project Gutenberg eBook 11. Chapter headings, verse, and italic emphasis are retained. Illustrations are omitted.",
+        filename: "alices-adventures-in-wonderland.scrupulous",
+        bytes: include_bytes!("../../../library/novels/alices-adventures-in-wonderland.scrupulous"),
+    },
 ];
 
 #[derive(Default)]
@@ -255,14 +265,50 @@ mod tests {
     use super::*;
 
     #[test]
-    fn bundled_entries_open_as_unsaved_screenplays() {
+    fn bundled_entries_open_as_unsaved_documents() {
         for entry in ENTRIES {
             let session = entry.session().unwrap();
             assert_eq!(session.document.title_page.title, entry.title);
-            assert!(session.document.kind.is_screenplay());
+            match entry.form {
+                "Screenplay" => assert!(session.document.kind.is_screenplay()),
+                "Novel" => assert!(session.document.kind.is_novel()),
+                _ => panic!("Unexpected library form"),
+            }
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn alice_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.form == "Novel")
+            .unwrap()
+            .session()
+            .unwrap()
+            .document;
+        assert_eq!(document.title_page.author, "Lewis Carroll");
+        assert_eq!(
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+                .count(),
+            12
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Poetry / Verse"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
@@ -292,6 +338,9 @@ mod tests {
                 .iter()
                 .any(|document| document.id == first && document.title == ENTRIES[0].title)
         }));
+        assert!(app.open_library_entry(3));
+        assert!(app.session.document.kind.is_novel());
+        assert!(app.session.path.is_none());
         assert!(app.unsaved());
     }
 
