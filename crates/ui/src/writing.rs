@@ -4,7 +4,9 @@ use scrupulous_studio_layout::{CHAR_WIDTH, FONT_SIZE, character_width};
 use std::hash::{Hash, Hasher};
 
 mod context_menu;
+mod paragraph_layout;
 use context_menu::{document_context_menu_frame, editor_menu_id, style_document_context_menu};
+use paragraph_layout::layout_indented_paragraph;
 
 const ELEMENT_PICKER_KEYS: [(char, egui::Key); 26] = [
     ('A', egui::Key::A),
@@ -889,7 +891,7 @@ impl ScriptApp {
                             }
                         }
                         let has_text = !job.text.is_empty();
-                        let mut galley = ui.fonts_mut(|fonts| fonts.layout_job(job));
+                        let mut galley = layout_indented_paragraph(ui, job);
                         if hanging_indent_px > 0.0 && has_text {
                             // Avoid a negative first-line offset: TextEdit clips that part of
                             // the row until typed glyphs advance past the widget's left edge.
