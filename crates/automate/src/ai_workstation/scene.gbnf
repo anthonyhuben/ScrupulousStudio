@@ -1,6 +1,10 @@
 # A new scene owns one heading. A replacement body inherits its heading.
 scene ::= header heading "\n" body
+short-scene ::= header heading "\n" short-beat ("\n" short-beat){0,7} "\n"?
+short-beat ::= visual | cue "\n" line
 revision ::= header body
+action-only ::= header "{\"kind\":\"Action" content "}"
+dialogue-only ::= header dialogue
 header ::= "{\"format\":\"Scruple\",\"version\":1}\n"
 heading ::= "{\"kind\":\"SceneHeading\",\"text\":\"" ("INT." | "EXT." | "INT./EXT.") " " text "\"}"
 body ::= beat ("\n" beat)* "\n"?

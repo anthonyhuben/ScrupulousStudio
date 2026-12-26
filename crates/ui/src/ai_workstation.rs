@@ -69,13 +69,18 @@ impl ScriptApp {
         if !self.ai_workstation_supported() {
             return Err("Open a screenplay in Writing View or Page View.".into());
         }
-        let source = scene_draft::format_generated_scene(
-            &self.session.document,
-            &source,
-            matches!(edit, SceneDraftEdit::InsertAfter(_)),
-            None,
-        )
-        .unwrap_or(source);
+        // Whole-scene cleanup can split long action or reinterpret standalone dialogue.
+        let source = if matches!(edit, SceneDraftEdit::ReplaceParagraph { .. }) {
+            source
+        } else {
+            scene_draft::format_generated_scene(
+                &self.session.document,
+                &source,
+                matches!(edit, SceneDraftEdit::InsertAfter(_)),
+                None,
+            )
+            .unwrap_or(source)
+        };
         self.session
             .execute(Command::ApplySceneDraft { edit, source })
             .map_err(|error| error.to_string())?;

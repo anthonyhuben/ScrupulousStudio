@@ -120,6 +120,8 @@ struct Brief {
     target: SceneTarget,
     use_scene_plan: bool,
     selected_only: bool,
+    skip_beats: bool,
+    short_scene: bool,
     references: Vec<Id>,
     instructions: String,
     notes: Vec<Note>,
@@ -153,9 +155,33 @@ impl Brief {
 enum WritingTask {
     Draft,
     Revise,
+    PolishAction,
+    PolishDialogue,
     Brainstorm,
     Plan,
     FromPlan,
+}
+
+impl WritingTask {
+    fn paragraph_kind(self) -> Option<Element> {
+        match self {
+            Self::PolishAction => Some(Element::Action),
+            Self::PolishDialogue => Some(Element::Dialogue),
+            _ => None,
+        }
+    }
+
+    fn at_cursor(document: &Document, selected: Id, scene: Option<Id>) -> Option<Self> {
+        if scene.is_none() || scene_at_cursor(document, selected) != scene {
+            return None;
+        }
+        let p = document.paragraph(selected).filter(|p| !p.omitted)?;
+        match p.kind {
+            Element::Action => Some(Self::PolishAction),
+            Element::Dialogue => Some(Self::PolishDialogue),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -202,6 +228,7 @@ struct DraftTarget {
     id: Id,
     heading: String,
     fingerprint: u64,
+    paragraph: Option<Id>,
 }
 
 struct Passes<T> {
@@ -234,6 +261,9 @@ impl GeneratedPasses {
             return None;
         }
         let (second, error) = match self.second {
+            Some(Ok(second)) if !cancelled && second.text.trim() == self.first.text.trim() => {
+                (None, Some("Second Pass returned the same text.".into()))
+            }
             Some(Ok(second)) if !cancelled => (Some(second), None),
             Some(Err(error)) if !cancelled => (None, Some(format!("Second Pass failed. {error}"))),
             _ => (None, None),
@@ -277,7 +307,11 @@ impl Draft {
         format: SceneDraftFormat,
         mut result: GeneratedText,
     ) -> Self {
-        if revise
+        let single_paragraph = target
+            .as_ref()
+            .is_some_and(|target| target.paragraph.is_some());
+        if !single_paragraph
+            && revise
             && let Some(target) = &target
             && let Some((line, body)) = result.text.split_once('\n')
         {
@@ -289,6 +323,8 @@ impl Draft {
             }
         }
         let formatted = match (&target, revise) {
+            // Scene cleanup can split long action or reinterpret isolated dialogue.
+            _ if single_paragraph => None,
             (Some(target), true) => scene_draft::format_generated_revision(
                 document,
                 &result.text,
@@ -326,6 +362,18 @@ impl Draft {
             let current = SceneSnapshot::capture(document, target.id);
             if current.is_none_or(|scene| scene.fingerprint != target.fingerprint) {
                 return Err("The target scene changed. Generate a new draft or copy this result.");
+            }
+            if let Some(id) = target.paragraph {
+                let original = document
+                    .paragraph(id)
+                    .ok_or("The paragraph is unavailable.")?;
+                if !matches!(self.preview.as_deref(), Ok([p]) if p.kind == original.kind) {
+                    return Err("Keep one paragraph of the original type.");
+                }
+                return Ok(SceneDraftEdit::ReplaceParagraph {
+                    scene: target.id,
+                    paragraph: id,
+                });
             }
             return Ok(if self.revise {
                 SceneDraftEdit::ReplaceBody(target.id)
@@ -371,6 +419,7 @@ enum JobOutput {
 
 #[derive(Clone, Default)]
 struct LiveWriting {
+    planning: bool,
     text: String,
     second: bool,
 }
@@ -715,6 +764,7 @@ impl AiWorkstation {
                         ui.selectable_value(&mut brief.focus, focus, focus.label());
                     }
                 });
+                let paragraph = WritingTask::at_cursor(document, app.session.selected, target);
                 let mut task = None;
                 let mut started = false;
                 ui.horizontal_wrapped(|ui| {
@@ -730,6 +780,12 @@ impl AiWorkstation {
                             "Revise scene",
                             target.is_some(),
                             "Choose a scene to revise.",
+                        ),
+                        (
+                            paragraph.unwrap_or(WritingTask::PolishAction),
+                            "Revise paragraph",
+                            paragraph.is_some(),
+                            "Place the cursor in Action or Dialogue in the target scene.",
                         ),
                         (
                             WritingTask::Brainstorm,
@@ -816,6 +872,8 @@ impl AiWorkstation {
                         "First Pass"
                     } else if task == WritingTask::FromPlan {
                         "Writing scene from outline"
+                    } else if task.paragraph_kind().is_some() {
+                        "Revising paragraph"
                     } else if task == WritingTask::Revise {
                         "Revising scene body"
                     } else {
@@ -935,7 +993,14 @@ impl AiWorkstation {
             JobKind::Generate { second_pass, .. } | JobKind::Chat { second_pass, .. } => {
                 ui.horizontal(|ui| {
                     ui.spinner();
-                    ui.label(if job.live.lock().is_ok_and(|live| live.second) {
+                    let (planning, second) = job
+                        .live
+                        .lock()
+                        .map(|live| (live.planning, live.second))
+                        .unwrap_or_default();
+                    ui.label(if planning {
+                        "Planning scene beats on this device…"
+                    } else if second {
                         "Refining on this device…"
                     } else if *second_pass {
                         "Generating First Pass on this device…"
@@ -1082,6 +1147,15 @@ fn show_brief(ui: &mut egui::Ui, brief: &mut Brief, app: &mut ScriptApp) {
 fn show_scene_context(ui: &mut egui::Ui, app: &mut ScriptApp, brief: &mut Brief) {
     let document = &app.session.document;
     let target = brief.target.resolve(document, app.session.selected);
+    let mut plan_beats = !brief.skip_beats;
+    if ui.checkbox(&mut plan_beats, "Plan beats before drafting")
+        .on_hover_text("For Draft new scene, sketch an opening move, reversal and ending first when space allows. Uses extra generation time. Leaves Scene Mapping unchanged.")
+        .changed()
+    {
+        brief.skip_beats = !plan_beats;
+    }
+    ui.checkbox(&mut brief.short_scene, "Limit new scene to 8 beats")
+        .on_hover_text("For Draft new scene, allow up to eight visual beats or speeches. Check the ending before inserting.");
     let mut continuity = !brief.selected_only;
     if ui.checkbox(&mut continuity, "Use screenplay continuity")
         .on_hover_text("Add nearby scenes and speech patterns from earlier dialogue when space allows. Turn off to use just your selection, references and brief.")
@@ -1246,6 +1320,12 @@ fn start_generation(
     {
         return Err("Add an intention, obstacle, and reaction to the selected scene first.".into());
     }
+    let paragraph = task.paragraph_kind().map(|_| app.session.selected);
+    if paragraph.is_some()
+        && WritingTask::at_cursor(document, app.session.selected, id) != Some(task)
+    {
+        return Err("Select Action or Dialogue in the target scene.".into());
+    }
     let format = settings.format;
     let prompt = compose_prompt(
         document,
@@ -1253,6 +1333,7 @@ fn start_generation(
         snapshot.as_ref().map(|(id, scene)| (*id, scene)),
         task,
         format,
+        paragraph,
     );
     if prompt.required.len() > worker::MAX_PROMPT_BYTES {
         return Err(
@@ -1264,6 +1345,7 @@ fn start_generation(
         id,
         heading: scene.heading,
         fingerprint: scene.fingerprint,
+        paragraph,
     });
     let cache_dir = settings.cache_dir.to_path_buf();
     let model = settings.model;
@@ -1320,7 +1402,8 @@ fn start_generation(
             }
             Ok(JobOutput::Drafted {
                 target,
-                revise: matches!(task, WritingTask::Revise | WritingTask::FromPlan),
+                revise: paragraph.is_some()
+                    || matches!(task, WritingTask::Revise | WritingTask::FromPlan),
                 format,
                 passes,
             })
@@ -1383,7 +1466,10 @@ fn show_result(
         .as_mut()
         .filter(|_| second)
         .unwrap_or(&mut passes.first);
-    ui.strong(if draft.revise {
+    let paragraph = draft.target.as_ref().and_then(|target| target.paragraph);
+    ui.strong(if paragraph.is_some() {
+        "Review revised paragraph"
+    } else if draft.revise {
         "Review revised scene body"
     } else {
         "Review new scene"
@@ -1396,6 +1482,11 @@ fn show_result(
         ));
     } else {
         ui.small("At the end of the screenplay");
+    }
+    if let Some(original) = paragraph.and_then(|id| app.session.document.paragraph(id)) {
+        ui.weak(format!("Original {}", original.kind.label()));
+        ui.add(egui::Label::new(&original.text).wrap().selectable(true));
+        ui.weak("Revision");
     }
     if draft.result.reached_limit {
         ui.label("The model reached its output limit. Check the ending before applying.");
@@ -1453,7 +1544,9 @@ fn show_result(
     ui.horizontal_wrapped(|ui| {
         let apply = ui.add_enabled(
             !generating && edit.is_ok() && draft.preview.is_ok(),
-            egui::Button::new(if draft.revise {
+            egui::Button::new(if paragraph.is_some() {
+                "Replace paragraph"
+            } else if draft.revise {
                 "Replace scene body"
             } else {
                 "Insert scene"
@@ -1489,7 +1582,7 @@ mod tests {
     use scrupulous_studio_engine::{Command, Session};
     use scrupulous_studio_ui::{MenuAction, MenuToggle, View};
 
-    fn scruple_source(records: &[(&str, &str)]) -> String {
+    pub(super) fn scruple_source(records: &[(&str, &str)]) -> String {
         let records = records
             .iter()
             .map(|(kind, text)| serde_json::json!({ "kind": kind, "text": text }).to_string())
@@ -1602,7 +1695,7 @@ mod tests {
             false,
             SceneDraftFormat::Scruple,
             GeneratedText {
-                text: source.into(),
+                text: source,
                 reached_limit: false,
             },
         );
@@ -1705,6 +1798,7 @@ mod tests {
             cancelled: Arc::new(AtomicBool::new(false)),
             discard_result: false,
             live: Arc::new(Mutex::new(LiveWriting {
+                planning: false,
                 text: "Mara puts her ear to the".into(),
                 second: true,
             })),
@@ -1732,6 +1826,7 @@ mod tests {
                     id,
                     heading: scene.heading,
                     fingerprint: scene.fingerprint,
+                    paragraph: None,
                 }),
                 revise: true,
                 format: WORKSTATION_FORMAT,
@@ -2413,6 +2508,96 @@ mod tests {
     }
 
     #[test]
+    fn identical_second_pass_keeps_a_single_editable_result() {
+        let first = GeneratedText {
+            text: "Mara takes the key.".into(),
+            reached_limit: false,
+        };
+        let passes = GeneratedPasses {
+            first: first.clone(),
+            second: Some(Ok(first.clone())),
+        };
+        let (review, message) = passes.for_review(false).unwrap();
+        assert_eq!(review.selected().text, first.text);
+        assert!(review.second.is_none());
+        assert!(message.unwrap().contains("same text"));
+    }
+
+    #[test]
+    fn paragraph_revision_limits_context_and_preserves_the_scene_on_apply_and_undo() {
+        let source = scruple_source(&[
+            ("SceneHeading", "INT. HALL - DAY"),
+            ("Action", "The guard looks up."),
+            ("Action", &"A distant sound. ".repeat(150)),
+            ("Character", "CAL"),
+            ("Dialogue", "Give it back."),
+            ("Action", "Mara palms the key."),
+            ("SceneHeading", "EXT. PLATFORM - NIGHT"),
+        ]);
+        let doc = scrupulous_switcher::scruple::read(&source).unwrap();
+        let mut app = ScriptApp::new(Session::new(doc).unwrap());
+        app.ai_workstation_available = true;
+        app.view = View::Writing;
+        let doc = &app.session.document;
+        let original = doc.paragraphs.clone();
+        let id = original[0].id;
+        let selected = original[4].id;
+        let scene = SceneSnapshot::capture(doc, id).unwrap();
+        assert!(WritingTask::at_cursor(doc, original[3].id, Some(id)).is_none());
+        assert!(WritingTask::at_cursor(doc, selected, Some(original[6].id)).is_none());
+        let task = WritingTask::at_cursor(doc, selected, Some(id)).unwrap();
+        assert!(task == WritingTask::PolishDialogue);
+        let prompt = compose_prompt(
+            doc,
+            &Brief::default(),
+            Some((id, &scene)),
+            task,
+            WORKSTATION_FORMAT,
+            Some(selected),
+        );
+        assert!(prompt.required.contains("SPEAKER: CAL"));
+        assert!(prompt.required.contains("Mara palms the key."));
+        assert!(!prompt.required.contains("The guard looks up."));
+        assert!(prompt.plan_material_end.is_none());
+        assert_eq!(
+            prompt.required[prompt.revision_body.unwrap()].trim(),
+            scruple_source(&[("Dialogue", "Give it back.")])
+        );
+        let mut draft = Draft::new(
+            Some(DraftTarget {
+                id,
+                paragraph: Some(selected),
+                heading: scene.heading,
+                fingerprint: scene.fingerprint,
+            }),
+            true,
+            GeneratedText {
+                text: scruple_source(&[("Dialogue", "Keep it.")]),
+                reached_limit: false,
+            },
+        );
+        let edit = draft.edit(doc).unwrap();
+        for wrong in [
+            scruple_source(&[("Action", "She waits.")]),
+            scruple_source(&[("Dialogue", "No."), ("Dialogue", "Yes.")]),
+        ] {
+            draft.result.text = wrong.clone();
+            draft.validate_source();
+            assert!(draft.edit(&app.session.document).is_err());
+            assert!(app.apply_scene_draft(edit, wrong).is_err());
+            assert_eq!(app.session.document.paragraphs, original);
+        }
+        app.apply_scene_draft(edit, scruple_source(&[("Dialogue", "Keep it.")]))
+            .unwrap();
+        let mut expected = original.clone();
+        expected[4].text = "Keep it.".into();
+        assert_eq!(app.session.document.paragraphs, expected);
+        assert_eq!(app.session.selected, selected);
+        assert!(app.session.undo());
+        assert_eq!(app.session.document.paragraphs, original);
+    }
+
+    #[test]
     fn reviewed_scruple_scene_can_be_replaced_or_inserted_and_undone() {
         let mut app = screenplay();
         let original = app.session.document.paragraphs.clone();
@@ -2424,6 +2609,7 @@ mod tests {
                 id: heading.id,
                 heading: source.heading,
                 fingerprint: source.fingerprint,
+                paragraph: None,
             }),
             true,
             GeneratedText {
@@ -2479,6 +2665,7 @@ mod tests {
                     id: doc.paragraphs[0].id,
                     heading: scene.heading.clone(),
                     fingerprint: scene.fingerprint,
+                    paragraph: None,
                 }),
                 true,
                 GeneratedText {
@@ -2519,6 +2706,7 @@ mod tests {
                 id,
                 heading: scene.heading.clone(),
                 fingerprint: scene.fingerprint,
+                paragraph: None,
             }),
             true,
             GeneratedText {
@@ -2535,7 +2723,7 @@ mod tests {
         ]);
         draft.validate_source();
         assert!(draft.preview.is_err());
-        draft.result.text = body.into();
+        draft.result.text = body;
         draft.validate_source();
         assert!(draft.preview.is_ok());
     }
@@ -2551,6 +2739,7 @@ mod tests {
                 id,
                 heading: source.heading,
                 fingerprint: source.fingerprint,
+                paragraph: None,
             }),
             true,
             GeneratedText {

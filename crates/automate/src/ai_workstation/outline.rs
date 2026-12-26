@@ -236,6 +236,7 @@ mod tests {
                 id,
                 heading: snapshot.heading,
                 fingerprint: snapshot.fingerprint,
+                paragraph: None,
             },
             original: None,
             passes: Passes {

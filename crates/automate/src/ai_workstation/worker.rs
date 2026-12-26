@@ -36,6 +36,7 @@ pub(super) enum Request {
 
 #[derive(serde::Deserialize, serde::Serialize)]
 enum Reply {
+    Planning,
     Progress(String),
     FirstPass(GeneratedText),
     Finished(Result<GeneratedText, String>),
@@ -114,6 +115,8 @@ pub fn run_if_requested() -> bool {
                 Some("--plan") => WritingTask::Plan,
                 Some("--from-plan") => WritingTask::FromPlan,
                 Some("--ideas") => WritingTask::Brainstorm,
+                Some("--action") => WritingTask::PolishAction,
+                Some("--dialogue") => WritingTask::PolishDialogue,
                 Some("--revise") => WritingTask::Revise,
                 _ => WritingTask::Draft,
             };
@@ -138,6 +141,7 @@ pub fn run_if_requested() -> bool {
             second_pass,
             |update| {
                 let reply = match update {
+                    GenerationUpdate::Planning => Reply::Planning,
                     GenerationUpdate::Text(text) => Reply::Progress(text.to_owned()),
                     GenerationUpdate::FirstPass(first) => Reply::FirstPass(first.clone()),
                 };
@@ -181,6 +185,12 @@ pub(super) fn generate(
             match task {
                 WritingTask::Draft => {
                     command.arg("--draft");
+                }
+                WritingTask::PolishAction => {
+                    command.arg("--action");
+                }
+                WritingTask::PolishDialogue => {
+                    command.arg("--dialogue");
                 }
                 WritingTask::Revise => {
                     command.arg("--revise");
@@ -288,7 +298,12 @@ fn collect_passes(
             );
         }
         match replies.recv_timeout(Duration::from_millis(50)) {
+            Ok(Reply::Planning) => publish(LiveWriting {
+                planning: true,
+                ..Default::default()
+            }),
             Ok(Reply::Progress(text)) => publish(LiveWriting {
+                planning: false,
                 text,
                 second: first.is_some(),
             }),
@@ -296,8 +311,8 @@ fn collect_passes(
                 first = Some(result);
                 start = Instant::now();
                 publish(LiveWriting {
-                    text: String::new(),
                     second: true,
+                    ..Default::default()
                 });
             }
             Ok(Reply::Finished(result)) => break result,

@@ -2,7 +2,7 @@
 use super::{
     WritingTask,
     chat::{ChatAttachment, ChatRequest, chat_role},
-    context::ComposePrompt,
+    context::{self, ComposePrompt},
     worker::Request,
 };
 use crate::model_download::ModelFile;
@@ -156,6 +156,7 @@ pub(super) struct GeneratedPasses {
 }
 
 pub(super) enum GenerationUpdate<'a> {
+    Planning,
     Text(&'a str),
     FirstPass(&'a GeneratedText),
 }
@@ -185,10 +186,13 @@ fn output_grammar(request: &Request) -> Option<(&'static str, &'static str)> {
     Some(match request {
         Request::Chat(_) => return None,
         Request::Fact(_) => (FACT_GRAMMAR, "root"),
-        Request::Compose { task, .. } => match task {
+        Request::Compose { task, prompt, .. } => match task {
             WritingTask::Brainstorm => (IDEAS_GRAMMAR, "root"),
             WritingTask::Plan => (super::outline::GRAMMAR, "root"),
+            WritingTask::Draft if prompt.short_scene => (SCENE_GRAMMAR, "short-scene"),
             WritingTask::Draft => (SCENE_GRAMMAR, "scene"),
+            WritingTask::PolishAction => (SCENE_GRAMMAR, "action-only"),
+            WritingTask::PolishDialogue => (SCENE_GRAMMAR, "dialogue-only"),
             WritingTask::Revise | WritingTask::FromPlan => (SCENE_GRAMMAR, "revision"),
         },
     })
@@ -199,10 +203,29 @@ fn stream_reply(request: &Request) -> bool {
         request,
         Request::Chat(_)
             | Request::Compose {
-                task: WritingTask::Draft | WritingTask::Revise | WritingTask::FromPlan,
+                task: WritingTask::Draft
+                    | WritingTask::Revise
+                    | WritingTask::FromPlan
+                    | WritingTask::PolishAction
+                    | WritingTask::PolishDialogue,
                 ..
             }
     )
+}
+
+const BEAT_TOKENS: usize = 192;
+const BEAT_GRAMMAR: &str = r#"
+root ::= "Opening: " beat "\nTurn: " beat "\nEnding: " beat
+beat ::= [^\x00-\x20] [^\x00-\x1f]*
+"#;
+const BEAT_REQUEST: &str = "Sketch three linked beats for ONE new scene in the requested language. Honor the brief above all else. Invent missing details only as needed. One short sentence each. Opening: name who wants what and their first visible move. Turn: show the resistance or surprise that forces a different tactic. Ending: give the resulting choice and a concrete final image or line. Respect any required ending. No screenplay records.";
+
+struct PackedPrompt {
+    background: Vec<LlamaToken>,
+    required: Vec<LlamaToken>,
+    preferred: usize,
+    refine: bool,
+    spare: usize,
 }
 
 // Reserve the writer's material and room for both answers before considering
@@ -211,9 +234,9 @@ fn compose_tokens(
     prompt: &ComposePrompt,
     available: usize,
     reserve: usize,
-    passes: usize,
+    turn_size: usize,
     encode: impl Fn(&str) -> Vec<LlamaToken>,
-) -> (Vec<LlamaToken>, usize) {
+) -> PackedPrompt {
     let required = encode(&prompt.required);
     let body = prompt
         .revision_body
@@ -221,8 +244,12 @@ fn compose_tokens(
         .and_then(|range| prompt.required.get(range))
         .map_or(0, |text| encode(text).len());
     let preferred = reserve.max(body + 256);
-    let mut remaining = available.saturating_sub(required.len() + preferred * passes);
-    let mut tokens = Vec::new();
+    // Never split one usable response into two truncated rewrites.
+    let two_pass = turn_size + preferred * 2;
+    let refine = turn_size > 0 && required.len() + two_pass <= available;
+    let reserved = if refine { two_pass } else { preferred };
+    let mut remaining = available.saturating_sub(required.len() + reserved);
+    let mut background = Vec::new();
     for section in &prompt.background {
         if remaining == 0 {
             break;
@@ -230,11 +257,38 @@ fn compose_tokens(
         let section = encode(section);
         if section.len() <= remaining {
             remaining -= section.len();
-            tokens.extend(section);
+            background.extend(section);
         }
     }
-    tokens.extend(required);
-    (tokens, preferred)
+    PackedPrompt {
+        background,
+        required,
+        preferred,
+        refine,
+        spare: remaining,
+    }
+}
+
+fn beat_notes(result: &GeneratedText) -> Option<String> {
+    if result.reached_limit {
+        return None;
+    }
+    let mut lines = result.text.lines();
+    for label in ["Opening: ", "Turn: ", "Ending: "] {
+        if lines.next()?.strip_prefix(label)?.trim().is_empty() {
+            return None;
+        }
+    }
+    lines.next().is_none().then(|| format!(
+        "POSSIBLE BEATS FOR THE NEW SCENE\n{}\nPlay these through behavior and speech. Omit the labels. The writer's instructions override this sketch.\n\n", result.text
+    ))
+}
+
+#[derive(PartialEq)]
+enum Stage {
+    Beats,
+    First,
+    Refine,
 }
 
 pub(super) fn generate(
@@ -289,10 +343,16 @@ fn complete(
     let (system, user, assistant) = model.prompt_turn();
     let fact = matches!(request, Request::Fact(_));
     let (role, response_tokens, temperature) = match request {
+        Request::Compose {
+            task: WritingTask::Draft,
+            prompt,
+            ..
+        } if prompt.short_scene => (context::short_scene_role(), 768, 0.65),
         Request::Compose { task, format, .. } => {
             let (limit, temperature) = match task {
                 WritingTask::Draft => (1536, 0.8),
                 WritingTask::Revise => (1536, 0.55),
+                WritingTask::PolishAction | WritingTask::PolishDialogue => (256, 0.65),
                 WritingTask::Brainstorm => (512, 0.85),
                 WritingTask::Plan => (1024, 0.65),
                 WritingTask::FromPlan => (1536, 0.7),
@@ -314,37 +374,71 @@ fn complete(
     let user = vocab.tokenize(user, false, true);
     let assistant = vocab.tokenize(assistant, false, true);
     tokens.extend(encode(&role));
-    let refinement = second_pass.then(|| {
+    let mut refinement = second_pass.then(|| {
         let instruction = match request {
-            Request::Compose { task, format, .. } => super::context::refinement_prompt(*task, *format),
+            Request::Compose { task: WritingTask::Draft, prompt, .. } if prompt.short_scene => "Rewrite the short scene in at most eight visual beats or speeches. Check who acts, names and the final outcome against the brief. Cut diversions. Give the complete corrected Scruple scene.".to_owned(),
+            Request::Compose { task, format, .. } => context::refinement_prompt(*task, *format),
             Request::Fact(_) => unreachable!("Quick Query uses a single pass"),
             Request::Chat(_) => "Check the answer against the latest request and supplied text. Correct unsupported claims. Replace generic advice with a concrete example where useful. Give the complete improved answer in the requested form, without review notes.".to_owned(),
         };
         let mut tokens = user.clone();
         tokens.extend(encode(&instruction));
+        let reminder = match request {
+            Request::Compose { prompt, .. } => prompt.instructions.clone().and_then(|range| prompt.required.get(range)),
+            Request::Chat(chat) => Some(chat_question(&chat.question, &chat.attachments)),
+            Request::Fact(_) => None,
+        };
+        if let Some(text) = reminder {
+            let reminder = encode(&format!("\n\nWriter's request:\n{}\n\n", text.trim()));
+            if reminder.len() <= 160 {
+                tokens.extend(reminder);
+            }
+        }
         tokens.extend_from_slice(&assistant);
         tokens
     });
     let context_size = context.n_ctx() as usize;
     let turn_size = refinement.as_ref().map_or(0, Vec::len);
-    let passes = if second_pass { 2 } else { 1 };
     let mut output_cap = response_tokens;
+    let mut planning = None;
     match request {
         Request::Compose { prompt, task, .. } => {
-            let available = context_size
-                .saturating_sub(tokens.len() + user.len() + assistant.len() + turn_size);
-            let (message, preferred) =
-                compose_tokens(prompt, available, response_tokens, passes, encode);
+            let available =
+                context_size.saturating_sub(tokens.len() + user.len() + assistant.len());
+            let packed = compose_tokens(prompt, available, response_tokens, turn_size, encode);
+            if !packed.refine {
+                refinement = None;
+            }
+            let spare = packed.spare;
             tokens.extend_from_slice(&user);
-            tokens.extend(message);
+            tokens.extend_from_slice(&packed.background);
+            if *task == WritingTask::Draft
+                && spare >= BEAT_TOKENS + 64
+                && let Some(material) = prompt
+                    .plan_material_end
+                    .and_then(|end| prompt.required.get(..end))
+            {
+                let mut beats = vocab.tokenize(system, false, true);
+                beats.extend(encode(context::WRITER_ROLE));
+                beats.extend_from_slice(&user);
+                beats.extend(encode(BEAT_REQUEST));
+                beats.extend(encode("\n\n"));
+                beats.extend(packed.background);
+                beats.extend(encode(material));
+                beats.extend_from_slice(&assistant);
+                if beats.len() + BEAT_TOKENS <= context_size {
+                    planning = Some((beats, tokens.len(), spare));
+                }
+            }
+            tokens.extend(packed.required);
             tokens.extend_from_slice(&assistant);
-            if matches!(
+            if task.paragraph_kind().is_some() {
+                output_cap = packed.preferred.clamp(384, 1536);
+            } else if matches!(
                 task,
                 WritingTask::Draft | WritingTask::Revise | WritingTask::FromPlan
             ) {
-                // The old fixed ceiling cut off longer scenes even when the model
-                // still had room. Allow growth without asking for a longer draft.
-                output_cap = preferred.clamp(3072, 6144);
+                output_cap = packed.preferred.clamp(3072, 6144);
             }
         }
         Request::Fact(question) => {
@@ -372,15 +466,22 @@ fn complete(
         return Err("The scene and its context exceed this model’s prompt window. Remove scene references, shorten the notes or instructions, or select a model with a larger context window.".into());
     }
 
-    let first_limit =
-        output_cap.min(context_size.saturating_sub(tokens.len() + turn_size) / passes);
+    if refinement.is_some() && tokens.len() + turn_size + 2 * response_tokens > context_size {
+        refinement = None;
+    }
     let stream_text = stream_reply(request);
     let mut position = 0;
     let mut batch = LlamaBatch::new(BATCH_SIZE, 1);
     let compose = matches!(request, Request::Compose { .. });
-    let mut complete_pass = |tokens: &[LlamaToken], limit, temperature, report_first| {
+    let mut complete_pass = |tokens: &[LlamaToken], limit, temperature, stage: Stage| {
         // A grammar sampler carries parse state. Each pass starts at its own root.
-        let grammar = output_grammar(request)
+        let rules = if stage == Stage::Beats {
+            on_update(GenerationUpdate::Planning)?;
+            Some((BEAT_GRAMMAR, "root"))
+        } else {
+            output_grammar(request)
+        };
+        let grammar = rules
             .map(|(rules, root)| LlamaSampler::grammar(weights, rules, root))
             .transpose()
             .map_err(|error| format!("Could not constrain the model response. {error}"))?;
@@ -401,7 +502,17 @@ fn complete(
         let mut sampler = if fact {
             LlamaSampler::chain_simple(grammar.into_iter().chain([LlamaSampler::greedy()]))
         } else {
-            LlamaSampler::chain_simple(grammar.into_iter().chain([
+            // Discourage repeated phrases within prose. Reset at record and
+            // field boundaries so Scruple syntax and recurring cues stay cheap.
+            let dry = matches!(
+                request,
+                Request::Compose {
+                    task: WritingTask::Draft | WritingTask::FromPlan,
+                    ..
+                }
+            )
+            .then(|| LlamaSampler::dry(weights, 1.1, 1.8, 4, 768, ["\n", "\":\""]));
+            LlamaSampler::chain_simple(grammar.into_iter().chain(dry).chain([
                 LlamaSampler::penalties(weights.n_vocab(), 96, 1.05, 0.0, 0.0),
                 LlamaSampler::top_k(40),
                 LlamaSampler::top_p(0.95, 1),
@@ -421,6 +532,7 @@ fn complete(
             }
             vocab.token_to_piece_into(token, &mut output, false, None);
             if stream_text
+                && stage != Stage::Beats
                 && last_update.is_none_or(|time| time.elapsed() >= Duration::from_millis(50))
             {
                 let bytes = match std::str::from_utf8(&output) {
@@ -452,18 +564,86 @@ fn complete(
             text: text.into(),
             reached_limit,
         };
-        if report_first {
+        if stage == Stage::Beats {
+            // Keep only the validated sketch. No planner instructions, unfinished
+            // generations or sampler state should leak into the screenplay.
+            context.clear_kv_cache();
+            position = 0;
+            on_update(GenerationUpdate::Text(""))?;
+        } else if stage == Stage::First && second_pass {
             on_update(GenerationUpdate::FirstPass(&result))?;
         }
         Ok((result, position))
     };
 
-    let (first, used) = complete_pass(&tokens, first_limit, temperature, second_pass)?;
-    if let Some(turn) = refinement {
+    if let Some((beats, index, spare)) = planning {
+        let (sketch, _) = complete_pass(&beats, BEAT_TOKENS, 0.65, Stage::Beats)?;
+        if let Some(notes) = beat_notes(&sketch) {
+            let notes = encode(&notes);
+            if notes.len() <= spare {
+                tokens.splice(index..index, notes);
+            }
+        }
+    }
+    let remaining = context_size - tokens.len();
+    let first_limit = output_cap.min(if refinement.is_some() {
+        (remaining - turn_size) / 2
+    } else {
+        remaining
+    });
+    let (first, used) = complete_pass(&tokens, first_limit, temperature, Stage::First)?;
+    if let Some(mut turn) = refinement {
+        if let Some(review) = review_notes(request, &first) {
+            let notes = encode(&review);
+            if used + turn.len() + notes.len() + first_limit <= context_size {
+                turn.splice(user.len()..user.len(), notes);
+            }
+        }
         let limit = output_cap.min(context_size.saturating_sub(used + turn.len()));
-        return complete_pass(&turn, limit, 0.55, false).map(|(text, _)| text);
+        return complete_pass(&turn, limit, 0.55, Stage::Refine).map(|(text, _)| text);
+    }
+    if second_pass {
+        return Err("Only one full response fits this model’s context window. Shorten the context to run both passes.".into());
     }
     Ok(first)
+}
+
+fn review_notes(request: &Request, first: &GeneratedText) -> Option<String> {
+    let Request::Compose { prompt, task, .. } = request else {
+        return None;
+    };
+    if first.reached_limit {
+        return Some("The draft hit its limit. Start over more concisely. Complete the ending within the space available.\n".into());
+    }
+    if !stream_reply(request) {
+        return None;
+    }
+    if prompt
+        .revision_body
+        .clone()
+        .and_then(|range| prompt.required.get(range))
+        .is_some_and(|body| body.trim() == first.text.trim())
+    {
+        return Some("The first version copied the original exactly. Make a concrete change that fulfills the request.\n".into());
+    }
+    if !matches!(task, WritingTask::Draft | WritingTask::FromPlan) {
+        return None;
+    }
+    let mut seen = std::collections::HashSet::new();
+    for line in first.text.lines() {
+        if (line.starts_with(r#"{"kind":"Action""#) || line.starts_with(r#"{"kind":"Dialogue""#))
+            && !seen.insert(line)
+        {
+            return Some("A line or action recurs verbatim. Keep intentional repetition only. Cut any replay of the same exchange and finish on the change.\n".into());
+        }
+    }
+    // Put the actual ending beside the brief. Ask for a comparison without
+    // assuming that a particular word or phrase is required to convey it.
+    let last: serde_json::Value = serde_json::from_str(first.text.lines().last()?).ok()?;
+    let ending = last["text"].as_str()?;
+    (ending.chars().count() <= 200).then(|| format!(
+        "The draft currently ends with this line or action: {ending:?}\nDoes that deliver the requested outcome? If it misses, change the setup and the final beat.\n"
+    ))
 }
 
 fn response_text(text: &str, compose: bool) -> &str {
@@ -595,10 +775,208 @@ mod tests {
     use crate::ai_workstation::chat::Exchange;
     use scrupulous_studio_engine::SceneDraftFormat;
 
+    // llama.cpp has one backend per process.
+    static LOCAL_MODEL: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    #[test]
+    #[ignore = "Set SCRUPULOUS_WRITING_GGUF to a local Qwen writing model"]
+    fn local_draft_and_refinement_use_separate_grammars() {
+        use crate::ai_workstation::Brief;
+        use scrupulous_studio_engine::scene_draft;
+        let _lock = LOCAL_MODEL.lock().unwrap_or_else(|e| e.into_inner());
+        let path = std::env::var_os("SCRUPULOUS_WRITING_GGUF").unwrap();
+        let brief = Brief {
+            instructions: "Show Mara returning a lost key to Cal at a train station. End with Cal missing the train.".into(),
+            short_scene: true,
+            ..Default::default()
+        };
+        let format = SceneDraftFormat::Scruple;
+        let task = WritingTask::Draft;
+        let prompt = context::compose_prompt(&Default::default(), &brief, None, task, format, None);
+        let request = Request::Compose {
+            prompt,
+            task,
+            format,
+        };
+        let mut planned = false;
+        let mut first = None;
+        let second = generate(
+            WritingModel::HuihuiQwenOpus,
+            Path::new(&path),
+            &request,
+            true,
+            |update| {
+                match update {
+                    GenerationUpdate::Planning => planned = true,
+                    GenerationUpdate::FirstPass(result) => first = Some(result.clone()),
+                    GenerationUpdate::Text(_) => {}
+                }
+                Ok(())
+            },
+        )
+        .unwrap();
+        assert!(planned);
+        for result in [first.unwrap(), second] {
+            eprintln!("{}", result.text);
+            assert!(!result.reached_limit);
+            let paragraphs = scene_draft::parse_as(&result.text, true, format).unwrap();
+            use scrupulous_studio_doc::Element;
+            let beats = paragraphs
+                .iter()
+                .skip(1)
+                .filter(|p| !matches!(p.kind, Element::Parenthetical | Element::Dialogue))
+                .count();
+            assert!((1..=8).contains(&beats));
+        }
+    }
+
+    #[test]
+    #[ignore = "Set SCRUPULOUS_WRITING_GGUF to a local Qwen writing model"]
+    fn local_paragraph_revisions_keep_the_requested_type() {
+        use crate::ai_workstation::{Brief, SceneSnapshot};
+        let _lock = LOCAL_MODEL.lock().unwrap_or_else(|e| e.into_inner());
+        let path = std::env::var_os("SCRUPULOUS_WRITING_GGUF").unwrap();
+        let source = super::super::tests::scruple_source(&[
+            ("SceneHeading", "EXT. PLATFORM - NIGHT"),
+            ("Action", "Cal looks down the tracks."),
+            ("Character", "CAL"),
+            ("Dialogue", "I missed the train."),
+        ]);
+        let doc = scrupulous_switcher::scruple::read(&source).unwrap();
+        let id = doc.paragraphs[0].id;
+        let scene = SceneSnapshot::capture(&doc, id).unwrap();
+        for (index, task) in [
+            (1, WritingTask::PolishAction),
+            (3, WritingTask::PolishDialogue),
+        ] {
+            let brief = Brief {
+                instructions: "Make this more urgent.".into(),
+                ..Default::default()
+            };
+            let format = SceneDraftFormat::Scruple;
+            let prompt = context::compose_prompt(
+                &doc,
+                &brief,
+                Some((id, &scene)),
+                task,
+                format,
+                Some(doc.paragraphs[index].id),
+            );
+            let request = Request::Compose {
+                prompt,
+                task,
+                format,
+            };
+            let result = generate(
+                WritingModel::HuihuiQwenOpus,
+                Path::new(&path),
+                &request,
+                false,
+                |_| Ok(()),
+            )
+            .unwrap();
+            eprintln!("{}", result.text);
+            assert!(!result.reached_limit);
+            let paragraphs =
+                scrupulous_studio_engine::scene_draft::parse_as(&result.text, false, format)
+                    .unwrap();
+            assert_eq!(paragraphs.len(), 1);
+            assert_eq!(paragraphs[0].kind, doc.paragraphs[index].kind);
+        }
+    }
+
+    #[test]
+    fn new_scene_options_do_not_change_revision_or_outline_requests() {
+        use crate::ai_workstation::Brief;
+        let mut brief = Brief {
+            short_scene: true,
+            instructions: "Keep the café open.".into(),
+            ..Default::default()
+        };
+        let format = SceneDraftFormat::Scruple;
+        let doc = Default::default();
+        let prompt_for =
+            |brief: &Brief, task| context::compose_prompt(&doc, brief, None, task, format, None);
+        let prompt = prompt_for(&brief, WritingTask::Draft);
+        let material = &prompt.required[..prompt.plan_material_end.unwrap()];
+        assert!(material.ends_with("Keep the café open.\n"));
+        assert_eq!(
+            &prompt.required[prompt.instructions.clone().unwrap()],
+            brief.instructions
+        );
+        let request = Request::Compose {
+            prompt,
+            task: WritingTask::Draft,
+            format,
+        };
+        assert_eq!(output_grammar(&request).unwrap().1, "short-scene");
+        for task in [
+            WritingTask::Plan,
+            WritingTask::Revise,
+            WritingTask::FromPlan,
+        ] {
+            let prompt = prompt_for(&brief, task);
+            assert!(prompt.plan_material_end.is_none());
+            assert!(!prompt.short_scene);
+        }
+        brief.skip_beats = true;
+        assert!(
+            prompt_for(&brief, WritingTask::Draft)
+                .plan_material_end
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn only_complete_beat_sketches_go_to_the_writer() {
+        let mut result = GeneratedText {
+            text: "Opening: Ava knocks.\nTurn: A dog barks.\nEnding: She slips the key under the door.".into(),
+            reached_limit: false,
+        };
+        assert!(beat_notes(&result).unwrap().contains(&result.text));
+        result.reached_limit = true;
+        assert!(beat_notes(&result).is_none());
+        result.reached_limit = false;
+        result.text = "Opening: Ava knocks.\nTurn: \nEnding: She runs.".into();
+        assert!(beat_notes(&result).is_none());
+    }
+
+    #[test]
+    fn refinement_flags_loops_and_unchanged_edits_but_allows_recurring_cues() {
+        let request = |task, original: &str| Request::Compose {
+            task,
+            format: SceneDraftFormat::Scruple,
+            prompt: ComposePrompt {
+                required: original.into(),
+                revision_body: Some(0..original.len()),
+                ..Default::default()
+            },
+        };
+        let line = r#"{"kind":"Dialogue","text":"Did you hear that?"}"#;
+        let cue = r#"{"kind":"Character","text":"MARA"}"#;
+        let ending = r#"{"kind":"Dialogue","text":"Run!"}"#;
+        let mut result = GeneratedText {
+            text: format!("{cue}\n{line}\n{cue}\n{ending}"),
+            reached_limit: false,
+        };
+        let draft = request(WritingTask::Draft, "");
+        let review = review_notes(&draft, &result).unwrap();
+        assert!(review.contains("Run!"));
+        assert!(!review.contains("recurs"));
+        result.text.push_str(&format!("\n{cue}\n{line}"));
+        assert!(review_notes(&draft, &result).unwrap().contains("recurs"));
+        let revision = request(WritingTask::Revise, &result.text);
+        assert!(review_notes(&revision, &result).unwrap().contains("copied"));
+        result.reached_limit = true;
+        assert!(review_notes(&draft, &result).unwrap().contains("limit"));
+    }
+
     #[test]
     fn scene_grammar_and_streaming_are_independent_of_outline_and_chat() {
         for (task, root, streams) in [
             (WritingTask::Draft, "scene", true),
+            (WritingTask::PolishAction, "action-only", true),
+            (WritingTask::PolishDialogue, "dialogue-only", true),
             (WritingTask::Revise, "revision", true),
             (WritingTask::FromPlan, "revision", true),
             (WritingTask::Brainstorm, "root", false),
@@ -637,20 +1015,24 @@ mod tests {
             required: format!("A{body}\nKeep this line."),
             background: vec!["too big".repeat(100), "fits".into()],
             revision_body: Some(1..body.len() + 1),
+            ..Default::default()
         };
         let encoded = serde_json::to_string(&prompt).unwrap();
         let decoded: ComposePrompt = serde_json::from_str(&encoded).unwrap();
-        let two_pass = prompt.required.len() + (body.len() + 256) * 2;
-        let (tokens, preferred) = compose_tokens(&decoded, two_pass + 4, 1536, 2, encode);
-        assert_eq!(preferred, body.len() + 256);
-        assert_eq!(tokens, encode(&format!("fits{}", prompt.required)));
-        let (tokens, _) = compose_tokens(&decoded, two_pass + 3, 1536, 2, encode);
-        assert_eq!(tokens, encode(&prompt.required));
-        let (tokens, _) = compose_tokens(&decoded, two_pass, 1536, 1, encode);
-        assert_eq!(
-            tokens,
-            encode(&(prompt.background.concat() + &prompt.required))
-        );
+        let turn = 45;
+        let two_pass = prompt.required.len() + (body.len() + 256) * 2 + turn;
+        let packed = compose_tokens(&decoded, two_pass + 4, 1536, turn, encode);
+        assert!(packed.refine);
+        assert_eq!(packed.spare, 0);
+        assert_eq!(packed.preferred, body.len() + 256);
+        assert_eq!(packed.background, encode("fits"));
+        assert_eq!(packed.required, encode(&prompt.required));
+        let packed = compose_tokens(&decoded, two_pass + 3, 1536, turn, encode);
+        assert!(packed.refine);
+        assert!(packed.background.is_empty());
+        let packed = compose_tokens(&decoded, two_pass - 1, 1536, turn, encode);
+        assert!(!packed.refine);
+        assert_eq!(packed.background, encode(&prompt.background.concat()));
     }
 
     #[test]

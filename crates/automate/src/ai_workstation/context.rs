@@ -12,7 +12,7 @@ use std::fmt::Write as _;
 const REFERENCE_EXCERPT_CHARS: usize = 1200;
 pub(super) const PRECEDING_EXCERPT_CHARS: usize = 600;
 
-const WRITER_ROLE: &str = "You are the screenwriter for one scene. The writer's brief comes first. Honor the requested language, genre, tone, length and level of adult detail. Use references for continuity. Preserve established voices, relationships, who knows what and what happens next unless the writer changes them.";
+pub(super) const WRITER_ROLE: &str = "You are the screenwriter for one scene. The writer's brief comes first. Honor the requested language, genre, tone, length and level of adult detail. Use references for continuity. Preserve established voices, relationships, who knows what and what happens next unless the writer changes them.";
 
 const SCENE_CRAFT: &str = "When it suits the brief, start as someone tries to get something specific. Make the stakes visible in what they risk doing. Let a detail of the setting help or block the attempt. Stay with the consequences of one move before adding a new problem. When a tactic fails, try another. End on the choice, line or image that lets us see what changed. Let the audience draw the conclusion. A small shift or an unresolved ending can be enough.";
 
@@ -51,13 +51,20 @@ fn formatting_example(format: SceneDraftFormat, include_heading: bool) -> String
     )
 }
 
+pub(super) fn short_scene_role() -> String {
+    let example = formatting_example(SceneDraftFormat::Scruple, true);
+    format!(
+        "{WRITER_ROLE}\nDraft one scene in at most eight beats. Each visual paragraph or speech counts as one beat. Keep names exact. Use an uppercase INT. or EXT. heading with place and time of day. Show one visible change at a time in present tense. Dialogue contains only spoken words. Save the last beat for the requested ending. Output only Scruple v1 JSON Lines.\n{example}"
+    )
+}
+
 pub(super) fn screenplay_rules(format: SceneDraftFormat, include_heading: bool) -> String {
     let syntax = match format {
         SceneDraftFormat::Fountain => {
             "Output only Fountain screenplay text. Separate blocks with a blank line. Put dialogue directly below its uppercase cue, with any parenthetical on its own line. Use @ for mixed-case cues."
         }
         SceneDraftFormat::Scruple => {
-            r#"Output only Scruple v1 JSON Lines. Copy the example's JSON header exactly. Then put one complete object per line with "kind" and "text". Match the exact case of each kind. In {"kind":"Character","text":"LEAF"} only the speaker name is uppercase. End each line with }. Escape quotes and backslashes inside strings. No array, commas between records or title_page."#
+            "Output only Scruple v1 JSON Lines. Follow the example's header and paragraph types. Use uppercase speaker names."
         }
     };
     let example = formatting_example(format, include_heading);
@@ -78,8 +85,18 @@ pub(super) fn writing_role(task: WritingTask) -> String {
 
 pub(super) fn writing_role_as(task: WritingTask, format: SceneDraftFormat) -> String {
     let direction = match task {
+        WritingTask::PolishDialogue => {
+            return format!(
+                "{WRITER_ROLE}\nRewrite only the selected Dialogue. Keep the speaker, meaning and subtext unless instructed otherwise. Respond to the previous beat in this speaker's own vocabulary and rhythm. Leave room for the following beat. Give only the spoken words in the text field."
+            );
+        }
+        WritingTask::PolishAction => {
+            return format!(
+                "{WRITER_ROLE}\nRewrite only the selected Action. Keep the same visible event unless instructed otherwise. Use present tense, concrete details and precise verbs. Fit between the surrounding beats without repeating them."
+            );
+        }
         WritingTask::Draft => {
-            "Draft one new scene. Continue from any preceding scene without replaying it. Invent missing names, a setting and just enough detail to make the premise playable. If no premise is provided, invent one. Choose a compact scene unless length is specified. Write without asking for more information."
+            "Draft one new scene. Continue from any preceding scene without replaying it. Invent missing names, a setting and just enough detail to make the premise playable. If no premise is provided, invent one. Unless a length is specified, aim for 10 to 18 records. Stop as soon as the requested ending happens. Write without asking for more information."
         }
         WritingTask::Revise => {
             "Revise the original body under the fixed heading. For a targeted edit, change only what was requested. Copy unaffected passages verbatim. Keep the outcome unless asked to change it. For a general polish, cut repeated information, sharpen vague action and make interchangeable lines specific to the speaker. Preserve deliberate repetition. If the body is empty, write it."
@@ -101,6 +118,12 @@ pub(super) fn writing_role_as(task: WritingTask, format: SceneDraftFormat) -> St
 
 fn output_instruction(task: WritingTask, format: SceneDraftFormat) -> &'static str {
     match task {
+        WritingTask::PolishAction => {
+            "Return the Scruple v1 header and exactly one Action record. No other paragraphs."
+        }
+        WritingTask::PolishDialogue => {
+            "Return the Scruple v1 header and exactly one Dialogue record. Omit the speaker cue."
+        }
         WritingTask::Plan => "Return only the complete scene outline JSON object.",
         WritingTask::Brainstorm => "Return only a JSON array of exactly three strings.",
         WritingTask::Draft => match format {
@@ -108,7 +131,7 @@ fn output_instruction(task: WritingTask, format: SceneDraftFormat) -> &'static s
                 "Start with exactly one uppercase Fountain heading beginning with INT., EXT., or INT./EXT., with a hyphen before the time of day. Leave a blank line and write the complete scene once."
             }
             SceneDraftFormat::Scruple => {
-                "After the JSON header, write exactly one SceneHeading record. Its uppercase text begins with INT., EXT., or INT./EXT., with a hyphen before the time of day. Write the complete scene once under that heading. For a page limit, budget roughly 20 short records per page, 10 for half a page, counting cues. Use fewer with long lines."
+                "After the JSON header, write exactly one SceneHeading record. Its uppercase text begins with INT., EXT., or INT./EXT., with a hyphen before the time of day. Write the complete scene once under that heading. For a page limit, budget roughly 20 short records per page, 10 for half a page, counting cues. Use fewer with long lines. Finish on the requested beat and stop immediately."
             }
         },
         WritingTask::Revise | WritingTask::FromPlan => match format {
@@ -124,6 +147,9 @@ fn output_instruction(task: WritingTask, format: SceneDraftFormat) -> &'static s
 
 pub(super) fn refinement_prompt(task: WritingTask, format: SceneDraftFormat) -> String {
     let review = match task {
+        WritingTask::PolishAction | WritingTask::PolishDialogue => {
+            "Compare the replacement with the selected paragraph. Keep the requested change and restore any lost facts. Read it between the surrounding beats and remove any repeated material."
+        }
         WritingTask::Draft => {
             "Check the brief, then track each person's knowledge, location and props from beat to beat. Fix any jump. Give interchangeable lines a tactic specific to the speaker. Cut jokes or explanations that weaken the last beat."
         }
@@ -214,7 +240,7 @@ pub(super) fn writing_prompt_as(
     task: WritingTask,
     format: SceneDraftFormat,
 ) -> String {
-    let prompt = compose_prompt(document, brief, target, task, format);
+    let prompt = compose_prompt(document, brief, target, task, format, None);
     prompt.background.concat() + &prompt.required
 }
 
@@ -225,6 +251,12 @@ pub(super) struct ComposePrompt {
     pub required: String,
     pub background: Vec<String>,
     pub revision_body: Option<std::ops::Range<usize>>,
+    #[serde(default)]
+    pub plan_material_end: Option<usize>,
+    #[serde(default)]
+    pub short_scene: bool,
+    #[serde(default)]
+    pub instructions: Option<std::ops::Range<usize>>,
 }
 
 pub(super) fn compose_prompt(
@@ -233,6 +265,7 @@ pub(super) fn compose_prompt(
     target: Option<(Id, &SceneSnapshot)>,
     task: WritingTask,
     format: SceneDraftFormat,
+    paragraph: Option<Id>,
 ) -> ComposePrompt {
     let mut background = Vec::new();
     let mut revision_body = None;
@@ -340,6 +373,43 @@ pub(super) fn compose_prompt(
                     );
                 }
             }
+            WritingTask::PolishAction | WritingTask::PolishDialogue => {
+                let _ = writeln!(prompt, "\nFIXED SCENE HEADING\n{formatted_heading}");
+                if let Some(index) = scene
+                    .paragraphs
+                    .iter()
+                    .position(|p| Some(p.id) == paragraph)
+                {
+                    let before = &scene.paragraphs[..index];
+                    let after = &scene.paragraphs[index + 1..];
+                    let (lead, _) = scruple_excerpt(before, Excerpt::Tail(650));
+                    let (follow, _) = scruple_excerpt(after, Excerpt::Start(450));
+                    if !lead.is_empty() {
+                        let _ = writeln!(prompt, "\nBEFORE (unchanged)\n{lead}");
+                    }
+                    if !follow.is_empty() {
+                        let _ = writeln!(prompt, "\nAFTER (unchanged)\n{follow}");
+                    }
+                    if task == WritingTask::PolishDialogue
+                        && let Some(cue) = before
+                            .iter()
+                            .rev()
+                            .find(|p| !matches!(p.kind, Element::Dialogue | Element::Parenthetical))
+                        && cue.kind == Element::Character
+                    {
+                        let _ = writeln!(prompt, "SPEAKER: {}", cue.text.trim());
+                    }
+                    prompt.push_str("\nSELECTED PARAGRAPH (SCRUPLE)\n");
+                    let start = prompt.len();
+                    let selected = &scene.paragraphs[index];
+                    prompt.push_str(&format_scruple(vec![context_paragraph(
+                        selected,
+                        &selected.text,
+                    )]));
+                    revision_body = Some(start..prompt.len());
+                    prompt.push('\n');
+                }
+            }
             WritingTask::Revise | WritingTask::FromPlan => {
                 let _ = writeln!(
                     prompt,
@@ -415,14 +485,24 @@ pub(super) fn compose_prompt(
             brief.focus.label()
         );
     }
-    if !brief.instructions.trim().is_empty() {
-        let _ = writeln!(
-            prompt,
-            "\nWRITING INSTRUCTIONS\n{}",
-            brief.instructions.trim()
-        );
+    let short_scene = task == WritingTask::Draft && brief.short_scene;
+    let instructions = if brief.instructions.trim().is_empty() {
+        None
+    } else {
+        prompt.push_str("\nWRITING INSTRUCTIONS\n");
+        let start = prompt.len();
+        prompt.push_str(brief.instructions.trim());
+        let end = prompt.len();
+        prompt.push('\n');
+        Some(start..end)
+    };
+    let plan_material_end =
+        (task == WritingTask::Draft && !brief.skip_beats).then_some(prompt.len());
+    if short_scene {
+        prompt.push_str("\nWrite one short scene. Show the requested ending in the final beat.");
+    } else {
+        let _ = write!(prompt, "\n{}", output_instruction(task, format));
     }
-    let _ = write!(prompt, "\n{}", output_instruction(task, format));
     if !brief.selected_only {
         super::continuity::add_context(document, brief, target, task, format, &mut background);
     }
@@ -439,6 +519,9 @@ pub(super) fn compose_prompt(
         required: prompt,
         background,
         revision_body,
+        instructions,
+        plan_material_end,
+        short_scene,
     }
 }
 
@@ -482,18 +565,22 @@ pub(super) fn format_scene_body(
         };
     }
 
+    scruple_excerpt(&scene.paragraphs, excerpt)
+}
+
+pub(super) fn scruple_excerpt(source: &[Paragraph], excerpt: Excerpt) -> (String, bool) {
     let mut remaining = match excerpt {
         Excerpt::Full => usize::MAX,
         Excerpt::Start(limit) | Excerpt::Tail(limit) => limit,
     };
     let from_end = matches!(excerpt, Excerpt::Tail(_));
-    let mut source = scene.paragraphs.iter();
+    let mut records = source.iter();
     let mut paragraphs = Vec::new();
     let mut shortened = false;
     while let Some(paragraph) = if from_end {
-        source.next_back()
+        records.next_back()
     } else {
-        source.next()
+        records.next()
     } {
         let length = paragraph.text.chars().count();
         if length > remaining {
@@ -525,7 +612,7 @@ pub(super) fn format_scene_body(
             && paragraphs
                 .first()
                 .is_some_and(|p| matches!(p.kind, Element::Dialogue | Element::Parenthetical))
-            && let Some(cue) = scene.paragraphs[..scene.paragraphs.len() - paragraphs.len()]
+            && let Some(cue) = source[..source.len() - paragraphs.len()]
                 .iter()
                 .rev()
                 .find(|p| !matches!(p.kind, Element::Dialogue | Element::Parenthetical))

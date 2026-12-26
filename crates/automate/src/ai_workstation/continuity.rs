@@ -18,7 +18,10 @@ pub(super) fn add_context(
 ) {
     if !matches!(
         task,
-        WritingTask::Draft | WritingTask::Revise | WritingTask::FromPlan
+        WritingTask::Draft
+            | WritingTask::Revise
+            | WritingTask::FromPlan
+            | WritingTask::PolishDialogue
     ) {
         return;
     }

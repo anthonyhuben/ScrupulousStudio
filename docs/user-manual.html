@@ -760,6 +760,8 @@
         <p>The model list considers total system RAM and leaves room for the operating system, editor, and inference buffers. The available context window varies by model. If required material will not fit, shorten the instructions or attachments, or choose a larger supported context window when available.</p>
         <h3 id="choose-the-context">Choose the context</h3>
         <ul>
+          <li><strong>Plan beats before drafting</strong> lets the model sketch an opening, turn, and ending when space allows. It starts enabled and takes extra time. It leaves Scene Mapping unchanged.</li>
+          <li><strong>Limit new scene to 8 beats</strong> caps both passes of a new draft. Each visual paragraph or speech counts as one beat. Check that the last beat delivers the ending you want.</li>
           <li><strong>Use screenplay continuity</strong> includes relevant nearby scene material and summaries of earlier speaker rhythm when space allows. Turn it off to omit automatic continuity while keeping your explicit instructions and references.</li>
           <li><strong>Use scene plan</strong> includes the selected scene’s Index Card summary, Scene Mapping fields, and linked beats when present.</li>
           <li><strong>Add scene reference…</strong> supplies another scene’s summary and a short excerpt. Click a reference to navigate there while keeping the writing target selected.</li>
@@ -773,6 +775,7 @@
             <tr><td><strong>Outline scene</strong></td><td>Develop a selected scene’s dramatic structure, including pressure, tactics, turns, and the exit state.</td><td>Edit the plan and choose <strong>Apply to Scene Mapping</strong>. The board position is preserved and the change can be undone.</td></tr>
             <tr><td><strong>Write scene from outline</strong></td><td>Draft a scene body from its mapped intention, obstacle, and reaction. All three fields must be filled.</td><td>Check the preview against the plan and the surrounding scenes.</td></tr>
             <tr><td><strong>Draft new scene</strong></td><td>Create a scene after the selected target or at the end. A short premise can be enough.</td><td>Check the heading, insertion point, dialogue, and continuity.</td></tr>
+            <tr><td><strong>Revise paragraph</strong></td><td>Place the cursor in Action or Dialogue in the target scene. Describe the change you want.</td><td>Compare the original and revision. Choose <strong>Replace paragraph</strong> to change only that paragraph in one undoable edit.</td></tr>
             <tr><td><strong>Revise scene</strong></td><td>Change a selected scene body while keeping its heading.</td><td>Specify what to change and what to preserve. Compare the result with the original, especially for narrow edits.</td></tr>
           </tbody>
         </table></div>
@@ -780,7 +783,7 @@
         <p>The <strong>Screenplay</strong> preview displays the formatted result. Choose <strong>Edit Scruple</strong> to edit its structured source and update the preview. A result that fails validation opens in the source editor. Check the ending for truncation and verify character cues, dialogue, and action details.</p>
         <p>Choose <strong>Insert scene</strong> for a new scene or <strong>Replace scene body</strong> for a revision. Applying a scene is one undoable edit. If the target or its mapping changed during review, generate a fresh result before applying it. The <a href="scruple.md">Scruple format guide</a> explains the structured source.</p>
         <h3 id="discuss-a-story-in-chat">Discuss a story in Chat</h3>
-        <p>Choose <strong>Chat</strong>, then <strong>This screenplay</strong> for discussion grounded in the current scene or <strong>General storytelling</strong> for a separate conversation. Attach Markdown to a message when useful. With attachments and an empty message, <strong>Send</strong> requests a summary. Recent exchanges are included as space permits.</p>
+        <p>Choose <strong>Chat</strong>, then <strong>This screenplay</strong> for discussion grounded in the current scene or <strong>General storytelling</strong> for a separate conversation. Attach Markdown to a message when useful. With attachments and an empty message, <strong>Send</strong> requests a summary. Recent exchanges are included as space permits. In long scenes, Chat looks for a passage matching your question. Mention a scene number and a distinctive word from the passage.</p>
         <p>Use <strong>Insert into screenplay</strong> to place editable text after the selected paragraph or a complete Scruple scene after the current scene. Use <strong>Save Markdown…</strong> to keep a reply separately. Review claims and creative suggestions before inserting them. The workstation keeps uncommitted previews and conversations during the current session.</p>
         <div class="callout"><strong>Local processing.</strong> Model downloads require a network connection. After the verified download, writing runs offline on the device. Use <strong>Open Models Folder…</strong> to inspect the local cache.</div>
       </section>

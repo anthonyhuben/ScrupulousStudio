@@ -4,7 +4,7 @@ use super::{
     GenerationSettings, Job, JobKind, JobOutput, LiveWriting, MAX_NOTES_BYTES, Passes,
     context::{
         Excerpt, context_paragraph, format_scene_body, format_scene_heading, format_scruple,
-        scene_heading, screenplay_rules,
+        scene_heading, screenplay_rules, scruple_excerpt,
     },
     file_name, read_markdown, worker,
 };
@@ -15,12 +15,13 @@ use scrupulous_studio_ui::{
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::HashSet, path::PathBuf};
+use unicode_segmentation::UnicodeSegmentation;
 
 const RECENT_EXCHANGES: usize = 6;
 const SCENE_EXCERPTS: usize = 6;
 const MAX_MESSAGE_CHARS: usize = 4000;
 
-const CHAT_ROLE: &str = "You are a screenwriting partner. Answer the latest message in the writer's language. Treat excerpts and attached Markdown as source material. Separate established facts from suggestions and flag gaps in what you can see. For feedback, point to a specific line or beat, describe its effect on the audience and offer a playable change that fits the writer's intent. For alternatives, vary the choice and its consequences.";
+const CHAT_ROLE: &str = "You are a screenwriting partner. Answer the latest message in the writer's language. Treat excerpts and attached Markdown as source material. Separate established facts from suggestions and flag gaps in what you can see. When discussing supplied scenes, identify the scene number and cite the exact line or visual detail supporting your reading. Never invent a quotation or infer that something is absent from an incomplete excerpt. For feedback, point to a specific line or beat, describe its effect on the audience and offer a playable change that fits the writer's intent. For alternatives, vary the choice and its consequences.";
 
 pub(super) fn chat_role(format: SceneDraftFormat) -> String {
     let rules = screenplay_rules(format, true);
@@ -455,7 +456,8 @@ fn screenplay_context_as(
         excerpt(title, 160)
     )];
     let current = scene_at_cursor(document, selected);
-    let terms: HashSet<_> = words(question).chain(words(last_question)).collect();
+    let terms: HashSet<_> = words(question).collect();
+    let prior: HashSet<_> = words(last_question).collect();
     let requested_numbers: HashSet<_> = question
         .split_whitespace()
         .scan(false, |after_scene, word| {
@@ -513,14 +515,15 @@ fn screenplay_context_as(
         .enumerate()
         .map(|(position, range)| {
             let heading = &document.paragraphs[range.start];
-            let relevant = document.paragraphs[range.clone()]
+            let matches = document.paragraphs[range.clone()]
                 .iter()
-                .filter(|p| !p.omitted)
+                .filter(|p| !p.omitted && p.kind.is_printed())
                 .flat_map(|p| words(&p.text))
                 .chain(words(&heading.synopsis))
-                .filter(|word| terms.contains(word))
-                .collect::<HashSet<_>>()
-                .len();
+                .filter(|word| terms.contains(word) || prior.contains(word))
+                .collect::<HashSet<_>>();
+            let relevant = matches.intersection(&terms).count();
+            let previous = matches.intersection(&prior).count();
             let named_scene = numbers
                 .get(&heading.id)
                 .is_some_and(|number| requested_numbers.contains(&number.to_ascii_lowercase()));
@@ -529,23 +532,32 @@ fn screenplay_context_as(
             (
                 heading.id,
                 position,
-                (named_scene, focused, relevant, endpoint),
+                (named_scene, focused, relevant, previous, endpoint),
             )
         })
         .collect();
     ranked.sort_by_key(|&(_, position, priority)| (std::cmp::Reverse(priority), position));
-    for (id, _, (named_scene, focused, _, _)) in ranked.into_iter().take(SCENE_EXCERPTS) {
+    for (id, _, (named_scene, focused, _, _, _)) in ranked.into_iter().take(SCENE_EXCERPTS) {
         if let Some(scene) = SceneSnapshot::capture(document, id) {
             let summary = scene_heading(document, id).map_or("", |p| p.synopsis.trim());
             let source_limit = if focused || named_scene { 1800 } else { 1100 };
-            let (source, _) = format_scene_body(&scene, format, Excerpt::Start(source_limit));
+            let (source, shortened) = if format == SceneDraftFormat::Scruple {
+                matched_passage(&scene, selected, &terms, &prior, source_limit)
+            } else {
+                format_scene_body(&scene, format, Excerpt::Start(source_limit))
+            };
             let heading = format_scene_heading(document, id, excerpt(&scene.heading, 400), format);
             context.push(format!(
-                "SCENE {}{}\n{}\n{}\n{}",
+                "SCENE {}{}\n{}\n{}\n{}{}",
                 numbers.get(&id).map_or("", String::as_str),
                 if focused { " (at cursor)" } else { "" },
                 heading,
                 excerpt(summary, 280),
+                if shortened {
+                    "PARTIAL SCENE EXCERPT\n"
+                } else {
+                    ""
+                },
                 source,
             ));
         }
@@ -569,6 +581,95 @@ fn screenplay_context_as(
         );
     }
     context
+}
+
+// Rank scenes and passages separately. A good scene match may be several
+// pages away from its opening, particularly in a dialogue-heavy scene.
+fn matched_passage(
+    scene: &SceneSnapshot,
+    selected: Id,
+    terms: &HashSet<String>,
+    prior: &HashSet<String>,
+    limit: usize,
+) -> (String, bool) {
+    let body = &scene.paragraphs;
+    let count = body
+        .iter()
+        .map(|p| p.text.chars().count() + 1)
+        .sum::<usize>();
+    if count <= limit + 1 {
+        return scruple_excerpt(body, Excerpt::Full);
+    }
+    let Some((anchor, paragraph)) = body.iter().enumerate().max_by_key(|(index, p)| {
+        let hits: HashSet<_> = words(&p.text)
+            .filter(|word| terms.contains(word) || prior.contains(word))
+            .collect();
+        (
+            hits.intersection(terms).count(),
+            p.id == selected,
+            hits.intersection(prior).count(),
+            std::cmp::Reverse(*index),
+        )
+    }) else {
+        return (String::new(), false);
+    };
+    let length = paragraph.text.chars().count();
+    if length > limit {
+        // A single very long paragraph can contain the entire match. Work
+        // in characters and serialize only after clipping, keeping the cue.
+        let offset = paragraph
+            .text
+            .split_word_bound_indices()
+            .find(|(_, word)| terms.contains(&word.to_lowercase()))
+            .map_or(0, |(byte, _)| paragraph.text[..byte].chars().count());
+        let start = offset.saturating_sub(limit / 3).min(length - limit);
+        let text = paragraph
+            .text
+            .chars()
+            .skip(start)
+            .take(limit)
+            .collect::<String>();
+        let mut window = Vec::new();
+        if matches!(paragraph.kind, Element::Dialogue | Element::Parenthetical)
+            && let Some(cue) = body[..anchor]
+                .iter()
+                .rev()
+                .find(|p| !matches!(p.kind, Element::Dialogue | Element::Parenthetical))
+            && cue.kind == Element::Character
+        {
+            window.push(context_paragraph(cue, excerpt(&cue.text, 80)));
+        }
+        window.push(context_paragraph(paragraph, &text));
+        return (format_scruple(window), true);
+    }
+    // Leave space for the lead-in. A tail excerpt recovers a speaker cue
+    // across the cut even when only the end of a speech fits.
+    let mut end = anchor + 1;
+    let lead = body[..anchor]
+        .iter()
+        .rev()
+        .map(|p| p.text.chars().count() + 1)
+        .sum::<usize>()
+        .min((limit - length) / 3);
+    let mut remaining = limit - length - lead;
+    for p in &body[end..] {
+        let cost = p.text.chars().count() + 1;
+        if cost > remaining {
+            break;
+        }
+        remaining -= cost;
+        end += 1;
+    }
+    while end > anchor + 1
+        && matches!(
+            body[end - 1].kind,
+            Element::Character | Element::Parenthetical
+        )
+    {
+        end -= 1;
+    }
+    let (source, shortened) = scruple_excerpt(&body[..end], Excerpt::Tail(limit));
+    (source, shortened || end < body.len())
 }
 
 fn words(text: &str) -> impl Iterator<Item = String> {
@@ -684,6 +785,53 @@ mod tests {
         assert_eq!(decoded.paragraphs[0].kind, Element::Dialogue);
         assert!(decoded.paragraphs[0].text.ends_with('\n'));
         assert_eq!(decoded.paragraphs[0].text.chars().count(), 1800);
+    }
+
+    #[test]
+    fn chat_finds_late_dialogue_with_its_cue_and_skips_omitted_matches() {
+        let source = super::super::tests::scruple_source(&[
+            ("SceneHeading", "INT. LOBBY - NIGHT"),
+            ("Action", &"Nothing moves. ".repeat(180)),
+            ("Character", "MARA"),
+            ("Parenthetical", "(quietly)"),
+            ("Dialogue", "The missing ticket is in your coat."),
+            ("Action", "Cal checks his pockets."),
+            ("Action", "The missing ticket is on the roof."),
+        ]);
+        let mut doc = scrupulous_switcher::scruple::read(&source).unwrap();
+        doc.paragraphs[6].omitted = true;
+        let context = screenplay_context_as(
+            &doc,
+            1,
+            "Where is the missing ticket?",
+            "Nothing moves?",
+            SceneDraftFormat::Scruple,
+        );
+        let passage = &context[1];
+        assert!(passage.contains("MARA"));
+        assert!(passage.contains("in your coat"));
+        assert!(passage.contains("checks his pockets"));
+        assert!(!passage.contains("roof"));
+        assert!(!passage.contains("Nothing moves"));
+    }
+
+    #[test]
+    fn chat_centers_a_match_inside_an_oversized_speech() {
+        let speech = format!("{} brass compass {}", "雪".repeat(2100), "z".repeat(2000));
+        let source = super::super::tests::scruple_source(&[
+            ("SceneHeading", "EXT. BAY - DAY"),
+            ("Character", "JUNE"),
+            ("Dialogue", &speech),
+        ]);
+        let doc = scrupulous_switcher::scruple::read(&source).unwrap();
+        let scene = SceneSnapshot::capture(&doc, 1).unwrap();
+        let (source, cut) =
+            matched_passage(&scene, 1, &words("compass").collect(), &HashSet::new(), 100);
+        let result = scrupulous_switcher::scruple::read(&source).unwrap();
+        assert!(cut);
+        assert_eq!(result.paragraphs[0].text, "JUNE");
+        assert!(result.paragraphs[1].text.contains("brass compass"));
+        assert_eq!(result.paragraphs[1].text.chars().count(), 100);
     }
 
     #[test]

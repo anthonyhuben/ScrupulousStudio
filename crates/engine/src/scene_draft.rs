@@ -17,6 +17,7 @@ pub enum SceneDraftEdit {
     InsertAfter(Option<Id>),
     AppendTo(Id),
     ReplaceBody(Id),
+    ReplaceParagraph { scene: Id, paragraph: Id },
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -1162,7 +1163,9 @@ pub(super) fn apply(
     let mut paragraphs = parse_as(source, complete_scene, format)?;
     let anchor = match edit {
         SceneDraftEdit::InsertAfter(anchor) => anchor,
-        SceneDraftEdit::AppendTo(scene) | SceneDraftEdit::ReplaceBody(scene) => Some(scene),
+        SceneDraftEdit::AppendTo(scene)
+        | SceneDraftEdit::ReplaceBody(scene)
+        | SceneDraftEdit::ReplaceParagraph { scene, .. } => Some(scene),
     };
     let range = anchor
         .map(|id| {
@@ -1177,6 +1180,32 @@ pub(super) fn apply(
             .is_some_and(|range| document.paragraphs[range.start].omitted)
     {
         return Err(Error::Invalid("The target scene is omitted.".into()));
+    }
+
+    if let (SceneDraftEdit::ReplaceParagraph { paragraph, .. }, Some(range)) = (edit, &range) {
+        let [replacement] = paragraphs.as_slice() else {
+            return Err(Error::Invalid(
+                "Keep exactly one replacement paragraph.".into(),
+            ));
+        };
+        let original = document.paragraphs[range.clone()]
+            .iter()
+            .find(|p| p.id == paragraph);
+        if !original.is_some_and(|p| {
+            !p.omitted
+                && p.kind == replacement.kind
+                && matches!(p.kind, Element::Action | Element::Dialogue)
+        }) {
+            return Err(Error::Invalid(
+                "Keep the original Action or Dialogue paragraph type.".into(),
+            ));
+        }
+        // Edit in place so annotations, formatting, revision marks and the ID survive.
+        let text =
+            scrupulous_switcher::typography::smart_apostrophes(&replacement.text, smart_quotes);
+        document.edit_text(paragraph, text.into_owned())?;
+        *selected = paragraph;
+        return Ok(());
     }
 
     let at = match (edit, &range) {

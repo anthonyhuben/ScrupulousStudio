@@ -30,6 +30,8 @@ Scene drafts, revisions, and chat replies appear as the local model writes. Turn
 
 In **Chat**, choose **This screenplay** to discuss the scene at the cursor and relevant excerpts, or **General storytelling** for a separate conversation. The workstation keeps each conversation during the session and sends recent exchanges that fit the local model’s context window.
 
+For a question about a long scene, Chat looks for a passage matching the latest question, using the cursor and previous question to break ties. It labels partial excerpts and carries the speaker name across a cut where possible. Ask about a specific scene number, prop or line for a more focused answer.
+
 For replies with two passes, the version you select is the one included in future chat context.
 
 Choose **Attach Markdown…** to add local UTF-8 Markdown files to the next message, up to 24 KiB total. With files attached and the message field empty, **Send** asks for a summary. The message and files must fit the selected model’s context window. Attachments stay on your device.
@@ -40,7 +42,13 @@ In **Compose**, attach UTF-8 Markdown files as genre and tone notes, a scene des
 
 **Use screenplay continuity** is on by default in Compose. When drafting at the end, Studio can include the last visible scene’s ending. When inserting between scenes, it can include the next opening beat so the draft can set it up. For drafts and revisions, Studio summarizes earlier dialogue rhythm for up to four relevant speakers using line lengths, questions, pauses and sentence patterns. These are loose suggestions. Turn continuity off to omit automatic context while keeping your selected scene, explicit references, notes and instructions.
 
-Studio counts tokens with the selected model. It leaves out optional context in whole sections to make room for the writing and any second pass. Long revisions can use more output space when available. If the required material alone is too large, shorten it or select a larger context window.
+**Plan beats before drafting** is on by default for **Draft new scene**. When there is room, the local model sketches an opening move, turn and ending before writing. This takes extra time. Only complete sketches are passed to the writer. The sketch stays separate from Scene Mapping and the screenplay. Turn it off for a faster draft.
+
+For a compact draft, choose **Limit new scene to 8 beats**. Each visual paragraph or speech counts as one beat, including its cue and optional parenthetical. The limit applies to both passes of a new draft. A model can still miss the ending, so check the last beat.
+
+For a narrow edit, place the cursor in an Action or Dialogue paragraph in the target scene, enter a direction such as “Make this sound like a warning without naming the danger”, and choose **Revise paragraph**. The model receives the selected paragraph, nearby text and the speaker when available. Compare the original and revision, then choose **Replace paragraph**. The edit preserves the paragraph type and ID and leaves the rest of the scene untouched. It can be undone in one step.
+
+Studio counts tokens with the selected model. It leaves out optional context in whole sections to make room for the writing and any second pass. Long revisions can use more output space when available. If the window can fit only one response budget, Studio keeps the first pass and explains why it skipped refinement. For shorter requests, the model sees the request again during refinement. Studio flags repeated lines in new drafts, unchanged revisions and output limits for the model to review when space permits. If the required material alone is too large, shorten it or select a larger context window.
 
 Turn on **Use scene plan** to include the selected scene’s Index Card summary, Scene Mapping fields, and linked Beat Board notes. **Add scene reference…** includes another scene’s summary and a short Scruple excerpt. Click a reference to jump to that scene while keeping the writing target selected.
 
