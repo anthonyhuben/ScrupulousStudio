@@ -800,12 +800,13 @@ impl ScriptApp {
         };
         egui::Window::new("Library")
             .open(&mut open)
-            .default_size([760.0, 500.0])
+            .default_size([700.0, 500.0])
+            .max_width(780.0)
             .min_size([320.0, 260.0])
             .collapsible(false)
             .show(ctx, |ui| {
                 ui.label(egui::RichText::new("Public domain collection").strong());
-                ui.label(egui::RichText::new("Downloaded documents remain available offline. Rights may vary by jurisdiction.").color(palette.muted));
+                ui.add(egui::Label::new(egui::RichText::new("Downloaded documents remain available offline. Rights may vary by jurisdiction.").color(palette.muted)).wrap());
                 ui.horizontal_wrapped(|ui| {
                     if ui.add_enabled(!busy && ENTRIES.iter().enumerate().any(|(i, _)| !downloaded(i)), egui::Button::new("Download all")).clicked() {
                         action = Some(LibraryAction::DownloadAll);
@@ -861,12 +862,16 @@ impl ScriptApp {
                 if wide {
                     ui.horizontal_top(|ui| {
                         ui.vertical(|ui| {
-                            ui.set_width(225.0);
+                            ui.set_width(220.0);
+                            ui.set_max_width(220.0);
                             egui::ScrollArea::vertical().id_salt("library-list-wide")
-                                .max_height(300.0).show(ui, |ui| library_list(ui, &visible, &mut state.selected, &self.library_cache, busy, &mut action));
+                                .max_height(340.0).show(ui, |ui| library_list(ui, &visible, &mut state.selected, &self.library_cache, busy, &mut action));
                         });
                         ui.separator();
-                        library_details(ui, state.selected, downloaded(state.selected), busy, &mut action);
+                        ui.vertical(|ui| {
+                            ui.set_max_width(400.0);
+                            library_details(ui, state.selected, downloaded(state.selected), busy, &mut action);
+                        });
                     });
                 } else {
                     egui::ScrollArea::vertical().id_salt("library-list-narrow")
@@ -940,12 +945,11 @@ fn library_list(
         } else {
             ""
         };
-        let response = ui.selectable_label(
-            *selected == index,
-            format!(
-                "{}\n{} · {}{}",
-                entry.title, entry.author, entry.year, status
-            ),
+        let response = ui.add(
+            egui::Button::selectable(
+                *selected == index,
+                format!("{}\n{} · {}{}", entry.title, entry.author, entry.year, status),
+            ).wrap(),
         );
         if response.clicked() {
             *selected = index;
@@ -963,16 +967,17 @@ fn library_details(
     busy: bool,
     action: &mut Option<LibraryAction>,
 ) {
+    ui.set_max_width(ui.available_width().min(400.0));
     let entry = &ENTRIES[index];
-    ui.heading(entry.title);
-    ui.label(format!(
+    ui.add(egui::Label::new(egui::RichText::new(entry.title).heading()).wrap());
+    ui.add(egui::Label::new(format!(
         "{} · {} · {}",
         entry.author, entry.year, entry.form
-    ));
+    )).wrap());
     ui.add_space(6.0);
-    ui.label(entry.description);
+    ui.add(egui::Label::new(entry.description).wrap());
     ui.add_space(6.0);
-    ui.label(entry.credit);
+    ui.add(egui::Label::new(egui::RichText::new(entry.credit).weak()).wrap());
     ui.add_space(10.0);
     let label = if downloaded {
         "Open document"
