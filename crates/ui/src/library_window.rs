@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Pride and Prejudice",
+        author: "Jane Austen",
+        year: "1813",
+        form: "Novel",
+        description: "Elizabeth Bennet and Fitzwilliam Darcy confront first impressions and family expectations in English society.",
+        credit: "Text from Project Gutenberg. Includes all 61 chapters, George Saintsbury’s preface, letters, and italic emphasis. Illustrations are omitted.",
+        filename: "pride-and-prejudice.scrupulous",
+    },
+    LibraryEntry {
         title: "Wuthering Heights",
         author: "Emily Brontë",
         year: "1847",
@@ -723,6 +732,41 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn pride_and_prejudice_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "Pride and Prejudice")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "Jane Austen");
+        let chapters: Vec<_> = document
+            .paragraphs
+            .iter()
+            .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(chapters.len(), 62);
+        assert_eq!(chapters[0], "Preface");
+        assert_eq!(chapters[1], "Chapter I.");
+        assert_eq!(chapters[61], "CHAPTER LXI.");
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| p.definition.as_deref() == Some("Block Quote"))
+        );
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
