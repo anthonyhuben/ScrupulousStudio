@@ -82,6 +82,15 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Middlemarch",
+        author: "George Eliot",
+        year: "1871–1872",
+        form: "Novel",
+        description: "The lives of Dorothea Brooke, Tertius Lydgate, and their neighbors unfold in a provincial English town.",
+        credit: "Text from Project Gutenberg. Includes the dedication, prelude, eight books, 86 chapters, finale, and epigraphs.",
+        filename: "middlemarch.scrupulous",
+    },
+    LibraryEntry {
         title: "Frankenstein; Or, The Modern Prometheus",
         author: "Mary Wollstonecraft Shelley",
         year: "1818",
@@ -786,6 +795,36 @@ mod tests {
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
         }
+    }
+
+    #[test]
+    fn middlemarch_retains_novel_structure() {
+        let document = ENTRIES
+            .iter()
+            .find(|entry| entry.title == "Middlemarch")
+            .unwrap()
+            .test_session()
+            .unwrap()
+            .document;
+        assert!(document.kind.is_novel());
+        assert_eq!(document.title_page.author, "George Eliot");
+        let count = |name| {
+            document
+                .paragraphs
+                .iter()
+                .filter(|p| p.definition.as_deref() == Some(name))
+                .count()
+        };
+        assert_eq!(count("Part Heading"), 8);
+        assert_eq!(count("Chapter Title"), 88);
+        assert_eq!(count("Epigraph"), 87);
+        assert!(document.paragraphs.iter().any(|p| p.text == "FINALE."));
+        assert!(
+            document
+                .paragraphs
+                .iter()
+                .any(|p| !p.style_ranges.is_empty())
+        );
     }
 
     #[test]
