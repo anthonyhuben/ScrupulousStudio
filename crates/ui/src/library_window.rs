@@ -1471,7 +1471,7 @@ THE EARTH UNDER THE MARTIANS."
     fn christmas_carol_retains_novel_structure() {
         let document = ENTRIES
             .iter()
-            .find(|entry| entry.author == "Charles Dickens")
+            .find(|entry| entry.filename == "a-christmas-carol.scrupulous")
             .unwrap()
             .test_session()
             .unwrap()
@@ -1687,9 +1687,13 @@ THE EARTH UNDER THE MARTIANS."
 
     #[test]
     fn catalog_search_filters_by_form_and_author() {
-        assert!(ENTRIES[0].matches("lederer", "Screenplay"));
-        assert!(!ENTRIES[0].matches("lederer", "Novel"));
-        assert!(!ENTRIES[0].matches("riskin", ""));
+        let entry = ENTRIES
+            .iter()
+            .find(|entry| entry.filename == "his-girl-friday.scrupulous")
+            .unwrap();
+        assert!(entry.matches("lederer", "Screenplay"));
+        assert!(!entry.matches("lederer", "Novel"));
+        assert!(!entry.matches("riskin", ""));
     }
 
     #[test]

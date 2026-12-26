@@ -11024,14 +11024,14 @@ fn test_novel_mode_initialization_and_manuscript_elements() {
         && d.next_element == "Chapter Title"));
     assert!(defs.iter().any(|d| d.name == "First Paragraph"
         && d.next_element == "Body Text"
-        && d.space_before > 0.0
+        && d.space_before == 0.0
         && d.first_line_indent == 0.0
-        && d.left == 1.0));
+        && d.left == 1.5));
     assert!(defs.iter().any(|d| d.name == "Body Text"
         && d.next_element == "Body Text"
         && d.space_before == 0.0
-        && d.first_line_indent == 1.0
-        && d.left == 1.0));
+        && d.first_line_indent == 0.25
+        && d.left == 1.5));
     assert!(defs.iter().any(|d| d.name == "Poetry / Verse"
         && d.next_element == "Poetry / Verse"
         && d.style.italic));
@@ -11155,14 +11155,20 @@ fn test_novel_and_screenplay_toolbar_switching_and_elements() {
             .any(|d| d.name == "Body Text")
     );
 
-    // 3. Verify Word-style first-line indent in Novel Body Text layout
+    // Body text uses a quarter-inch first-line indent within the book margins.
     let mut doc = scrupulous_studio_doc::Document::new_novel();
+    doc.element_definitions
+        .iter_mut()
+        .find(|d| d.name == "Body Text")
+        .unwrap()
+        .alignment = scrupulous_studio_doc::TitleAlignment::Left;
     doc.paragraphs[0].text = "Chapter 1".into();
+    doc.paragraphs[0].definition = Some("Body Text".into());
     doc.paragraphs[1] = scrupulous_studio_doc::Paragraph {
         id: 2,
         kind: Element::Action,
         definition: Some("Body Text".into()),
-        text: "This is a body text paragraph in a novel. The first line should be indented one inch like in Microsoft Word, while all the rest of the lines wrap back flush to the left margin without any indent.".into(),
+        text: "This is a body text paragraph in a novel. ".repeat(8),
         ..Default::default()
     };
     let layout = scrupulous_studio_layout::paginate(&doc);
@@ -11171,14 +11177,9 @@ fn test_novel_and_screenplay_toolbar_switching_and_elements() {
         .iter()
         .filter(|l| l.paragraph == 2)
         .collect();
-    assert!(
-        body_lines.len() > 1,
-        "Expected paragraph to wrap into multiple lines"
-    );
-    // Line 0 is indented by 1.0 inch (72.0 pt) from the left margin (1.0 in = 72.0 pt), starting at 144.0 pt
-    assert_eq!(body_lines[0].x, 144.0);
-    // Line 1+ are NOT indented, starting flush at left margin (1.0 in = 72.0 pt)
-    assert_eq!(body_lines[1].x, 72.0);
+    assert!(body_lines.len() > 1);
+    assert_eq!(body_lines[0].x, 126.0);
+    assert_eq!(body_lines[1].x, 108.0);
 }
 
 #[test]
@@ -12042,15 +12043,22 @@ fn test_novel_first_paragraph_dialogue_indent_in_layout() {
     let layout = scrupulous_studio_layout::paginate(&doc);
     assert!(!layout.pages.is_empty());
 
-    // In layout, paragraph_rows with dialogue quotes in First Paragraph gets Body Text indent (1.0 in = 72 pt)
+    // First paragraphs remain flush left regardless of dialogue quotation marks.
     let body_indent = doc
         .element_definition("Body Text")
         .unwrap()
         .first_line_indent;
-    assert_eq!(body_indent, 1.0);
-
+    assert_eq!(body_indent, 0.25);
     let first_para_def = doc.element_definition("First Paragraph").unwrap();
     assert_eq!(first_para_def.first_line_indent, 0.0);
+    let lines: Vec<_> = layout
+        .pages
+        .iter()
+        .flat_map(|page| &page.lines)
+        .filter(|line| !line.generated && (10..=13).contains(&line.paragraph))
+        .collect();
+    assert_eq!(lines.len(), 4);
+    assert!(lines.iter().all(|line| line.x == 108.0));
 }
 
 #[test]
