@@ -3585,7 +3585,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "scrupulous-automate"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "egui",
  "image",
@@ -3608,7 +3608,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-macos-open-documents"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "objc2 0.6.5",
  "objc2-foundation 0.3.2",
@@ -3616,14 +3616,14 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-playback-wav"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "rodio",
 ]
 
 [[package]]
 name = "scrupulous-soundscapes"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "rodio",
  "scrupulous-playback-wav",
@@ -3633,7 +3633,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-soundscapes-mp3"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "scrupulous-studio-bitstream",
  "thiserror 2.0.21",
@@ -3641,7 +3641,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "arboard",
  "dispatch2",
@@ -3670,7 +3670,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-analysis"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "krilla",
  "regex",
@@ -3685,11 +3685,11 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-bitstream"
-version = "0.6.0"
+version = "0.7.0"
 
 [[package]]
 name = "scrupulous-studio-cli"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "axum",
  "rmcp",
@@ -3708,7 +3708,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-doc"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -3717,7 +3717,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-engine"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "regex",
  "scrupulous-studio-analysis",
@@ -3732,14 +3732,14 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-fonts"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "ttf-parser",
 ]
 
 [[package]]
 name = "scrupulous-studio-h264dec"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "rayon",
  "scrupulous-studio-bitstream",
@@ -3748,7 +3748,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-h264enc"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "rayon",
  "scrupulous-studio-bitstream",
@@ -3757,7 +3757,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-layout"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "quick-xml 0.42.0",
  "scrupulous-studio-doc",
@@ -3770,21 +3770,21 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-mkv"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "scrupulous-studio-mp4"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "scrupulous-studio-ui"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "egui",
  "epaint",
@@ -3804,7 +3804,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-web"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "eframe",
  "egui",
@@ -3828,7 +3828,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-studio-web-pdf-worker"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "js-sys",
  "scrupulous-studio-doc",
@@ -3844,7 +3844,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-suggest"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "brotli-decompressor 6.4.2",
  "miniz_oxide 0.9.1",
@@ -3854,7 +3854,7 @@ dependencies = [
 
 [[package]]
 name = "scrupulous-switcher"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "base64 0.23.1",
  "encoding_rs",
