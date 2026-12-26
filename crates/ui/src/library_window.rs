@@ -19,6 +19,159 @@ struct LibraryEntry {
 // Only metadata is compiled into the app. Documents live in the GitHub repository.
 const ENTRIES: &[LibraryEntry] = &[
     LibraryEntry {
+        title: "A Room with a View",
+        author: "E. M. Forster",
+        year: "1908",
+        form: "Novel",
+        description: "Lucy Honeychurch’s experiences in Italy challenge the conventions of her life in England.",
+        credit: "Text from Project Gutenberg. Includes both parts, 20 chapters, verse, and letters.",
+        filename: "a-room-with-a-view.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Adventures of Tom Sawyer",
+        author: "Mark Twain",
+        year: "1876",
+        form: "Novel",
+        description: "Tom and his friends turn everyday life along the Mississippi into a series of adventures.",
+        credit: "Text from Project Gutenberg. Includes the preface, 35 chapters, conclusion, and verse.",
+        filename: "the-adventures-of-tom-sawyer.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Time Machine",
+        author: "H. G. Wells",
+        year: "1895",
+        form: "Novel",
+        description: "A traveler journeys into the distant future and encounters the descendants of humanity.",
+        credit: "Text from Project Gutenberg. Includes all 16 chapters and the epilogue.",
+        filename: "the-time-machine.scrupulous",
+    },
+    LibraryEntry {
+        title: "Ulysses",
+        author: "James Joyce",
+        year: "1922",
+        form: "Novel",
+        description: "The events of a single day in Dublin unfold through the lives of Leopold Bloom and Stephen Dedalus.",
+        credit: "Text from Project Gutenberg. Includes three parts, 18 episodes, verse, and the dramatic passages.",
+        filename: "ulysses.scrupulous",
+    },
+    LibraryEntry {
+        title: "Adventures of Huckleberry Finn",
+        author: "Mark Twain",
+        year: "1884–1885",
+        form: "Novel",
+        description: "Huck and Jim travel down the Mississippi River and encounter the contradictions of their society.",
+        credit: "Text from Project Gutenberg. Includes the author’s explanatory note, 43 chapters, and verse.",
+        filename: "adventures-of-huckleberry-finn.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Strange Case of Dr. Jekyll and Mr. Hyde",
+        author: "Robert Louis Stevenson",
+        year: "1886",
+        form: "Novel",
+        description: "A lawyer investigates the connection between a respected doctor and a sinister stranger.",
+        credit: "Text from Project Gutenberg. Includes all 10 chapters, letters, and narrative accounts.",
+        filename: "the-strange-case-of-dr-jekyll-and-mr-hyde.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Enchanted April",
+        author: "Elizabeth von Arnim",
+        year: "1922",
+        form: "Novel",
+        description: "Four women share a month at an Italian castle and find their lives changing.",
+        credit: "Text from Project Gutenberg. Includes all 22 chapters and letters.",
+        filename: "the-enchanted-april.scrupulous",
+    },
+    LibraryEntry {
+        title: "Cranford",
+        author: "Elizabeth Cleghorn Gaskell",
+        year: "1853",
+        form: "Novel",
+        description: "The residents of a small English town navigate friendship, change, and social expectations.",
+        credit: "Text from Project Gutenberg. Includes all 16 chapters, verse, and letters.",
+        filename: "cranford.scrupulous",
+    },
+    LibraryEntry {
+        title: "The King in Yellow",
+        author: "Robert W. Chambers",
+        year: "1895",
+        form: "Novel",
+        description: "A collection of uncanny tales and romances linked in part by a mysterious play.",
+        credit: "Text from Project Gutenberg. Includes all 10 stories, verse, and excerpts from the fictional play.",
+        filename: "the-king-in-yellow.scrupulous",
+    },
+    LibraryEntry {
+        title: "Emma",
+        author: "Jane Austen",
+        year: "1815",
+        form: "Novel",
+        description: "Emma Woodhouse’s matchmaking plans lead to misunderstandings in her English village.",
+        credit: "Text from Project Gutenberg. Includes three volumes, 55 chapters, verse, and letters.",
+        filename: "emma.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Scarlet Letter",
+        author: "Nathaniel Hawthorne",
+        year: "1850",
+        form: "Novel",
+        description: "Hester Prynne faces public judgment and private consequences in seventeenth-century Boston.",
+        credit: "Text from Project Gutenberg. Includes the second-edition preface, The Custom-House, and 24 chapters.",
+        filename: "the-scarlet-letter.scrupulous",
+    },
+    LibraryEntry {
+        title: "Gulliver’s Travels into Several Remote Nations of the World",
+        author: "Jonathan Swift",
+        year: "1726",
+        form: "Novel",
+        description: "Lemuel Gulliver’s voyages take him to four extraordinary societies.",
+        credit: "Text from Project Gutenberg. Includes four voyages, 39 chapters, introductory letters, and footnotes.",
+        filename: "gullivers-travels.scrupulous",
+    },
+    LibraryEntry {
+        title: "Twenty Thousand Leagues under the Sea",
+        author: "Jules Verne",
+        year: "1869–1870",
+        form: "Novel",
+        description: "An ocean scientist and his companions travel aboard Captain Nemo’s submarine.",
+        credit: "English translation by Lewis Page Mercier. Includes two parts and 46 chapters.",
+        filename: "twenty-thousand-leagues-under-the-sea.scrupulous",
+    },
+    LibraryEntry {
+        title: "Carmilla",
+        author: "Joseph Sheridan Le Fanu",
+        year: "1872",
+        form: "Novel",
+        description: "A young woman befriends a mysterious visitor whose presence conceals a sinister secret.",
+        credit: "Text from Project Gutenberg. Includes the prologue and 16 chapters.",
+        filename: "carmilla.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+        author: "Oscar Wilde",
+        year: "1895",
+        form: "Novel",
+        description: "Two men use assumed names in a comedy of courtship and social manners.",
+        credit: "Text from Project Gutenberg. Includes the cast, three acts, dialogue, and stage directions in Novel mode.",
+        filename: "the-importance-of-being-earnest.scrupulous",
+    },
+    LibraryEntry {
+        title: "Peter and Wendy",
+        author: "J. M. Barrie",
+        year: "1911",
+        form: "Novel",
+        description: "Wendy and her brothers travel with Peter Pan to Neverland.",
+        credit: "Text from Project Gutenberg. Includes all 17 chapters and verse. The source is also titled Peter Pan.",
+        filename: "peter-and-wendy.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Jungle Book",
+        author: "Rudyard Kipling",
+        year: "1894",
+        form: "Novel",
+        description: "Stories and verses follow Mowgli and other animals through the jungle and beyond.",
+        credit: "Text from Project Gutenberg. Includes seven stories and their accompanying verse.",
+        filename: "the-jungle-book.scrupulous",
+    },
+    LibraryEntry {
         title: "Jane Eyre: An Autobiography",
         author: "Charlotte Brontë",
         year: "1847",
@@ -897,6 +1050,60 @@ mod tests {
                 .iter()
                 .any(|p| !p.style_ranges.is_empty())
         );
+    }
+
+    #[test]
+    fn latest_library_editions_retain_structure() {
+        for (title, author, chapter_titles) in [
+            ("A Room with a View", "E. M. Forster", 20),
+            ("The Adventures of Tom Sawyer", "Mark Twain", 35),
+            ("The Time Machine", "H. G. Wells", 17),
+            ("Ulysses", "James Joyce", 18),
+            ("Adventures of Huckleberry Finn", "Mark Twain", 43),
+            (
+                "The Strange Case of Dr. Jekyll and Mr. Hyde",
+                "Robert Louis Stevenson",
+                10,
+            ),
+            ("The Enchanted April", "Elizabeth von Arnim", 22),
+            ("Cranford", "Elizabeth Cleghorn Gaskell", 16),
+            ("The King in Yellow", "Robert W. Chambers", 10),
+            ("Emma", "Jane Austen", 55),
+            ("The Scarlet Letter", "Nathaniel Hawthorne", 24),
+            (
+                "Gulliver’s Travels into Several Remote Nations of the World",
+                "Jonathan Swift",
+                39,
+            ),
+            ("Twenty Thousand Leagues under the Sea", "Jules Verne", 46),
+            ("Carmilla", "Joseph Sheridan Le Fanu", 17),
+            (
+                "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+                "Oscar Wilde",
+                0,
+            ),
+            ("Peter and Wendy", "J. M. Barrie", 17),
+            ("The Jungle Book", "Rudyard Kipling", 14),
+        ] {
+            let document = ENTRIES
+                .iter()
+                .find(|entry| entry.title == title)
+                .unwrap()
+                .test_session()
+                .unwrap()
+                .document;
+            assert!(document.kind.is_novel(), "{title}");
+            assert_eq!(document.title_page.author, author);
+            assert_eq!(
+                document
+                    .paragraphs
+                    .iter()
+                    .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+                    .count(),
+                chapter_titles,
+                "{title}"
+            );
+        }
     }
 
     #[test]
