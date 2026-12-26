@@ -19,6 +19,78 @@ struct LibraryEntry {
 // Only metadata is compiled into the app. Documents live in the GitHub repository.
 const ENTRIES: &[LibraryEntry] = &[
     LibraryEntry {
+        title: "Jane Eyre: An Autobiography",
+        author: "Charlotte Brontë",
+        year: "1847",
+        form: "Novel",
+        description: "Jane grows from an isolated child into a governess whose life at Thornfield Hall brings love and secrets.",
+        credit: "Text from Project Gutenberg. Includes the preface, third-edition note, 38 chapters, verse, and italic emphasis.",
+        filename: "jane-eyre-an-autobiography.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Picture of Dorian Gray",
+        author: "Oscar Wilde",
+        year: "1890–1891",
+        form: "Novel",
+        description: "A young man’s portrait bears the marks of his aging and moral corruption.",
+        credit: "Text from Project Gutenberg. Includes the preface, 20 chapters, verse, and italic emphasis.",
+        filename: "the-picture-of-dorian-gray.scrupulous",
+    },
+    LibraryEntry {
+        title: "Les Misérables",
+        author: "Victor Hugo",
+        year: "1862",
+        form: "Novel",
+        description: "Jean Valjean’s struggle for redemption unfolds amid the upheavals of nineteenth-century France.",
+        credit: "English translation by Isabel F. Hapgood. Includes five volumes, 365 chapters, verse, and footnotes.",
+        filename: "les-miserables.scrupulous",
+    },
+    LibraryEntry {
+        title: "Great Expectations",
+        author: "Charles Dickens",
+        year: "1861",
+        form: "Novel",
+        description: "Pip’s unexpected inheritance changes his prospects and his understanding of love and loyalty.",
+        credit: "Text from Project Gutenberg. Includes 59 chapters, letters, and italic emphasis.",
+        filename: "great-expectations.scrupulous",
+    },
+    LibraryEntry {
+        title: "Crime and Punishment",
+        author: "Fyodor Dostoevsky",
+        year: "1866",
+        form: "Novel",
+        description: "A former student’s crime leads him into a struggle with guilt and conscience in Saint Petersburg.",
+        credit: "English translation by Constance Garnett. Includes the translator’s preface, six parts, and epilogue.",
+        filename: "crime-and-punishment.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Brothers Karamazov",
+        author: "Fyodor Dostoevsky",
+        year: "1879–1880",
+        form: "Novel",
+        description: "Three brothers confront faith, family conflict, and moral responsibility.",
+        credit: "English translation by Constance Garnett. Includes four parts, the epilogue, verse, and footnotes.",
+        filename: "the-brothers-karamazov.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        year: "1925",
+        form: "Novel",
+        description: "Nick Carraway recounts Jay Gatsby’s pursuit of an idealized past on Long Island.",
+        credit: "Text from Project Gutenberg. Includes the dedication, epigraph, and nine chapters.",
+        filename: "the-great-gatsby.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Metamorphosis",
+        author: "Franz Kafka",
+        year: "1915",
+        form: "Novel",
+        description: "Gregor Samsa awakens transformed into a monstrous insect and faces the consequences for his family.",
+        credit: "English translation by Ian Johnston, from the public-domain Vancouver Island University edition. Includes all three sections.",
+        filename: "the-metamorphosis.scrupulous",
+    },
+    LibraryEntry {
         title: "His Girl Friday",
         author: "Charles Lederer",
         year: "1939",
@@ -825,6 +897,39 @@ mod tests {
                 .iter()
                 .any(|p| !p.style_ranges.is_empty())
         );
+    }
+
+    #[test]
+    fn recent_novel_editions_retain_structure() {
+        for (title, author, chapter_titles) in [
+            ("Jane Eyre: An Autobiography", "Charlotte Brontë", 38),
+            ("The Picture of Dorian Gray", "Oscar Wilde", 20),
+            ("Les Misérables", "Victor Hugo", 365),
+            ("Great Expectations", "Charles Dickens", 59),
+            ("Crime and Punishment", "Fyodor Dostoevsky", 41),
+            ("The Brothers Karamazov", "Fyodor Dostoevsky", 96),
+            ("The Great Gatsby", "F. Scott Fitzgerald", 9),
+            ("The Metamorphosis", "Franz Kafka", 3),
+        ] {
+            let document = ENTRIES
+                .iter()
+                .find(|entry| entry.title == title)
+                .unwrap()
+                .test_session()
+                .unwrap()
+                .document;
+            assert!(document.kind.is_novel(), "{title}");
+            assert_eq!(document.title_page.author, author);
+            assert_eq!(
+                document
+                    .paragraphs
+                    .iter()
+                    .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+                    .count(),
+                chapter_titles,
+                "{title}"
+            );
+        }
     }
 
     #[test]
