@@ -82,6 +82,60 @@ const ENTRIES: &[LibraryEntry] = &[
         filename: "little-women.scrupulous",
     },
     LibraryEntry {
+        title: "Frankenstein; Or, The Modern Prometheus",
+        author: "Mary Wollstonecraft Shelley",
+        year: "1818",
+        form: "Novel",
+        description: "Victor Frankenstein’s creation sets in motion a story of ambition, isolation, and responsibility.",
+        credit: "Text from Project Gutenberg. Includes four opening letters, 24 chapters, and verse.",
+        filename: "frankenstein-or-the-modern-prometheus.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Adventures of Sherlock Holmes",
+        author: "Arthur Conan Doyle",
+        year: "1892",
+        form: "Novel",
+        description: "Sherlock Holmes and Dr. Watson investigate twelve cases in London and beyond.",
+        credit: "Text from Project Gutenberg. Includes all 12 stories, section headings, letters, and italic emphasis.",
+        filename: "the-adventures-of-sherlock-holmes.scrupulous",
+    },
+    LibraryEntry {
+        title: "The Complete Works of William Shakespeare",
+        author: "William Shakespeare",
+        year: "16th–17th century",
+        form: "Novel",
+        description: "A collection of plays, sonnets, and narrative poems.",
+        credit: "Text from Project Gutenberg. Includes the plays, acts, scenes, stage directions, sonnets, and poems in Novel mode.",
+        filename: "the-complete-works-of-william-shakespeare.scrupulous",
+    },
+    LibraryEntry {
+        title: "Dracula",
+        author: "Bram Stoker",
+        year: "1897",
+        form: "Novel",
+        description: "A collection of journals, letters, and records recounts a struggle against Count Dracula.",
+        credit: "Text from Project Gutenberg. Includes all 27 chapters, the concluding note, letters, and verse.",
+        filename: "dracula.scrupulous",
+    },
+    LibraryEntry {
+        title: "War and Peace",
+        author: "Leo Tolstoy",
+        year: "1869",
+        form: "Novel",
+        description: "The lives of Russian families unfold against the Napoleonic wars.",
+        credit: "English translation by Aylmer and Louise Maude. Includes 15 books, both epilogues, verse, and notes.",
+        filename: "war-and-peace.scrupulous",
+    },
+    LibraryEntry {
+        title: "A Tale of Two Cities",
+        author: "Charles Dickens",
+        year: "1859",
+        form: "Novel",
+        description: "Lives in London and Paris become intertwined during the French Revolution.",
+        credit: "Text from Project Gutenberg. Includes all three books and 45 chapters. Illustrations are omitted.",
+        filename: "a-tale-of-two-cities.scrupulous",
+    },
+    LibraryEntry {
         title: "Pride and Prejudice",
         author: "Jane Austen",
         year: "1813",
@@ -731,6 +785,59 @@ mod tests {
             }
             assert!(!session.document.paragraphs.is_empty());
             assert!(session.path.is_none());
+        }
+    }
+
+    #[test]
+    fn new_gutenberg_editions_retain_novel_structure() {
+        for (title, author, chapter_titles) in [
+            (
+                "Frankenstein; Or, The Modern Prometheus",
+                "Mary Wollstonecraft Shelley",
+                28,
+            ),
+            (
+                "The Adventures of Sherlock Holmes",
+                "Arthur Conan Doyle",
+                12,
+            ),
+            (
+                "The Complete Works of William Shakespeare",
+                "William Shakespeare",
+                44,
+            ),
+            ("Dracula", "Bram Stoker", 28),
+            ("War and Peace", "Leo Tolstoy", 365),
+            ("A Tale of Two Cities", "Charles Dickens", 45),
+        ] {
+            let document = ENTRIES
+                .iter()
+                .find(|entry| entry.title == title)
+                .unwrap()
+                .test_session()
+                .unwrap()
+                .document;
+            assert!(document.kind.is_novel(), "{title}");
+            assert_eq!(document.title_page.author, author);
+            assert_eq!(
+                document
+                    .paragraphs
+                    .iter()
+                    .filter(|p| p.definition.as_deref() == Some("Chapter Title"))
+                    .count(),
+                chapter_titles,
+                "{title}"
+            );
+            if title == "The Complete Works of William Shakespeare" {
+                assert!(document.paragraphs.iter().any(|p| p.text == "THE SONNETS"));
+                assert!(document.paragraphs.iter().any(|p| p.text == "ACT I"));
+                assert!(
+                    document
+                        .paragraphs
+                        .iter()
+                        .any(|p| p.definition.as_deref() == Some("Poetry / Verse"))
+                );
+            }
         }
     }
 
