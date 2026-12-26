@@ -1,24 +1,24 @@
 //! The workstation's pinned creative-writing GGUFs and text inference.
+mod decoder;
 use super::{
     WritingTask,
     chat::{ChatAttachment, ChatRequest, chat_role},
     context::{self, ComposePrompt},
+    reasoning::{self, Phase},
     worker::Request,
 };
 use crate::model_download::ModelFile;
+use decoder::{Decoder, NativeThinking};
 use llama_cpp_2::{
     LlamaBackendDeviceType, LogOptions,
     context::{LlamaContext, params::LlamaContextParams},
     list_llama_ggml_backend_devices,
     llama_backend::LlamaBackend,
-    llama_batch::LlamaBatch,
     model::{LlamaModel, params::LlamaModelParams},
-    sampling::LlamaSampler,
     send_logs_to_tracing,
     token::LlamaToken,
 };
 use std::fmt::Write as _;
-use std::time::{Duration, Instant};
 use std::{num::NonZeroU32, path::Path};
 
 const MAX_MODEL_BYTES: u64 = 10_000_000_000;
@@ -156,7 +156,7 @@ pub(super) struct GeneratedPasses {
 }
 
 pub(super) enum GenerationUpdate<'a> {
-    Planning,
+    Phase(Phase),
     Text(&'a str),
     FirstPass(&'a GeneratedText),
 }
@@ -214,11 +214,18 @@ fn stream_reply(request: &Request) -> bool {
 }
 
 const BEAT_TOKENS: usize = 192;
-const BEAT_GRAMMAR: &str = r#"
-root ::= "Opening: " beat "\nTurn: " beat "\nEnding: " beat
-beat ::= [^\x00-\x20] [^\x00-\x1f]*
-"#;
-const BEAT_REQUEST: &str = "Sketch three linked beats for ONE new scene in the requested language. Honor the brief above all else. Invent missing details only as needed. One short sentence each. Opening: name who wants what and their first visible move. Turn: show the resistance or surprise that forces a different tactic. Ending: give the resulting choice and a concrete final image or line. Respect any required ending. No screenplay records.";
+const ANALYSIS_TOKENS: usize = 144;
+const CRITIQUE_TOKENS: usize = 160;
+const PLAN_SPACE: usize = BEAT_TOKENS + 64;
+
+struct Preparation {
+    task: WritingTask,
+    prefix: Vec<LlamaToken>,
+    material: Vec<LlamaToken>,
+    insert_at: usize,
+    spare: usize,
+    native: Option<NativeThinking>,
+}
 
 struct PackedPrompt {
     background: Vec<LlamaToken>,
@@ -248,7 +255,19 @@ fn compose_tokens(
     let two_pass = turn_size + preferred * 2;
     let refine = turn_size > 0 && required.len() + two_pass <= available;
     let reserved = if refine { two_pass } else { preferred };
-    let mut remaining = available.saturating_sub(required.len() + reserved);
+    let spare = available.saturating_sub(required.len() + reserved);
+    // Keep room for a plan and (in Deep mode) a compact review ahead
+    // of optional references, but never at the expense of either draft.
+    let prep = if prompt.plan_material_end.is_some() && spare >= PLAN_SPACE {
+        if prompt.reasoning.mode == reasoning::Mode::Deep && refine {
+            (PLAN_SPACE + CRITIQUE_TOKENS + 128).min(spare)
+        } else {
+            PLAN_SPACE
+        }
+    } else {
+        0
+    };
+    let mut remaining = spare - prep;
     let mut background = Vec::new();
     for section in &prompt.background {
         if remaining == 0 {
@@ -265,30 +284,63 @@ fn compose_tokens(
         required,
         preferred,
         refine,
-        spare: remaining,
+        spare: remaining + prep,
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Stage {
+    Analysis,
+    Beats,
+    Edits,
+    First,
+    Critique,
+    Refine,
+}
+
+impl Stage {
+    fn notes(self) -> Option<(&'static str, Phase, [&'static str; 3])> {
+        Some(match self {
+            Self::Analysis => (
+                "analysis",
+                Phase::Analyzing,
+                ["Intent: ", "Continuity: ", "Outcome: "],
+            ),
+            Self::Beats => (
+                "beats",
+                Phase::Planning,
+                ["Opening: ", "Turn: ", "Ending: "],
+            ),
+            Self::Edits => ("edits", Phase::Planning, ["Change: ", "Keep: ", "Check: "]),
+            Self::Critique => (
+                "critique",
+                Phase::Critiquing,
+                ["Brief: ", "Continuity: ", "Fix: "],
+            ),
+            Self::First | Self::Refine => return None,
+        })
+    }
+
+    fn valid(self, result: &GeneratedText) -> bool {
+        let Some((_, _, labels)) = self.notes() else {
+            return false;
+        };
+        let mut lines = result.text.lines();
+        !result.reached_limit
+            && labels.into_iter().all(|label| {
+                lines
+                    .next()
+                    .and_then(|line| line.strip_prefix(label))
+                    .is_some_and(|line| !line.trim().is_empty())
+            })
+            && lines.next().is_none()
     }
 }
 
 fn beat_notes(result: &GeneratedText) -> Option<String> {
-    if result.reached_limit {
-        return None;
-    }
-    let mut lines = result.text.lines();
-    for label in ["Opening: ", "Turn: ", "Ending: "] {
-        if lines.next()?.strip_prefix(label)?.trim().is_empty() {
-            return None;
-        }
-    }
-    lines.next().is_none().then(|| format!(
-        "POSSIBLE BEATS FOR THE NEW SCENE\n{}\nPlay these through behavior and speech. Omit the labels. The writer's instructions override this sketch.\n\n", result.text
+    Stage::Beats.valid(result).then(|| format!(
+        "POSSIBLE BEATS FOR THE SCENE\n{}\nPlay these through behavior and speech. Omit the labels. The writer's instructions override this sketch.\n\n", result.text
     ))
-}
-
-#[derive(PartialEq)]
-enum Stage {
-    Beats,
-    First,
-    Refine,
 }
 
 pub(super) fn generate(
@@ -334,14 +386,16 @@ pub(super) fn generate(
 fn complete(
     model: WritingModel,
     weights: &LlamaModel,
-    mut context: LlamaContext<'_>,
+    context: LlamaContext<'_>,
     request: &Request,
     second_pass: bool,
     mut on_update: impl FnMut(GenerationUpdate<'_>) -> Result<(), String>,
 ) -> Result<GeneratedText, String> {
+    let deep =
+        matches!(request, Request::Compose { task, prompt, .. } if prompt.reasoning.deep(*task));
+    let second_pass = second_pass || deep;
     let vocab = weights.vocab();
     let (system, user, assistant) = model.prompt_turn();
-    let fact = matches!(request, Request::Fact(_));
     let (role, response_tokens, temperature) = match request {
         Request::Compose {
             task: WritingTask::Draft,
@@ -399,6 +453,7 @@ fn complete(
     });
     let context_size = context.n_ctx() as usize;
     let turn_size = refinement.as_ref().map_or(0, Vec::len);
+    let mut preferred = response_tokens;
     let mut output_cap = response_tokens;
     let mut planning = None;
     match request {
@@ -409,26 +464,28 @@ fn complete(
             if !packed.refine {
                 refinement = None;
             }
+            preferred = packed.preferred;
             let spare = packed.spare;
             tokens.extend_from_slice(&user);
             tokens.extend_from_slice(&packed.background);
-            if *task == WritingTask::Draft
-                && spare >= BEAT_TOKENS + 64
+            if prompt.reasoning.applies(*task)
+                && spare >= PLAN_SPACE
                 && let Some(material) = prompt
                     .plan_material_end
                     .and_then(|end| prompt.required.get(..end))
             {
-                let mut beats = vocab.tokenize(system, false, true);
-                beats.extend(encode(context::WRITER_ROLE));
-                beats.extend_from_slice(&user);
-                beats.extend(encode(BEAT_REQUEST));
-                beats.extend(encode("\n\n"));
-                beats.extend(packed.background);
-                beats.extend(encode(material));
-                beats.extend_from_slice(&assistant);
-                if beats.len() + BEAT_TOKENS <= context_size {
-                    planning = Some((beats, tokens.len(), spare));
-                }
+                let mut prefix = vocab.tokenize(system, false, true);
+                prefix.extend(encode(context::WRITER_ROLE));
+                prefix.extend_from_slice(&user);
+                prefix.extend(packed.background);
+                planning = Some(Preparation {
+                    task: *task,
+                    prefix,
+                    material: encode(material),
+                    insert_at: tokens.len(),
+                    spare,
+                    native: NativeThinking::detect(model, weights, prompt.reasoning.budget()),
+                });
             }
             tokens.extend(packed.required);
             tokens.extend_from_slice(&assistant);
@@ -469,130 +526,144 @@ fn complete(
     if refinement.is_some() && tokens.len() + turn_size + 2 * response_tokens > context_size {
         refinement = None;
     }
-    let stream_text = stream_reply(request);
-    let mut position = 0;
-    let mut batch = LlamaBatch::new(BATCH_SIZE, 1);
-    let compose = matches!(request, Request::Compose { .. });
-    let mut complete_pass = |tokens: &[LlamaToken], limit, temperature, stage: Stage| {
-        // A grammar sampler carries parse state. Each pass starts at its own root.
-        let rules = if stage == Stage::Beats {
-            on_update(GenerationUpdate::Planning)?;
-            Some((BEAT_GRAMMAR, "root"))
+    let report_stages = planning.is_some() || deep;
+    let mut decoder = Decoder::new(context, weights);
+    let mut complete_pass = |tokens: &[LlamaToken],
+                             limit: usize,
+                             temperature,
+                             stage: Stage,
+                             native: Option<&NativeThinking>| {
+        let notes = stage.notes();
+        if let Some(native) = native {
+            let budget = native.fit(context_size.saturating_sub(tokens.len() + limit));
+            if budget > 0 {
+                on_update(GenerationUpdate::Phase(Phase::Thinking))?;
+                decoder.decode(tokens)?;
+                decoder.decode(&native.open)?;
+                decoder.think(native, budget)?;
+            } else {
+                decoder.decode(tokens)?;
+                decoder.decode(&assistant)?;
+            }
         } else {
+            decoder.decode(tokens)?;
+        }
+        let rules = if let Some((root, phase, _)) = notes {
+            on_update(GenerationUpdate::Phase(phase))?;
+            Some((reasoning::NOTES_GRAMMAR, root))
+        } else {
+            if report_stages {
+                on_update(GenerationUpdate::Phase(if stage == Stage::First {
+                    Phase::Writing
+                } else {
+                    Phase::Rewriting
+                }))?;
+            }
             output_grammar(request)
         };
-        let grammar = rules
-            .map(|(rules, root)| LlamaSampler::grammar(weights, rules, root))
-            .transpose()
-            .map_err(|error| format!("Could not constrain the model response. {error}"))?;
-        let end = position + tokens.len();
-        for chunk in tokens.chunks(BATCH_SIZE) {
-            batch.clear();
-            for &token in chunk {
-                position += 1;
-                batch
-                    .add(token, position as i32 - 1, &[0], position == end)
-                    .map_err(|error| error.to_string())?;
-            }
-            context
-                .decode(&mut batch)
-                .map_err(|error| error.to_string())?;
-        }
-
-        let mut sampler = if fact {
-            LlamaSampler::chain_simple(grammar.into_iter().chain([LlamaSampler::greedy()]))
-        } else {
-            // Discourage repeated phrases within prose. Reset at record and
-            // field boundaries so Scruple syntax and recurring cues stay cheap.
-            let dry = matches!(
-                request,
-                Request::Compose {
-                    task: WritingTask::Draft | WritingTask::FromPlan,
-                    ..
-                }
-            )
-            .then(|| LlamaSampler::dry(weights, 1.1, 1.8, 4, 768, ["\n", "\":\""]));
-            LlamaSampler::chain_simple(grammar.into_iter().chain(dry).chain([
-                LlamaSampler::penalties(weights.n_vocab(), 96, 1.05, 0.0, 0.0),
-                LlamaSampler::top_k(40),
-                LlamaSampler::top_p(0.95, 1),
-                LlamaSampler::min_p(0.05, 1),
-                LlamaSampler::temp(temperature),
-                LlamaSampler::dist(u32::MAX), // llama.cpp's random seed sentinel
-            ]))
-        };
-        let mut output = Vec::new();
-        let mut reached_limit = true;
-        let mut last_update: Option<Instant> = None;
-        for _ in 0..limit {
-            let token = sampler.sample(&context, -1);
-            if vocab.is_eog(token) {
-                reached_limit = false;
-                break;
-            }
-            vocab.token_to_piece_into(token, &mut output, false, None);
-            if stream_text
-                && stage != Stage::Beats
-                && last_update.is_none_or(|time| time.elapsed() >= Duration::from_millis(50))
-            {
-                let bytes = match std::str::from_utf8(&output) {
-                    Err(error) if error.error_len().is_none() => &output[..error.valid_up_to()],
-                    _ => &output,
-                };
-                let text = String::from_utf8_lossy(bytes);
-                let text = response_text(&text, compose);
-                if !text.is_empty() {
-                    on_update(GenerationUpdate::Text(text))?;
-                    last_update = Some(Instant::now());
-                }
-            }
-            batch.clear();
-            batch
-                .add(token, position as i32, &[0], true)
-                .map_err(|error| error.to_string())?;
-            context
-                .decode(&mut batch)
-                .map_err(|error| error.to_string())?;
-            position += 1;
-        }
-        let text = String::from_utf8_lossy(&output);
-        let text = response_text(&text, compose);
-        if text.is_empty() {
-            return Err("The model returned an empty response. Try again.".into());
-        }
-        let result = GeneratedText {
-            text: text.into(),
-            reached_limit,
-        };
-        if stage == Stage::Beats {
-            // Keep only the validated sketch. No planner instructions, unfinished
-            // generations or sampler state should leak into the screenplay.
-            context.clear_kv_cache();
-            position = 0;
-            on_update(GenerationUpdate::Text(""))?;
+        let result = decoder.generate(
+            request,
+            rules,
+            temperature,
+            limit,
+            notes.is_none(),
+            &mut on_update,
+        )?;
+        if matches!(stage, Stage::Analysis | Stage::Beats | Stage::Edits) {
+            decoder.reset();
         } else if stage == Stage::First && second_pass {
             on_update(GenerationUpdate::FirstPass(&result))?;
         }
-        Ok((result, position))
+        Ok((result, decoder.position))
     };
 
-    if let Some((beats, index, spare)) = planning {
-        let (sketch, _) = complete_pass(&beats, BEAT_TOKENS, 0.65, Stage::Beats)?;
-        if let Some(notes) = beat_notes(&sketch) {
-            let notes = encode(&notes);
-            if notes.len() <= spare {
-                tokens.splice(index..index, notes);
+    if let Some(prep) = planning {
+        let mut native = prep.native.as_ref();
+        let mut prepare = |stage,
+                           instruction: &str,
+                           analysis: &str,
+                           limit|
+         -> Result<Option<GeneratedText>, String> {
+            let mut input = prep.prefix.clone();
+            input.extend(encode(instruction));
+            input.extend(encode("\n\n"));
+            input.extend(encode(analysis));
+            input.extend_from_slice(&prep.material);
+            if input.len() + assistant.len() + limit > context_size {
+                return Ok(None);
             }
+            let thinking = native.take();
+            if thinking.is_none() {
+                input.extend_from_slice(&assistant);
+            }
+            let (result, _) = complete_pass(&input, limit, 0.6, stage, thinking)?;
+            Ok(stage.valid(&result).then_some(result))
+        };
+        let mut analysis = String::new();
+        if deep
+            && let Some(result) = prepare(Stage::Analysis, reasoning::ANALYZE, "", ANALYSIS_TOKENS)?
+        {
+            analysis = format!(
+                "Working constraints (verify against the brief)\n{}\n\n",
+                result.text
+            );
+        }
+        let plan = if prep.task == WritingTask::Revise {
+            Stage::Edits
+        } else {
+            Stage::Beats
+        };
+        let sketch = prepare(plan, reasoning::plan(prep.task), &analysis, BEAT_TOKENS)?;
+        let notes = match sketch {
+            Some(result) if plan == Stage::Edits => format!(
+                "Suggested edits only. The writer's request takes priority.\n{}\n\n",
+                result.text
+            ),
+            Some(result) => beat_notes(&result).unwrap_or_default(),
+            None => analysis,
+        };
+        let notes = encode(&notes);
+        if notes.len() <= prep.spare {
+            tokens.splice(prep.insert_at..prep.insert_at, notes);
         }
     }
+    let mut critique = None;
+    if deep && refinement.is_some() {
+        let mut input = user.clone();
+        input.extend(encode(reasoning::CRITIQUE));
+        input.extend_from_slice(&assistant);
+        if tokens.len() + turn_size + input.len() + CRITIQUE_TOKENS + 2 * preferred <= context_size
+        {
+            critique = Some(input);
+        }
+    }
+    let review_space = critique
+        .as_ref()
+        .map_or(0, |input| input.len() + CRITIQUE_TOKENS);
     let remaining = context_size - tokens.len();
     let first_limit = output_cap.min(if refinement.is_some() {
-        (remaining - turn_size) / 2
+        (remaining - turn_size - review_space) / 2
     } else {
         remaining
     });
-    let (first, used) = complete_pass(&tokens, first_limit, temperature, Stage::First)?;
+    let (first, mut used) = complete_pass(&tokens, first_limit, temperature, Stage::First, None)?;
     if let Some(mut turn) = refinement {
+        if let Some(input) = critique {
+            // Keep the draft in the cache. The critique is a separate, private
+            // turn with its own grammar, never part of the streamed screenplay.
+            let (review, end) =
+                complete_pass(&input, CRITIQUE_TOKENS, 0.45, Stage::Critique, None)?;
+            used = end;
+            let guidance = if Stage::Critique.valid(&review) {
+                "Apply the preceding editorial fixes where consistent with the writer's brief.\n"
+            } else {
+                "Ignore the incomplete review. Follow the original writing instructions.\n"
+            };
+            let guidance = encode(guidance);
+            if used + turn.len() + guidance.len() + first_limit <= context_size {
+                turn.splice(user.len()..user.len(), guidance);
+            }
+        }
         if let Some(review) = review_notes(request, &first) {
             let notes = encode(&review);
             if used + turn.len() + notes.len() + first_limit <= context_size {
@@ -600,7 +671,7 @@ fn complete(
             }
         }
         let limit = output_cap.min(context_size.saturating_sub(used + turn.len()));
-        return complete_pass(&turn, limit, 0.55, Stage::Refine).map(|(text, _)| text);
+        return complete_pass(&turn, limit, 0.55, Stage::Refine, None).map(|(text, _)| text);
     }
     if second_pass {
         return Err("Only one full response fits this model’s context window. Shorten the context to run both passes.".into());
@@ -780,6 +851,117 @@ mod tests {
 
     #[test]
     #[ignore = "Set SCRUPULOUS_WRITING_GGUF to a local Qwen writing model"]
+    fn fast_revision_skips_native_thinking_and_planning() {
+        use crate::ai_workstation::{Brief, SceneSnapshot};
+        let _lock = LOCAL_MODEL.lock().unwrap_or_else(|e| e.into_inner());
+        let path = std::env::var_os("SCRUPULOUS_WRITING_GGUF").unwrap();
+        let source = super::super::tests::scruple_source(&[
+            ("SceneHeading", "EXT. PLATFORM - NIGHT"),
+            ("Action", "Cal looks down the tracks."),
+        ]);
+        let doc = scrupulous_switcher::scruple::read(&source).unwrap();
+        let id = doc.paragraphs[0].id;
+        let scene = SceneSnapshot::capture(&doc, id).unwrap();
+        let brief = Brief {
+            instructions: "Tighten this one action. One line only.".into(),
+            reasoning: reasoning::Settings {
+                mode: reasoning::Mode::Fast,
+                native_tokens: Some(512),
+            },
+            ..Default::default()
+        };
+        let format = SceneDraftFormat::Scruple;
+        let task = WritingTask::Revise;
+        let prompt = context::compose_prompt(&doc, &brief, Some((id, &scene)), task, format, None);
+        let request = Request::Compose {
+            prompt,
+            task,
+            format,
+        };
+        let result = generate(
+            WritingModel::HuihuiQwenOpus,
+            Path::new(&path),
+            &request,
+            false,
+            |update| {
+                assert!(matches!(update, GenerationUpdate::Text(_)));
+                Ok(())
+            },
+        )
+        .unwrap();
+        scrupulous_studio_engine::scene_draft::parse_as(&result.text, false, format).unwrap();
+    }
+
+    #[test]
+    #[ignore = "Set SCRUPULOUS_WRITING_GGUF to a native-thinking Qwen preset"]
+    fn native_deep_mode_streams_only_the_two_screenplays() {
+        use crate::ai_workstation::Brief;
+        let _lock = LOCAL_MODEL.lock().unwrap_or_else(|e| e.into_inner());
+        let path = std::env::var_os("SCRUPULOUS_WRITING_GGUF").unwrap();
+        let brief = Brief {
+            instructions:
+                "At the station, Mara returns a key to Cal. He misses the train. Four short beats."
+                    .into(),
+            short_scene: true,
+            reasoning: reasoning::Settings {
+                mode: reasoning::Mode::Deep,
+                native_tokens: Some(128),
+            },
+            ..Default::default()
+        };
+        let format = SceneDraftFormat::Scruple;
+        let task = WritingTask::Draft;
+        let prompt = context::compose_prompt(&Default::default(), &brief, None, task, format, None);
+        let request = Request::Compose {
+            prompt,
+            task,
+            format,
+        };
+        let mut phases = Vec::new();
+        let mut first = None;
+        let second = generate(
+            WritingModel::HuihuiQwenOpus,
+            Path::new(&path),
+            &request,
+            false,
+            |update| {
+                match update {
+                    GenerationUpdate::Phase(phase) => {
+                        eprintln!("{phase:?}");
+                        phases.push(phase);
+                    }
+                    GenerationUpdate::FirstPass(result) => first = Some(result.clone()),
+                    GenerationUpdate::Text(text) => {
+                        assert!(matches!(
+                            phases.last(),
+                            Some(Phase::Writing | Phase::Rewriting)
+                        ));
+                        assert!(!text.contains("<think>") && !text.contains("</think>"));
+                    }
+                }
+                Ok(())
+            },
+        )
+        .unwrap();
+        assert_eq!(
+            phases,
+            [
+                Phase::Thinking,
+                Phase::Analyzing,
+                Phase::Planning,
+                Phase::Writing,
+                Phase::Critiquing,
+                Phase::Rewriting
+            ]
+        );
+        for result in [first.unwrap(), second] {
+            assert!(!result.reached_limit);
+            scrupulous_studio_engine::scene_draft::parse_as(&result.text, true, format).unwrap();
+        }
+    }
+
+    #[test]
+    #[ignore = "Set SCRUPULOUS_WRITING_GGUF to a local Qwen writing model"]
     fn local_draft_and_refinement_use_separate_grammars() {
         use crate::ai_workstation::Brief;
         use scrupulous_studio_engine::scene_draft;
@@ -807,7 +989,7 @@ mod tests {
             true,
             |update| {
                 match update {
-                    GenerationUpdate::Planning => planned = true,
+                    GenerationUpdate::Phase(phase) => planned |= phase == Phase::Planning,
                     GenerationUpdate::FirstPass(result) => first = Some(result.clone()),
                     GenerationUpdate::Text(_) => {}
                 }
@@ -886,7 +1068,7 @@ mod tests {
     }
 
     #[test]
-    fn new_scene_options_do_not_change_revision_or_outline_requests() {
+    fn scene_planning_covers_scene_edits_but_short_limits_only_new_scenes() {
         use crate::ai_workstation::Brief;
         let mut brief = Brief {
             short_scene: true,
@@ -916,10 +1098,13 @@ mod tests {
             WritingTask::FromPlan,
         ] {
             let prompt = prompt_for(&brief, task);
-            assert!(prompt.plan_material_end.is_none());
+            assert_eq!(
+                prompt.plan_material_end.is_some(),
+                task != WritingTask::Plan
+            );
             assert!(!prompt.short_scene);
         }
-        brief.skip_beats = true;
+        brief.reasoning.mode = reasoning::Mode::Fast;
         assert!(
             prompt_for(&brief, WritingTask::Draft)
                 .plan_material_end
@@ -1000,6 +1185,66 @@ mod tests {
         );
         assert!(stream_reply(&chat));
         assert!(output_grammar(&chat).is_none());
+    }
+
+    #[test]
+    fn deep_budget_protects_both_writing_passes_and_drops_optional_context_first() {
+        let prompt = ComposePrompt {
+            required: "Return the key.".into(),
+            plan_material_end: Some(15),
+            reasoning: reasoning::Settings {
+                mode: reasoning::Mode::Deep,
+                native_tokens: Some(1024),
+            },
+            background: vec!["optional".repeat(30)],
+            ..Default::default()
+        };
+        let bytes = serde_json::to_vec(&prompt).unwrap();
+        let prompt: ComposePrompt = serde_json::from_slice(&bytes).unwrap();
+        assert!(prompt.reasoning.deep(WritingTask::Draft));
+        assert_eq!(prompt.reasoning.budget(), 1024);
+        let encode = |s: &str| s.bytes().map(|b| LlamaToken(i32::from(b))).collect();
+        let minimum = prompt.required.len() + 2 * 1536 + 100;
+        let packed = compose_tokens(&prompt, minimum + PLAN_SPACE, 1536, 100, encode);
+        assert!(packed.refine);
+        assert_eq!(packed.spare, PLAN_SPACE);
+        assert!(packed.background.is_empty());
+        let tight = compose_tokens(&prompt, minimum, 1536, 100, encode);
+        assert!(tight.refine);
+        assert_eq!(tight.spare, 0);
+        let single = compose_tokens(&prompt, minimum - 1, 1536, 100, encode);
+        assert!(!single.refine);
+        assert_eq!(single.required, encode(&prompt.required));
+    }
+
+    #[test]
+    fn private_stage_validators_reject_partial_or_mismatched_notes() {
+        for (stage, example) in [
+            (
+                Stage::Analysis,
+                "Intent: Leave.\nContinuity: Cal has the key.\nOutcome: The train leaves.",
+            ),
+            (
+                Stage::Edits,
+                "Change: Tone.\nKeep: Names.\nCheck: Final image.",
+            ),
+            (
+                Stage::Critique,
+                "Brief: Keep.\nContinuity: Correct.\nFix: Remove the last line.",
+            ),
+        ] {
+            let mut result = GeneratedText {
+                text: example.into(),
+                reached_limit: false,
+            };
+            assert!(stage.valid(&result));
+            assert!(!Stage::Beats.valid(&result));
+            result.reached_limit = true;
+            assert!(!stage.valid(&result));
+            result.reached_limit = false;
+            result.text.push_str("\nExtra");
+            assert!(!stage.valid(&result));
+        }
     }
 
     #[test]

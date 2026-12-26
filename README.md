@@ -105,7 +105,7 @@ In the reader, enter a timestamp to jump within a timed track. Select any cue or
 
 ### AI-Assisted Workstation
 
-In desktop Writing View or Page View, choose **View > AI-Assisted Workstation** to open the left panel. Select a local creative-writing model and attach Markdown files for genre and tone, scene, or character context. Draft a new scene with an optional eight-beat limit, revise a scene body, or rewrite just the Action or Dialogue paragraph at the cursor. Review the screenplay preview, switch to **Edit Scruple** for corrections, then apply the scene as one undoable edit. [Workstation and model details](crates/automate/README.md#ai-assisted-workstation)
+In desktop Writing View or Page View, choose **View > AI-Assisted Workstation** to open the left panel. Select a local creative-writing model and attach Markdown files for genre and tone, scene, or character context. In Compose, choose **Fast** for direct writing, **Balanced** for planning, or **Deep** for analysis, planning, critique and a rewrite. Compatible models can use a bounded native thinking pass. Draft a new scene with an optional eight-beat limit, revise a scene body, or rewrite just the Action or Dialogue paragraph at the cursor. Review the screenplay preview, switch to **Edit Scruple** for corrections, then apply the scene as one undoable edit. [Workstation and model details](crates/automate/README.md#ai-assisted-workstation)
 
 ### Video Review
 

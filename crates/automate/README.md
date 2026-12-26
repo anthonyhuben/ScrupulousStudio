@@ -42,7 +42,19 @@ In **Compose**, attach UTF-8 Markdown files as genre and tone notes, a scene des
 
 **Use screenplay continuity** is on by default in Compose. When drafting at the end, Studio can include the last visible scene’s ending. When inserting between scenes, it can include the next opening beat so the draft can set it up. For drafts and revisions, Studio summarizes earlier dialogue rhythm for up to four relevant speakers using line lengths, questions, pauses and sentence patterns. These are loose suggestions. Turn continuity off to omit automatic context while keeping your selected scene, explicit references, notes and instructions.
 
-**Plan beats before drafting** is on by default for **Draft new scene**. When there is room, the local model sketches an opening move, turn and ending before writing. This takes extra time. Only complete sketches are passed to the writer. The sketch stays separate from Scene Mapping and the screenplay. Turn it off for a faster draft.
+**Enhanced Reasoning** in Compose applies to **Draft new scene**, **Write scene from outline** and **Revise scene**. The setting follows each open screenplay during the session. Paragraph edits, outlines, brainstorming, Chat and Quick Query keep their existing workflows.
+
+| Mode | What happens |
+| --- | --- |
+| **Fast** | Start writing immediately, without a planning pass or native thinking. |
+| **Balanced** (default) | Sketch an opening, turn and ending, or identify the changes and passages to keep in a revision. Write from that plan. |
+| **Deep** | Check intent, continuity and the required outcome. Plan, draft, critique the draft against the brief, then rewrite it. A complete rewrite opens first. Use the pass selector to compare versions. |
+
+Fast and Balanced honor the separate **Second Pass** checkbox. Deep includes the rewrite automatically. Cancelling during critique or rewriting keeps the first draft. A short context window can limit preparation or review. Studio reserves space for the writing first and keeps one draft if two will not fit.
+
+**Native thinking** runs once during preparation when the loaded model supports it. Auto allows up to 128 tokens in Balanced and 384 in Deep. Choose 128, 256, 512 or 1,024 tokens to set a ceiling. Choose **Off** to keep structured planning without native thinking. Smaller budgets reduce the wait. The worker checks the model template and token vocabulary and shortens the budget when space is tight. It closes the thinking block before starting structured output.
+
+The status line shows the current stage. Only screenplay drafts appear in the preview. Thinking tokens, working notes and critiques stay in the local worker and leave Scene Mapping unchanged.
 
 For a compact draft, choose **Limit new scene to 8 beats**. Each visual paragraph or speech counts as one beat, including its cue and optional parenthetical. The limit applies to both passes of a new draft. A model can still miss the ending, so check the last beat.
 
@@ -62,7 +74,7 @@ For alternatives, select an **Intention**, **Obstacle**, or **Reaction** brainst
 
 The workstation puts background references before the target scene and writing instructions. Its examples show one heading for a new scene and just the body for a replacement. **Second Pass** checks a draft for continuity, compares a revision with the original and requested changes, or checks a scene against its outline. Review the result before applying it, especially when exact wording matters.
 
-During both Compose passes, the local model follows a grammar that keeps the heading separate from the body and pairs speaker cues with dialogue. Chat remains free to answer in prose. When both passes are available, Studio opens the second if the first is incomplete or invalid and the second is complete and valid.
+During both Compose passes, the local model follows a grammar that keeps the heading separate from the body and pairs speaker cues with dialogue. Chat remains free to answer in prose. Studio opens a complete, valid second pass by default in Deep mode or when the first pass is incomplete or invalid.
 
 The **Screenplay** view shows the draft with indented dialogue and a word count. Select **Edit Scruple** to change the source. The preview updates from those edits. A draft that fails validation opens in the source editor. Page lengths are approximate. Check the ending if the model reaches its output limit.
 

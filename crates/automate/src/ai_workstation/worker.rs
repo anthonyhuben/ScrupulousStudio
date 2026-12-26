@@ -36,7 +36,7 @@ pub(super) enum Request {
 
 #[derive(serde::Deserialize, serde::Serialize)]
 enum Reply {
-    Planning,
+    Phase(super::reasoning::Phase),
     Progress(String),
     FirstPass(GeneratedText),
     Finished(Result<GeneratedText, String>),
@@ -141,7 +141,7 @@ pub fn run_if_requested() -> bool {
             second_pass,
             |update| {
                 let reply = match update {
-                    GenerationUpdate::Planning => Reply::Planning,
+                    GenerationUpdate::Phase(phase) => Reply::Phase(phase),
                     GenerationUpdate::Text(text) => Reply::Progress(text.to_owned()),
                     GenerationUpdate::FirstPass(first) => Reply::FirstPass(first.clone()),
                 };
@@ -288,6 +288,7 @@ fn collect_passes(
 ) -> Result<GeneratedPasses, String> {
     let mut start = Instant::now();
     let mut first = None;
+    let mut active_phase = None;
     let finished = loop {
         if cancelled.load(Ordering::Relaxed) {
             break Err("Generation cancelled.".into());
@@ -298,16 +299,22 @@ fn collect_passes(
             );
         }
         match replies.recv_timeout(Duration::from_millis(50)) {
-            Ok(Reply::Planning) => publish(LiveWriting {
-                planning: true,
-                ..Default::default()
-            }),
+            Ok(Reply::Phase(phase)) => {
+                active_phase = Some(phase);
+                start = Instant::now();
+                publish(LiveWriting {
+                    phase: Some(phase),
+                    second: first.is_some(),
+                    ..Default::default()
+                });
+            }
             Ok(Reply::Progress(text)) => publish(LiveWriting {
-                planning: false,
+                phase: active_phase,
                 text,
                 second: first.is_some(),
             }),
             Ok(Reply::FirstPass(result)) => {
+                active_phase = None;
                 first = Some(result);
                 start = Instant::now();
                 publish(LiveWriting {
@@ -384,6 +391,53 @@ mod tests {
         );
         assert_eq!(passes.first.text, first.text);
         assert_eq!(passes.second.unwrap().unwrap().text, second.text);
+    }
+
+    #[test]
+    fn cancelling_during_critique_keeps_the_first_draft_and_no_private_text() {
+        use super::super::reasoning::Phase;
+        let (sender, replies) = mpsc::channel();
+        let cancelled = AtomicBool::new(false);
+        for phase in [
+            Phase::Thinking,
+            Phase::Analyzing,
+            Phase::Planning,
+            Phase::Writing,
+        ] {
+            sender.send(Reply::Phase(phase)).unwrap();
+        }
+        sender
+            .send(Reply::FirstPass(GeneratedText {
+                text: "First draft".into(),
+                reached_limit: false,
+            }))
+            .unwrap();
+        sender.send(Reply::Phase(Phase::Critiquing)).unwrap();
+        let mut phases = Vec::new();
+        let passes = collect_passes(&replies, &cancelled, Duration::from_secs(1), |live| {
+            assert!(live.text.is_empty());
+            if let Some(phase) = live.phase {
+                phases.push(phase);
+                if phase == Phase::Critiquing {
+                    assert!(live.second);
+                    cancelled.store(true, Ordering::Relaxed);
+                }
+            }
+        })
+        .unwrap();
+        assert_eq!(
+            phases,
+            [
+                Phase::Thinking,
+                Phase::Analyzing,
+                Phase::Planning,
+                Phase::Writing,
+                Phase::Critiquing
+            ]
+        );
+        let (review, error) = passes.for_review(true).unwrap();
+        assert_eq!(review.first.text, "First draft");
+        assert!(review.second.is_none() && error.is_none());
     }
 
     #[test]

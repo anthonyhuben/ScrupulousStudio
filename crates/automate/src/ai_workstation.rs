@@ -5,6 +5,7 @@ mod continuity;
 mod facts;
 mod model;
 mod outline;
+mod reasoning;
 mod worker;
 
 pub use facts::QuickQueryModel;
@@ -120,7 +121,7 @@ struct Brief {
     target: SceneTarget,
     use_scene_plan: bool,
     selected_only: bool,
-    skip_beats: bool,
+    reasoning: reasoning::Settings,
     short_scene: bool,
     references: Vec<Id>,
     instructions: String,
@@ -407,6 +408,7 @@ enum JobKind {
 enum JobOutput {
     Downloaded,
     Drafted {
+        deep: bool,
         target: Option<DraftTarget>,
         revise: bool,
         format: SceneDraftFormat,
@@ -419,7 +421,7 @@ enum JobOutput {
 
 #[derive(Clone, Default)]
 struct LiveWriting {
-    planning: bool,
+    phase: Option<reasoning::Phase>,
     text: String,
     second: bool,
 }
@@ -585,6 +587,7 @@ impl AiWorkstation {
                 if let Some(brief) = self.briefs.get_mut(&document) {
                     match result {
                         Ok(JobOutput::Drafted {
+                            deep,
                             target,
                             revise,
                             format,
@@ -602,7 +605,7 @@ impl AiWorkstation {
                                     Draft::new_as(layout, target, revise, format, text)
                                 });
                                 brief.draft = Some(Passes {
-                                    show_second: !first.complete()
+                                    show_second: (deep || !first.complete())
                                         && second.as_ref().is_some_and(Draft::complete),
                                     first,
                                     second,
@@ -685,7 +688,7 @@ impl AiWorkstation {
             ui.weak("Scruple");
             ui.checkbox(&mut self.second_pass, "Second Pass")
                 .on_hover_text(
-                    "Generate a refined version of the first outline, scene draft, revision, or chat reply.",
+                    "Generate a refined version of the first outline, scene draft, revision, or chat reply. Deep already includes a second pass for full scenes.",
                 );
         });
         ui.separator();
@@ -993,13 +996,13 @@ impl AiWorkstation {
             JobKind::Generate { second_pass, .. } | JobKind::Chat { second_pass, .. } => {
                 ui.horizontal(|ui| {
                     ui.spinner();
-                    let (planning, second) = job
+                    let (phase, second) = job
                         .live
                         .lock()
-                        .map(|live| (live.planning, live.second))
+                        .map(|live| (live.phase, live.second))
                         .unwrap_or_default();
-                    ui.label(if planning {
-                        "Planning scene beats on this device…"
+                    ui.label(if let Some(phase) = phase {
+                        phase.label()
                     } else if second {
                         "Refining on this device…"
                     } else if *second_pass {
@@ -1147,13 +1150,7 @@ fn show_brief(ui: &mut egui::Ui, brief: &mut Brief, app: &mut ScriptApp) {
 fn show_scene_context(ui: &mut egui::Ui, app: &mut ScriptApp, brief: &mut Brief) {
     let document = &app.session.document;
     let target = brief.target.resolve(document, app.session.selected);
-    let mut plan_beats = !brief.skip_beats;
-    if ui.checkbox(&mut plan_beats, "Plan beats before drafting")
-        .on_hover_text("For Draft new scene, sketch an opening move, reversal and ending first when space allows. Uses extra generation time. Leaves Scene Mapping unchanged.")
-        .changed()
-    {
-        brief.skip_beats = !plan_beats;
-    }
+    brief.reasoning.show(ui);
     ui.checkbox(&mut brief.short_scene, "Limit new scene to 8 beats")
         .on_hover_text("For Draft new scene, allow up to eight visual beats or speeches. Check the ending before inserting.");
     let mut continuity = !brief.selected_only;
@@ -1351,7 +1348,8 @@ fn start_generation(
     let model = settings.model;
     let original = id.and_then(|id| document.scene_mappings.get(&id).cloned());
     let focus = brief.focus;
-    let second_pass = settings.second_pass && task != WritingTask::Brainstorm;
+    let deep = brief.reasoning.deep(task);
+    let second_pass = deep || (settings.second_pass && task != WritingTask::Brainstorm);
     Job::start(
         ctx,
         JobKind::Generate {
@@ -1401,6 +1399,7 @@ fn start_generation(
                 return Ok(JobOutput::Brainstormed(brainstorm));
             }
             Ok(JobOutput::Drafted {
+                deep,
                 target,
                 revise: paragraph.is_some()
                     || matches!(task, WritingTask::Revise | WritingTask::FromPlan),
@@ -1798,7 +1797,7 @@ mod tests {
             cancelled: Arc::new(AtomicBool::new(false)),
             discard_result: false,
             live: Arc::new(Mutex::new(LiveWriting {
-                planning: false,
+                phase: None,
                 text: "Mara puts her ear to the".into(),
                 second: true,
             })),
@@ -1822,6 +1821,7 @@ mod tests {
         let scene = SceneSnapshot::capture(&app.session.document, id).unwrap();
         sender
             .send(Ok(JobOutput::Drafted {
+                deep: false,
                 target: Some(DraftTarget {
                     id,
                     heading: scene.heading,

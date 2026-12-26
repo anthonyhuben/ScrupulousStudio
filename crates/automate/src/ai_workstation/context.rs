@@ -254,6 +254,8 @@ pub(super) struct ComposePrompt {
     #[serde(default)]
     pub plan_material_end: Option<usize>,
     #[serde(default)]
+    pub reasoning: super::reasoning::Settings,
+    #[serde(default)]
     pub short_scene: bool,
     #[serde(default)]
     pub instructions: Option<std::ops::Range<usize>>,
@@ -496,8 +498,7 @@ pub(super) fn compose_prompt(
         prompt.push('\n');
         Some(start..end)
     };
-    let plan_material_end =
-        (task == WritingTask::Draft && !brief.skip_beats).then_some(prompt.len());
+    let plan_material_end = brief.reasoning.applies(task).then_some(prompt.len());
     if short_scene {
         prompt.push_str("\nWrite one short scene. Show the requested ending in the final beat.");
     } else {
@@ -521,6 +522,7 @@ pub(super) fn compose_prompt(
         revision_body,
         instructions,
         plan_material_end,
+        reasoning: brief.reasoning,
         short_scene,
     }
 }
