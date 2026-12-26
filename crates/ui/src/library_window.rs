@@ -948,8 +948,12 @@ fn library_list(
         let response = ui.add(
             egui::Button::selectable(
                 *selected == index,
-                format!("{}\n{} · {}{}", entry.title, entry.author, entry.year, status),
-            ).wrap(),
+                format!(
+                    "{}\n{} · {}{}",
+                    entry.title, entry.author, entry.year, status
+                ),
+            )
+            .wrap(),
         );
         if response.clicked() {
             *selected = index;
@@ -970,10 +974,13 @@ fn library_details(
     ui.set_max_width(ui.available_width().min(400.0));
     let entry = &ENTRIES[index];
     ui.add(egui::Label::new(egui::RichText::new(entry.title).heading()).wrap());
-    ui.add(egui::Label::new(format!(
-        "{} · {} · {}",
-        entry.author, entry.year, entry.form
-    )).wrap());
+    ui.add(
+        egui::Label::new(format!(
+            "{} · {} · {}",
+            entry.author, entry.year, entry.form
+        ))
+        .wrap(),
+    );
     ui.add_space(6.0);
     ui.add(egui::Label::new(entry.description).wrap());
     ui.add_space(6.0);
